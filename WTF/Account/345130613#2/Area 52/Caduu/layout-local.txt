@@ -1,0 +1,15 @@
+Version: 1
+Frame: GroupLootHistoryFrame
+FrameLevel: 1
+Anchor: TOPRIGHT
+X: -190
+Y: -89
+W: 261
+H: 590
+Frame: ItemRefTooltip
+FrameLevel: 1
+Anchor: BOTTOM
+X: 43
+Y: 165
+W: 128
+H: 64

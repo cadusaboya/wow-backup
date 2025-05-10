@@ -1,0 +1,164 @@
+VER 3 0000000000000021 "AAP_MACRO" "INV_MISC_QUESTIONMARK"
+#showtooltip
+/click ExtraActionButton1
+END
+VER 3 0000000000000014 "Barskin" "136097"
+/use 6
+/use Barkskin
+END
+VER 3 0000000000000023 "CDs" "571586"
+#showtooltip Celestial Alignment
+/use 13
+/cast Berserking
+/cast Nature's Vigil
+/cast [@cursor] Celestial Alignment
+END
+VER 3 000000000000000C "CDsPot" "571586"
+#showtooltip Celestial Alignment
+/use item:212971
+/use item:212265
+/use item:212264
+/use item:212263
+/use 13
+/cast Berserking
+/cast Nature's Vigil
+/cast [@cursor] Celestial Alignment
+END
+VER 3 0000000000000020 "Cenarion Ward" "132137"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Cenarion Ward
+END
+VER 3 0000000000000022 "Dash Form" "132120"
+#showtooltip
+/cast [nocooldown:Dash] Dash
+/cast [nostance:3] Cat Form
+END
+VER 3 000000000000002B "Dispell ME" "6124644"
+/run WeakAuras.ScanEvents("LIQUID_PRIVATE_AURA_MACRO")
+END
+VER 3 0000000000000025 "Efflorescence" "134222"
+#showtooltip
+/cast [@cursor] Efflorescence
+END
+VER 3 0000000000000004 "Force of Nature" "132129"
+#showtooltip
+/cast [@cursor] Force of Nature
+END
+VER 3 0000000000000010 "FuseSoul" "463286"
+#showtooltip
+/use 13
+/cast Dark Soul: Instability
+END
+VER 3 0000000000000026 "Grove Guardians" "132129"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Grove Guardians
+END
+VER 3 000000000000000F "Healthstone" "135230"
+#showtooltip Algari Healing Potion
+/use Algari Healing Potion
+/use Healthstone
+END
+VER 3 000000000000000A "Innervate" "136048"
+#showtooltip Innervate
+/cast [target=Sozah] [] Innervate
+/cast [target=mouseover,exists] [] Innervate
+END
+VER 3 000000000000001D "Ironbark" "572025"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Ironbark
+END
+VER 3 000000000000001C "Lifebloom" "134206"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Lifebloom
+END
+VER 3 0000000000000029 "Login 1" "134400"
+/run local f=CreateFrame(“button”,“mlook”)f:RegisterForClicks(“AnyDown”,“AnyUp”)f:SetScript(“OnClick”,function(s,b,d)if d then MouselookStart()else MouselookStop()end end)SecureStateDriverManager:RegisterEvent(“UPDATE_MOUSEOVER_UNIT”)
+END
+VER 3 000000000000002A "Login 2" "134400"
+/run local f=CreateFrame(“frame”,nil,nil,“SecureHandlerStateTemplate”)RegisterStateDriver(f,“mov”,“[@mouseover,exists]1;0”)f:SetAttribute(“_onstate-mov”,“if newstate==1 then self:SetBindingClick(1,‘BUTTON2’,‘mlook’)else self:ClearBindings()end”)
+END
+VER 3 0000000000000006 "Moonfire" "136096"
+#showtooltip
+/cast [@mouseover,harm,nodead] [] Moonfire
+END
+VER 3 000000000000001E "Nature's Cure" "236288"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Nature's Cure
+END
+VER 3 0000000000000027 "Nature's Swift" "136041"
+#showtooltip
+/cast Nature's Swiftness
+/cast [@mouseover, help][@target, help][@player] Regrowth
+END
+VER 3 000000000000001F "Orbital Strike" "1408832"
+#showtooltip Celestial Alignment
+/cast Berserking
+/cast [@cursor] Celestial Alignment
+END
+VER 3 0000000000000011 "Rain of Fire" "136186"
+#showtooltip
+/cast [@cursor] Rain of Fire
+END
+VER 3 0000000000000005 "Rebirth" "136080"
+#showtooltip Rebirth
+/cast [@mouseover,help]Rebirth;Rebirth
+END
+VER 3 0000000000000019 "Regrowth" "136085"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Regrowth
+END
+VER 3 000000000000001B "Rejuvenation" "136081"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Rejuvenation
+END
+VER 3 000000000000000B "Remove Corruptio" "135952"
+#showtooltip Remove Corruption
+/cast [target=mouseover,exists] [] Remove Corruption
+END
+VER 3 0000000000000024 "Skull bash" "236946"
+#showtooltip
+/target Zekvir
+/cast Cat Form
+/cast Skull Bash
+END
+VER 3 0000000000000003 "Starfall" "236168"
+#showtooltip
+/cast [@cursor] Starfall
+END
+VER 3 0000000000000009 "Starlord Cancel" "462651"
+/cancelaura Starlord
+END
+VER 3 0000000000000008 "Stellar Flare" "1052602"
+#showtooltip
+/cast [@mouseover,harm,nodead] [] Stellar Flare
+END
+VER 3 0000000000000012 "Summon: Infernal" "136219"
+#showtooltip
+/cast [@cursor] Summon Infernal
+END
+VER 3 0000000000000007 "Sunfire" "236216"
+#showtooltip
+/cast [@mouseover,harm,nodead] [] Sunfire
+END
+VER 3 0000000000000018 "Swiftmend" "134914"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Swiftmend
+END
+VER 3 000000000000000E "Trinks" "132122"
+/use 13
+/use 14
+END
+VER 3 0000000000000015 "Wild Charge" "538771"
+#showtooltip
+/cast [target=mouseover] Wild Charge
+/cast Wild Charge
+END
+VER 3 0000000000000028 "Wild Growth" "236153"
+#showtooltip
+/cast [@mouseover, help][@target, help][@player] Wild Growth
+END
+VER 3 000000000000001A "Zekvir Solar Bea" "252188"
+#showtooltip
+/target Zekvir
+/cast Solar Beam
+END
