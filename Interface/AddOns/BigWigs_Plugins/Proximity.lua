@@ -1,8 +1,10 @@
+if BigWigsLoader.isBeta then return end -- XXX needs updating for 12.0
+
 -------------------------------------------------------------------------------
 -- Module Declaration
 --
 
-local plugin = BigWigs:NewPlugin("Proximity")
+local plugin, L = BigWigs:NewPlugin("Proximity")
 if not plugin then return end
 
 plugin.defaultDB = {
@@ -35,7 +37,6 @@ plugin.defaultDB = {
 
 local db = nil
 
-local L = BigWigsAPI:GetLocale("BigWigs")
 plugin.displayName = L.proximity_name
 local L_proximityTitle = L.proximityTitle
 
@@ -194,8 +195,6 @@ local function onDragStop(self)
 	db.posy = self:GetTop() * s
 	plugin:UpdateGUI() -- Update X/Y if GUI is open.
 end
-local function OnDragHandleMouseDown(self) self.frame:StartSizing("BOTTOMRIGHT") end
-local function OnDragHandleMouseUp(self) self.frame:StopMovingOrSizing() end
 local function onResize(self, width, height)
 	db.width = width
 	db.height = height
@@ -594,21 +593,24 @@ do
 		proxAnchor.text = text
 
 		local drag = CreateFrame("Frame", nil, proxAnchor)
-		drag.frame = proxAnchor
 		drag:SetWidth(16)
 		drag:SetHeight(16)
-		drag:SetPoint("BOTTOMRIGHT", proxAnchor, -1, 1)
+		drag:SetPoint("BOTTOMRIGHT", -1, 1)
 		drag:EnableMouse(true)
-		drag:SetScript("OnMouseDown", OnDragHandleMouseDown)
-		drag:SetScript("OnMouseUp", OnDragHandleMouseUp)
+		drag:SetScript("OnMouseDown", function(self) self:GetParent():StartSizing("BOTTOMRIGHT") GameTooltip:Hide() end)
+		drag:SetScript("OnMouseUp", function(self) self:GetParent():StopMovingOrSizing() end)
+		drag:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:SetText(L.dragToResize)
+			GameTooltip:Show()
+		end)
+		drag:SetScript("OnLeave", onControlLeave)
 		proxAnchor.drag = drag
 
 		local tex = drag:CreateTexture(nil, "OVERLAY")
 		tex:SetTexture("Interface\\AddOns\\BigWigs\\Media\\Icons\\draghandle")
-		tex:SetWidth(16)
-		tex:SetHeight(16)
+		tex:SetAllPoints(drag)
 		tex:SetBlendMode("ADD")
-		tex:SetPoint("CENTER", drag)
 
 		plugin:RestyleWindow()
 
@@ -976,7 +978,7 @@ end
 -- Slash command
 --
 
-SlashCmdList.BigWigs_Proximity = function(input)
+local function slash(input)
 	if not plugin:IsEnabled() then BigWigs:Enable() end
 	input = input:lower()
 	local range, reverse = input:match("^(%d+)%s*(%S*)$")
@@ -997,5 +999,5 @@ SlashCmdList.BigWigs_Proximity = function(input)
 	end
 end
 
-SLASH_BigWigs_Proximity1 = "/proximity"
-SLASH_BigWigs_Proximity2 = "/range"
+BigWigsAPI.RegisterSlashCommand("/proximity", slash)
+BigWigsAPI.RegisterSlashCommand("/range", slash)

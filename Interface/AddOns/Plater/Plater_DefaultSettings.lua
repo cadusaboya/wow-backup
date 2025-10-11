@@ -900,6 +900,7 @@ PLATER_DEFAULT_SETTINGS = {
 		aura_show_buffs_personal = false,
 		aura_show_debuffs_personal = true,
 		aura_show_all_duration_buffs_personal = false,
+		aura_show_only_important_buffs_personal = false,
 		
 		aura_show_important = true,
 		aura_show_dispellable = true,
@@ -1047,6 +1048,8 @@ PLATER_DEFAULT_SETTINGS = {
 			enemy_ooc = false,
 			blizz_healthbar_ic = false,
 			blizz_healthbar_ooc = false,
+			always_show_ic = false,
+			always_show_ooc = false,
 		},
 
 		spell_animations = true,

@@ -1,7 +1,6 @@
 -- De Other Side
 
 local L = BigWigs:NewBossLocale("De Other Side Trash", "zhCN")
-if not L then return end
 if L then
 	-- [[ The ring ]] --
 	L.cultist = "复生的祭师"
@@ -29,18 +28,24 @@ end
 
 -- Halls of Atonement
 
+L = BigWigs:NewBossLocale("High Adjudicator Aleez", "zhCN")
+if L then
+	L.empty_anima_vessel = "空的心能容器"
+end
+
 L = BigWigs:NewBossLocale("Halls of Atonement Trash", "zhCN")
 if L then
-	L.houndmaster = "堕落的驯犬者"
-	L.gargon = "邪恶的加尔贡"
-	L.loyalstoneborn = "忠诚的石裔魔"
-	L.darkblade = "堕落的黑暗剑士"
-	L.obliterator = "堕落的歼灭者"
-	L.collector = "堕落的搜集者"
-	L.shard = "哈尔吉亚斯的碎片"
-	L.reaver = "石裔掠夺者"
-	L.slasher = "石裔切割者"
-	L.sigar = "审判官西加尔"
+	L.depraved_houndmaster = "堕落的驯犬者"
+	L.vicious_gargon = "邪恶的加尔贡"
+	L.loyal_stoneborn = "忠诚的石裔魔"
+	L.depraved_darkblade = "堕落的黑暗剑士"
+	L.depraved_obliterator = "堕落的歼灭者"
+	L.depraved_collector = "堕落的搜集者"
+	L.stoneborn_slasher = "石裔切割者"
+	L.shard_of_halkias = "哈尔吉亚斯的碎片"
+	L.stoneborn_reaver = "石裔掠夺者"
+	L.stoneborn_eviscerator = "石裔剔骨者"
+	L.inquisitor_sigar = "审判官西加尔"
 end
 
 -- Mists of Tirna Scithe
@@ -148,11 +153,6 @@ end
 
 -- Tazavesh, the Veiled Market
 
-L = BigWigs:NewBossLocale("Zo'phex the Sentinel", "zhCN")
-if L then
-	L.zophex_warmup_trigger = "上交……所有……违禁品……"
-end
-
 L = BigWigs:NewBossLocale("The Grand Menagerie", "zhCN")
 if L then
 	L.achillite_warmup_trigger = "狂暴的野兽给您添乱了？解决方法很简单！"
@@ -162,20 +162,38 @@ end
 L = BigWigs:NewBossLocale("Mailroom Mayhem", "zhCN")
 if L then
 	L.delivery_portal = "投递传送门"
-	L.delivery_portal_desc = "显示投递传送门何时更改位置的计时器。"
+	L.delivery_portal_desc = "显示投递传送门何时更改位置的计时条。"
 end
 
 L = BigWigs:NewBossLocale("Myza's Oasis", "zhCN")
 if L then
-	L.add_wave_killed = "击退保安 (%d/%d)"
+	L.notes = "音符"
+	L.notes_desc = "当音符可用时显示提示信息。使用你的乐器击中音符可获得'爵士乐'增益。\n\n|T237554:16|t爵士乐\n{348567}"
+end
+
+L = BigWigs:NewBossLocale("So'leah", "zhCN")
+if L then
+	L.group = "队伍"
 end
 
 L = BigWigs:NewBossLocale("Tazavesh Trash", "zhCN")
 if L then
+	L.zophex_warmup_trigger = "上交……所有……违禁品……"
 	L.menagerie_warmup_trigger = "现在是大家期待已久的拍品！传说中被恶魔诅咒的湮灭之刃！"
+	L.menagerie_warmup_trigger2 = "赛财团见钱眼开。希望这样他们就能帮我们。"
+	L.mailroom_door_trigger = "有位朋友也许能帮我们获得佐财团的签名。"
+	L.vendor_active_trigger = "麦扎的绿洲。塔扎维什最令人心驰神往的娱乐场所。只要赢得老板的欢心，我们就能拿到奥财团的签名了。"
 	L.soazmi_warmup_trigger = "不好意思打扰了，索·莉亚。希望我们没耽误你什么大事。"
-	L.portal_authority = "塔扎维什传送局"
-	L.custom_on_portal_autotalk_desc = "与经纪人 NPC 交谈时立即打开传送门可以在副本内传送。"
+	L.portal_authority = "传送局隧道师"
+	L.custom_on_portal_autotalk_desc = "与传送局 NPC 交谈时立即打开传送门可以在副本内传送。"
+	L.mailroom_door_desc = "显示收发室大门何时开启的计时条。"
+	L.vendor_active = "商人激活"
+	L.vendor_active_desc = "显示交易游戏商人何时激活的计时条。"
+	L.vendor_autopurchase = "自动购买交易游戏物品"
+	L.vendor_autopurchase_desc = "自动从商人处购买初始的交易游戏物品。"
+	L.vendor_autopurchase_message = "已购买 %s"
+	L.tradeable_goods = "可交易的货物"
+	L.tradeable_goods_desc = "当拾取可交易货物时显示提示信息。"
 	L.trading_game = "交易游戏"
 	L.trading_game_desc = "在交易游戏期间使用正确的密码发出警报。"
 	L.custom_on_trading_game_autotalk_desc = "交易游戏结束后，立即选择正确的密码。"
@@ -191,29 +209,41 @@ if L then
 		["苍白花朵"] = 53267,
 		["猩红匕首"] = 53268
 	}
-
+	L.gatewarden_zomazz = "大门看护者佐·马兹"
+	L.customs_security = "海关保安"
 	L.interrogation_specialist = "审讯专员"
 	L.portalmancer_zohonn = "传送门操控师佐·霍恩"
-	L.armored_overseer_tracker_zokorss = "装甲监工 / 追踪者佐·刻斯"
+	L.armored_overseer = "装甲监工"
+	L.support_officer = "支援警官"
 	L.tracker_zokorss = "追踪者佐·刻斯"
 	L.ancient_core_hound = "上古熔火恶犬"
 	L.enraged_direhorn = "暴怒的恐角龙"
+	L.frenzied_nightclaw = "狂乱的夜爪豹"
+	L.cartel_skulker = "财团潜伏者"
+	L.cartel_wiseguy = "财团智囊"
 	L.cartel_muscle = "财团打手"
 	L.cartel_smuggler = "财团走私者"
-	L.support_officer = "支援警官"
 	L.defective_sorter = "损坏的分拣机"
+	L.overloaded_mailemental = "过载的邮件元素"
+	L.post_worker = "P.O.S.T.工人"
+	L.smuggled_creature = "走私来的生物"
+	L.bazaar_overseer = "集市监督者"
 	L.market_peacekeeper = "集市维和者"
 	L.veteran_sparkcaster = "老练的火花法师"
 	L.commerce_enforcer = "贸易执行者"
-	L.commerce_enforcer_commander_zofar = "贸易执行者 / 指挥官佐·法"
 	L.commander_zofar = "指挥官佐·法"
 
-	L.tazavesh_soleahs_gambit = "塔扎维什：索·莉亚的宏图"
+	L.hylbrande_warmup_trigger = "那就看看你的智慧在泰坦的力量面前，表现如何。"
+	L.portal_open = "开启传送门"
+	L.portal_open_desc = "显示通往下一区域的传送门何时开启的计时条。"
 	L.murkbrine_scalebinder = "浊盐缚鳞者"
+	L.murkbrine_fishmancer = "浊盐鱼术师"
 	L.murkbrine_shellcrusher = "浊盐碎壳者"
 	L.coastwalker_goliath = "踏滨巨人"
 	L.stormforged_guardian = "雷铸守护者"
 	L.burly_deckhand = "肌肉虬结的水手"
+	L.hourglass_tidesage = "时沙号海潮贤者"
+	L.corsair_officer = "海盗船军官"
 	L.adorned_starseer = "盛装的星辰先知"
 	L.focused_ritualist = "专心的祭师"
 	L.devoted_accomplice = "热心的同谋"

@@ -18,8 +18,8 @@ L["active_desc"] = "Desactive la opción para desactivar RCLootCouncil. Esto es 
 L["Add Item"] = "Añade un objeto"
 L["Add Note"] = "Añade una nota"
 L["Add ranks"] = "Agregar Rangos"
-L["Add Rolls"] = "Añadir tiradas de dados"
 L["Add rolls"] = "Agregar Especializacion"
+L["Add Rolls"] = "Añadir tiradas de dados"
 L["add_candidate"] = "Añadir candidato"
 L["add_ranks_desc"] = "Seleccionar un rango mínimo para poder usar el lootcouncil:"
 L["add_ranks_desc2"] = "Selecciona un rango arriba para añadir todos los miembros de ese rango y superiores al consejo. Haz clic en los rangos de la izquierda para añadir jugadores individuales al consejo. Haz clic en la pestaña «Consejo actual» para ver tu selección."
@@ -206,8 +206,6 @@ L["Customize appearance"] = "Personalizar apariencia"
 L["customize_appearance_desc"] = "Aquí podrás personalizar completamente la apariencia de RCLootCouncil. Usa la función de guardado mas arriba para cambiar de apariencia rapidamente."
 L["Data Received"] = "Datos Recibidos"
 L["Date"] = "Fecha"
-L["days and x months"] = "%s y %d meses"
-L["days, x months, y years"] = "%s, %d meses y %d años"
 L["Delete Skin"] = "Borrar apariencia"
 L["delete_skin_desc"] = "Borrar la apariencia seleccionada (que no sea por defecto) de la lista."
 L["Deselect responses to filter them"] = "Anule la selección de respuestas para filtrarlas"
@@ -225,6 +223,10 @@ L["enable_loot_history_desc"] = "Activado el historial. RCLootCouncil no registr
 L["enable_timeout_desc"] = "Marca la casilla para habilitar tiempo maximo en la ventana de Loot"
 L["Enter your note:"] = "Escribe tu nota"
 L["EQdkp-Plus XML output, tailored for Enjin import."] = "Exportar para EQdkp-Plus XML, hecho para importar en Enjin."
+--[[Translation missing --]]
+L["error_no_autoAward_candidates"] = "You've enabled auto awarding of items, but haven't set any candidate(s) to auto award to."
+--[[Translation missing --]]
+L["error_no_autoAwardBoE_candidates"] = "You've enabled auto awarding of BoE items, but haven't set any candidate(s) to auto award to."
 L["error_test_as_non_leader"] = "No puedes iniciar una comprobación mientras estés en grupo si no eres el líder de grupo."
 L["Everybody is up to date."] = "Todo el mundo está actualizado."
 L["Everyone have voted"] = "Todos han votado"
@@ -306,6 +308,8 @@ L["Missing votes from:"] = "Faltan votos de:"
 L["ML sees voting"] = "MS ve la votacion"
 L["ML_ADD_INVALID_ITEM"] = "Identificador de ítem o enlace de ítem no válido: %s"
 L["ML_ADD_ITEM_MAX_ATTEMPTS"] = "No se pudo encontrar la información del ítem %s - probablemente no sea un ítem real."
+--[[Translation missing --]]
+L["ML_REQUEST_VOTES"] = "%s has requested you to vote for item #%d: %s"
 L["ml_sees_voting_desc"] = "Permitir al Maestro Despojador ver quien vota por quien."
 L["module_tVersion_outdated_msg"] = "La versión de prueba del módulo %s es: %s"
 L["module_version_outdated_msg"] = "El módulo % versión %s está desactualizado. La versión más nueva el %s."
@@ -352,6 +356,8 @@ L["Open the Loot History"] = "Abrir Hitorial de botin"
 L["open_the_loot_history_desc"] = "Pulsar para abrir historial de botin"
 L["Opens the synchronizer"] = "Abrir el sincronizador"
 L["opt_addButton_desc"] = "Añade un nuevo grupo de botones para la casilla seleccionada."
+--[[Translation missing --]]
+L["opt_announceAward_WHISPER_WINNER"] = "/w winner"
 L["opt_autoAddBoEs_desc"] = "Añadir automáticamente todos los BoE (Ligados al equipar) a la sesión."
 L["opt_autoAddBoEs_name"] = "Auto Añadir BoEs"
 L["opt_autoAddItems_desc"] = "Añade automáticamente todos los objetos seleccionables a una sesión."
@@ -381,6 +387,11 @@ L["opt_deletePatch_desc"] = "Borrar todas las entradas anteriores al parche sele
 L["opt_deleteRaid_confirm"] = "¿Seguro que quieres borrar todas las entradas de la instancia seleccionada? Esta acción no se puede deshacer."
 L["opt_deleteRaid_desc"] = "Borrar todas las entradas correspondientes a una instancia específica."
 L["opt_moreButtons_desc"] = "Añade un nuevo grupo de botones para una casilla de equipo seleccionada. Se usará el tipo más específico, p. e. añadir botones para 'Cabeza' y 'Armadura de Azerita' hará que la armadura de tipo de cabeza usará los botones de cabeza en lugar de los de armadura de azerita."
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_desc"] = [=[If any raids are selected, the 'More Info' window will only show awards from those raids. If nothing's selected, all raids will be shown.
+Note: This does not apply to the 'Winners of [item]' section.]=]
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_name"] = "Only specific raids"
 L["opt_printCompletedTrade_Desc"] = "Activar para habilitar un mensaje cada vez que un candidato comercia un objeto asignado al ganador del mismo."
 L["opt_printCompletedTrade_Name"] = "Mensajes de objetos comerciados"
 L["opt_profileSharing_export_desc"] = "Exportar su perfil actual."
@@ -428,6 +439,8 @@ L["Please wait before trying to sync again."] = "Por favor espere antes de inten
 L["Print Responses"] = "Imprimir respuestas"
 L["print_response_desc"] = "Imprimir tu respuesta en la ventana de chat"
 L["Protector Token"] = "Distintivo del Protector"
+--[[Translation missing --]]
+L["Rare_Items"] = "Rare items"
 L["Raw lua output. Doesn't work well with date selection."] = "Exportar en lua bruto. No funciona bien junto a selección por fecha."
 L["rcframe_help"] = "Haga doble clic aquí para minimizar haga clic y arrastrar para mover Ctrl+desplazamiento para cambiar la escala"
 L["RCLootCouncil - Synchronizer"] = "RCLootCouncil - Sincronizador"
@@ -497,6 +510,8 @@ L["Something went wrong :'("] = "Algo salio mal :("
 L["Something went wrong during syncing, please try again."] = "Algo fue mal durante la sincronización, por favor inténtalo de nuevo."
 L["Sort Items"] = "Ordenar objetos"
 L["sort_items_desc"] = "Ordena las sesiones por tipos de objeto y nivel de equipo."
+--[[Translation missing --]]
+L["Special_Effects_Items"] = "Items /w special effects"
 L["Standard .csv output."] = "Exportar en .csv estándar."
 L["Standard JSON output."] = "Cadena de texto que contiene un objeto JSON por entrada en el histórico."
 L["Status texts"] = "Textos de estado"
@@ -573,6 +588,10 @@ L["Version"] = true
 L["Version Check"] = "Comprobar version"
 L["version_check_desc"] = "Abrir comprobador de version"
 L["version_outdated_msg"] = "Su version de %s no esta actualizada. La versión mas reciente es %s, por favor, actualice RCLootCouncil."
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES"] = "Request Votes"
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES_SENT"] = "Vote request sent"
 L["Vote"] = "Voto"
 L["Voters"] = "Votantes"
 L["Votes"] = "Votos"

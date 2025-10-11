@@ -1,0 +1,52 @@
+## Interface: 50500
+## Version: 1.105
+## Title: Timeline Reminders
+## Author: Naemesis
+## IconTexture: Interface\AddOns\TimelineReminders\Media\Textures\logo_secondary.blp
+## X-Flavor: Mists
+## SavedVariables: LiquidRemindersSaved
+## OptionalDeps: ViragDevTool, MRT, WeakAuras, Liquid, Pescorus
+
+embeds.xml
+LiquidUI/LiquidUI.xml
+
+Compatibility.lua
+GlobalSettings.lua
+Locales.lua
+Modernize.lua
+Utility.lua
+TextFormatter.lua
+TimelineData.lua
+
+# Timeline data
+TimelineData/tier-14.xml
+
+# Interface
+Interface/Profiles/ProfileWindow.lua
+Interface/Profiles/ProfileDropdown.lua
+
+Interface/Timeline/ReminderButton.lua
+Interface/Timeline/ReminderButtonPanel.lua
+Interface/Timeline/EncounterDropdown.lua
+Interface/Timeline/TimelineTrack.lua
+Interface/Timeline/TrackLabel.lua
+Interface/Timeline/TrackLabelContainer.lua
+Interface/Timeline/Timeline.lua
+Interface/Timeline/View.lua
+Interface/Timeline/Core.lua
+
+Interface/ReminderConfig.lua
+Interface/TemplateButton.lua
+Interface/Templates.lua
+Interface/Settings.lua
+Interface/ImportExport.lua
+Interface/Interface.lua
+
+# Display
+Display/NoteInterpreter.lua
+Display/Anchor.lua
+Display/TextReminder.lua
+Display/SpellReminder.lua
+Display/Display.lua
+
+TimelineReminders.lua

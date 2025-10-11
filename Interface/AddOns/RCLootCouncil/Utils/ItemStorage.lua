@@ -82,10 +82,10 @@ local item_class = {
 	end,
 
 	--- Actual time remaining.
-	--- `self.time_remaining` is only acurate immediately after calling `self:UpdateTime()`.
 	--- This always represents the accurate remaining time.
 	--- @param self Item
 	TimeRemaining = function(self)
+		self:UpdateTime()
 		return self.time_remaining + self.time_updated - time()
 	end,
 
@@ -271,7 +271,7 @@ function Storage:WatchForItemInBags(input, onFound, onFail, max_attempts)
 	if type(input) == "table" then
 		Item = input
 	elseif type(input) == "string" then
-		Item = private:newItem(input, "temp") -- Item is not saved in storage
+		Item = private:newItem(nil, input, "temp") -- Item is not saved in storage
 	else
 		error(format("%s is not a valid input.", input))
 	end

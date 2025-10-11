@@ -1,11 +1,9 @@
-## Interface: 110100
-## Interface-Cata: 40401
-## Interface-Classic: 11506
+## Interface: 110200, 50500, 11507
 ## Title: Lib: LibColors-1.0
 ## Notes: A library to easy coloring strings by hex codes, color tables, class names, color names and more.
 ## Author: Hizuro
 ## IconTexture: 986485
-## Version: r134
+## Version: r141
 
 ## Category-enUS: Libraries
 ## Category-deDE: Bibliotheken

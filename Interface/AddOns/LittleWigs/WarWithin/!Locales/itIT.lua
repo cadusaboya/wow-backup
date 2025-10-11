@@ -1,7 +1,6 @@
 -- Ara-Kara, City of Echoes
 
 local L = BigWigs:NewBossLocale("Ara-Kara, City of Echoes Trash", "itIT")
-if not L then return end
 if L then
 	L.discordant_attendant = "Attendente Discordante"
 	L.engorged_crawler = "Strisciatore Rigonfio"
@@ -118,6 +117,28 @@ if L then
 	L.wriggling_darkspawn = "Progenie Oscura Dimenante"
 end
 
+-- Eco-Dome Al'dani
+
+L = BigWigs:NewBossLocale("Eco-Dome Al'dani Trash", "itIT")
+if L then
+	--L.terrified_broker = "Terrified Broker"
+	--L.arcane_siphon = "Arcane Siphon"
+	--L.overgorged_mite = "Overgorged Mite"
+	--L.voracious_gorger = "Voracious Gorger"
+	--L.ravenous_destroyer = "Ravenous Destroyer"
+	--L.overcharged_sentinel = "Overcharged Sentinel"
+	--L.wastelander_farstalker = "Wastelander Farstalker"
+	--L.tamed_ruinstalker = "Tamed Ruinstalker"
+	--L.wastelander_ritualist = "Wastelander Ritualist"
+	--L.wastelander_pactspeaker = "Wastelander Pactspeaker"
+	L.evoked_spirit = "Spirito Evocato"
+	--L.karesh_elemental = "K'aresh Elemental"
+	--L.burrowing_creeper = "Burrowing Creeper"
+	--L.wastes_creeper = "Wastes Creeper"
+
+	--L.taahbat_and_awazj_warmup_trigger = "I have no time for this. Taah'bat! Be certain they follow no further."
+end
+
 -- Operation: Floodgate
 
 L = BigWigs:NewBossLocale("Operation: Floodgate Trash", "itIT")
@@ -198,6 +219,7 @@ end
 L = BigWigs:NewBossLocale("The Dawnbreaker Trash", "itIT")
 if L then
 	--L.arathi_lamplighter = "Arathi Lamplighter"
+	L.nightfall_curseblade = "Lama Maledetta del Tramonto"
 	--L.nightfall_shadowmage = "Nightfall Shadowmage"
 	--L.nightfall_ritualist = "Nightfall Ritualist"
 	--L.nightfall_commander = "Nightfall Commander"

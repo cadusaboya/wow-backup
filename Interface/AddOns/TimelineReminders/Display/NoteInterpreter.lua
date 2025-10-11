@@ -11,7 +11,8 @@ local eventShorthands = {
     UD = "UNIT_DIED",
     USS = "UNIT_SPELLCAST_START",
     USC = "UNIT_SPELLCAST_SUCCEEDED",
-    CMMY = "CHAT_MSG_MONSTER_YELL"
+    CMMY = "CHAT_MSG_MONSTER_YELL",
+    CMRBE = "CHAT_MSG_RAID_BOSS_EMOTE"
 }
 
 -- Outputs a trigger info table
@@ -120,7 +121,7 @@ local function ParseLoad(loadText)
                 }
             end
         else
-            loadText = loadText:lower():gsub("^%l", string.upper) -- Capitalise only first letter for names
+            loadText = LRP:Utf8CharacterName(loadText) -- Capitalise only first letter for names
 
             return {
                 type = "NAME",
@@ -180,7 +181,7 @@ local function ParseGlow(glowText)
     local glowNames = {}
 
     for name in string.gmatch(glowText, "([^,]+)") do
-        name = strtrim(name:lower():gsub("^%l", string.upper)) -- Remove space and make sure only the first letter is capitalised
+        name = LRP:Utf8CharacterName(strtrim(name)) -- Remove space and make sure only the first letter is capitalised
         
         table.insert(glowNames, name)
     end
@@ -386,7 +387,7 @@ function LRP:InitializeNoteInterpreter()
                         function()
                             ParseMRTNote()
 
-                            LRP:BuildReminderLines()
+                            LRP.handlers.OnNoteUpdate()
                         end
                     )
                 end
@@ -404,7 +405,7 @@ eventFrame:SetScript(
         if event == "LOADING_SCREEN_DISABLED" then
             ParseMRTNote()
 
-            LRP:BuildReminderLines()
+            LRP.handlers.OnNoteUpdate()
         end
     end
 )

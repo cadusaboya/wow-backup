@@ -6,202 +6,192 @@ local SharedMedia = CTA.SharedMedia
 local RoleIcons = {"Interface\\Icons\\Ability_warrior_defensivestance", "Interface\\Icons\\spell_chargepositive", "Interface\\Icons\\ability_throw"}
 local Class = select(2, UnitClass("player"))
 local FreeQueueWidgets = {}
-
-CTA.ActiveQueueBars = {}
-
-local ClassRoleMap = {-- CanTank, CanHeal
-	DEATHKNIGHT = {true, false},
-	DEMONHUNTER = {true, false},
-	DRUID =       {true, true},
-	EVOKER =      {false, true},
-	HUNTER =      {false, false},
-	MAGE =        {false, false},
-	MONK =        {true, true},
-	PALADIN =     {true, true},
-	PRIEST =      {false, true},
-	ROGUE =       {false, false},
-	SHAMAN =      {false, true},
-	WARLOCK =     {false, false},
-	WARRIOR =     {true, false},
-}
+local QueueHighlight = "Interface\\AddOns\\CallToArms\\Assets\\RenHorizonUp.tga"
 
 function CTA:RoleButtonOnEnter()
-	self.MouseOver:SetAlpha(0.3)
+	self.MouseOver:Show()
+	CTA:ShowShortageRewardTooltip(self)
+end
 
-	local Parent = self:GetParent()
+function CTA:RoleButtonOnLeave()
+	self.MouseOver:Hide()
 
-	for i = 1, LFG_ROLE_NUM_SHORTAGE_TYPES do
-		local Eligable, ForTank, ForHealer, ForDamage, ItemCount = GetLFGRoleShortageRewards(Parent.ID, i)
+	CTA.Tooltip:Hide()
+end
 
-		if (ItemCount and ItemCount > 0) then
-			local Tooltip = CTA.Tooltip
-			Tooltip:SetOwner(self, "ANCHOR_NONE")
-			Tooltip:ClearAllPoints()
-			Tooltip:SetPoint("BOTTOM", self, "TOP", 0, 5)
+function CTA:CreateRoleButton(parent, index)
+	local Role = CreateFrame("Frame", nil, parent)
+	Role:SetSize(self.Settings.HeaderHeight - 2, self.Settings.HeaderHeight - 2)
+	Role:SetScript("OnEnter", self.RoleButtonOnEnter)
+	Role:SetScript("OnLeave", self.RoleButtonOnLeave)
+	Role:SetScript("OnMouseUp", self.QueueForDungeon)
+	Role:Hide()
 
-			Tooltip:AddLine(BONUS_REWARDS)
-			Tooltip:AddLine(" ")
+	local IconBG = Role:CreateTexture(nil, "BACKGROUND")
+	IconBG:SetPoint("TOPLEFT", Role, -1, 1)
+	IconBG:SetPoint("BOTTOMRIGHT", Role, 1, -1)
+	IconBG:SetTexture(self.BlankTexture)
+	IconBG:SetVertexColor(0, 0, 0)
 
-			for j = 1, ItemCount do
-				local Name, Icon, NumRewards, _, RewardType, ID, Quality = GetLFGDungeonShortageRewardInfo(Parent.ID, i, j)
+	local Icon = Role:CreateTexture(nil, "ARTWORK")
+	Icon:SetAllPoints()
+	Icon:SetTexture(RoleIcons[index])
+	Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
-				if (RewardType == "misc") then
-					Tooltip:AddLine(REWARD_ITEMS_ONLY)
+	local MouseOver = Role:CreateTexture(nil, "OVERLAY")
+	MouseOver:SetAllPoints()
+	MouseOver:SetTexture(self.BlankTexture)
+	MouseOver:SetVertexColor(0.8, 0.8, 0.8)
+	MouseOver:SetAlpha(0.3)
+	MouseOver:Hide()
 
-					local DoneToday, Money, MoneyMod, XP, XPMod, NumRewards, SpellID = GetLFGDungeonRewards(Parent.ID)
+	Role.RoleID = index
+	Role.IconBG = IconBG
+	Role.Icon = Icon
+	Role.MouseOver = MouseOver
 
-					if (XP > 0) then
-						Tooltip:AddLine(format(GAIN_EXPERIENCE, XP))
-					end
+	return Role
+end
 
-					if (Money > 0) then
-						SetTooltipMoney(Tooltip, Money, nil)
-					end
+function CTA:UpdateQueueIndicators()
+	for _, Header in pairs(self.InstanceData) do
+		if self:IsQueued(Header.ID) then
+			Header.QueueFadeOut:Stop()
 
-					Tooltip:Show()
-				elseif (RewardType == "reward") then
-					Tooltip:SetLFGDungeonReward(Parent.ID, j)
-					Tooltip:Show()
-				elseif (RewardType == "shortage") then
-					Tooltip:SetLFGDungeonShortageReward(Parent.ID, j, i)
-					Tooltip:Show()
-				elseif (RewardType == "item") then
-					local Link = GetLFGDungeonShortageRewardLink(Parent.ID, i, j)
+			if not Header.QueueFadeIn:IsPlaying() then
+				Header.QueuedOverlay:Show()
+				Header.QueueFadeIn:Play()
+			end
+		else
+			Header.QueueFadeIn:Stop()
 
-					if Link then
-						if (NumRewards > 1) then
-							Tooltip:AddLine(format("%s %s", NumRewards, Link))
-						else
-							Tooltip:AddLine(Link)
-						end
-
-						Tooltip:Show()
-					end
-				elseif (RewardType == "currency") then
-					local CurrencyNum = select(3, CurrencyContainerUtil.GetCurrencyContainerInfo(ID, NumRewards, Name, Icon, Quality))
-					local Link = C_CurrencyInfo.GetCurrencyLink(ID, CurrencyNum)
-					local CurrencyInfo = C_CurrencyInfo.GetCurrencyInfo(ID)
-					local Hex = ITEM_QUALITY_COLORS[CurrencyInfo.quality].hex or "ffffff"
-
-					if CurrencyInfo then
-						Tooltip:AddLine(format("%s %s%s|r", NumRewards, Hex, CurrencyInfo.name), 1, 1, 1)
-						Tooltip:Show()
-					end
-				end
+			if not Header.QueueFadeOut:IsPlaying() then
+				Header.QueueFadeOut:Play()
 			end
 		end
 	end
 end
 
-function CTA:RoleButtonOnLeave()
-	self.MouseOver:SetAlpha(0)
-
-	CTA.Tooltip:Hide()
-end
-
 function CTA:QueueForDungeon()
 	local Parent = self:GetParent()
 
-	ClearAllLFGDungeons(Parent.SubType)
+	ClearAllLFGDungeons(Parent.Type)
 
 	local Eligable, ForTank, ForHealer, ForDamage = GetLFGRoleShortageRewards(Parent.ID, LFG_ROLE_SHORTAGE_RARE)
 	local Leader = GetLFGRoles()
 
 	-- Check if we can perform this role. A generic error message would come up anyways, but we'll add our own.
 	if (self.RoleID == 1) then
-		if (ForTank and not ClassRoleMap[Class][self.RoleID]) then
+		if (ForTank and not CTA.ClassRoleMap[Class][self.RoleID]) then
 			CTA:print(YOUR_CLASS_MAY_NOT_PERFORM_ROLE)
 
 			return
 		end
 	elseif (self.RoleID == 2) then
-		if (ForHealer and not ClassRoleMap[Class][self.RoleID]) then
+		if (ForHealer and not CTA.ClassRoleMap[Class][self.RoleID]) then
 			CTA:print(YOUR_CLASS_MAY_NOT_PERFORM_ROLE)
 
 			return
 		end
 	end
 
-	SetLFGDungeon(Parent.SubType, Parent.ID)
+	SetLFGDungeon(Parent.Type, Parent.ID)
 	SetLFGRoles(Leader, self.RoleID == 1, self.RoleID == 2, self.RoleID == 3)
 
-	if (Parent.SubType == LE_LFG_CATEGORY_LFD) then
+	if (Parent.Type == LE_LFG_CATEGORY_LFD) then
 		LFDFrame_DisplayDungeonByID(Parent.ID)
 		LFDQueueFrame_UpdateRoleButtons()
-	elseif (Parent.SubType == LE_LFG_CATEGORY_RF) then
+	elseif (Parent.Type == LE_LFG_CATEGORY_RF) then
 		LFG_UpdateQueuedList()
 		LFG_UpdateAllRoleCheckboxes()
 	end
 
-	JoinLFG(Parent.SubType)
+	JoinLFG(Parent.Type)
 
-	--UpdateQueueStatus(Parent.ID)
+	CTA:UpdateQueueIndicators()
 end
 
-function CTA:AddQueueBar(name)
+local HeaderOnEnter = function(self)
+	CTA:ShowHeaderTooltip(self)
+end
+
+local HeaderOnLeave = function(self)
+	CTA.Tooltip:Hide()
+end
+
+function CTA:CreateHeaderFrame(name)
 	local Header = CreateFrame("Frame", nil, self.Widget, "BackdropTemplate")
 	Header:SetSize(self.Settings.HeaderWidth, self.Settings.HeaderHeight)
 	Header:SetPoint("CENTER", UIParent)
 	Header:SetBackdrop(self.Backdrop)
-	Header:SetBackdropColor(0.125, 0.133, 0.145)
+	Header:SetBackdropColor(unpack(self.Settings.DungeonColor))
 	Header:SetBackdropBorderColor(0, 0, 0)
+	Header:SetScript("OnEnter", HeaderOnEnter)
+	Header:SetScript("OnLeave", HeaderOnLeave)
+	Header:SetAlpha(0)
 	Header:Hide()
 
-	Header:SetScript("OnEnter", function(self)
-		CTA.Tooltip:SetOwner(self, "ANCHOR_NONE")
-		CTA.Tooltip:SetPoint("BOTTOM", Header, "TOP", 0, 4)
-		CTA.Tooltip:ClearLines()
-		CTA.Tooltip:AddLine(name)
-		CTA.Tooltip:Show()
+	local FadeIn = LibMotion:CreateAnimation(Header, "fade")
+	FadeIn:SetDuration(0.15)
+	FadeIn:SetEasing("in")
+	FadeIn:SetChange(1)
+
+	local FadeOut = LibMotion:CreateAnimation(Header, "fade")
+	FadeOut:SetDuration(0.15)
+	FadeOut:SetChange(0)
+	FadeOut:SetEasing("out")
+	FadeOut:SetScript("OnFinished", function(self)
+		Header:Hide()
 	end)
 
-	Header:SetScript("OnLeave", function(self)
-		CTA.Tooltip:Hide()
+	local Move = LibMotion:CreateAnimation(Header, "move")
+	Move:SetDuration(0.15)
+	Move:SetEasing("inout")
+
+	local QueuedOverlay = Header:CreateTexture(nil, "ARTWORK")
+	QueuedOverlay:SetPoint("TOPLEFT", Header, 1, -1)
+	QueuedOverlay:SetPoint("BOTTOMRIGHT", Header, -1, 1)
+	QueuedOverlay:SetTexture(QueueHighlight)
+	QueuedOverlay:SetVertexColor(0.7686, 0.7686, 0.3019, 0.25)
+	QueuedOverlay:SetAlpha(0)
+	QueuedOverlay:Hide()
+
+	local QueueFadeIn = LibMotion:CreateAnimation(QueuedOverlay, "fade")
+	QueueFadeIn:SetDuration(0.15)
+	QueueFadeIn:SetEasing("in")
+	QueueFadeIn:SetChange(0.3)
+
+	local QueueFadeOut = LibMotion:CreateAnimation(QueuedOverlay, "fade")
+	QueueFadeOut:SetDuration(0.15)
+	QueueFadeOut:SetChange(0)
+	QueueFadeOut:SetEasing("out")
+	QueueFadeOut:SetScript("OnFinished", function(self)
+		QueuedOverlay:Hide()
 	end)
 
 	local Label = Header:CreateFontString(nil, "OVERLAY")
 	Label:SetPoint("LEFT", Header, 5, -0.5)
-	Label:SetFont(SharedMedia:Fetch("font", self.Settings.WindowFont), 12)
+	Label:SetFont(SharedMedia:Fetch("font", self.Settings.WindowFont), self.Settings.FontSize)
 	Label:SetJustifyH("LEFT")
-	Label:SetText(string.format("|cffFFC44D%s|r", name))
+	Label:SetText(name)
+	Label:SetTextColor(unpack(self.Settings.FontColor or {1, 1, 1}))
 	Label:SetSize(self.Settings.HeaderWidth - 12, self.Settings.HeaderHeight)
 	Label:SetShadowColor(0.01, 0.01, 0.01)
 	Label:SetShadowOffset(0, -1)
 
+	Header.FadeIn = FadeIn
+	Header.FadeOut = FadeOut
+	Header.Move = Move
+	Header.QueueFadeIn = QueueFadeIn
+	Header.QueueFadeOut = QueueFadeOut
+	Header.QueuedOverlay = QueuedOverlay
 	Header.Label = Label
 	Header.RoleButtons = {}
+	Header.Visible = false
+	Header.LastAnchor = nil
 
 	for i = 1, 3 do
-		local Role = CreateFrame("Frame", nil, Header)
-		Role:SetSize(self.Settings.HeaderHeight - 2, self.Settings.HeaderHeight - 2)
-		Role:SetScript("OnEnter", self.RoleButtonOnEnter)
-		Role:SetScript("OnLeave", self.RoleButtonOnLeave)
-		Role:SetScript("OnMouseUp", self.QueueForDungeon)
-		Role:Hide()
-
-		local IconBG = Role:CreateTexture(nil, "BACKGROUND")
-		IconBG:SetPoint("TOPLEFT", Role, -1, 1)
-		IconBG:SetPoint("BOTTOMRIGHT", Role, 1, -1)
-		IconBG:SetTexture(self.BlankTexture)
-		IconBG:SetVertexColor(0, 0, 0)
-
-		local Icon = Role:CreateTexture(nil, "OVERLAY")
-		Icon:SetPoint("TOPLEFT", Role, 0, 0)
-		Icon:SetPoint("BOTTOMRIGHT", Role, 0, 0)
-		Icon:SetTexture(RoleIcons[i])
-		Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-
-		local MouseOver = Role:CreateTexture(nil, "OVERLAY")
-		MouseOver:SetPoint("TOPLEFT", Role, 0, 0)
-		MouseOver:SetPoint("BOTTOMRIGHT", Role, 0, 0)
-		MouseOver:SetTexture(self.BlankTexture)
-		MouseOver:SetVertexColor(0.8, 0.8, 0.8)
-		MouseOver:SetAlpha(0)
-
-		Role.RoleID = i
-		Role.IconBG = IconBG
-		Role.Icon = Icon
-		Role.MouseOver = MouseOver
+		local Role = self:CreateRoleButton(Header, i)
 
 		if (i == 1) then
 			Role:SetPoint("LEFT", Header, "RIGHT", 0, 0)
@@ -212,76 +202,142 @@ function CTA:AddQueueBar(name)
 		Header.RoleButtons[i] = Role
 	end
 
-	table.insert(self.ActiveQueueBars, Header)
-
 	return Header
 end
 
-function CTA:SortQueueHeaders()
-	local Header
-	local Previous
-
-	for i = 1, #self.ActiveQueueBars do
-		Header = self.ActiveQueueBars[i]
-
-		if Header:IsShown() then
-			Header:ClearAllPoints()
-
-			if (not Previous) then
-				Header:SetPoint("TOPLEFT", self.Widget, "BOTTOMLEFT", 0, -3)
-			else
-				Header:SetPoint("TOPLEFT", Previous, "BOTTOMLEFT", 0, -3)
-			end
-
-			Previous = Header
-
-			self:SortQueueRoles(Header)
-		end
+function CTA:SetHeaderVisible(header, visible)
+	if visible and not header.Visible then
+		header.Visible = true
+		header:Show()
+		header.FadeIn:Play()
+	elseif not visible and header.Visible then
+		header.Visible = false
+		header.FadeOut:Play()
 	end
 end
 
-function CTA:SortClassicQueueRoles(header)
+function CTA:SetHeaderPositionAnimated(header, point, relativeTo, relativePoint, x, y)
+	if header == relativeTo then return end
+
+	-- Temporarily snap to new position to get target coords
+	header:ClearAllPoints()
+	header:SetPoint(point, relativeTo, relativePoint, x, y)
+	local newX, newY = header:GetLeft(), header:GetTop()
+
+	if not newX or not newY then
+		-- Fallback to just anchoring if coordinates are missing
+		header:ClearAllPoints()
+		header:SetPoint(point, relativeTo, relativePoint, x, y)
+		return
+	end
+
+	-- Try getting old position
+	local oldX, oldY = header.oldX, header.oldY
+
+	-- Default to no animation if this is the very first time
+	if not oldX or not oldY then
+		oldX, oldY = newX, newY
+	end
+
+	-- Reset to old screen space position
+	header:ClearAllPoints()
+	header:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", oldX, oldY)
+
+	local dx = newX - oldX
+	local dy = newY - oldY
+
+	header.Move:SetOffset(dx, dy)
+	header.Move:Stop()
+	header.Move:Play()
+
+	-- After anim, snap to correct anchored position
+	header.Move:SetScript("OnFinished", function()
+		header:ClearAllPoints()
+		header:SetPoint(point, relativeTo, relativePoint, x, y)
+	end)
+
+	-- Save for next time
+	header.oldX = newX
+	header.oldY = newY
+end
+
+function CTA:SortQueueHeaders()
+	local SortUpwards = self.Settings.SortUpwards
 	local Previous
 
-	for i = 1, 3 do
-		Role = header.RoleButtons[i]
-
-		if Role:IsShown() then
-			Role:ClearAllPoints()
-
-			if (not Previous) then
-				Role:SetPoint("LEFT", header.RoleSelection, 1, 0)
-			else
-				Role:SetPoint("LEFT", Previous, "RIGHT", 1, 0)
-			end
-
-			Previous = Role
+	-- Gather headers in a flat list for sorting
+	local Headers = {}
+	for _, Header in pairs(self.InstanceData) do
+		if Header.Visible then
+			table.insert(Headers, Header)
 		end
 	end
 
-	Previous = nil
+	-- Reverse the order if growing upward
+	if SortUpwards then
+		table.sort(Headers, function(a, b) return a.ID > b.ID end)
+	else
+		table.sort(Headers, function(a, b) return a.ID < b.ID end)
+	end
+
+	for _, Header in ipairs(Headers) do
+		if not Previous then
+			-- Anchor first header to the main widget
+			if SortUpwards then
+				self:SetHeaderPositionAnimated(Header, "BOTTOMLEFT", self.Widget, "TOPLEFT", 0, 3)
+			else
+				self:SetHeaderPositionAnimated(Header, "TOPLEFT", self.Widget, "BOTTOMLEFT", 0, -3)
+			end
+		else
+			-- Anchor to the previous visible header
+			if SortUpwards then
+				self:SetHeaderPositionAnimated(Header, "BOTTOMLEFT", Previous, "TOPLEFT", 0, 3)
+			else
+				self:SetHeaderPositionAnimated(Header, "TOPLEFT", Previous, "BOTTOMLEFT", 0, -3)
+			end
+		end
+
+		Previous = Header
+		self:SortQueueRoles(Header)
+	end
 end
 
 function CTA:SortQueueRoles(header)
 	local Previous
 
-	for i = 1, 3 do
-		Role = header.RoleButtons[i]
+	if self.Settings.LeftRoles then
+		for i = 3, 1, -1 do
+			local Role = header.RoleButtons[i]
 
-		if Role:IsShown() then
-			Role:ClearAllPoints()
+			if Role:IsShown() then
+				Role:ClearAllPoints()
 
-			if (not Previous) then
-				Role:SetPoint("LEFT", header, "RIGHT", 0, 0)
-			else
-				Role:SetPoint("LEFT", Previous, "RIGHT", 1, 0)
+				if (not Previous) then
+					Role:SetPoint("RIGHT", header, "LEFT", 0, 0)
+				else
+					Role:SetPoint("RIGHT", Previous, "LEFT", -1, 0)
+				end
+
+				Previous = Role
 			end
+		end
+	else
+		for i = 1, 3 do
+			local Role = header.RoleButtons[i]
 
-			Previous = Role
+			if Role:IsShown() then
+				Role:ClearAllPoints()
+
+				if (not Previous) then
+					Role:SetPoint("LEFT", header, "RIGHT", 0, 0)
+				else
+					Role:SetPoint("LEFT", Previous, "RIGHT", 1, 0)
+				end
+
+				Previous = Role
+			end
 		end
 	end
-
-	Previous = nil
 end
 
 function CTA:CloseButtonOnEnter()
@@ -300,14 +356,16 @@ function CTA:CreateWidget()
 	-- Header
 	self:SetSize(self.Settings.HeaderWidth, self.Settings.HeaderHeight)
 	self:SetBackdrop(self.Backdrop)
-	self:SetBackdropColor(0.125, 0.133, 0.145)
+	self:SetBackdropColor(unpack(self.Settings.WidgetColor))
 	self:SetBackdropBorderColor(0, 0, 0)
 	self:RegisterForDrag("LeftButton")
+	self:SetClampedToScreen(true)
 
 	local Label = self:CreateFontString(nil, "OVERLAY")
 	Label:SetPoint("LEFT", self, 6, -0.5)
-	Label:SetFont(SharedMedia:Fetch("font", self.Settings.WindowFont), 12)
-	Label:SetText(string.format("|cffFFC44D%s|r", L["Call to Arms"]))
+	Label:SetFont(SharedMedia:Fetch("font", self.Settings.WindowFont), self.Settings.FontSize)
+	Label:SetText(L["Call to Arms"])
+	Label:SetTextColor(unpack(self.Settings.FontColor or {1, 1, 1}))
 	Label:SetShadowColor(0.01, 0.01, 0.01)
 	Label:SetShadowOffset(0, -1)
 
@@ -336,15 +394,31 @@ function CTA:CreateWidget()
 end
 
 function CTA:ToggleWidget()
-	if (not self.Widget) then
+	local Widget = self.Widget
+
+	if (not Widget) then
 		self:CreateWidget()
 
 		return
 	end
 
-	if self.Widget:IsShown() then
-		self.Widget:Hide()
+	if Widget:IsShown() then
+		Widget:Hide()
 	else
-		self.Widget:Show()
+		Widget:Show()
+	end
+end
+
+function CTA:UpdateGroupVisibility()
+	local Widget = self.Widget
+
+	if (not Widget) then
+		return
+	end
+
+	if self.Settings.HideInGroup and (IsInGroup() or IsInRaid()) then
+		Widget:Hide()
+	elseif (not Widget:IsShown()) then
+		Widget:Show()
 	end
 end

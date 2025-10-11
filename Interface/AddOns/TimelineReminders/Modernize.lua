@@ -1,6 +1,6 @@
 local _, LRP = ...
 
-local version = 23
+local version = 25
 
 function LRP:Modernize()
     local internalVersion = LiquidRemindersSaved.internalVersion
@@ -142,38 +142,6 @@ function LRP:Modernize()
         end
     end
 
-    -- Import/export is a fairly large/risky feature that requires thorough testing
-    -- Make a backup of all the user's reminders just in case something is messed up
-    if internalVersion < 16 then
-        LiquidRemindersSaved.remindersBackup = LiquidRemindersSaved.reminders or {}
-    end
-
-    -- Profiles are introduced
-    if internalVersion < 17 then
-        if not LiquidRemindersSaved.settings.timeline.selectedProfiles then
-            LiquidRemindersSaved.settings.timeline.selectedProfiles = {}
-        end
-
-        for _, encounterReminders in pairs(LiquidRemindersSaved.reminders) do
-            for difficultyID, difficultyReminders in pairs(encounterReminders) do
-                if not difficultyReminders["Default profile"] then
-                    local reminders = {}
-
-                    -- Verify reminder integrity while we're at it
-                    for reminderID, reminderData in pairs(difficultyReminders) do
-                        if LRP:VerifyReminderIntegrity(reminderData) then
-                            reminders[reminderID] = reminderData
-                        end
-                    end
-
-                    encounterReminders[difficultyID] = {
-                        ["Default profile"] = reminders
-                    }
-                end
-            end
-        end
-    end
-
     -- Somehow users ended up with reminders that are not inside a difficulty (or a profile) table
     -- By this time, the reminder data is gone and it'll be overwritten by "default profile"
     -- Just delete these
@@ -189,7 +157,7 @@ function LRP:Modernize()
 
     -- Backup for profiles
     if internalVersion < 20 then
-        LiquidRemindersSaved.remindersBackup = LiquidRemindersSaved.reminders or {}
+        LiquidRemindersSaved.remindersBackup = CopyTable(LiquidRemindersSaved.reminders) or {}
     end
 
     -- Linger option got added
@@ -206,7 +174,7 @@ function LRP:Modernize()
 
         for _, difficultyReminders in pairs(LiquidRemindersSaved.reminders[3015]) do
             for _, profileReminders in pairs(difficultyReminders) do
-                for _, reminderData in pairs(profileReminders) do
+                for _, reminderData in pairs(profileReminders.reminders) do
                     local relativeTo = reminderData.trigger.relativeTo
 
                     if reminderData.trigger.relativeTo then
@@ -240,6 +208,29 @@ function LRP:Modernize()
         end
     end
 
+    -- Profile options are introduced, and a bunch of new ways to verify reminder integrity
+    if internalVersion < 24 then
+        LiquidRemindersSaved.remindersBackup = CopyTable(LiquidRemindersSaved.reminders) or {}
+    end
+
+    -- LiquidUI is introduced
+    if internalVersion < 25 then
+        if not LiquidRemindersSaved.LiquidUI then LiquidRemindersSaved.LiquidUI = {} end
+
+        -- spellDescriptionCache is moved into the LiquidUI SavedVariables table
+        if not LiquidRemindersSaved.LiquidUI.spellDescriptionCache then
+            LiquidRemindersSaved.LiquidUI.spellDescriptionCache = LiquidRemindersSaved.spellDescriptionCache
+
+            LiquidRemindersSaved.spellDescriptionCache = nil
+        end
+
+        -- Frame size/position settings are moved into the Liquid UI SavedVariables table
+        if not LiquidRemindersSaved.LiquidUI.frameSettings then
+            LiquidRemindersSaved.LiquidUI.frameSettings = LiquidRemindersSaved.settings.frames
+
+            LiquidRemindersSaved.settings.frames = nil
+        end
+    end
+
     LiquidRemindersSaved.internalVersion = version
 end
-

@@ -8,7 +8,7 @@
 ## OptionalDeps: ViragDevTool, MRT, WeakAuras, Liquid, Pescorus
 
 embeds.xml
-LRFont.xml
+LiquidUI/LiquidUI.xml
 
 Compatibility.lua
 GlobalSettings.lua
@@ -23,20 +23,22 @@ TimelineData/tier-12.xml
 TimelineData/tier-13.xml
 
 # Interface
-Interface/Widgets/Button.lua
-Interface/Widgets/Slider.lua
-Interface/Widgets/CheckButton.lua
-Interface/Widgets/Window.lua
-Interface/Widgets/Dropdown.lua
-Interface/Widgets/ProfileDropdown.lua
-Interface/Widgets/EditBox.lua
-Interface/Widgets/SpellIcon.lua
-Interface/Widgets/ColorPicker.lua
+Interface/Profiles/ProfileWindow.lua
+Interface/Profiles/ProfileDropdown.lua
 
-Interface/ConfirmWindow.lua
-Interface/ProfileWindow.lua
-Interface/Timeline.lua
+Interface/Timeline/ReminderButton.lua
+Interface/Timeline/ReminderButtonPanel.lua
+Interface/Timeline/EncounterDropdown.lua
+Interface/Timeline/TimelineTrack.lua
+Interface/Timeline/TrackLabel.lua
+Interface/Timeline/TrackLabelContainer.lua
+Interface/Timeline/Timeline.lua
+Interface/Timeline/View.lua
+Interface/Timeline/Core.lua
+
 Interface/ReminderConfig.lua
+Interface/TemplateButton.lua
+Interface/Templates.lua
 Interface/Settings.lua
 Interface/ImportExport.lua
 Interface/Interface.lua

@@ -2,12 +2,16 @@ local E, L, V, P, G = unpack(ElvUI)
 local S = E:GetModule('Skins')
 
 local _G = _G
+local next = next
 local hooksecurefunc = hooksecurefunc
 
 local function HandleButton(button)
 	if button.IsSkinned then return end
 
-	if button.Border then button.Border:SetAlpha(0) end
+	if button.Border then
+		button.Border:SetAlpha(0)
+	end
+
 	if button.Icon then
 		S:HandleIcon(button.Icon)
 	end
@@ -29,15 +33,26 @@ local function HandleOptionSlot(frame, skip)
 	end
 end
 
-local function SetRewards(frame)
-	for rewardFrame in frame.rewardPool:EnumerateActive() do
-		if not rewardFrame.IsSkinned then
-			rewardFrame:CreateBackdrop('Transparent')
-			rewardFrame.NameFrame:SetAlpha(0)
-			rewardFrame.IconBorder:SetAlpha(0)
-			S:HandleIcon(rewardFrame.Icon)
+local function SetRewards(rewardFrame)
+	if not rewardFrame.backdrop then
+		rewardFrame:CreateBackdrop('Transparent')
+		rewardFrame.NameFrame:SetAlpha(0)
+		S:HandleIcon(rewardFrame.Icon, true)
+		S:HandleIconBorder(rewardFrame.IconBorder, rewardFrame.Icon.backdrop)
+	end
+end
 
-			rewardFrame.IsSkinned = true
+local function DifficultyPickerFrame_Update(frame)
+	frame:ForEachFrame(SetRewards)
+end
+
+local function UpdatePaginatedButtonDisplay(frame)
+	if not frame.buttons then return end
+
+	for _, button in next, frame.buttons do
+		local icon = button.Icon
+		if icon and not icon.backdrop then
+			S:HandleIcon(icon, true)
 		end
 	end
 end
@@ -46,6 +61,8 @@ function S:Blizzard_DelvesCompanionConfiguration()
 	if not (E.private.skins.blizzard.enable and E.private.skins.blizzard.lfg) then return end
 
 	local CompanionConfigurationFrame = _G.DelvesCompanionConfigurationFrame
+	CompanionConfigurationFrame.CloseButton:ClearAllPoints()
+	CompanionConfigurationFrame.CloseButton:Point('TOPRIGHT', CompanionConfigurationFrame, 'TOPRIGHT', -3, -3)
 	S:HandlePortraitFrame(CompanionConfigurationFrame)
 	S:HandleButton(CompanionConfigurationFrame.CompanionConfigShowAbilitiesButton)
 
@@ -58,6 +75,8 @@ function S:Blizzard_DelvesCompanionConfiguration()
 	S:HandleDropDownBox(CompanionAbilityListFrame.DelvesCompanionRoleDropdown) -- ??
 	S:HandleNextPrevButton(CompanionAbilityListFrame.DelvesCompanionAbilityListPagingControls.PrevPageButton)
 	S:HandleNextPrevButton(CompanionAbilityListFrame.DelvesCompanionAbilityListPagingControls.NextPageButton)
+
+	hooksecurefunc(CompanionAbilityListFrame, 'UpdatePaginatedButtonDisplay', UpdatePaginatedButtonDisplay)
 end
 
 S:AddCallbackForAddon('Blizzard_DelvesCompanionConfiguration')
@@ -70,10 +89,12 @@ function S:Blizzard_DelvesDifficultyPicker()
 	DifficultyPickerFrame:SetTemplate('Transparent')
 
 	S:HandleCloseButton(DifficultyPickerFrame.CloseButton)
+	DifficultyPickerFrame.CloseButton:ClearAllPoints()
+	DifficultyPickerFrame.CloseButton:Point('TOPRIGHT', DifficultyPickerFrame, 'TOPRIGHT', -3, -3)
 	S:HandleDropDownBox(DifficultyPickerFrame.Dropdown)
 	S:HandleButton(DifficultyPickerFrame.EnterDelveButton)
 
-	hooksecurefunc(DifficultyPickerFrame.DelveRewardsContainerFrame, 'SetRewards', SetRewards)
+	hooksecurefunc(DifficultyPickerFrame.DelveRewardsContainerFrame.ScrollBox, 'Update', DifficultyPickerFrame_Update)
 end
 
 S:AddCallbackForAddon('Blizzard_DelvesDifficultyPicker')

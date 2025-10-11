@@ -5,6 +5,7 @@
 
 local ADDON, Addon = ...
 local C = LibStub('C_Everywhere')
+local L = LibStub('AceLocale-3.0'):GetLocale(ADDON)
 
 local Money = Addon.Tipped:NewClass('PlayerMoney', 'Button', 'SmallMoneyFrameTemplate', true)
 Money.Gray = LIGHTGRAY_FONT_COLOR:WrapTextInColorCode('%s')
@@ -35,7 +36,7 @@ function Money:Construct()
 	f:SetScript('OnShow', f.RegisterEvents)
 	f:SetScript('OnHide', f.UnregisterAll)
 	f:SetScript('OnEvent', nil)
-	f:SetHeight(24)
+	--f:SetHeight(24)
 
 	local overlay = CreateFrame('Button', nil, f)
 	overlay:SetScript('OnClick', function(_,...) f:OnClick(...) end)
@@ -59,6 +60,7 @@ end
 function Money:Update()
 	local money = self:GetMoney()
 	MoneyFrame_Update(self:GetName(), money, money == 0)
+	self:SetHeight(24)
 end
 
 
@@ -88,18 +90,24 @@ function Money:OnEnter()
 	GameTooltip:SetOwner(self:GetTipAnchor())
 	GameTooltip:SetText(MONEY, 1,1,1)
 
-	local total = 0
+	local total, overflow = 0, 0
 	for i, owner in Addon.Owners:Iterate() do
 		local money = not owner.isguild and owner:GetMoney()
-		if money then
+		if money and i <= 8 or owner.favorite then
 			local coins = GetMoneyString(money, true)
 			local icon = owner:GetIconMarkup(12,0,0)
 			local color = owner:GetColor(owner)
 
 			GameTooltip:AddDoubleLine(icon .. ' ' .. owner.name, coins, color.r, color.g, color.b, color.r, color.g, color.b)
+		else
+			overflow = overflow + (money or 0)
 		end
 
 		total = total + (money or 0)
+	end
+
+	if overflow > 0 then
+		GameTooltip:AddDoubleLine('|TInterface/Icons/INV_Misc_QuestionMark:0:0|t '..L.Others, GetMoneyString(overflow, true))
 	end
 
 	local account = (C.Bank.FetchDepositedMoney or nop)(2) or 0

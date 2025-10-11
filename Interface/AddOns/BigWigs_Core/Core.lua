@@ -14,9 +14,6 @@ do
 	core.name = "BigWigs"
 end
 
-local adb = LibStub("AceDB-3.0")
-local lds = LibStub("LibDualSpec-1.0", true)
-
 local CL = BigWigsAPI:GetLocale("BigWigs: Common")
 local loader = BigWigsLoader
 core.SendMessage = loader.SendMessage
@@ -26,7 +23,6 @@ local coreEnabled = false
 
 -- Try to grab unhooked copies of critical loading funcs (hooked by some crappy addons)
 local GetBestMapForUnit = loader.GetBestMapForUnit
-local SendAddonMessage = loader.SendAddonMessage
 local GetInstanceInfo = loader.GetInstanceInfo
 local UnitGUID = loader.UnitGUID
 local UnitIsDeadOrGhost = loader.UnitIsDeadOrGhost
@@ -42,11 +38,14 @@ local pName = loader.UnitName("player")
 
 do
 	local noEvent = "Module %q tried to register/unregister an event without specifying which event."
-	local noFunc = "Module %q tried to register an event with the function '%s' which doesn't exist in the module."
+	local noFunc = "Module %q tried to register event %q to the function %q which doesn't exist in the module."
+	local curEvent = "Module %q tried to register event %q to the function %q but the event is in the middle of dispatching."
 
 	local eventMap = {}
 	local bwUtilityFrame = CreateFrame("Frame")
+	local currentEvent = nil
 	bwUtilityFrame:SetScript("OnEvent", function(_, event, ...)
+		currentEvent = event
 		for k,v in next, eventMap[event] do
 			if type(v) == "function" then
 				v(event, ...)
@@ -54,14 +53,24 @@ do
 				k[v](k, event, ...)
 			end
 		end
+		currentEvent = nil
 	end)
 
 	function core:RegisterEvent(event, func)
 		if type(event) ~= "string" then error((noEvent):format(self.moduleName)) end
-		if (not func and not self[event]) or (type(func) == "string" and not self[func]) then error((noFunc):format(self.moduleName or "?", func or event)) end
+		local functionType = type(func)
+		if (not func and not self[event]) or (functionType == "string" and not self[func]) then error((noFunc):format(self.moduleName or "?", event, func or event)) end
 		if not eventMap[event] then eventMap[event] = {} end
-		eventMap[event][self] = func or event
-		bwUtilityFrame:RegisterEvent(event)
+
+		if eventMap[event][self] then -- Event is already registered to this specific module, just change the assigned function
+			eventMap[event][self] = func or event
+		else -- Event has not been previously registered to this specific module
+			if event == currentEvent then
+				core:Error(curEvent:format(self.moduleName or "?", event, functionType == "function" and "<local func>" or func or event))
+			end
+			eventMap[event][self] = func or event
+			bwUtilityFrame:RegisterEvent(event)
+		end
 	end
 	function core:UnregisterEvent(event)
 		if type(event) ~= "string" then error((noEvent):format(self.moduleName)) end
@@ -123,6 +132,7 @@ local enablemobs = {}
 
 local function UpdateMouseoverUnit()
 	local guid = UnitGUID("mouseover")
+	if issecretvalue and issecretvalue(guid) then return end -- XXX 12.0 compat
 	if not guid or UnitIsCorpse("mouseover") or UnitIsDead("mouseover") then return end
 	local _, _, _, _, _, mobIdString = strsplit("-", guid)
 	local mobId = tonumber(mobIdString)
@@ -135,7 +145,7 @@ local function UpdateMouseoverUnit()
 				if module and not module:IsEnabled() and (not module.VerifyEnable or module:VerifyEnable("mouseover", mobId, GetBestMapForUnit("player"))) then
 					module:Enable()
 					if not module.worldBoss then
-						module:Sync("Enable", module.moduleName)
+						module:Sync("Enable", module.moduleName, true)
 					end
 				end
 			end
@@ -144,7 +154,7 @@ local function UpdateMouseoverUnit()
 			if module and not module:IsEnabled() and (not module.VerifyEnable or module:VerifyEnable("mouseover", mobId, GetBestMapForUnit("player"))) then
 				module:Enable()
 				if not module.worldBoss then
-					module:Sync("Enable", module.moduleName)
+					module:Sync("Enable", module.moduleName, true)
 				end
 			end
 		end
@@ -207,11 +217,20 @@ local function bossComm(_, msg, extra, sender)
 	end
 end
 
-function mod:RAID_BOSS_WHISPER(_, msg) -- Purely for Transcriptor to assist in logging purposes.
-	if msg ~= "" and IsInGroup() then
-		local result = SendAddonMessage("Transcriptor", msg, IsInGroup(2) and "INSTANCE_CHAT" or "RAID")
-		if type(result) == "number" and result ~= 0 then
-			core:Error("Failed to send TS comm. Error code: ".. result)
+do
+	local SendAddonMessage = loader.SendAddonMessage
+	local Timer = loader.CTimerAfter
+	function mod:RAID_BOSS_WHISPER(_, msg) -- Purely for Transcriptor to assist in logging purposes.
+		if loader.isBeta then return end -- XXX 12.0 Needs fixing (not allowed in raids/dungeons atm)
+		if msg ~= "" and IsInGroup() and coreEnabled then
+			local result = SendAddonMessage("Transcriptor", msg, IsInGroup(2) and "INSTANCE_CHAT" or "RAID")
+			if type(result) == "number" and result > 0 then
+				if result == 3 or result == 8 or result == 9 then
+					Timer(1, function() self:RAID_BOSS_WHISPER(nil, msg) end)
+				else
+					core:Error("Failed to send TS comm. Error code: ".. result)
+				end
+			end
 		end
 	end
 end
@@ -232,34 +251,9 @@ do
 		end
 	end
 
-	local function profileUpdate()
-		core:SendMessage("BigWigs_ProfileUpdate")
-	end
-
 	local addonName = ...
 	function mod:ADDON_LOADED(_, name)
 		if name ~= addonName then return end
-
-		local defaults = {
-			profile = {
-				showZoneMessages = true,
-				fakeDBMVersion = false,
-				englishSayMessages = false,
-			},
-			global = {
-				optionShiftIndexes = {},
-				watchedMovies = {},
-			},
-		}
-		local db = adb:New("BigWigs3DB", defaults, true)
-		if lds then
-			lds:EnhanceDatabase(db, "BigWigs3DB")
-		end
-
-		db.RegisterCallback(mod, "OnProfileChanged", profileUpdate)
-		db.RegisterCallback(mod, "OnProfileCopied", profileUpdate)
-		db.RegisterCallback(mod, "OnProfileReset", profileUpdate)
-		core.db = db
 
 		mod.ADDON_LOADED = InitializeModules
 		InitializeModules()
@@ -279,17 +273,21 @@ do
 			plugins[i]:Disable()
 		end
 	end
-	local function DisableCore()
+	local function DisableCore(skipDelveEvent)
 		if coreEnabled then
 			coreEnabled = false
 
 			loader.UnregisterMessage(mod, "BigWigs_BossComm")
-			core.UnregisterEvent(mod, "ZONE_CHANGED_NEW_AREA")
-			core.UnregisterEvent(mod, "PLAYER_LEAVING_WORLD")
+			loader.UnregisterMessage(mod, "BigWigs_UNIT_TARGET")
 			core.UnregisterEvent(mod, "ENCOUNTER_START")
 			core.UnregisterEvent(mod, "RAID_BOSS_WHISPER")
 			core.UnregisterEvent(mod, "UPDATE_MOUSEOVER_UNIT")
-			loader.UnregisterMessage(mod, "BigWigs_UNIT_TARGET")
+			core.UnregisterEvent(mod, "PLAYER_LEAVING_WORLD")
+			core.UnregisterEvent(mod, "ZONE_CHANGED_NEW_AREA")
+			if loader.isRetail and not skipDelveEvent then
+				core.UnregisterEvent(mod, "PLAYER_MAP_CHANGED")
+			end
+			core.UnregisterEvent(mod, "PLAYER_LOGIN")
 
 			core:SendMessage("BigWigs_StopConfigureMode")
 			if BigWigsOptions then
@@ -303,7 +301,7 @@ do
 		-- Not if you released spirit on a world boss or if the GUI is open
 		if not UnitIsDeadOrGhost("player") and (not BigWigsOptions or not BigWigsOptions:IsOpen()) then
 			local bars = plugins.Bars
-			if not bars or not bars:HasActiveBars() then -- Not if bars are showing
+			if not BigWigs3DB.breakTime and (not bars or not bars:HasActiveBars()) then -- Not if break time or bars are showing
 				DisableCore() -- Alive in a non-enable zone, disable
 			end
 		end
@@ -320,28 +318,28 @@ do
 			DisableCore() -- Leaving a Delve
 		elseif zoneList[newId] then
 			-- Joining a delve but we were already enabled from something
-			DisableCore()
-			--core:Enable() -- We rely on the 0 second delay from the loader to re-enable the core
+			DisableCore(true) -- Avoid re-registering PLAYER_MAP_CHANGED whilst it's still dispatching
+			core:Enable()
 		end
 	end
 	function core:Enable()
 		if not coreEnabled then
 			coreEnabled = true
 
+			-- Always make sure to unregister everything that's added here in DisableCore()
 			loader.RegisterMessage(mod, "BigWigs_BossComm", bossComm)
+			loader.RegisterMessage(mod, "BigWigs_UNIT_TARGET", UnitTargetChanged)
 			core.RegisterEvent(mod, "ENCOUNTER_START")
 			core.RegisterEvent(mod, "RAID_BOSS_WHISPER")
 			core.RegisterEvent(mod, "UPDATE_MOUSEOVER_UNIT", UpdateMouseoverUnit)
-			loader.RegisterMessage(mod, "BigWigs_UNIT_TARGET", UnitTargetChanged)
-			core.RegisterEvent(mod, "PLAYER_LEAVING_WORLD", DisableCore) -- Simple disable when leaving instances
-			if C_EventUtils.IsEventValid("PLAYER_MAP_CHANGED") then
-				core.RegisterEvent(mod, "PLAYER_MAP_CHANGED", CheckIfLeavingDelve)
-			end
+			core.RegisterEvent(mod, "PLAYER_LEAVING_WORLD", function() DisableCore() end) -- Simple disable when leaving instances
 			local _, instanceType = GetInstanceInfo()
 			if instanceType == "none" then -- We don't want to be disabling in instances
 				core.RegisterEvent(mod, "ZONE_CHANGED_NEW_AREA", zoneChanged) -- Special checks for disabling after world bosses
 			end
-
+			if loader.isRetail then
+				core.RegisterEvent(mod, "PLAYER_MAP_CHANGED", CheckIfLeavingDelve)
+			end
 
 			if IsLoggedIn() then
 				EnablePlugins()
@@ -350,6 +348,11 @@ do
 			end
 
 			core:SendMessage("BigWigs_CoreEnabled")
+
+			if loader.isBeta then
+				C_CVar.SetCVar("encounterTimelineEnabled", "1") -- If disabled, events wont fire atm.
+				EncounterTimeline:SetTimelineVisibility(Enum.EncounterEventsVisibility.Hidden)
+			end
 		end
 	end
 end
@@ -392,9 +395,9 @@ do
 	local errorAlreadyRegistered = "%q already exists as a module in BigWigs, but something is trying to register it again."
 	local errorJournalIdInvalid = "%q is using the invalid journal id of %q."
 	local bossMeta = { __index = bossPrototype, __metatable = false }
-	local EJ_GetEncounterInfo = loader.isCata and function(key)
+	local EJ_GetEncounterInfo = (loader.isCata or loader.isMists) and function(key)
 		return EJ_GetEncounterInfo(key) or BigWigsAPI:GetLocale("BigWigs: Encounters")[key]
-	end or (loader.isRetail or loader.isMists) and EJ_GetEncounterInfo or function(key)
+	end or loader.isRetail and EJ_GetEncounterInfo or function(key)
 		return BigWigsAPI:GetLocale("BigWigs: Encounters")[key]
 	end
 	function core:NewBoss(moduleName, zoneId, journalId)
@@ -440,6 +443,7 @@ do
 		end
 	end
 
+	local L = BigWigsAPI:GetLocale("BigWigs")
 	local pluginMeta = { __index = pluginPrototype, __metatable = false }
 	function core:NewPlugin(moduleName, globalFuncs)
 		if plugins[moduleName] then
@@ -463,7 +467,7 @@ do
 			plugins[moduleName] = m
 			initModules[#initModules+1] = m
 
-			return m, CL
+			return m, L
 		end
 	end
 end
@@ -507,13 +511,18 @@ function core:GetPlugin(moduleName, silent)
 end
 
 do
-	local C_EncounterJournal_GetSectionInfo = loader.isCata and function(key)
+	local C_EncounterJournal_GetSectionInfo = (loader.isCata or loader.isMists) and function(key)
 		return C_EncounterJournal.GetSectionInfo(key) or BigWigsAPI:GetLocale("BigWigs: Encounter Info")[key]
-	end or (loader.isRetail or loader.isMists) and C_EncounterJournal.GetSectionInfo or function(key)
+	end or loader.isRetail and C_EncounterJournal.GetSectionInfo or function(key)
 		return BigWigsAPI:GetLocale("BigWigs: Encounter Info")[key]
 	end
 	local C = core.C -- Set from Constants.lua
-	local standardFlag = C.BAR + C.CASTBAR + C.MESSAGE + C.ICON + C.SOUND + C.SAY + C.SAY_COUNTDOWN + C.PROXIMITY + C.FLASH + C.ALTPOWER + C.VOICE + C.INFOBOX + C.NAMEPLATE
+	local standardFlag = C.BAR + C.CASTBAR + C.ICON + C.SOUND
+		+ (loader.db.profile.bossModMessagesDisabled and 0 or C.MESSAGE)
+		+ (loader.db.profile.bossModNameplatesDisabled and 0 or C.NAMEPLATE)
+		+ (loader.db.profile.bossModVoiceDisabled and 0 or C.VOICE)
+		+ C.SAY + C.SAY_COUNTDOWN + C.PROXIMITY
+		+ C.FLASH + C.ALTPOWER + C.INFOBOX
 	local defaultToggles = setmetatable({
 		berserk = C.BAR + C.MESSAGE + C.SOUND,
 		proximity = C.PROXIMITY,
@@ -553,7 +562,9 @@ do
 				if t == "table" then
 					for i = 2, #v do
 						local flagName = v[i]
-						if C[flagName] then
+						if flagName == "NAMEPLATE" and loader.db.profile.bossModNameplatesDisabled then
+							bitflags = bitflags -- Don't add the NAMEPLATE flag
+						elseif C[flagName] then
 							bitflags = bitflags + C[flagName]
 						elseif flagName == "OFF" then
 							disabled = true
@@ -601,16 +612,25 @@ do
 					end
 				end
 			end
-			module.db = core.db:RegisterNamespace(module.name, { profile = module.toggleDefaults })
+			module.db = loader.db:RegisterNamespace(module.name, { profile = module.toggleDefaults })
+			local db = module.db.profile
+			for k, v in next, db do -- Option validation
+				local defaultType = type(module.toggleDefaults[k])
+				if defaultType == "nil" then
+					db[k] = nil
+				elseif type(v) ~= defaultType then
+					db[k] = module.toggleDefaults[k]
+				end
+			end
 		end
 	end
 
 	local function moduleOptions(self)
 		if self.GetOptions then
-			local toggles, headers, altNames = self:GetOptions(CL)
+			local toggles, headers, notes = self:GetOptions(CL) -- XXX stop passing CL at some point
 			if toggles then self.toggleOptions = toggles end
 			if headers then self.optionHeaders = headers end
-			if altNames then self.altNames = altNames end
+			if notes then self.notes = notes end
 			self.GetOptions = nil
 		end
 		setupOptions(self)
@@ -631,7 +651,7 @@ do
 
 	function core:RegisterPlugin(module)
 		if type(module.defaultDB) == "table" then
-			module.db = core.db:RegisterNamespace(module.name, { profile = module.defaultDB } )
+			module.db = loader.db:RegisterNamespace(module.name, { profile = module.defaultDB } )
 		end
 
 		-- Call the module's OnRegister (which is our OnInitialize replacement)

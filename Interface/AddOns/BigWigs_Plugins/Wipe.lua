@@ -2,14 +2,13 @@
 -- Module Declaration
 --
 
-local plugin = BigWigs:NewPlugin("Wipe")
+local plugin, L = BigWigs:NewPlugin("Wipe")
 if not plugin then return end
 
 -------------------------------------------------------------------------------
 -- Locals
 --
 
-local L = BigWigsAPI:GetLocale("BigWigs")
 local media = LibStub("LibSharedMedia-3.0")
 local SOUND = media.MediaType and media.MediaType.SOUND or "sound"
 
@@ -26,7 +25,7 @@ plugin.pluginOptions = {
 	name = "|TInterface\\AddOns\\BigWigs\\Media\\Icons\\Menus\\Wipe:20|t ".. L.wipe,
 	type = "group",
 	childGroups = "tab",
-	order = 8,
+	order = 10,
 	get = function(i) return plugin.db.profile[i[#i]] end,
 	set = function(i, value)
 		local n = i[#i]

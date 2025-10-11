@@ -1,1633 +1,18 @@
 
 DetailsDataStorage = {
 ["normal"] = {
-[3016] = {
-{
-["date"] = "21:00 06/03/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Prinzip-BleedingHollow"] = {
-["total"] = 498682224,
-["itemLevel"] = 644.875,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 520862516,
-["itemLevel"] = 646.5,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 483902197,
-["itemLevel"] = 642.125,
-["classId"] = 13,
-},
-["Zaeon-Illidan"] = {
-["total"] = 400968861,
-["itemLevel"] = 638.6875,
-["classId"] = 2,
-},
-["Lorsha"] = {
-["total"] = 312406371,
-["itemLevel"] = 647.3125,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 349509006,
-["itemLevel"] = 647.875,
-["classId"] = 9,
-},
-["Nonsocial"] = {
-["total"] = 377822096,
-["itemLevel"] = 641.125,
-["classId"] = 8,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 412645764,
-["itemLevel"] = 644.5625,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 383025775,
-["itemLevel"] = 640.4375,
-["classId"] = 8,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 517548125,
-["itemLevel"] = 643.875,
-["classId"] = 2,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 453263304,
-["itemLevel"] = 645.1875,
-["classId"] = 3,
-},
-["Kbyz-Illidan"] = {
-["total"] = 297504881,
-["itemLevel"] = 644.5,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 286757435,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Xitch-Sargeras"] = {
-["total"] = 430743011,
-["itemLevel"] = 641,
-["classId"] = 8,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 366658196,
-["itemLevel"] = 640.625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 100557977,
-["itemLevel"] = 637.9375,
-["classId"] = 7,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 442845454,
-["itemLevel"] = 643.75,
-["classId"] = 5,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 227820774,
-["itemLevel"] = 643,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 179219064,
-["itemLevel"] = 642.9375,
-["classId"] = 12,
-},
-},
-["elapsed"] = 295.8790000000008,
-["servertime"] = 1741309228,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 400805609,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 409805699,
-["itemLevel"] = 642.4375,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 528027061,
-["itemLevel"] = 646.875,
-["classId"] = 10,
-},
-},
-["time"] = 1741309229,
-},
-{
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 399633317,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 475034135,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 370115392,
-["itemLevel"] = 652.6875,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 325552345,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 371356467,
-["itemLevel"] = 648.375,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 446421738,
-["itemLevel"] = 652.25,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 394465972,
-["itemLevel"] = 650.125,
-["classId"] = 8,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 138702482,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 184906336,
-["itemLevel"] = 650.125,
-["classId"] = 2,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 364844103,
-["itemLevel"] = 644.9333333333333,
-["classId"] = 11,
-},
-["Sozaa-Illidan"] = {
-["total"] = 280576717,
-["itemLevel"] = 642.625,
-["classId"] = 13,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 453520083,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 488540600,
-["itemLevel"] = 649.625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 389633364,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 443214069,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
-},
-["Minitona-Dalaran"] = {
-["total"] = 409670556,
-["itemLevel"] = 643.1875,
-["classId"] = 4,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 421024011,
-["itemLevel"] = 646.9333333333333,
-["classId"] = 6,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 355478343,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 440957666,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 328879955,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 377949654,
-["itemLevel"] = 646.6666666666666,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 477569032,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 413406630,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 303781614,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 494127046,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741739256,
-["date"] = "20:27 11/03/25",
-["elapsed"] = 256.103000000001,
-["servertime"] = 1741739254,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 314744207,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 393207581,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 419902900,
-["itemLevel"] = 652.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 340678973,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 351015508,
-["itemLevel"] = 650.6,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742515828,
-["guild"] = "sup breh",
-["elapsed"] = 231.1820000000007,
-["date"] = "20:10 20/03/25",
-["servertime"] = 1742515828,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 480833004,
-["itemLevel"] = 651.1875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 408910045,
-["itemLevel"] = 659.125,
-["classId"] = 2,
-},
-},
-["DAMAGER"] = {
-["Kzakin-Sargeras"] = {
-["total"] = 297258582,
-["itemLevel"] = 647.375,
-["classId"] = 11,
-},
-["Myruul-Stormrage"] = {
-["total"] = 422392236,
-["itemLevel"] = 660.4375,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 416597738,
-["itemLevel"] = 660.6875,
-["classId"] = 2,
-},
-["Goargrim-Illidan"] = {
-["total"] = 296390126,
-["itemLevel"] = 648.0625,
-["classId"] = 1,
-},
-["Kbyz-Illidan"] = {
-["total"] = 409289195,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
-},
-["Primopriest-Illidan"] = {
-["total"] = 195949229,
-["itemLevel"] = 622.3125,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 435944036,
-["itemLevel"] = 659.875,
-["classId"] = 5,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 450862527,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 254893059,
-["itemLevel"] = 640.5625,
-["classId"] = 12,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 523022887,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Caduzinho"] = {
-["total"] = 435171559,
-["itemLevel"] = 659.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 216588884,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 189880110,
-["itemLevel"] = 650.8125,
-["classId"] = 12,
-},
-},
-},
-},
-[2919] = {
-},
-[3010] = {
-{
-["time"] = 1741135340,
-["guild"] = "sup breh",
-["elapsed"] = 160.6979999999894,
-["date"] = "21:42 04/03/25",
-["servertime"] = 1741135339,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 94804915,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 175202113,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 135187672,
-["itemLevel"] = 637.375,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 113671328,
-["itemLevel"] = 632.25,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 156939381,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 199677727,
-["itemLevel"] = 631.6875,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 247948377,
-["itemLevel"] = 639.8125,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 238426829,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 213634449,
-["itemLevel"] = 637.9375,
-["classId"] = 13,
-},
-["Fartwìzard-Stormrage"] = {
-["total"] = 162731055,
-["itemLevel"] = 636.8125,
-["classId"] = 8,
-},
-["Ruunya"] = {
-["total"] = 184158860,
-["itemLevel"] = 629.375,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 229064501,
-["itemLevel"] = 638.8125,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 238081088,
-["itemLevel"] = 640.1875,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 267490414,
-["itemLevel"] = 640.1875,
-["classId"] = 9,
-},
-["Nonsocial"] = {
-["total"] = 180602986,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 218556996,
-["itemLevel"] = 640.5625,
-["classId"] = 5,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 263647789,
-["itemLevel"] = 638.8125,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 217549814,
-["itemLevel"] = 638.6875,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 246369521,
-["itemLevel"] = 641.25,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 245346944,
-["itemLevel"] = 639.9375,
-["classId"] = 3,
-},
-["Minitona-Dalaran"] = {
-["total"] = 278595184,
-["itemLevel"] = 639,
-["classId"] = 4,
-},
-["Kbyz-Illidan"] = {
-["total"] = 230006128,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 236203590,
-["itemLevel"] = 639.8,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 267210690,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 178393966,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 234719633,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 193026260,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 220562506,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 119363305,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 92858461,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-{
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 212854247,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 235807983,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 200178464,
-["itemLevel"] = 652.6875,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 209938762,
-["itemLevel"] = 650.4375,
-["classId"] = 2,
-},
-["Ruunya"] = {
-["total"] = 223804731,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 220454629,
-["itemLevel"] = 649.2,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 264579604,
-["itemLevel"] = 652.25,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 211022406,
-["itemLevel"] = 650.125,
-["classId"] = 8,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 85094240,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 123286862,
-["itemLevel"] = 650.125,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 179288442,
-["itemLevel"] = 642.25,
-["classId"] = 13,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 236321732,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 256798516,
-["itemLevel"] = 649.625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 251694551,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 230502286,
-["itemLevel"] = 645.75,
-["classId"] = 11,
-},
-["Minitona-Dalaran"] = {
-["total"] = 233033600,
-["itemLevel"] = 643,
-["classId"] = 4,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 226353145,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
-},
-["Goargrim-Illidan"] = {
-["total"] = 185543449,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 248678093,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 217681609,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 254370756,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 161847667,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 238525855,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 181309215,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 275633630,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741736293,
-["date"] = "19:38 11/03/25",
-["elapsed"] = 132.0070000000014,
-["servertime"] = 1741736291,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 97194893,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 166672324,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 122895548,
-["itemLevel"] = 652.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 102692300,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 77373608,
-["itemLevel"] = 651.625,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742513235,
-["guild"] = "sup breh",
-["elapsed"] = 123.7779999999984,
-["date"] = "19:27 20/03/25",
-["servertime"] = 1742513234,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 115448320,
-["itemLevel"] = 651.1875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 115722727,
-["itemLevel"] = 659.125,
-["classId"] = 2,
-},
-},
-["DAMAGER"] = {
-["Kzakin-Sargeras"] = {
-["total"] = 210944295,
-["itemLevel"] = 647.375,
-["classId"] = 11,
-},
-["Myruul-Stormrage"] = {
-["total"] = 230230673,
-["itemLevel"] = 660.4375,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 233972595,
-["itemLevel"] = 660.6875,
-["classId"] = 2,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 135069042,
-["itemLevel"] = 637.6875,
-["classId"] = 12,
-},
-["Primopriest-Illidan"] = {
-["total"] = 83672192,
-["itemLevel"] = 612.5,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 300861236,
-["itemLevel"] = 659.875,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 228223325,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 297756504,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 267878867,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Caduzinho"] = {
-["total"] = 255617130,
-["itemLevel"] = 659.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 112758321,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 125056823,
-["itemLevel"] = 651,
-["classId"] = 12,
-},
-},
-},
-},
-[2920] = {
-},
 [2898] = {
 },
-[3011] = {
-{
-["time"] = 1741135916,
-["guild"] = "sup breh",
-["elapsed"] = 217.7639999999956,
-["date"] = "21:51 04/03/25",
-["servertime"] = 1741135915,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 191933947,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
+[2902] = {
 },
-["Sozaa-Illidan"] = {
-["total"] = 222634617,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
+[3129] = {
 },
-["Tempestt-Mal'Ganis"] = {
-["total"] = 260388729,
-["itemLevel"] = 637.375,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 130307427,
-["itemLevel"] = 632.25,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 266407123,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 232897560,
-["itemLevel"] = 633.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 257326820,
-["itemLevel"] = 639.8125,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 284221297,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 235191611,
-["itemLevel"] = 637.9375,
-["classId"] = 13,
-},
-["Fartwìzard-Stormrage"] = {
-["total"] = 126179255,
-["itemLevel"] = 636.8125,
-["classId"] = 8,
-},
-["Ruunya"] = {
-["total"] = 177762253,
-["itemLevel"] = 629.375,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 266189427,
-["itemLevel"] = 638.8125,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 236856232,
-["itemLevel"] = 639.8666666666667,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 265011899,
-["itemLevel"] = 640.1875,
-["classId"] = 9,
-},
-["Nonsocial"] = {
-["total"] = 217909522,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 168111599,
-["itemLevel"] = 640.5625,
-["classId"] = 5,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 284488225,
-["itemLevel"] = 638.8125,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 221400574,
-["itemLevel"] = 638.6875,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 231423617,
-["itemLevel"] = 641.25,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 255335890,
-["itemLevel"] = 639.6,
-["classId"] = 3,
-},
-["Minitona-Dalaran"] = {
-["total"] = 250463453,
-["itemLevel"] = 639,
-["classId"] = 4,
-},
-["Kbyz-Illidan"] = {
-["total"] = 253001433,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 276665523,
-["itemLevel"] = 639.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 200114601,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 242324395,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 295997733,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 240688460,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 244897455,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 148753580,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 77024175,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-{
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 233868799,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 229333605,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 237847266,
-["itemLevel"] = 652.6875,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 199239335,
-["itemLevel"] = 650.4375,
-["classId"] = 2,
-},
-["Ruunya"] = {
-["total"] = 181031024,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 215411188,
-["itemLevel"] = 649.2,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 256323190,
-["itemLevel"] = 652.25,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 243123765,
-["itemLevel"] = 650.125,
-["classId"] = 8,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 72206727,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 107688843,
-["itemLevel"] = 650.125,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 216909335,
-["itemLevel"] = 642.25,
-["classId"] = 13,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 228390994,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 243501103,
-["itemLevel"] = 649.625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 242103673,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 241268570,
-["itemLevel"] = 645.75,
-["classId"] = 11,
-},
-["Minitona-Dalaran"] = {
-["total"] = 254254679,
-["itemLevel"] = 643,
-["classId"] = 4,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 248054542,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
-},
-["Goargrim-Illidan"] = {
-["total"] = 179514242,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 287945318,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 287321896,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 231186285,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 285162640,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 247301651,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 205766954,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 282778067,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741736725,
-["date"] = "19:45 11/03/25",
-["elapsed"] = 174.1550000000007,
-["servertime"] = 1741736723,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 140443031,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 200156899,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 202071576,
-["itemLevel"] = 652.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 166291530,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 137189468,
-["itemLevel"] = 645.4666666666667,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742513636,
-["guild"] = "sup breh",
-["elapsed"] = 173.5319999999992,
-["date"] = "19:33 20/03/25",
-["servertime"] = 1742513635,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 200499041,
-["itemLevel"] = 651.1875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 176002407,
-["itemLevel"] = 659.125,
-["classId"] = 2,
-},
-},
-["DAMAGER"] = {
-["Kzakin-Sargeras"] = {
-["total"] = 227150953,
-["itemLevel"] = 647.375,
-["classId"] = 11,
-},
-["Myruul-Stormrage"] = {
-["total"] = 240615627,
-["itemLevel"] = 660.4375,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 252550147,
-["itemLevel"] = 660.6875,
-["classId"] = 2,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 132150653,
-["itemLevel"] = 637.6875,
-["classId"] = 12,
-},
-["Primopriest-Illidan"] = {
-["total"] = 125797201,
-["itemLevel"] = 617.9333333333333,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 282569186,
-["itemLevel"] = 659.875,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 254412444,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 321507285,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 274623312,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Caduzinho"] = {
-["total"] = 292508776,
-["itemLevel"] = 659.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 99814055,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 92138556,
-["itemLevel"] = 651,
-["classId"] = 12,
-},
-},
-},
-},
-[3012] = {
-{
-["time"] = 1741136502,
-["guild"] = "sup breh",
-["elapsed"] = 299.3479999999981,
-["date"] = "22:01 04/03/25",
-["servertime"] = 1741136502,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 261376893,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 358986695,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 398555791,
-["itemLevel"] = 637.375,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 290430737,
-["itemLevel"] = 633.25,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 339414139,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 337558983,
-["itemLevel"] = 633.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 503435236,
-["itemLevel"] = 639.8125,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 420718170,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 378687057,
-["itemLevel"] = 637.9375,
-["classId"] = 13,
-},
-["Fartwìzard-Stormrage"] = {
-["total"] = 374138551,
-["itemLevel"] = 636.8125,
-["classId"] = 8,
-},
-["Ruunya"] = {
-["total"] = 419465154,
-["itemLevel"] = 630.8125,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 384651860,
-["itemLevel"] = 638.8125,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 504408852,
-["itemLevel"] = 639.8666666666667,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 432741643,
-["itemLevel"] = 640.1875,
-["classId"] = 9,
-},
-["Nonsocial"] = {
-["total"] = 415919731,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 297538640,
-["itemLevel"] = 640.5625,
-["classId"] = 5,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 390336609,
-["itemLevel"] = 638.8125,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 380594962,
-["itemLevel"] = 638.6875,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 397328138,
-["itemLevel"] = 641.25,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 362561310,
-["itemLevel"] = 639.9375,
-["classId"] = 3,
-},
-["Minitona-Dalaran"] = {
-["total"] = 409670289,
-["itemLevel"] = 639,
-["classId"] = 4,
-},
-["Kbyz-Illidan"] = {
-["total"] = 431789188,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 529308786,
-["itemLevel"] = 639.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 339106660,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 398515996,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 347523705,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 441805510,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 397877860,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 224885790,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 225728470,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-{
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 336318180,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 368357041,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 310850404,
-["itemLevel"] = 652.6875,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 318783619,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 406651863,
-["itemLevel"] = 648.375,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 488541736,
-["itemLevel"] = 652.25,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 328896211,
-["itemLevel"] = 650.125,
-["classId"] = 8,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 109270135,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 140608247,
-["itemLevel"] = 650.125,
-["classId"] = 2,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 314585840,
-["itemLevel"] = 645.75,
-["classId"] = 11,
-},
-["Sozaa-Illidan"] = {
-["total"] = 229960779,
-["itemLevel"] = 642.25,
-["classId"] = 13,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 327247642,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 345859425,
-["itemLevel"] = 649.625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 322652128,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 366164765,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
-},
-["Minitona-Dalaran"] = {
-["total"] = 324493566,
-["itemLevel"] = 643,
-["classId"] = 4,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 305764661,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 417161710,
-["itemLevel"] = 649,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 358414832,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 286477352,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 307453694,
-["itemLevel"] = 647.375,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 453782846,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 336272403,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 278020990,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 373364487,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741737224,
-["date"] = "19:53 11/03/25",
-["elapsed"] = 196.1389999999992,
-["servertime"] = 1741737222,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 174021898,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 270374310,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 230299794,
-["itemLevel"] = 652.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 179715635,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 190634925,
-["itemLevel"] = 648.625,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742514002,
-["guild"] = "sup breh",
-["elapsed"] = 193.7350000000006,
-["date"] = "19:40 20/03/25",
-["servertime"] = 1742514001,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 248480058,
-["itemLevel"] = 651.1875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 215497316,
-["itemLevel"] = 659.125,
-["classId"] = 2,
-},
-},
-["DAMAGER"] = {
-["Kzakin-Sargeras"] = {
-["total"] = 280305410,
-["itemLevel"] = 647.375,
-["classId"] = 11,
-},
-["Myruul-Stormrage"] = {
-["total"] = 306618980,
-["itemLevel"] = 660.4375,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 336087467,
-["itemLevel"] = 660.6875,
-["classId"] = 2,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 175251447,
-["itemLevel"] = 637.6875,
-["classId"] = 12,
-},
-["Primopriest-Illidan"] = {
-["total"] = 175121225,
-["itemLevel"] = 619.25,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 354980192,
-["itemLevel"] = 659.875,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 332464996,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 392211838,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 526389754,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Caduzinho"] = {
-["total"] = 413940697,
-["itemLevel"] = 659.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 170089666,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 115765786,
-["itemLevel"] = 651,
-["classId"] = 12,
-},
-},
-},
-},
-[2922] = {
+[3131] = {
 },
 [3009] = {
 {
-["time"] = 1741134824,
-["guild"] = "sup breh",
-["elapsed"] = 176.4759999999951,
 ["date"] = "21:33 04/03/25",
-["servertime"] = 1741134824,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 196293940,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Marpally"] = {
-["total"] = 170970979,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 312578267,
-["itemLevel"] = 637.375,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 165008307,
-["itemLevel"] = 632.25,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 249341348,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 250229217,
@@ -1699,64 +84,126 @@ DetailsDataStorage = {
 ["itemLevel"] = 641.25,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 280376618,
-["itemLevel"] = 639.9375,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 125125474,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 357844789,
 ["itemLevel"] = 639.5625,
 ["classId"] = 2,
 },
-["Kbyz-Illidan"] = {
-["total"] = 325910408,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 321502217,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 357637786,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Xitch-Sargeras"] = {
-["total"] = 348129030,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 338135666,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 269858736,
-["itemLevel"] = 635.75,
-["classId"] = 7,
+["Jaedann-Stormrage"] = {
+["total"] = 213383214,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 381693780,
 ["itemLevel"] = 639,
 ["classId"] = 4,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 213383214,
-["itemLevel"] = 639.8125,
+["Bonquisha-Stormrage"] = {
+["total"] = 357637786,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 269858736,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 338135666,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 348129030,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 321502217,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 325910408,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 280376618,
+["itemLevel"] = 639.9375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 176.4759999999951,
+["servertime"] = 1741134824,
+["HEALER"] = {
+["Sozaa-Illidan"] = {
+["total"] = 196293940,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 170970979,
+["itemLevel"] = 639.4375,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 125125474,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
+["Tempestt-Mal'Ganis"] = {
+["total"] = 312578267,
+["itemLevel"] = 637.375,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 165008307,
+["itemLevel"] = 632.25,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 249341348,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
 },
 },
+["time"] = 1741134824,
 },
 {
+["time"] = 1741735910,
+["guild"] = "sup breh",
+["elapsed"] = 131.7240000000002,
+["date"] = "19:31 11/03/25",
+["servertime"] = 1741735908,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 164699593,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 207692609,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 203958768,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Sozaa-Illidan"] = {
+["total"] = 43172368,
+["itemLevel"] = 643.4375,
+["classId"] = 13,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 172793830,
+["itemLevel"] = 651.625,
+["classId"] = 5,
+},
+},
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 244331966,
@@ -1798,15 +245,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.125,
 ["classId"] = 8,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 134238972,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Kzashot-Sargeras"] = {
+["total"] = 311013605,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 191279634,
-["itemLevel"] = 650.125,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 250615735,
+["itemLevel"] = 645.5,
+["classId"] = 3,
 },
 ["Deadnightx-Stormrage"] = {
 ["total"] = 357375249,
@@ -1823,20 +270,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Cosmicsans-Stormrage"] = {
-["total"] = 274921536,
-["itemLevel"] = 645.75,
-["classId"] = 11,
+["Goargrim-Illidan"] = {
+["total"] = 203298330,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 294073819,
 ["itemLevel"] = 643,
 ["classId"] = 4,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 357563432,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
+["Xitch-Sargeras"] = {
+["total"] = 384672438,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
 },
 ["Caduzinho"] = {
 ["total"] = 328519613,
@@ -1858,65 +305,89 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.875,
 ["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 384672438,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Goargrim-Illidan"] = {
-["total"] = 203298330,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Kbyz-Illidan"] = {
-["total"] = 250615735,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 311013605,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741735910,
-["date"] = "19:31 11/03/25",
-["elapsed"] = 131.7240000000002,
-["servertime"] = 1741735908,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 164699593,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 172793830,
-["itemLevel"] = 651.625,
-["classId"] = 5,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 203958768,
-["itemLevel"] = 652.3125,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 357563432,
+["itemLevel"] = 650.6875,
 ["classId"] = 7,
 },
-["Sozaa-Illidan"] = {
-["total"] = 43172368,
-["itemLevel"] = 643.4375,
-["classId"] = 13,
+["Cosmicsans-Stormrage"] = {
+["total"] = 274921536,
+["itemLevel"] = 645.75,
+["classId"] = 11,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 207692609,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
+["Jaedann-Stormrage"] = {
+["total"] = 191279634,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 134238972,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
 },
-["guild"] = "sup breh",
 },
 {
-["time"] = 1742512899,
-["guild"] = "sup breh",
-["elapsed"] = 146.653999999995,
 ["date"] = "19:21 20/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Vawtism-Tichondrius"] = {
+["total"] = 408218833,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 316091562,
+["itemLevel"] = 660.6875,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 350807121,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
+},
+["Primopriest-Illidan"] = {
+["total"] = 153321252,
+["itemLevel"] = 612.5,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 344506116,
+["itemLevel"] = 658.6666666666666,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 148407203,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 208597996,
+["itemLevel"] = 638.5,
+["classId"] = 12,
+},
+["Caduzinho"] = {
+["total"] = 393738458,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Kzakin-Sargeras"] = {
+["total"] = 285433624,
+["itemLevel"] = 647.375,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 318436807,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 147826858,
+["itemLevel"] = 651,
+["classId"] = 12,
+},
+},
+["elapsed"] = 146.653999999995,
 ["servertime"] = 1742512898,
 ["HEALER"] = {
 ["Rejuvya-Illidan"] = {
@@ -1930,99 +401,15 @@ DetailsDataStorage = {
 ["classId"] = 2,
 },
 },
-["DAMAGER"] = {
-["Vawtism-Tichondrius"] = {
-["total"] = 408218833,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Zaeon-Illidan"] = {
-["total"] = 316091562,
-["itemLevel"] = 660.6875,
-["classId"] = 2,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 208597996,
-["itemLevel"] = 638.5,
-["classId"] = 12,
-},
-["Primopriest-Illidan"] = {
-["total"] = 153321252,
-["itemLevel"] = 612.5,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 344506116,
-["itemLevel"] = 658.6666666666666,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 318436807,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 350807121,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Kzakin-Sargeras"] = {
-["total"] = 285433624,
-["itemLevel"] = 647.375,
-["classId"] = 11,
-},
-["Caduzinho"] = {
-["total"] = 393738458,
-["itemLevel"] = 659.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 148407203,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 147826858,
-["itemLevel"] = 651,
-["classId"] = 12,
+["time"] = 1742512899,
 },
 },
-},
+[2918] = {
 },
 [3013] = {
 {
-["time"] = 1741137188,
-["guild"] = "sup breh",
-["elapsed"] = 215.9719999999943,
 ["date"] = "22:13 04/03/25",
-["servertime"] = 1741137188,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 85735368,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 77520523,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 257577688,
-["itemLevel"] = 637.375,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 126310095,
-["itemLevel"] = 633.25,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 276310669,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 278395381,
@@ -2094,64 +481,126 @@ DetailsDataStorage = {
 ["itemLevel"] = 641.25,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 303411094,
-["itemLevel"] = 639.6,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 87015967,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 284441613,
 ["itemLevel"] = 639,
 ["classId"] = 4,
 },
-["Kbyz-Illidan"] = {
-["total"] = 297448231,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 182314594,
-["itemLevel"] = 639.5625,
+["Jaedann-Stormrage"] = {
+["total"] = 160659040,
+["itemLevel"] = 639.8125,
 ["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 299654652,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 168052726,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 300939811,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 106258893,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
 },
 ["Caduzinho"] = {
 ["total"] = 280357160,
 ["itemLevel"] = 637.75,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 160659040,
-["itemLevel"] = 639.8125,
+["Bonquisha-Stormrage"] = {
+["total"] = 299654652,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 106258893,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 300939811,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 168052726,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 182314594,
+["itemLevel"] = 639.5625,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 87015967,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
+["Kbyz-Illidan"] = {
+["total"] = 297448231,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 303411094,
+["itemLevel"] = 639.6,
+["classId"] = 3,
 },
 },
+["elapsed"] = 215.9719999999943,
+["servertime"] = 1741137188,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 85735368,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 77520523,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 257577688,
+["itemLevel"] = 637.375,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 126310095,
+["itemLevel"] = 633.25,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 276310669,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1741137188,
 },
 {
+["time"] = 1741737656,
+["guild"] = "sup breh",
+["elapsed"] = 146.5339999999997,
+["date"] = "20:00 11/03/25",
+["servertime"] = 1741737654,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 92422830,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 81064703,
+["itemLevel"] = 648.625,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 161369087,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 129434973,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 166545880,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 255135054,
@@ -2188,19 +637,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.125,
 ["classId"] = 8,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 103718980,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Kzashot-Sargeras"] = {
+["total"] = 249873032,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 108464345,
-["itemLevel"] = 650.125,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 218285451,
+["itemLevel"] = 645.5,
+["classId"] = 3,
 },
-["Cosmicsans-Stormrage"] = {
-["total"] = 237909429,
-["itemLevel"] = 645.75,
+["Caduzinho"] = {
+["total"] = 254493197,
+["itemLevel"] = 646.875,
 ["classId"] = 11,
 },
 ["Sozaa-Illidan"] = {
@@ -2223,113 +672,66 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 296120484,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
+["Xitch-Sargeras"] = {
+["total"] = 276179116,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 257572332,
 ["itemLevel"] = 643,
 ["classId"] = 4,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 247663701,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 276812402,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 298568924,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
+["Gunzvoker-Illidan"] = {
+["total"] = 195651861,
+["itemLevel"] = 647.375,
+["classId"] = 13,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 183756905,
 ["itemLevel"] = 633.0625,
 ["classId"] = 1,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 195651861,
-["itemLevel"] = 647.375,
-["classId"] = 13,
+["Bonquisha-Stormrage"] = {
+["total"] = 298568924,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
 },
-["Xitch-Sargeras"] = {
-["total"] = 276179116,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 254493197,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 218285451,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 249873032,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741737656,
-["date"] = "20:00 11/03/25",
-["elapsed"] = 146.5339999999997,
-["servertime"] = 1741737654,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 92422830,
-["itemLevel"] = 647.6875,
+["Dookiepally-Illidan"] = {
+["total"] = 276812402,
+["itemLevel"] = 649.5625,
 ["classId"] = 2,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 166545880,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
+["Wilhurt-Whisperwind"] = {
+["total"] = 247663701,
+["itemLevel"] = 647.875,
+["classId"] = 6,
 },
-["Tempestt-Mal'Ganis"] = {
-["total"] = 161369087,
-["itemLevel"] = 652.3125,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 296120484,
+["itemLevel"] = 650.6875,
 ["classId"] = 7,
 },
-["Meterdoomer-Illidan"] = {
-["total"] = 129434973,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 81064703,
-["itemLevel"] = 648.625,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742514473,
-["guild"] = "sup breh",
-["elapsed"] = 149.4479999999967,
-["date"] = "19:47 20/03/25",
-["servertime"] = 1742514473,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 122159863,
-["itemLevel"] = 651.1875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 237909429,
+["itemLevel"] = 645.75,
 ["classId"] = 11,
 },
-["Marpally"] = {
-["total"] = 112667396,
-["itemLevel"] = 659.125,
+["Jaedann-Stormrage"] = {
+["total"] = 108464345,
+["itemLevel"] = 650.125,
 ["classId"] = 2,
 },
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 103718980,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
+},
+},
+{
+["date"] = "19:47 20/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Kzakin-Sargeras"] = {
 ["total"] = 245708831,
@@ -2346,10 +748,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 660.6875,
 ["classId"] = 2,
 },
-["Prncp-BleedingHollow"] = {
-["total"] = 155963015,
-["itemLevel"] = 637.6875,
-["classId"] = 12,
+["Benduwrr-Thrall"] = {
+["total"] = 262260561,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
 },
 ["Primopriest-Illidan"] = {
 ["total"] = 125256191,
@@ -2361,30 +763,30 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.875,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 275277242,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 127389147,
+["itemLevel"] = 661.25,
+["classId"] = 2,
 },
-["Benduwrr-Thrall"] = {
-["total"] = 262260561,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 293288542,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
+["Prncp-BleedingHollow"] = {
+["total"] = 155963015,
+["itemLevel"] = 637.6875,
+["classId"] = 12,
 },
 ["Caduzinho"] = {
 ["total"] = 317079088,
 ["itemLevel"] = 659.75,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 127389147,
-["itemLevel"] = 661.25,
-["classId"] = 2,
+["Vawtism-Tichondrius"] = {
+["total"] = 293288542,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Kbyz-Illidan"] = {
+["total"] = 275277242,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
 },
 ["Hordegazem-Zul'jin"] = {
 ["total"] = 108908996,
@@ -2392,44 +794,1628 @@ DetailsDataStorage = {
 ["classId"] = 12,
 },
 },
+["elapsed"] = 149.4479999999967,
+["servertime"] = 1742514473,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 122159863,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 112667396,
+["itemLevel"] = 659.125,
+["classId"] = 2,
 },
 },
-[2902] = {
+["time"] = 1742514473,
 },
-[3014] = {
+},
+[3015] = {
 {
-["time"] = 1741138552,
 ["guild"] = "sup breh",
-["elapsed"] = 210.573000000004,
-["date"] = "22:35 04/03/25",
-["servertime"] = 1741138551,
+["time"] = 1741308137,
+["elapsed"] = 196.0999999999985,
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 334854050,
+["itemLevel"] = 644.875,
+["classId"] = 4,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 267796207,
+["itemLevel"] = 644.2666666666667,
+["classId"] = 5,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 307139709,
+["itemLevel"] = 642.125,
+["classId"] = 13,
+},
+["Zaeon-Illidan"] = {
+["total"] = 242287084,
+["itemLevel"] = 638.6875,
+["classId"] = 2,
+},
+["Lorsha"] = {
+["total"] = 313996438,
+["itemLevel"] = 647.3125,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 348639384,
+["itemLevel"] = 647.875,
+["classId"] = 9,
+},
+["Nonsocial"] = {
+["total"] = 252671523,
+["itemLevel"] = 641.125,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 329990622,
+["itemLevel"] = 644.5625,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 287482816,
+["itemLevel"] = 640.4375,
+["classId"] = 8,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 74854887,
+["itemLevel"] = 642.5625,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 275982941,
+["itemLevel"] = 643.5,
+["classId"] = 2,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 136513595,
+["itemLevel"] = 643,
+["classId"] = 2,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 307082563,
+["itemLevel"] = 646.5,
+["classId"] = 7,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 322059610,
+["itemLevel"] = 642.4375,
+["classId"] = 5,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 204169762,
+["itemLevel"] = 637.9375,
+["classId"] = 7,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 288772419,
+["itemLevel"] = 640.9333333333333,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 268720329,
+["itemLevel"] = 641,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 241826174,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 285166135,
+["itemLevel"] = 644.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 319207905,
+["itemLevel"] = 644.3333333333334,
+["classId"] = 3,
+},
+},
+["servertime"] = 1741308136,
 ["HEALER"] = {
 ["Marpally"] = {
-["total"] = 151380869,
+["total"] = 244439893,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 278052512,
+["itemLevel"] = 646.875,
+["classId"] = 10,
+},
+},
+["date"] = "20:42 06/03/25",
+},
+{
+["time"] = 1741738761,
+["guild"] = "sup breh",
+["elapsed"] = 187.3450000000012,
+["date"] = "20:19 11/03/25",
+["servertime"] = 1741738759,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 155957050,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 128410400,
+["itemLevel"] = 648.625,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 230807174,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 166797430,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 236696112,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 303920859,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 368007211,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 272404479,
+["itemLevel"] = 652.6875,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 274496351,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 262722089,
+["itemLevel"] = 648.375,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 340268929,
+["itemLevel"] = 652.25,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 288639440,
+["itemLevel"] = 650.125,
+["classId"] = 8,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 432275710,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 257581294,
+["itemLevel"] = 645.5,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 315413318,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 208426654,
+["itemLevel"] = 642.625,
+["classId"] = 13,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 329601647,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 335440611,
+["itemLevel"] = 649.625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 291371687,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 330611458,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Minitona-Dalaran"] = {
+["total"] = 291702863,
+["itemLevel"] = 643.1875,
+["classId"] = 4,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 278103354,
+["itemLevel"] = 647.375,
+["classId"] = 13,
+},
+["Goargrim-Illidan"] = {
+["total"] = 232356082,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 381308552,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 310859177,
+["itemLevel"] = 649.5625,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 254829196,
+["itemLevel"] = 647.875,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 360846291,
+["itemLevel"] = 650.6875,
+["classId"] = 7,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 292435172,
+["itemLevel"] = 644.9333333333333,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 141980220,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 109316095,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+},
+},
+{
+["date"] = "20:03 20/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Kzakin-Sargeras"] = {
+["total"] = 262008419,
+["itemLevel"] = 647.375,
+["classId"] = 11,
+},
+["Myruul-Stormrage"] = {
+["total"] = 256928591,
+["itemLevel"] = 660.4375,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 289476936,
+["itemLevel"] = 660.6875,
+["classId"] = 2,
+},
+["Goargrim-Illidan"] = {
+["total"] = 244823563,
+["itemLevel"] = 648.0625,
+["classId"] = 1,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 151913811,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Primopriest-Illidan"] = {
+["total"] = 156428291,
+["itemLevel"] = 622.3125,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 357113072,
+["itemLevel"] = 659.875,
+["classId"] = 5,
+},
+["Caduzinho"] = {
+["total"] = 373991986,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 184875731,
+["itemLevel"] = 640.5625,
+["classId"] = 12,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 371011882,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 417505070,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
+},
+["Kbyz-Illidan"] = {
+["total"] = 339101264,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 116155178,
+["itemLevel"] = 650.8125,
+["classId"] = 12,
+},
+},
+["elapsed"] = 181.8450000000012,
+["servertime"] = 1742515424,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 347023425,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 305931633,
+["itemLevel"] = 659.125,
+["classId"] = 2,
+},
+},
+["time"] = 1742515424,
+},
+},
+[2920] = {
+},
+[2922] = {
+},
+[2921] = {
+},
+[3122] = {
+},
+[2919] = {
+},
+[3010] = {
+{
+["date"] = "21:42 04/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 199677727,
+["itemLevel"] = 631.6875,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 247948377,
+["itemLevel"] = 639.8125,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 238426829,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 213634449,
+["itemLevel"] = 637.9375,
+["classId"] = 13,
+},
+["Fartwìzard-Stormrage"] = {
+["total"] = 162731055,
+["itemLevel"] = 636.8125,
+["classId"] = 8,
+},
+["Ruunya"] = {
+["total"] = 184158860,
+["itemLevel"] = 629.375,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 229064501,
+["itemLevel"] = 638.8125,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 238081088,
+["itemLevel"] = 640.1875,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 267490414,
+["itemLevel"] = 640.1875,
+["classId"] = 9,
+},
+["Nonsocial"] = {
+["total"] = 180602986,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 218556996,
+["itemLevel"] = 640.5625,
+["classId"] = 5,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 263647789,
+["itemLevel"] = 638.8125,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 217549814,
+["itemLevel"] = 638.6875,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 246369521,
+["itemLevel"] = 641.25,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 92858461,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Minitona-Dalaran"] = {
+["total"] = 278595184,
+["itemLevel"] = 639,
+["classId"] = 4,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 119363305,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Caduzinho"] = {
+["total"] = 220562506,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 267210690,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 193026260,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 234719633,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 178393966,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 236203590,
+["itemLevel"] = 639.8,
+["classId"] = 2,
+},
+["Kbyz-Illidan"] = {
+["total"] = 230006128,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 245346944,
+["itemLevel"] = 639.9375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 160.6979999999894,
+["servertime"] = 1741135339,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 94804915,
 ["itemLevel"] = 639.4375,
 ["classId"] = 2,
 },
 ["Sozaa-Illidan"] = {
-["total"] = 233091381,
+["total"] = 175202113,
 ["itemLevel"] = 639.4375,
 ["classId"] = 13,
 },
 ["Tempestt-Mal'Ganis"] = {
-["total"] = 230276153,
-["itemLevel"] = 638.125,
+["total"] = 135187672,
+["itemLevel"] = 637.375,
 ["classId"] = 7,
 },
 ["Meterdoomer-Illidan"] = {
-["total"] = 112884362,
+["total"] = 113671328,
+["itemLevel"] = 632.25,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 156939381,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1741135340,
+},
+{
+["time"] = 1741736293,
+["guild"] = "sup breh",
+["elapsed"] = 132.0070000000014,
+["date"] = "19:38 11/03/25",
+["servertime"] = 1741736291,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 97194893,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 77373608,
+["itemLevel"] = 651.625,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 122895548,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 102692300,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 166672324,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 212854247,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 235807983,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 200178464,
+["itemLevel"] = 652.6875,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 209938762,
+["itemLevel"] = 650.4375,
+["classId"] = 2,
+},
+["Ruunya"] = {
+["total"] = 223804731,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 220454629,
+["itemLevel"] = 649.2,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 264579604,
+["itemLevel"] = 652.25,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 211022406,
+["itemLevel"] = 650.125,
+["classId"] = 8,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 275633630,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 181309215,
+["itemLevel"] = 645.5,
+["classId"] = 3,
+},
+["Sozaa-Illidan"] = {
+["total"] = 179288442,
+["itemLevel"] = 642.25,
+["classId"] = 13,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 236321732,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 256798516,
+["itemLevel"] = 649.625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 251694551,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Caduzinho"] = {
+["total"] = 238525855,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Minitona-Dalaran"] = {
+["total"] = 233033600,
+["itemLevel"] = 643,
+["classId"] = 4,
+},
+["Xitch-Sargeras"] = {
+["total"] = 161847667,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Goargrim-Illidan"] = {
+["total"] = 185543449,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 248678093,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 217681609,
+["itemLevel"] = 649.5625,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 254370756,
+["itemLevel"] = 647.875,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 226353145,
+["itemLevel"] = 650.6875,
+["classId"] = 7,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 230502286,
+["itemLevel"] = 645.75,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 123286862,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 85094240,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+},
+},
+{
+["date"] = "19:27 20/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Kzakin-Sargeras"] = {
+["total"] = 210944295,
+["itemLevel"] = 647.375,
+["classId"] = 11,
+},
+["Myruul-Stormrage"] = {
+["total"] = 230230673,
+["itemLevel"] = 660.4375,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 233972595,
+["itemLevel"] = 660.6875,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 297756504,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
+},
+["Primopriest-Illidan"] = {
+["total"] = 83672192,
+["itemLevel"] = 612.5,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 300861236,
+["itemLevel"] = 659.875,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 112758321,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 135069042,
+["itemLevel"] = 637.6875,
+["classId"] = 12,
+},
+["Caduzinho"] = {
+["total"] = 255617130,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 267878867,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Kbyz-Illidan"] = {
+["total"] = 228223325,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 125056823,
+["itemLevel"] = 651,
+["classId"] = 12,
+},
+},
+["elapsed"] = 123.7779999999984,
+["servertime"] = 1742513234,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 115448320,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 115722727,
+["itemLevel"] = 659.125,
+["classId"] = 2,
+},
+},
+["time"] = 1742513235,
+},
+},
+[3011] = {
+{
+["date"] = "21:51 04/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 232897560,
+["itemLevel"] = 633.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 257326820,
+["itemLevel"] = 639.8125,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 284221297,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 235191611,
+["itemLevel"] = 637.9375,
+["classId"] = 13,
+},
+["Fartwìzard-Stormrage"] = {
+["total"] = 126179255,
+["itemLevel"] = 636.8125,
+["classId"] = 8,
+},
+["Ruunya"] = {
+["total"] = 177762253,
+["itemLevel"] = 629.375,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 266189427,
+["itemLevel"] = 638.8125,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 236856232,
+["itemLevel"] = 639.8666666666667,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 265011899,
+["itemLevel"] = 640.1875,
+["classId"] = 9,
+},
+["Nonsocial"] = {
+["total"] = 217909522,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 168111599,
+["itemLevel"] = 640.5625,
+["classId"] = 5,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 284488225,
+["itemLevel"] = 638.8125,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 221400574,
+["itemLevel"] = 638.6875,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 231423617,
+["itemLevel"] = 641.25,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 77024175,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Minitona-Dalaran"] = {
+["total"] = 250463453,
+["itemLevel"] = 639,
+["classId"] = 4,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 148753580,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Caduzinho"] = {
+["total"] = 244897455,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 200114601,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 240688460,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 295997733,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 242324395,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 276665523,
+["itemLevel"] = 639.5625,
+["classId"] = 2,
+},
+["Kbyz-Illidan"] = {
+["total"] = 253001433,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 255335890,
+["itemLevel"] = 639.6,
+["classId"] = 3,
+},
+},
+["elapsed"] = 217.7639999999956,
+["servertime"] = 1741135915,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 191933947,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 222634617,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 260388729,
+["itemLevel"] = 637.375,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 130307427,
+["itemLevel"] = 632.25,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 266407123,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1741135916,
+},
+{
+["time"] = 1741736725,
+["guild"] = "sup breh",
+["elapsed"] = 174.1550000000007,
+["date"] = "19:45 11/03/25",
+["servertime"] = 1741736723,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 140443031,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 137189468,
+["itemLevel"] = 645.4666666666667,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 202071576,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 166291530,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 200156899,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 233868799,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 229333605,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 237847266,
+["itemLevel"] = 652.6875,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 199239335,
+["itemLevel"] = 650.4375,
+["classId"] = 2,
+},
+["Ruunya"] = {
+["total"] = 181031024,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 215411188,
+["itemLevel"] = 649.2,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 256323190,
+["itemLevel"] = 652.25,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 243123765,
+["itemLevel"] = 650.125,
+["classId"] = 8,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 282778067,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 205766954,
+["itemLevel"] = 645.5,
+["classId"] = 3,
+},
+["Sozaa-Illidan"] = {
+["total"] = 216909335,
+["itemLevel"] = 642.25,
+["classId"] = 13,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 228390994,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 243501103,
+["itemLevel"] = 649.625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 242103673,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Caduzinho"] = {
+["total"] = 247301651,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Minitona-Dalaran"] = {
+["total"] = 254254679,
+["itemLevel"] = 643,
+["classId"] = 4,
+},
+["Xitch-Sargeras"] = {
+["total"] = 285162640,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Goargrim-Illidan"] = {
+["total"] = 179514242,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 287945318,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 287321896,
+["itemLevel"] = 649.5625,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 231186285,
+["itemLevel"] = 647.875,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 248054542,
+["itemLevel"] = 650.6875,
+["classId"] = 7,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 241268570,
+["itemLevel"] = 645.75,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 107688843,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 72206727,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+},
+},
+{
+["date"] = "19:33 20/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Kzakin-Sargeras"] = {
+["total"] = 227150953,
+["itemLevel"] = 647.375,
+["classId"] = 11,
+},
+["Myruul-Stormrage"] = {
+["total"] = 240615627,
+["itemLevel"] = 660.4375,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 252550147,
+["itemLevel"] = 660.6875,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 321507285,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
+},
+["Primopriest-Illidan"] = {
+["total"] = 125797201,
+["itemLevel"] = 617.9333333333333,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 282569186,
+["itemLevel"] = 659.875,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 99814055,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 132150653,
+["itemLevel"] = 637.6875,
+["classId"] = 12,
+},
+["Caduzinho"] = {
+["total"] = 292508776,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 274623312,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Kbyz-Illidan"] = {
+["total"] = 254412444,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 92138556,
+["itemLevel"] = 651,
+["classId"] = 12,
+},
+},
+["elapsed"] = 173.5319999999992,
+["servertime"] = 1742513635,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 200499041,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 176002407,
+["itemLevel"] = 659.125,
+["classId"] = 2,
+},
+},
+["time"] = 1742513636,
+},
+},
+[3130] = {
+},
+[3132] = {
+},
+[2917] = {
+},
+[3012] = {
+{
+["date"] = "22:01 04/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 337558983,
+["itemLevel"] = 633.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 503435236,
+["itemLevel"] = 639.8125,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 420718170,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 378687057,
+["itemLevel"] = 637.9375,
+["classId"] = 13,
+},
+["Fartwìzard-Stormrage"] = {
+["total"] = 374138551,
+["itemLevel"] = 636.8125,
+["classId"] = 8,
+},
+["Ruunya"] = {
+["total"] = 419465154,
+["itemLevel"] = 630.8125,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 384651860,
+["itemLevel"] = 638.8125,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 504408852,
+["itemLevel"] = 639.8666666666667,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 432741643,
+["itemLevel"] = 640.1875,
+["classId"] = 9,
+},
+["Nonsocial"] = {
+["total"] = 415919731,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 297538640,
+["itemLevel"] = 640.5625,
+["classId"] = 5,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 390336609,
+["itemLevel"] = 638.8125,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 380594962,
+["itemLevel"] = 638.6875,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 397328138,
+["itemLevel"] = 641.25,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 225728470,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Minitona-Dalaran"] = {
+["total"] = 409670289,
+["itemLevel"] = 639,
+["classId"] = 4,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 224885790,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Caduzinho"] = {
+["total"] = 397877860,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 339106660,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 441805510,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 347523705,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 398515996,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 529308786,
+["itemLevel"] = 639.5625,
+["classId"] = 2,
+},
+["Kbyz-Illidan"] = {
+["total"] = 431789188,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 362561310,
+["itemLevel"] = 639.9375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 299.3479999999981,
+["servertime"] = 1741136502,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 261376893,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 358986695,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 398555791,
+["itemLevel"] = 637.375,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 290430737,
 ["itemLevel"] = 633.25,
 ["classId"] = 5,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 282153492,
-["itemLevel"] = 640.4375,
+["total"] = 339414139,
+["itemLevel"] = 639.4375,
 ["classId"] = 10,
 },
 },
+["time"] = 1741136502,
+},
+{
+["time"] = 1741737224,
+["guild"] = "sup breh",
+["elapsed"] = 196.1389999999992,
+["date"] = "19:53 11/03/25",
+["servertime"] = 1741737222,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 174021898,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 190634925,
+["itemLevel"] = 648.625,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 230299794,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 179715635,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 270374310,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 336318180,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 368357041,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 310850404,
+["itemLevel"] = 652.6875,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 318783619,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 406651863,
+["itemLevel"] = 648.375,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 488541736,
+["itemLevel"] = 652.25,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 328896211,
+["itemLevel"] = 650.125,
+["classId"] = 8,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 373364487,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 278020990,
+["itemLevel"] = 645.5,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 336272403,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 229960779,
+["itemLevel"] = 642.25,
+["classId"] = 13,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 327247642,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 345859425,
+["itemLevel"] = 649.625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 322652128,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 453782846,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Minitona-Dalaran"] = {
+["total"] = 324493566,
+["itemLevel"] = 643,
+["classId"] = 4,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 307453694,
+["itemLevel"] = 647.375,
+["classId"] = 13,
+},
+["Goargrim-Illidan"] = {
+["total"] = 286477352,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 358414832,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 417161710,
+["itemLevel"] = 649,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 305764661,
+["itemLevel"] = 647.875,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 366164765,
+["itemLevel"] = 650.6875,
+["classId"] = 7,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 314585840,
+["itemLevel"] = 645.75,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 140608247,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 109270135,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+},
+},
+{
+["date"] = "19:40 20/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Kzakin-Sargeras"] = {
+["total"] = 280305410,
+["itemLevel"] = 647.375,
+["classId"] = 11,
+},
+["Myruul-Stormrage"] = {
+["total"] = 306618980,
+["itemLevel"] = 660.4375,
+["classId"] = 7,
+},
+["Zaeon-Illidan"] = {
+["total"] = 336087467,
+["itemLevel"] = 660.6875,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 392211838,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
+},
+["Primopriest-Illidan"] = {
+["total"] = 175121225,
+["itemLevel"] = 619.25,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 354980192,
+["itemLevel"] = 659.875,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 170089666,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 175251447,
+["itemLevel"] = 637.6875,
+["classId"] = 12,
+},
+["Caduzinho"] = {
+["total"] = 413940697,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 526389754,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Kbyz-Illidan"] = {
+["total"] = 332464996,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 115765786,
+["itemLevel"] = 651,
+["classId"] = 12,
+},
+},
+["elapsed"] = 193.7350000000006,
+["servertime"] = 1742514001,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 248480058,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 215497316,
+["itemLevel"] = 659.125,
+["classId"] = 2,
+},
+},
+["time"] = 1742514002,
+},
+},
+[3014] = {
+{
+["date"] = "22:35 04/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 299522644,
@@ -2501,64 +2487,126 @@ DetailsDataStorage = {
 ["itemLevel"] = 641.25,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 323325856,
-["itemLevel"] = 639.9375,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 125913066,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 369188584,
 ["itemLevel"] = 639,
 ["classId"] = 4,
 },
-["Kbyz-Illidan"] = {
-["total"] = 282976848,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 379362460,
-["itemLevel"] = 639.8,
+["Jaedann-Stormrage"] = {
+["total"] = 172484991,
+["itemLevel"] = 639.8125,
 ["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 370213287,
-["itemLevel"] = 640.375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 330066729,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 346814325,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 311270617,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
 },
 ["Caduzinho"] = {
 ["total"] = 354618178,
 ["itemLevel"] = 637.75,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 172484991,
-["itemLevel"] = 639.8125,
+["Bonquisha-Stormrage"] = {
+["total"] = 370213287,
+["itemLevel"] = 640.375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 311270617,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 346814325,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 330066729,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 379362460,
+["itemLevel"] = 639.8,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 125913066,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
+["Kbyz-Illidan"] = {
+["total"] = 282976848,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 323325856,
+["itemLevel"] = 639.9375,
+["classId"] = 3,
 },
 },
+["elapsed"] = 210.573000000004,
+["servertime"] = 1741138551,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 151380869,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 233091381,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 230276153,
+["itemLevel"] = 638.125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 112884362,
+["itemLevel"] = 633.25,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 282153492,
+["itemLevel"] = 640.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1741138552,
 },
 {
+["time"] = 1741738380,
+["guild"] = "sup breh",
+["elapsed"] = 170.7980000000007,
+["date"] = "20:13 11/03/25",
+["servertime"] = 1741738378,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 178650199,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 122783806,
+["itemLevel"] = 648.625,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 231279006,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 158515703,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 272004896,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 289265468,
@@ -2595,19 +2643,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.125,
 ["classId"] = 8,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 84849327,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Kzashot-Sargeras"] = {
+["total"] = 369382594,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 158953140,
-["itemLevel"] = 650.125,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 249552877,
+["itemLevel"] = 645.5,
+["classId"] = 3,
 },
-["Cosmicsans-Stormrage"] = {
-["total"] = 242677572,
-["itemLevel"] = 645.75,
+["Caduzinho"] = {
+["total"] = 297389922,
+["itemLevel"] = 646.875,
 ["classId"] = 11,
 },
 ["Sozaa-Illidan"] = {
@@ -2630,113 +2678,66 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 313044129,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
+["Xitch-Sargeras"] = {
+["total"] = 320011301,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 297513641,
 ["itemLevel"] = 643.1875,
 ["classId"] = 4,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 253836959,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 317016962,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 348245755,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
+["Gunzvoker-Illidan"] = {
+["total"] = 333684518,
+["itemLevel"] = 647.375,
+["classId"] = 13,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 233256917,
 ["itemLevel"] = 633.0625,
 ["classId"] = 1,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 333684518,
-["itemLevel"] = 647.375,
-["classId"] = 13,
+["Bonquisha-Stormrage"] = {
+["total"] = 348245755,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
 },
-["Xitch-Sargeras"] = {
-["total"] = 320011301,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 297389922,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 249552877,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 369382594,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741738380,
-["date"] = "20:13 11/03/25",
-["elapsed"] = 170.7980000000007,
-["servertime"] = 1741738378,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 178650199,
-["itemLevel"] = 647.6875,
+["Dookiepally-Illidan"] = {
+["total"] = 317016962,
+["itemLevel"] = 649.5625,
 ["classId"] = 2,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 272004896,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
+["Wilhurt-Whisperwind"] = {
+["total"] = 253836959,
+["itemLevel"] = 647.875,
+["classId"] = 6,
 },
-["Tempestt-Mal'Ganis"] = {
-["total"] = 231279006,
-["itemLevel"] = 652.3125,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 313044129,
+["itemLevel"] = 650.6875,
 ["classId"] = 7,
 },
-["Meterdoomer-Illidan"] = {
-["total"] = 158515703,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 122783806,
-["itemLevel"] = 648.625,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742515033,
-["guild"] = "sup breh",
-["elapsed"] = 174.3069999999934,
-["date"] = "19:57 20/03/25",
-["servertime"] = 1742515032,
-["HEALER"] = {
-["Rejuvya-Illidan"] = {
-["total"] = 238215273,
-["itemLevel"] = 651.1875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 242677572,
+["itemLevel"] = 645.75,
 ["classId"] = 11,
 },
-["Marpally"] = {
-["total"] = 181980424,
-["itemLevel"] = 659.125,
+["Jaedann-Stormrage"] = {
+["total"] = 158953140,
+["itemLevel"] = 650.125,
 ["classId"] = 2,
 },
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 84849327,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
+},
+},
+{
+["date"] = "19:57 20/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Kzakin-Sargeras"] = {
 ["total"] = 291705802,
@@ -2758,10 +2759,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 648.0625,
 ["classId"] = 1,
 },
-["Kbyz-Illidan"] = {
-["total"] = 334483244,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 148459736,
+["itemLevel"] = 661.25,
+["classId"] = 2,
 },
 ["Primopriest-Illidan"] = {
 ["total"] = 178791200,
@@ -2773,10 +2774,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.875,
 ["classId"] = 5,
 },
-["Benduwrr-Thrall"] = {
-["total"] = 384031676,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
+["Caduzinho"] = {
+["total"] = 339633045,
+["itemLevel"] = 659.75,
+["classId"] = 11,
 },
 ["Prncp-BleedingHollow"] = {
 ["total"] = 193706075,
@@ -2788,15 +2789,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 662.0625,
 ["classId"] = 7,
 },
-["Caduzinho"] = {
-["total"] = 339633045,
-["itemLevel"] = 659.75,
-["classId"] = 11,
+["Benduwrr-Thrall"] = {
+["total"] = 384031676,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 148459736,
-["itemLevel"] = 661.25,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 334483244,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
 },
 ["Hordegazem-Zul'jin"] = {
 ["total"] = 116473197,
@@ -2804,473 +2805,1299 @@ DetailsDataStorage = {
 ["classId"] = 12,
 },
 },
-},
-},
-[2917] = {
-},
-[3015] = {
-{
-["date"] = "20:42 06/03/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Prinzip-BleedingHollow"] = {
-["total"] = 334854050,
-["itemLevel"] = 644.875,
-["classId"] = 4,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 267796207,
-["itemLevel"] = 644.2666666666667,
-["classId"] = 5,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 307139709,
-["itemLevel"] = 642.125,
-["classId"] = 13,
-},
-["Zaeon-Illidan"] = {
-["total"] = 242287084,
-["itemLevel"] = 638.6875,
-["classId"] = 2,
-},
-["Lorsha"] = {
-["total"] = 313996438,
-["itemLevel"] = 647.3125,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 348639384,
-["itemLevel"] = 647.875,
-["classId"] = 9,
-},
-["Nonsocial"] = {
-["total"] = 252671523,
-["itemLevel"] = 641.125,
-["classId"] = 8,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 329990622,
-["itemLevel"] = 644.5625,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 287482816,
-["itemLevel"] = 640.4375,
-["classId"] = 8,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 319207905,
-["itemLevel"] = 644.3333333333334,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 275982941,
-["itemLevel"] = 643.5,
-["classId"] = 2,
-},
-["Kbyz-Illidan"] = {
-["total"] = 285166135,
-["itemLevel"] = 644.5,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 241826174,
-["itemLevel"] = 637.75,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 322059610,
-["itemLevel"] = 642.4375,
-["classId"] = 5,
-},
-["Xitch-Sargeras"] = {
-["total"] = 268720329,
-["itemLevel"] = 641,
-["classId"] = 8,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 288772419,
-["itemLevel"] = 640.9333333333333,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 204169762,
-["itemLevel"] = 637.9375,
-["classId"] = 7,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 307082563,
-["itemLevel"] = 646.5,
-["classId"] = 7,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 136513595,
-["itemLevel"] = 643,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 74854887,
-["itemLevel"] = 642.5625,
-["classId"] = 12,
-},
-},
-["elapsed"] = 196.0999999999985,
-["servertime"] = 1741308136,
-["HEALER"] = {
-["Primomonk-Stormrage"] = {
-["total"] = 278052512,
-["itemLevel"] = 646.875,
-["classId"] = 10,
-},
-["Marpally"] = {
-["total"] = 244439893,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-},
-["time"] = 1741308137,
-},
-{
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 303920859,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 368007211,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 272404479,
-["itemLevel"] = 652.6875,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 274496351,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 262722089,
-["itemLevel"] = 648.375,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 340268929,
-["itemLevel"] = 652.25,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 288639440,
-["itemLevel"] = 650.125,
-["classId"] = 8,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 109316095,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 141980220,
-["itemLevel"] = 650.125,
-["classId"] = 2,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 292435172,
-["itemLevel"] = 644.9333333333333,
-["classId"] = 11,
-},
-["Sozaa-Illidan"] = {
-["total"] = 208426654,
-["itemLevel"] = 642.625,
-["classId"] = 13,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 329601647,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 335440611,
-["itemLevel"] = 649.625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 291371687,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 360846291,
-["itemLevel"] = 650.6875,
-["classId"] = 7,
-},
-["Minitona-Dalaran"] = {
-["total"] = 291702863,
-["itemLevel"] = 643.1875,
-["classId"] = 4,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 254829196,
-["itemLevel"] = 647.875,
-["classId"] = 6,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 310859177,
-["itemLevel"] = 649.5625,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 381308552,
-["itemLevel"] = 649.1875,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 232356082,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 278103354,
-["itemLevel"] = 647.375,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 330611458,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 315413318,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 257581294,
-["itemLevel"] = 645.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 432275710,
-["itemLevel"] = 655.6875,
-["classId"] = 3,
-},
-},
-["time"] = 1741738761,
-["date"] = "20:19 11/03/25",
-["elapsed"] = 187.3450000000012,
-["servertime"] = 1741738759,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 155957050,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 236696112,
-["itemLevel"] = 652.9375,
-["classId"] = 10,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 230807174,
-["itemLevel"] = 652.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 166797430,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 128410400,
-["itemLevel"] = 648.625,
-["classId"] = 5,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1742515424,
-["guild"] = "sup breh",
-["elapsed"] = 181.8450000000012,
-["date"] = "20:03 20/03/25",
-["servertime"] = 1742515424,
+["elapsed"] = 174.3069999999934,
+["servertime"] = 1742515032,
 ["HEALER"] = {
 ["Rejuvya-Illidan"] = {
-["total"] = 347023425,
+["total"] = 238215273,
 ["itemLevel"] = 651.1875,
 ["classId"] = 11,
 },
 ["Marpally"] = {
-["total"] = 305931633,
+["total"] = 181980424,
 ["itemLevel"] = 659.125,
 ["classId"] = 2,
 },
 },
+["time"] = 1742515033,
+},
+},
+[3016] = {
+{
+["guild"] = "sup breh",
+["time"] = 1741309229,
+["elapsed"] = 295.8790000000008,
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 498682224,
+["itemLevel"] = 644.875,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 520862516,
+["itemLevel"] = 646.5,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 483902197,
+["itemLevel"] = 642.125,
+["classId"] = 13,
+},
+["Zaeon-Illidan"] = {
+["total"] = 400968861,
+["itemLevel"] = 638.6875,
+["classId"] = 2,
+},
+["Lorsha"] = {
+["total"] = 312406371,
+["itemLevel"] = 647.3125,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 349509006,
+["itemLevel"] = 647.875,
+["classId"] = 9,
+},
+["Nonsocial"] = {
+["total"] = 377822096,
+["itemLevel"] = 641.125,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 412645764,
+["itemLevel"] = 644.5625,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 383025775,
+["itemLevel"] = 640.4375,
+["classId"] = 8,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 517548125,
+["itemLevel"] = 643.875,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 179219064,
+["itemLevel"] = 642.9375,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 227820774,
+["itemLevel"] = 643,
+["classId"] = 2,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 442845454,
+["itemLevel"] = 643.75,
+["classId"] = 5,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 100557977,
+["itemLevel"] = 637.9375,
+["classId"] = 7,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 366658196,
+["itemLevel"] = 640.625,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 430743011,
+["itemLevel"] = 641,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 286757435,
+["itemLevel"] = 637.75,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 297504881,
+["itemLevel"] = 644.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 453263304,
+["itemLevel"] = 645.1875,
+["classId"] = 3,
+},
+},
+["servertime"] = 1741309228,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 400805609,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 409805699,
+["itemLevel"] = 642.4375,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 528027061,
+["itemLevel"] = 646.875,
+["classId"] = 10,
+},
+},
+["date"] = "21:00 06/03/25",
+},
+{
+["time"] = 1741739256,
+["guild"] = "sup breh",
+["elapsed"] = 256.103000000001,
+["date"] = "20:27 11/03/25",
+["servertime"] = 1741739254,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 314744207,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 351015508,
+["itemLevel"] = 650.6,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 419902900,
+["itemLevel"] = 652.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 340678973,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 393207581,
+["itemLevel"] = 652.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 399633317,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 475034135,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 370115392,
+["itemLevel"] = 652.6875,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 325552345,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 371356467,
+["itemLevel"] = 648.375,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 446421738,
+["itemLevel"] = 652.25,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 394465972,
+["itemLevel"] = 650.125,
+["classId"] = 8,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 494127046,
+["itemLevel"] = 655.6875,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 303781614,
+["itemLevel"] = 645.5,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 413406630,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 280576717,
+["itemLevel"] = 642.625,
+["classId"] = 13,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 453520083,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 488540600,
+["itemLevel"] = 649.625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 389633364,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 477569032,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Minitona-Dalaran"] = {
+["total"] = 409670556,
+["itemLevel"] = 643.1875,
+["classId"] = 4,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 377949654,
+["itemLevel"] = 646.6666666666666,
+["classId"] = 13,
+},
+["Goargrim-Illidan"] = {
+["total"] = 328879955,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 440957666,
+["itemLevel"] = 649.1875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 355478343,
+["itemLevel"] = 649.5625,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 421024011,
+["itemLevel"] = 646.9333333333333,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 443214069,
+["itemLevel"] = 650.6875,
+["classId"] = 7,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 364844103,
+["itemLevel"] = 644.9333333333333,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 184906336,
+["itemLevel"] = 650.125,
+["classId"] = 2,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 138702482,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+},
+},
+{
+["date"] = "20:10 20/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Kzakin-Sargeras"] = {
-["total"] = 262008419,
+["total"] = 297258582,
 ["itemLevel"] = 647.375,
 ["classId"] = 11,
 },
 ["Myruul-Stormrage"] = {
-["total"] = 256928591,
+["total"] = 422392236,
 ["itemLevel"] = 660.4375,
 ["classId"] = 7,
 },
 ["Zaeon-Illidan"] = {
-["total"] = 289476936,
+["total"] = 416597738,
 ["itemLevel"] = 660.6875,
 ["classId"] = 2,
 },
 ["Goargrim-Illidan"] = {
-["total"] = 244823563,
+["total"] = 296390126,
 ["itemLevel"] = 648.0625,
 ["classId"] = 1,
 },
-["Kbyz-Illidan"] = {
-["total"] = 339101264,
-["itemLevel"] = 661.5625,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 216588884,
+["itemLevel"] = 661.25,
+["classId"] = 2,
 },
 ["Primopriest-Illidan"] = {
-["total"] = 156428291,
+["total"] = 195949229,
 ["itemLevel"] = 622.3125,
 ["classId"] = 5,
 },
 ["Bonquisha-Stormrage"] = {
-["total"] = 357113072,
+["total"] = 435944036,
 ["itemLevel"] = 659.875,
 ["classId"] = 5,
 },
-["Benduwrr-Thrall"] = {
-["total"] = 417505070,
-["itemLevel"] = 662.0625,
-["classId"] = 9,
+["Caduzinho"] = {
+["total"] = 435171559,
+["itemLevel"] = 659.75,
+["classId"] = 11,
 },
 ["Prncp-BleedingHollow"] = {
-["total"] = 184875731,
+["total"] = 254893059,
 ["itemLevel"] = 640.5625,
 ["classId"] = 12,
 },
 ["Vawtism-Tichondrius"] = {
-["total"] = 371011882,
+["total"] = 523022887,
 ["itemLevel"] = 662.0625,
 ["classId"] = 7,
 },
-["Caduzinho"] = {
-["total"] = 373991986,
-["itemLevel"] = 659.75,
-["classId"] = 11,
+["Benduwrr-Thrall"] = {
+["total"] = 450862527,
+["itemLevel"] = 662.0625,
+["classId"] = 9,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 151913811,
-["itemLevel"] = 661.25,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 409289195,
+["itemLevel"] = 661.5625,
+["classId"] = 3,
 },
 ["Hordegazem-Zul'jin"] = {
-["total"] = 116155178,
+["total"] = 189880110,
 ["itemLevel"] = 650.8125,
 ["classId"] = 12,
 },
 },
+["elapsed"] = 231.1820000000007,
+["servertime"] = 1742515828,
+["HEALER"] = {
+["Rejuvya-Illidan"] = {
+["total"] = 480833004,
+["itemLevel"] = 651.1875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 408910045,
+["itemLevel"] = 659.125,
+["classId"] = 2,
 },
 },
-[2918] = {
+["time"] = 1742515828,
 },
-[2921] = {
+},
+[3133] = {
 },
 },
 ["mythic"] = {
-[3009] = {
+[2898] = {
 {
+["date"] = "21:54 18/02/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
-["Caduzinho"] = {
-["total"] = 902167784,
-["itemLevel"] = 662,
-["classId"] = 11,
+["Rarelineh-Illidan"] = {
+["total"] = 274764753,
+["itemLevel"] = 627.75,
+["classId"] = 3,
 },
-["Prinzip-BleedingHollow"] = {
-["total"] = 1175070167,
-["itemLevel"] = 661.625,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 1133313569,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 857346180,
-["itemLevel"] = 0,
+["Cypoc-Area52"] = {
+["total"] = 282929663,
+["itemLevel"] = 636.8125,
 ["classId"] = 8,
 },
-["Sikonos-Illidan"] = {
-["total"] = 559069275,
-["itemLevel"] = 663.8,
-["classId"] = 6,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 498916557,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 1019508242,
-["itemLevel"] = 663.4375,
-["classId"] = 2,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1037230471,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Ruunya"] = {
-["total"] = 969093197,
-["itemLevel"] = 663.0625,
-["classId"] = 12,
+["Iriclaw-Area52"] = {
+["total"] = 287381552,
+["itemLevel"] = 638.1875,
+["classId"] = 3,
 },
 ["Kida-Illidan"] = {
-["total"] = 976131323,
-["itemLevel"] = 659.625,
+["total"] = 307836202,
+["itemLevel"] = 638,
 ["classId"] = 9,
 },
-["Lorsha"] = {
-["total"] = 928331614,
-["itemLevel"] = 663.75,
+["Dreadwynd-Sargeras"] = {
+["total"] = 272365233,
+["itemLevel"] = 638.8125,
+["classId"] = 6,
+},
+["Sikonos-Illidan"] = {
+["total"] = 253455138,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 111137070,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 336838856,
+["itemLevel"] = 638,
+["classId"] = 2,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 138983502,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Lorsha-Area52"] = {
+["total"] = 324054407,
+["itemLevel"] = 637.8125,
 ["classId"] = 11,
 },
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 285052017,
+["itemLevel"] = 629.6875,
+["classId"] = 7,
+},
+["Vawtism"] = {
+["total"] = 325003210,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
 ["Wilhurt-Whisperwind"] = {
-["total"] = 815856692,
-["itemLevel"] = 661.6875,
+["total"] = 269328454,
+["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
 ["Xitch-Sargeras"] = {
-["total"] = 1083388143,
-["itemLevel"] = 661.875,
+["total"] = 307706206,
+["itemLevel"] = 638.8125,
 ["classId"] = 8,
 },
-["Rarelinesp-Illidan"] = {
-["total"] = 784935772,
-["itemLevel"] = 662.6875,
-["classId"] = 5,
+["Caduu"] = {
+["total"] = 265731714,
+["itemLevel"] = 629.8125,
+["classId"] = 11,
 },
 ["Kbyz-Illidan"] = {
-["total"] = 846672383,
-["itemLevel"] = 663.5,
+["total"] = 309433256,
+["itemLevel"] = 639,
 ["classId"] = 3,
 },
+["Kzashot-Sargeras"] = {
+["total"] = 322653113,
+["itemLevel"] = 638.6,
+["classId"] = 3,
+},
+},
+["elapsed"] = 194.8700000000026,
+["servertime"] = 1739926448,
+["HEALER"] = {
+["Foxadin"] = {
+["total"] = 197836013,
+["itemLevel"] = 637.75,
+["classId"] = 2,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 245725146,
+["itemLevel"] = 639.4375,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 327504018,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1739926448,
+},
+{
+["date"] = "22:04 25/02/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Vawtism"] = {
+["total"] = 279066762,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 307280942,
+["itemLevel"] = 636.375,
+["classId"] = 13,
+},
+["Fartwìzard-Stormrage"] = {
+["total"] = 153451505,
+["itemLevel"] = 636.4375,
+["classId"] = 8,
+},
+["Kida-Illidan"] = {
+["total"] = 352004248,
+["itemLevel"] = 638,
+["classId"] = 9,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 297825687,
+["itemLevel"] = 639,
+["classId"] = 5,
+},
 ["Deadnightx-Stormrage"] = {
-["total"] = 1012078501,
-["itemLevel"] = 664.625,
+["total"] = 325580303,
+["itemLevel"] = 638.8125,
+["classId"] = 1,
+},
+["Caduu"] = {
+["total"] = 291317082,
+["itemLevel"] = 632.75,
+["classId"] = 11,
+},
+["Sikonos-Illidan"] = {
+["total"] = 307291877,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 145286907,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Nonsocial-Area52"] = {
+["total"] = 251935867,
+["itemLevel"] = 638,
+["classId"] = 8,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 328467115,
+["itemLevel"] = 639.25,
+["classId"] = 5,
+},
+["Dreadwynd-Sargeras"] = {
+["total"] = 295693114,
+["itemLevel"] = 638.8125,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 286029947,
+["itemLevel"] = 634.75,
+["classId"] = 7,
+},
+["Xitch-Sargeras"] = {
+["total"] = 298504298,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Lorsha-Area52"] = {
+["total"] = 305379085,
+["itemLevel"] = 638.8125,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 170209972,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 281237972,
+["itemLevel"] = 638.6,
+["classId"] = 3,
+},
+},
+["elapsed"] = 182.1670000000013,
+["servertime"] = 1740531846,
+["HEALER"] = {
+["Glutton-Cenarius"] = {
+["total"] = 219443077,
+["itemLevel"] = 638.8125,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 353483389,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+["Marpally-Area52"] = {
+["total"] = 244981820,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+},
+["time"] = 1740531846,
+},
+},
+[2902] = {
+{
+["date"] = "21:31 18/02/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 418338246,
+["itemLevel"] = 627.75,
+["classId"] = 3,
+},
+["Cypoc-Area52"] = {
+["total"] = 293612110,
+["itemLevel"] = 636.8125,
+["classId"] = 8,
+},
+["Iriclaw-Area52"] = {
+["total"] = 492384843,
+["itemLevel"] = 638.1875,
+["classId"] = 3,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 420697269,
+["itemLevel"] = 639.8125,
+["classId"] = 9,
+},
+["Dreadwynd-Sargeras"] = {
+["total"] = 363925254,
+["itemLevel"] = 638.8125,
+["classId"] = 6,
+},
+["Sikonos-Illidan"] = {
+["total"] = 339284037,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 65784347,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 284969409,
+["itemLevel"] = 638,
+["classId"] = 2,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 254113851,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Vawtism"] = {
+["total"] = 349007850,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 385579326,
+["itemLevel"] = 639.4375,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 401283360,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 357986577,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 318179083,
+["itemLevel"] = 629.6875,
+["classId"] = 7,
+},
+["Caduu"] = {
+["total"] = 381061237,
+["itemLevel"] = 629.8125,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 175587899,
+["itemLevel"] = 639,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 351035841,
+["itemLevel"] = 638.625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 267.1169999999984,
+["servertime"] = 1739925093,
+["HEALER"] = {
+["Foxadin"] = {
+["total"] = 283595789,
+["itemLevel"] = 637.75,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 153583287,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 481523477,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1739925094,
+},
+{
+["date"] = "21:45 25/02/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Vawtism"] = {
+["total"] = 378483049,
+["itemLevel"] = 639.8125,
+["classId"] = 7,
+},
+["Vocumyum-Illidan"] = {
+["total"] = 410361113,
+["itemLevel"] = 636.375,
+["classId"] = 13,
+},
+["Fartwìzard-Stormrage"] = {
+["total"] = 300724345,
+["itemLevel"] = 636.4375,
+["classId"] = 8,
+},
+["Kida-Illidan"] = {
+["total"] = 350820096,
+["itemLevel"] = 638,
+["classId"] = 9,
+},
+["Nonsocial-Area52"] = {
+["total"] = 309709959,
+["itemLevel"] = 638,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 345194879,
+["itemLevel"] = 639,
+["classId"] = 1,
+},
+["Caduu"] = {
+["total"] = 366677640,
+["itemLevel"] = 632.75,
+["classId"] = 11,
+},
+["Sikonos-Illidan"] = {
+["total"] = 354371725,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 200538342,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 302827850,
+["itemLevel"] = 639,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 354396838,
+["itemLevel"] = 639.25,
+["classId"] = 5,
+},
+["Xitch-Sargeras"] = {
+["total"] = 313305479,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 337076766,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 361961487,
+["itemLevel"] = 634.75,
+["classId"] = 7,
+},
+["Dreadwynd-Sargeras"] = {
+["total"] = 432882448,
+["itemLevel"] = 638.8125,
+["classId"] = 6,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 251061606,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 290228674,
+["itemLevel"] = 638.625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 232.2099999999991,
+["servertime"] = 1740530724,
+["HEALER"] = {
+["Glutton-Cenarius"] = {
+["total"] = 291321274,
+["itemLevel"] = 638.8125,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 392066752,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+["Marpally-Area52"] = {
+["total"] = 307266972,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+},
+["time"] = 1740530724,
+},
+},
+[3129] = {
+{
+["guild"] = "sup breh",
+["time"] = 1758066391,
+["elapsed"] = 332.0660000000007,
+["DAMAGER"] = {
+["Koitek"] = {
+["total"] = 1196774512,
+["itemLevel"] = 714.75,
+["classId"] = 10,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1563946928,
+["itemLevel"] = 713.875,
+["classId"] = 7,
+},
+["Mokoko-Stormscale"] = {
+["total"] = 1245674222,
+["itemLevel"] = 714.125,
+["classId"] = 13,
+},
+["Raredk-Illidan"] = {
+["total"] = 872854228,
+["itemLevel"] = 714.2,
+["classId"] = 6,
+},
+["Kida-Illidan"] = {
+["total"] = 1590382693,
+["itemLevel"] = 713.375,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1381607881,
+["itemLevel"] = 709.625,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 1478595359,
+["itemLevel"] = 713.375,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 1515660160,
+["itemLevel"] = 715,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 837479946,
+["itemLevel"] = 713.5,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1601085408,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Bríggs-Stormrage"] = {
+["total"] = 1640696617,
+["itemLevel"] = 716.3125,
+["classId"] = 6,
+},
+["Etallon"] = {
+["total"] = 1231511503,
+["itemLevel"] = 714.0625,
+["classId"] = 5,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1610741177,
+["itemLevel"] = 715.5,
+["classId"] = 9,
+},
+["Caduzinhoo"] = {
+["total"] = 1283356000,
+["itemLevel"] = 713,
+["classId"] = 8,
+},
+["Kbyz-Illidan"] = {
+["total"] = 404766434,
+["itemLevel"] = 715.375,
+["classId"] = 3,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 707239177,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1402509925,
+["itemLevel"] = 714.125,
 ["classId"] = 1,
 },
 },
+["servertime"] = 1758066389,
+["HEALER"] = {
+["Offma-Sargeras"] = {
+["total"] = 1648416383,
+["itemLevel"] = 714.5625,
+["classId"] = 7,
+},
+["Marpally"] = {
+["total"] = 251555641,
+["itemLevel"] = 714.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1832298132,
+["itemLevel"] = 712.75,
+["classId"] = 10,
+},
+},
+["date"] = "19:46 16/09/25",
+},
+{
+["date"] = "19:35 23/09/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Bríggs-Stormrage"] = {
+["total"] = 1562499490,
+["itemLevel"] = 718.3125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1423992236,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
+},
+["Offma-Sargeras"] = {
+["total"] = 1295755687,
+["itemLevel"] = 715.125,
+["classId"] = 7,
+},
+["Kida-Illidan"] = {
+["total"] = 1371265925,
+["itemLevel"] = 715.75,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1485951494,
+["itemLevel"] = 716.3125,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 1070110181,
+["itemLevel"] = 716.5625,
+["classId"] = 11,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1466701623,
+["itemLevel"] = 717.125,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 760063306,
+["itemLevel"] = 714.4375,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 881913481,
+["itemLevel"] = 717.3125,
+["classId"] = 2,
+},
+["Kixit-Kel'Thuzad"] = {
+["total"] = 1512808609,
+["itemLevel"] = 715.3125,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 671546208,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1398589221,
+["itemLevel"] = 716.3125,
+["classId"] = 1,
+},
+["Etallon"] = {
+["total"] = 1257502432,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Caduzinhoo"] = {
+["total"] = 1327135182,
+["itemLevel"] = 715.75,
+["classId"] = 8,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1440968180,
+["itemLevel"] = 714.75,
+["classId"] = 4,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1359575607,
+["itemLevel"] = 718.375,
+["classId"] = 3,
+},
+["Koitek"] = {
+["total"] = 1211767870,
+["itemLevel"] = 717.3125,
+["classId"] = 10,
+},
+},
+["elapsed"] = 297.8129999999983,
+["servertime"] = 1758670549,
+["HEALER"] = {
+["Sozaa-Illidan"] = {
+["total"] = 1586700198,
+["itemLevel"] = 716.6875,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 1405546975,
+["itemLevel"] = 715.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1141469706,
+["itemLevel"] = 716.3125,
+["classId"] = 10,
+},
+},
+["time"] = 1758670551,
+},
+},
+[3131] = {
+{
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 2344646514,
+["itemLevel"] = 715.375,
+["classId"] = 8,
+},
+["Bríggs-Stormrage"] = {
+["total"] = 2099040980,
+["itemLevel"] = 716.3125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 2185309310,
+["itemLevel"] = 713.875,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 905342978,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1122080450,
+["itemLevel"] = 713.5,
+["classId"] = 6,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1860728562,
+["itemLevel"] = 714.125,
+["classId"] = 1,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1980575163,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 2308678934,
+["itemLevel"] = 714.75,
+["classId"] = 6,
+},
+["Offma-Sargeras"] = {
+["total"] = 1468371366,
+["itemLevel"] = 714.3125,
+["classId"] = 7,
+},
+["Kida-Illidan"] = {
+["total"] = 2166783918,
+["itemLevel"] = 713.5625,
+["classId"] = 9,
+},
+["Kbyz-Illidan"] = {
+["total"] = 116175627,
+["itemLevel"] = 714.6666666666666,
+["classId"] = 3,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1805772916,
+["itemLevel"] = 710,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 2327545814,
+["itemLevel"] = 713.375,
+["classId"] = 11,
+},
+["Caduzinhoo"] = {
+["total"] = 2284302528,
+["itemLevel"] = 713,
+["classId"] = 8,
+},
+["Etallon"] = {
+["total"] = 1997761061,
+["itemLevel"] = 714.0625,
+["classId"] = 5,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 957405577,
+["itemLevel"] = 713.6875,
+["classId"] = 13,
+},
+},
+["time"] = 1758070199,
+["date"] = "20:49 16/09/25",
+["elapsed"] = 376.7779999999984,
+["servertime"] = 1758070197,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1308977517,
+["itemLevel"] = 714.5625,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 1694677567,
+["itemLevel"] = 715.125,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 1666473085,
+["itemLevel"] = 714.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1780099428,
+["itemLevel"] = 712.75,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1758672392,
+["elapsed"] = 327.9099999999999,
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1737462120,
+["itemLevel"] = 715.8125,
+["classId"] = 8,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1643281294,
+["itemLevel"] = 715.9375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1931384121,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
+},
+["Koitek"] = {
+["total"] = 1658524106,
+["itemLevel"] = 718.3125,
+["classId"] = 10,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1037092743,
+["itemLevel"] = 714.4375,
+["classId"] = 6,
+},
+["Etallon"] = {
+["total"] = 1739295490,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1826218607,
+["itemLevel"] = 717.3125,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 2021563057,
+["itemLevel"] = 717.9375,
+["classId"] = 6,
+},
+["Kixit-Kel'Thuzad"] = {
+["total"] = 2024309826,
+["itemLevel"] = 715.5,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 1925112925,
+["itemLevel"] = 715.75,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 2058946554,
+["itemLevel"] = 716.5625,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 2050382682,
+["itemLevel"] = 716.3125,
+["classId"] = 9,
+},
+["Caduzinhoo"] = {
+["total"] = 1680395305,
+["itemLevel"] = 715.75,
+["classId"] = 8,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1408987406,
+["itemLevel"] = 716.3125,
+["classId"] = 1,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 907470711,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1943952808,
+["itemLevel"] = 717.9375,
+["classId"] = 3,
+},
+},
+["servertime"] = 1758672390,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1835798562,
+["itemLevel"] = 717,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 1516546103,
+["itemLevel"] = 716.6875,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 1040645569,
+["itemLevel"] = 715.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1417480033,
+["itemLevel"] = 716.3125,
+["classId"] = 10,
+},
+},
+["date"] = "20:06 23/09/25",
+},
+},
+[3009] = {
+{
 ["time"] = 1742950072,
-["date"] = "20:47 25/03/25",
+["guild"] = "sup breh",
 ["elapsed"] = 393.487000000001,
+["date"] = "20:47 25/03/25",
 ["servertime"] = 1742950071,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -3294,31 +4121,92 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["guild"] = "sup breh",
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 1012078501,
+["itemLevel"] = 664.625,
+["classId"] = 1,
 },
-{
-["time"] = 1743551734,
-["guild"] = "sup breh",
-["elapsed"] = 322.1670000000013,
-["date"] = "19:55 01/04/25",
-["servertime"] = 1743551734,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 666763948,
-["itemLevel"] = 664.5625,
+["Prinzip-BleedingHollow"] = {
+["total"] = 1175070167,
+["itemLevel"] = 661.625,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 902167784,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 857346180,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 559069275,
+["itemLevel"] = 663.8,
+["classId"] = 6,
+},
+["Kbyz-Illidan"] = {
+["total"] = 846672383,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1019508242,
+["itemLevel"] = 663.4375,
+["classId"] = 2,
+},
+["Kida-Illidan"] = {
+["total"] = 976131323,
+["itemLevel"] = 659.625,
+["classId"] = 9,
+},
+["Ruunya"] = {
+["total"] = 969093197,
+["itemLevel"] = 663.0625,
+["classId"] = 12,
+},
+["Rarelinesp-Illidan"] = {
+["total"] = 784935772,
+["itemLevel"] = 662.6875,
 ["classId"] = 5,
 },
-["Tempestt-Mal'Ganis"] = {
-["total"] = 851323286,
-["itemLevel"] = 664.5625,
+["Lorsha"] = {
+["total"] = 928331614,
+["itemLevel"] = 663.75,
+["classId"] = 11,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 815856692,
+["itemLevel"] = 661.6875,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1083388143,
+["itemLevel"] = 661.875,
+["classId"] = 8,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1037230471,
+["itemLevel"] = 663.75,
+["classId"] = 13,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 498916557,
+["itemLevel"] = 663.875,
+["classId"] = 2,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1133313569,
+["itemLevel"] = 662.0625,
 ["classId"] = 7,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 725586241,
-["itemLevel"] = 664.8125,
-["classId"] = 10,
 },
 },
+{
+["date"] = "19:55 01/04/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 1037393998,
@@ -3370,15 +4258,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 663.3125,
 ["classId"] = 7,
 },
-["Minitonka-Korgath"] = {
-["total"] = 899643088,
-["itemLevel"] = 664.4375,
-["classId"] = 12,
+["Jaedann-Stormrage"] = {
+["total"] = 494012720,
+["itemLevel"] = 665.625,
+["classId"] = 2,
 },
-["Vandium-Zul'jin"] = {
-["total"] = 797361410,
-["itemLevel"] = 664,
-["classId"] = 10,
+["Caduzinho"] = {
+["total"] = 777636597,
+["itemLevel"] = 663.4375,
+["classId"] = 11,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 1074756886,
@@ -3390,15 +4278,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 664.625,
 ["classId"] = 8,
 },
-["Caduzinho"] = {
-["total"] = 777636597,
-["itemLevel"] = 663.4375,
-["classId"] = 11,
+["Vandium-Zul'jin"] = {
+["total"] = 797361410,
+["itemLevel"] = 664,
+["classId"] = 10,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 494012720,
-["itemLevel"] = 665.625,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 899643088,
+["itemLevel"] = 664.4375,
+["classId"] = 12,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 856603565,
@@ -3406,30 +4294,30 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
-},
-{
-["time"] = 1744155142,
-["guild"] = "sup breh",
-["elapsed"] = 334.0830000000024,
-["date"] = "19:32 08/04/25",
-["servertime"] = 1744155140,
+["elapsed"] = 322.1670000000013,
+["servertime"] = 1743551734,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
-["total"] = 784767014,
-["itemLevel"] = 665.625,
+["total"] = 666763948,
+["itemLevel"] = 664.5625,
 ["classId"] = 5,
 },
-["Marpally"] = {
-["total"] = 629574865,
-["itemLevel"] = 666.625,
-["classId"] = 2,
+["Tempestt-Mal'Ganis"] = {
+["total"] = 851323286,
+["itemLevel"] = 664.5625,
+["classId"] = 7,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 825220416,
+["total"] = 725586241,
 ["itemLevel"] = 664.8125,
 ["classId"] = 10,
 },
 },
+["time"] = 1743551734,
+},
+{
+["date"] = "19:32 08/04/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 1007159849,
@@ -3486,10 +4374,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.5625,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 851564395,
-["itemLevel"] = 667.625,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 451638146,
+["itemLevel"] = 667.0625,
+["classId"] = 2,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 1103708322,
@@ -3506,10 +4394,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 665.3125,
 ["classId"] = 6,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 451638146,
-["itemLevel"] = 667.0625,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 851564395,
+["itemLevel"] = 667.625,
+["classId"] = 3,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 761355960,
@@ -3517,11 +4405,28 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["elapsed"] = 334.0830000000024,
+["servertime"] = 1744155140,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 784767014,
+["itemLevel"] = 665.625,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 629574865,
+["itemLevel"] = 666.625,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 825220416,
+["itemLevel"] = 664.8125,
+["classId"] = 10,
+},
+},
+["time"] = 1744155142,
 },
 {
-["guild"] = "sup breh",
-["time"] = 1744760125,
-["elapsed"] = 313.9949999999953,
 ["DAMAGER"] = {
 ["Caduzinho"] = {
 ["total"] = 811561509,
@@ -3578,10 +4483,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 667.25,
 ["classId"] = 7,
 },
-["Kbyz-Illidan"] = {
-["total"] = 934151970,
-["itemLevel"] = 668.875,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 407368149,
+["itemLevel"] = 668.3125,
+["classId"] = 2,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 1013756106,
@@ -3598,10 +4503,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 668.75,
 ["classId"] = 1,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 407368149,
-["itemLevel"] = 668.3125,
-["classId"] = 2,
+["Kbyz-Illidan"] = {
+["total"] = 934151970,
+["itemLevel"] = 668.875,
+["classId"] = 3,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 961246681,
@@ -3609,6 +4514,9 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["time"] = 1744760125,
+["date"] = "19:35 15/04/25",
+["elapsed"] = 313.9949999999953,
 ["servertime"] = 1744760124,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -3627,31 +4535,11 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["date"] = "19:35 15/04/25",
+["guild"] = "sup breh",
 },
 {
-["time"] = 1745453181,
-["guild"] = "sup breh",
-["elapsed"] = 290.5620000000008,
 ["date"] = "20:06 23/04/25",
-["servertime"] = 1745453179,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 675287821,
-["itemLevel"] = 670.625,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 658501545,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 734741517,
-["itemLevel"] = 669.25,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 956190748,
@@ -3698,20 +4586,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 669.6875,
 ["classId"] = 6,
 },
-["Minitonka-Korgath"] = {
-["total"] = 731158745,
-["itemLevel"] = 670.1875,
-["classId"] = 12,
-},
 ["Kbyz-Illidan"] = {
 ["total"] = 827558744,
 ["itemLevel"] = 669.6,
 ["classId"] = 3,
 },
-["Caduzinho"] = {
-["total"] = 910791618,
-["itemLevel"] = 670.3125,
-["classId"] = 11,
+["Jaedann-Stormrage"] = {
+["total"] = 516694518,
+["itemLevel"] = 669.75,
+["classId"] = 2,
+},
+["Larry-Zul'jin"] = {
+["total"] = 960791856,
+["itemLevel"] = 669,
+["classId"] = 1,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 1067472370,
@@ -3723,15 +4611,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 671.25,
 ["classId"] = 8,
 },
-["Larry-Zul'jin"] = {
-["total"] = 960791856,
-["itemLevel"] = 669,
-["classId"] = 1,
+["Caduzinho"] = {
+["total"] = 910791618,
+["itemLevel"] = 670.3125,
+["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 516694518,
-["itemLevel"] = 669.75,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 731158745,
+["itemLevel"] = 670.1875,
+["classId"] = 12,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 889034412,
@@ -3739,11 +4627,28 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["elapsed"] = 290.5620000000008,
+["servertime"] = 1745453179,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 675287821,
+["itemLevel"] = 670.625,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 658501545,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 734741517,
+["itemLevel"] = 669.25,
+["classId"] = 10,
+},
+},
+["time"] = 1745453181,
 },
 {
-["guild"] = "sup breh",
-["time"] = 1745969691,
-["elapsed"] = 310.4720000000016,
 ["DAMAGER"] = {
 ["Vawtism-Tichondrius"] = {
 ["total"] = 845377620,
@@ -3790,20 +4695,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 670.9375,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 704448747,
-["itemLevel"] = 672.75,
-["classId"] = 3,
+["Spicytuah-Illidan"] = {
+["total"] = 831973280,
+["itemLevel"] = 670.3125,
+["classId"] = 7,
 },
-["Kbyz-Illidan"] = {
-["total"] = 826416193,
+["Jaedann-Stormrage"] = {
+["total"] = 520367583,
+["itemLevel"] = 671.625,
+["classId"] = 2,
+},
+["Minitonka-Korgath"] = {
+["total"] = 872627228,
 ["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 870428028,
-["itemLevel"] = 670.375,
-["classId"] = 8,
+["classId"] = 12,
 },
 ["Caduzinho"] = {
 ["total"] = 934625322,
@@ -3815,22 +4720,25 @@ DetailsDataStorage = {
 ["itemLevel"] = 672.5,
 ["classId"] = 8,
 },
-["Minitonka-Korgath"] = {
-["total"] = 872627228,
+["Rarelinefm-Illidan"] = {
+["total"] = 870428028,
+["itemLevel"] = 670.375,
+["classId"] = 8,
+},
+["Kbyz-Illidan"] = {
+["total"] = 826416193,
 ["itemLevel"] = 671,
-["classId"] = 12,
+["classId"] = 3,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 520367583,
-["itemLevel"] = 671.625,
-["classId"] = 2,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 831973280,
-["itemLevel"] = 670.3125,
-["classId"] = 7,
+["Kzashot-Sargeras"] = {
+["total"] = 704448747,
+["itemLevel"] = 672.75,
+["classId"] = 3,
 },
 },
+["time"] = 1745969691,
+["date"] = "19:34 29/04/25",
+["elapsed"] = 310.4720000000016,
 ["servertime"] = 1745969689,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -3849,11 +4757,12 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["date"] = "19:34 29/04/25",
+["guild"] = "sup breh",
 },
 {
-["date"] = "19:38 06/05/25",
 ["guild"] = "sup breh",
+["time"] = 1746574695,
+["elapsed"] = 331.594000000001,
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 990552733,
@@ -3910,15 +4819,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 671.9375,
 ["classId"] = 6,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 821485357,
-["itemLevel"] = 670,
-["classId"] = 10,
+["Spicytuah-Illidan"] = {
+["total"] = 845767040,
+["itemLevel"] = 671.125,
+["classId"] = 7,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 480089673,
-["itemLevel"] = 673.5,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 838269837,
+["itemLevel"] = 671.625,
+["classId"] = 12,
 },
 ["Xitch-Sargeras"] = {
 ["total"] = 1023589927,
@@ -3930,18 +4839,17 @@ DetailsDataStorage = {
 ["itemLevel"] = 675.625,
 ["classId"] = 3,
 },
-["Minitonka-Korgath"] = {
-["total"] = 838269837,
-["itemLevel"] = 671.625,
-["classId"] = 12,
+["Jaedann-Stormrage"] = {
+["total"] = 480089673,
+["itemLevel"] = 673.5,
+["classId"] = 2,
 },
-["Spicytuah-Illidan"] = {
-["total"] = 845767040,
-["itemLevel"] = 671.125,
-["classId"] = 7,
+["Thebud-Mal'Ganis"] = {
+["total"] = 821485357,
+["itemLevel"] = 670,
+["classId"] = 10,
 },
 },
-["elapsed"] = 331.594000000001,
 ["servertime"] = 1746574694,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -3960,592 +4868,909 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["time"] = 1746574695,
+["date"] = "19:38 06/05/25",
 },
-},
-[3010] = {
 {
+["date"] = "19:36 17/06/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
-["Deadnightx-Stormrage"] = {
-["total"] = 799269997,
-["itemLevel"] = 664.875,
-["classId"] = 1,
-},
 ["Prinzip-BleedingHollow"] = {
-["total"] = 678245033,
-["itemLevel"] = 661.625,
+["total"] = 924816235,
+["itemLevel"] = 683.875,
 ["classId"] = 4,
 },
 ["Vawtism-Tichondrius"] = {
-["total"] = 726134448,
-["itemLevel"] = 662.0625,
+["total"] = 700133097,
+["itemLevel"] = 682.25,
 ["classId"] = 7,
 },
-["Dhoei-Sargeras"] = {
-["total"] = 560451132,
-["itemLevel"] = 0,
-["classId"] = 8,
+["Mokoko-Stormscale"] = {
+["total"] = 871604991,
+["itemLevel"] = 681.875,
+["classId"] = 13,
 },
-["Sikonos-Illidan"] = {
-["total"] = 523766281,
-["itemLevel"] = 663.875,
+["Raredk-Illidan"] = {
+["total"] = 966530730,
+["itemLevel"] = 682.0625,
 ["classId"] = 6,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 354157011,
-["itemLevel"] = 664.5625,
-["classId"] = 2,
+["Kida-Illidan"] = {
+["total"] = 850700028,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 894428218,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 859491406,
+["itemLevel"] = 683.0625,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 838444302,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 453831681,
+["itemLevel"] = 681.625,
+["classId"] = 6,
+},
+["Gridsquared-Stormrage"] = {
+["total"] = 958509224,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
 },
 ["Dookiepally-Illidan"] = {
-["total"] = 796836395,
-["itemLevel"] = 663.4375,
+["total"] = 739713614,
+["itemLevel"] = 683.25,
 ["classId"] = 2,
-},
-["Caduzinho"] = {
-["total"] = 755983282,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Ruunya"] = {
-["total"] = 791604565,
-["itemLevel"] = 663.0625,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 793314159,
-["itemLevel"] = 659.875,
-["classId"] = 9,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 639173381,
-["itemLevel"] = 661.6875,
-["classId"] = 6,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 942716790,
-["itemLevel"] = 663.5,
-["classId"] = 9,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 769631216,
-["itemLevel"] = 663.75,
-["classId"] = 7,
 },
 ["Bonquisha-Stormrage"] = {
-["total"] = 806459504,
-["itemLevel"] = 664.3125,
+["total"] = 743030999,
+["itemLevel"] = 683.0625,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 432608978,
-["itemLevel"] = 663.5,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 726646566,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
-},
-},
-["time"] = 1742951153,
-["date"] = "21:05 25/03/25",
-["elapsed"] = 407.375,
-["servertime"] = 1742951152,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 992103375,
-["itemLevel"] = 662.5,
-["classId"] = 5,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 1050051850,
-["itemLevel"] = 662.125,
+["Spicytuah-Illidan"] = {
+["total"] = 881024870,
+["itemLevel"] = 682.25,
 ["classId"] = 7,
 },
-["Marpally"] = {
-["total"] = 892067537,
-["itemLevel"] = 663.375,
+["Jaedann-Stormrage"] = {
+["total"] = 347244227,
+["itemLevel"] = 683.875,
 ["classId"] = 2,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 773081508,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
+["Xitch-Sargeras"] = {
+["total"] = 837247142,
+["itemLevel"] = 681.4375,
+["classId"] = 8,
 },
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1743553087,
-["guild"] = "sup breh",
-["elapsed"] = 401.9939999999988,
-["date"] = "20:18 01/04/25",
-["servertime"] = 1743553087,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 964421618,
-["itemLevel"] = 664.5625,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 869852051,
-["itemLevel"] = 666.0625,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 912239048,
-["itemLevel"] = 664.5625,
-["classId"] = 7,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 958296530,
-["itemLevel"] = 664.8125,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
 ["Caduzinho"] = {
-["total"] = 764142266,
-["itemLevel"] = 663.4375,
+["total"] = 917685305,
+["itemLevel"] = 681.625,
 ["classId"] = 11,
 },
-["Prinzip-BleedingHollow"] = {
-["total"] = 700466373,
-["itemLevel"] = 664.75,
-["classId"] = 4,
+["Minitonka-Korgath"] = {
+["total"] = 866883552,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
 },
-["Vawtism-Tichondrius"] = {
-["total"] = 733893320,
-["itemLevel"] = 663.3125,
+["Kzashot-Sargeras"] = {
+["total"] = 910648277,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 203.213000000047,
+["servertime"] = 1750203388,
+["HEALER"] = {
+["Primomonk-Stormrage"] = {
+["total"] = 614003190,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+["Marpally"] = {
+["total"] = 582589628,
+["itemLevel"] = 683.0625,
+["classId"] = 2,
+},
+},
+["time"] = 1750203388,
+},
+},
+[2918] = {
+{
+["date"] = "22:20 18/02/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Vawtism"] = {
+["total"] = 480999474,
+["itemLevel"] = 639.8125,
 ["classId"] = 7,
 },
-["Minitonka-Korgath"] = {
-["total"] = 789401224,
-["itemLevel"] = 664.6875,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 177778103,
+["itemLevel"] = 639.8125,
 ["classId"] = 12,
 },
 ["Sikonos-Illidan"] = {
-["total"] = 515965347,
-["itemLevel"] = 665.125,
+["total"] = 414212720,
+["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
-["Kreepyuncle-Illidan"] = {
-["total"] = 747254655,
-["itemLevel"] = 665.5,
-["classId"] = 5,
+["Caduu"] = {
+["total"] = 327413070,
+["itemLevel"] = 629.8125,
+["classId"] = 11,
 },
-["Goargrim-Illidan"] = {
-["total"] = 681971194,
-["itemLevel"] = 662.75,
-["classId"] = 1,
-},
-["Woked-Illidan"] = {
-["total"] = 728754337,
-["itemLevel"] = 665.4375,
+["Cypoc-Area52"] = {
+["total"] = 126490346,
+["itemLevel"] = 636.8125,
 ["classId"] = 8,
 },
-["Bonquisha-Stormrage"] = {
-["total"] = 832885225,
-["itemLevel"] = 665,
-["classId"] = 5,
+["Rarelineh-Illidan"] = {
+["total"] = 359694473,
+["itemLevel"] = 627.75,
+["classId"] = 3,
+},
+["Minitona-Dalaran"] = {
+["total"] = 471545179,
+["itemLevel"] = 639,
+["classId"] = 4,
+},
+["Iriclaw-Area52"] = {
+["total"] = 315544940,
+["itemLevel"] = 638.1875,
+["classId"] = 3,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 392831190,
+["itemLevel"] = 630.125,
+["classId"] = 7,
 },
 ["Kida-Illidan"] = {
-["total"] = 861290833,
-["itemLevel"] = 663.375,
+["total"] = 153920257,
+["itemLevel"] = 638,
 ["classId"] = 9,
 },
-["Vandium-Zul'jin"] = {
-["total"] = 749619862,
-["itemLevel"] = 664,
-["classId"] = 10,
+["Dreadwynd-Sargeras"] = {
+["total"] = 393647542,
+["itemLevel"] = 638.8125,
+["classId"] = 6,
 },
-["Benduwrr-Thrall"] = {
-["total"] = 977068613,
-["itemLevel"] = 663.3125,
-["classId"] = 9,
+["Wilhurt-Whisperwind"] = {
+["total"] = 387663714,
+["itemLevel"] = 639.625,
+["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 386471070,
-["itemLevel"] = 664.625,
-["classId"] = 8,
+["Lorsha-Area52"] = {
+["total"] = 409290816,
+["itemLevel"] = 637.8125,
+["classId"] = 11,
 },
-["Deadnightx-Stormrage"] = {
-["total"] = 582362809,
-["itemLevel"] = 666.3125,
-["classId"] = 1,
+["Vocumyum-Illidan"] = {
+["total"] = 135912241,
+["itemLevel"] = 635.5625,
+["classId"] = 13,
 },
 ["Jaedann-Stormrage"] = {
-["total"] = 357649263,
-["itemLevel"] = 665.625,
+["total"] = 212373114,
+["itemLevel"] = 639.8125,
 ["classId"] = 2,
 },
 ["Kzashot-Sargeras"] = {
-["total"] = 693301459,
-["itemLevel"] = 665.875,
+["total"] = 386852654,
+["itemLevel"] = 638.625,
 ["classId"] = 3,
 },
 },
-},
-{
-["time"] = 1745453925,
-["guild"] = "sup breh",
-["elapsed"] = 354.2479999999996,
-["date"] = "20:18 23/04/25",
-["servertime"] = 1745453923,
+["elapsed"] = 281.9809999999998,
+["servertime"] = 1739928044,
 ["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 817263820,
-["itemLevel"] = 670.625,
+["Foxadin"] = {
+["total"] = 339797892,
+["itemLevel"] = 637.75,
+["classId"] = 2,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 399027584,
+["itemLevel"] = 639.6666666666666,
 ["classId"] = 5,
 },
+["Sozaa-Illidan"] = {
+["total"] = 531633224,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 544189923,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1739928044,
+},
+},
+[3013] = {
+{
+["time"] = 1745451479,
+["guild"] = "sup breh",
+["elapsed"] = 354.828,
+["date"] = "19:37 23/04/25",
+["servertime"] = 1745451477,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1042147474,
+["itemLevel"] = 669.25,
+["classId"] = 11,
+},
 ["Marpally"] = {
-["total"] = 872949575,
+["total"] = 1044369836,
 ["itemLevel"] = 669.1875,
 ["classId"] = 2,
 },
-["Temptree-Illidan"] = {
-["total"] = 926415139,
-["itemLevel"] = 669.6875,
-["classId"] = 11,
+["Sozah-Illidan"] = {
+["total"] = 1009886684,
+["itemLevel"] = 670.4375,
+["classId"] = 5,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 900349839,
+["total"] = 1039674574,
 ["itemLevel"] = 669.25,
 ["classId"] = 10,
 },
 },
 ["DAMAGER"] = {
-["Caduzinho"] = {
-["total"] = 727802069,
-["itemLevel"] = 670.5625,
-["classId"] = 11,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 698662153,
-["itemLevel"] = 671,
-["classId"] = 4,
-},
 ["Deadnightx-Stormrage"] = {
-["total"] = 836127517,
+["total"] = 527773929,
 ["itemLevel"] = 670.9375,
 ["classId"] = 1,
 },
-["Minitonka-Korgath"] = {
-["total"] = 651692988,
-["itemLevel"] = 670.1875,
-["classId"] = 12,
+["Prinzip-BleedingHollow"] = {
+["total"] = 847434539,
+["itemLevel"] = 671,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 575132678,
+["itemLevel"] = 670.3125,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 335316234,
+["itemLevel"] = 669.75,
+["classId"] = 2,
 },
 ["Sikonos-Illidan"] = {
-["total"] = 536901888,
+["total"] = 517334559,
 ["itemLevel"] = 671.125,
 ["classId"] = 6,
 },
-["Larry-Zul'jin"] = {
-["total"] = 848968034,
-["itemLevel"] = 669,
-["classId"] = 1,
+["Kbyz-Illidan"] = {
+["total"] = 747996612,
+["itemLevel"] = 670.125,
+["classId"] = 3,
 },
-["Runamage-Illidan"] = {
-["total"] = 599801605,
-["itemLevel"] = 655.9375,
+["Dookiepally-Illidan"] = {
+["total"] = 900808496,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 756228832,
+["itemLevel"] = 667.875,
 ["classId"] = 8,
 },
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 667902356,
-["itemLevel"] = 670.125,
-["classId"] = 6,
-},
-["Goargrim-Illidan"] = {
-["total"] = 743740977,
-["itemLevel"] = 669.5625,
-["classId"] = 1,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 802707705,
-["itemLevel"] = 669.375,
-["classId"] = 5,
-},
-["Vändïum-Zul'jin"] = {
-["total"] = 464586544,
-["itemLevel"] = 668.25,
-["classId"] = 6,
-},
 ["Benduwrr-Thrall"] = {
-["total"] = 993760818,
+["total"] = 697350885,
 ["itemLevel"] = 669,
 ["classId"] = 9,
 },
+["Bonquisha-Stormrage"] = {
+["total"] = 746284586,
+["itemLevel"] = 669.375,
+["classId"] = 5,
+},
+["Lorsha"] = {
+["total"] = 693206090,
+["itemLevel"] = 669.1875,
+["classId"] = 11,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 773533143,
+["itemLevel"] = 670.4375,
+["classId"] = 13,
+},
 ["Xitch-Sargeras"] = {
-["total"] = 747871014,
+["total"] = 580134376,
 ["itemLevel"] = 671.25,
 ["classId"] = 8,
 },
 ["Vawtism-Tichondrius"] = {
-["total"] = 751311562,
+["total"] = 810041487,
 ["itemLevel"] = 670.125,
 ["classId"] = 7,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 333387109,
-["itemLevel"] = 669.75,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 785608629,
+["itemLevel"] = 670,
+["classId"] = 12,
 },
 ["Kzashot-Sargeras"] = {
-["total"] = 713440047,
+["total"] = 816728586,
 ["itemLevel"] = 670.9375,
 ["classId"] = 3,
 },
 },
 },
-},
-[2898] = {
 {
-["time"] = 1739926448,
+["date"] = "22:08 29/04/25",
 ["guild"] = "sup breh",
-["elapsed"] = 194.8700000000026,
-["date"] = "21:54 18/02/25",
-["servertime"] = 1739926448,
-["HEALER"] = {
-["Foxadin"] = {
-["total"] = 197836013,
-["itemLevel"] = 637.75,
+["DAMAGER"] = {
+["Vawtism-Tichondrius"] = {
+["total"] = 756878995,
+["itemLevel"] = 671.1875,
+["classId"] = 7,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 782037641,
+["itemLevel"] = 672.25,
+["classId"] = 4,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 844857414,
+["itemLevel"] = 672.375,
+["classId"] = 1,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 351768266,
+["itemLevel"] = 671.625,
 ["classId"] = 2,
 },
+["Sikonos-Illidan"] = {
+["total"] = 507549383,
+["itemLevel"] = 672.375,
+["classId"] = 6,
+},
+["Minitonka-Korgath"] = {
+["total"] = 757393504,
+["itemLevel"] = 671,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 792561217,
+["itemLevel"] = 672.75,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 685413882,
+["itemLevel"] = 670.375,
+["classId"] = 8,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 729905721,
+["itemLevel"] = 670.8125,
+["classId"] = 9,
+},
 ["Bonquisha-Stormrage"] = {
-["total"] = 245725146,
-["itemLevel"] = 639.4375,
+["total"] = 771249300,
+["itemLevel"] = 670.1875,
+["classId"] = 5,
+},
+["Lorsha"] = {
+["total"] = 720333334,
+["itemLevel"] = 671.5,
+["classId"] = 11,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 533631367,
+["itemLevel"] = 670.875,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 635174835,
+["itemLevel"] = 672.5,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 800284483,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 547411265,
+["itemLevel"] = 671,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 850259885,
+["itemLevel"] = 674.375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 331.7169999999969,
+["servertime"] = 1745978887,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1005128531,
+["itemLevel"] = 670.5,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1013522695,
+["itemLevel"] = 670.1875,
+["classId"] = 2,
+},
+["Sozah-Illidan"] = {
+["total"] = 946732322,
+["itemLevel"] = 672.5,
 ["classId"] = 5,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 327504018,
-["itemLevel"] = 639.4375,
+["total"] = 1039386488,
+["itemLevel"] = 672.375,
 ["classId"] = 10,
 },
 },
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 274764753,
-["itemLevel"] = 627.75,
-["classId"] = 3,
+["time"] = 1745978888,
 },
-["Cypoc-Area52"] = {
-["total"] = 282929663,
-["itemLevel"] = 636.8125,
+{
+["guild"] = "sup breh",
+["time"] = 1750298168,
+["elapsed"] = 299.0110000000022,
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 905269060,
+["itemLevel"] = 683.875,
 ["classId"] = 8,
 },
-["Iriclaw-Area52"] = {
-["total"] = 287381552,
-["itemLevel"] = 638.1875,
-["classId"] = 3,
+["Prinzip-BleedingHollow"] = {
+["total"] = 871032829,
+["itemLevel"] = 683.875,
+["classId"] = 4,
 },
-["Kida-Illidan"] = {
-["total"] = 307836202,
-["itemLevel"] = 638,
-["classId"] = 9,
-},
-["Dreadwynd-Sargeras"] = {
-["total"] = 272365233,
-["itemLevel"] = 638.8125,
-["classId"] = 6,
-},
-["Sikonos-Illidan"] = {
-["total"] = 253455138,
-["itemLevel"] = 639.625,
-["classId"] = 6,
+["Deadnightx-Stormrage"] = {
+["total"] = 720941838,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
 },
 ["Kzashot-Sargeras"] = {
-["total"] = 322653113,
-["itemLevel"] = 638.6,
+["total"] = 875344860,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+["Sikonos-Illidan"] = {
+["total"] = 502684988,
+["itemLevel"] = 683.0625,
+["classId"] = 6,
+},
+["Gridsquared-Stormrage"] = {
+["total"] = 410028291,
+["itemLevel"] = 684.0625,
 ["classId"] = 3,
 },
 ["Dookiepally-Illidan"] = {
-["total"] = 336838856,
-["itemLevel"] = 638,
+["total"] = 922961860,
+["itemLevel"] = 683.25,
 ["classId"] = 2,
 },
 ["Kbyz-Illidan"] = {
-["total"] = 309433256,
-["itemLevel"] = 639,
+["total"] = 654920711,
+["itemLevel"] = 683.875,
 ["classId"] = 3,
 },
-["Caduu"] = {
-["total"] = 265731714,
-["itemLevel"] = 629.8125,
-["classId"] = 11,
-},
-["Xitch-Sargeras"] = {
-["total"] = 307706206,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Vawtism"] = {
-["total"] = 325003210,
-["itemLevel"] = 639.8125,
+["Vawtism-Tichondrius"] = {
+["total"] = 704153886,
+["itemLevel"] = 682.25,
 ["classId"] = 7,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 269328454,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Lorsha-Area52"] = {
-["total"] = 324054407,
-["itemLevel"] = 637.8125,
-["classId"] = 11,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 285052017,
-["itemLevel"] = 629.6875,
-["classId"] = 7,
+["Kida-Illidan"] = {
+["total"] = 708419677,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
 },
 ["Jaedann-Stormrage"] = {
-["total"] = 138983502,
-["itemLevel"] = 639.8125,
+["total"] = 305875259,
+["itemLevel"] = 683.875,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 111137070,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
+["Gunzvoker-Illidan"] = {
+["total"] = 649895189,
+["itemLevel"] = 682.25,
+["classId"] = 13,
 },
+["Xitch-Sargeras"] = {
+["total"] = 525126783,
+["itemLevel"] = 682.25,
+["classId"] = 8,
 },
-},
-{
-["time"] = 1740531846,
-["guild"] = "sup breh",
-["elapsed"] = 182.1670000000013,
-["date"] = "22:04 25/02/25",
-["servertime"] = 1740531846,
-["HEALER"] = {
-["Glutton-Cenarius"] = {
-["total"] = 219443077,
-["itemLevel"] = 638.8125,
+["Caduzinho"] = {
+["total"] = 705878669,
+["itemLevel"] = 681.625,
 ["classId"] = 11,
 },
-["Marpally-Area52"] = {
-["total"] = 244981820,
-["itemLevel"] = 639.4375,
+["Minitonka-Korgath"] = {
+["total"] = 760149441,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 909970736,
+["itemLevel"] = 683.25,
+["classId"] = 7,
+},
+},
+["servertime"] = 1750298167,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 642810366,
+["itemLevel"] = 681.25,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 876753272,
+["itemLevel"] = 683.0625,
 ["classId"] = 2,
 },
+["Sozah-Illidan"] = {
+["total"] = 826990310,
+["itemLevel"] = 682.875,
+["classId"] = 5,
+},
 ["Primomonk-Stormrage"] = {
-["total"] = 353483389,
-["itemLevel"] = 639.4375,
+["total"] = 788348126,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["date"] = "21:56 18/06/25",
+},
+},
+[3015] = {
+{
+["date"] = "22:03 17/06/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1109494676,
+["itemLevel"] = 683.0625,
+["classId"] = 8,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1054931428,
+["itemLevel"] = 683.875,
+["classId"] = 4,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 867368203,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 1149211329,
+["itemLevel"] = 683.0625,
+["classId"] = 7,
+},
+["Sikonos-Illidan"] = {
+["total"] = 720545638,
+["itemLevel"] = 681.625,
+["classId"] = 6,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 329785085,
+["itemLevel"] = 683.875,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 752951132,
+["itemLevel"] = 683.25,
+["classId"] = 2,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1020702383,
+["itemLevel"] = 682.25,
+["classId"] = 7,
+},
+["Locochicken"] = {
+["total"] = 947488354,
+["itemLevel"] = 683.0625,
+["classId"] = 11,
+},
+["Kida-Illidan"] = {
+["total"] = 1005593958,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
+},
+["Caduzinho"] = {
+["total"] = 963116463,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1087189306,
+["itemLevel"] = 683.875,
+["classId"] = 9,
+},
+["Xitch-Sargeras"] = {
+["total"] = 884046204,
+["itemLevel"] = 682.25,
+["classId"] = 8,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 948567421,
+["itemLevel"] = 683.0625,
+["classId"] = 5,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1068143632,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1021293269,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 356.2339999999967,
+["servertime"] = 1750212230,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 1208598647,
+["itemLevel"] = 682.875,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 1229131160,
+["itemLevel"] = 683.0625,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 1283898180,
+["itemLevel"] = 680.4375,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1170742768,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["time"] = 1750212230,
+},
+{
+["time"] = 1750899667,
+["guild"] = "sup breh",
+["elapsed"] = 318.9749999999985,
+["date"] = "21:01 25/06/25",
+["servertime"] = 1750899666,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1131171674,
+["itemLevel"] = 682.25,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 956692732,
+["itemLevel"] = 683.4375,
+["classId"] = 2,
+},
+["Sozah-Illidan"] = {
+["total"] = 1316789950,
+["itemLevel"] = 684.0625,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 948567877,
+["itemLevel"] = 684.0625,
 ["classId"] = 10,
 },
 },
 ["DAMAGER"] = {
-["Vawtism"] = {
-["total"] = 279066762,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 307280942,
-["itemLevel"] = 636.375,
-["classId"] = 13,
-},
-["Fartwìzard-Stormrage"] = {
-["total"] = 153451505,
-["itemLevel"] = 636.4375,
+["Spicychopz-Antonidas"] = {
+["total"] = 1139011384,
+["itemLevel"] = 684.25,
 ["classId"] = 8,
 },
-["Kida-Illidan"] = {
-["total"] = 352004248,
-["itemLevel"] = 638,
-["classId"] = 9,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 297825687,
-["itemLevel"] = 639,
-["classId"] = 5,
+["Spicytuah-Illidan"] = {
+["total"] = 1088725240,
+["itemLevel"] = 684.25,
+["classId"] = 7,
 },
 ["Deadnightx-Stormrage"] = {
-["total"] = 325580303,
-["itemLevel"] = 638.8125,
+["total"] = 945417859,
+["itemLevel"] = 683.6875,
 ["classId"] = 1,
 },
-["Caduu"] = {
-["total"] = 291317082,
-["itemLevel"] = 632.75,
-["classId"] = 11,
-},
-["Sikonos-Illidan"] = {
-["total"] = 307291877,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 281237972,
-["itemLevel"] = 638.6,
+["Kbyz-Illidan"] = {
+["total"] = 1022122631,
+["itemLevel"] = 684.0625,
 ["classId"] = 3,
 },
-["Nonsocial-Area52"] = {
-["total"] = 251935867,
-["itemLevel"] = 638,
-["classId"] = 8,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 328467115,
-["itemLevel"] = 639.25,
-["classId"] = 5,
-},
-["Lorsha-Area52"] = {
-["total"] = 305379085,
-["itemLevel"] = 638.8125,
-["classId"] = 11,
-},
-["Xitch-Sargeras"] = {
-["total"] = 298504298,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 286029947,
-["itemLevel"] = 634.75,
-["classId"] = 7,
-},
-["Dreadwynd-Sargeras"] = {
-["total"] = 295693114,
-["itemLevel"] = 638.8125,
+["Sikonos-Illidan"] = {
+["total"] = 732801815,
+["itemLevel"] = 683.25,
 ["classId"] = 6,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 170209972,
-["itemLevel"] = 639.8125,
+["Caduzinho"] = {
+["total"] = 952259339,
+["itemLevel"] = 681.8125,
+["classId"] = 11,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 916910526,
+["itemLevel"] = 684.25,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 145286907,
-["itemLevel"] = 639.8125,
+["Xitch-Sargeras"] = {
+["total"] = 883220154,
+["itemLevel"] = 682.625,
+["classId"] = 8,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 959159768,
+["itemLevel"] = 682.4375,
+["classId"] = 13,
+},
+["Kida-Illidan"] = {
+["total"] = 959771749,
+["itemLevel"] = 684.25,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1076503131,
+["itemLevel"] = 684.25,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 976109915,
+["itemLevel"] = 682.875,
 ["classId"] = 12,
 },
+["Locochicken"] = {
+["total"] = 942089919,
+["itemLevel"] = 681.8125,
+["classId"] = 11,
 },
+["Vawtism-Tichondrius"] = {
+["total"] = 876030849,
+["itemLevel"] = 682.4375,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 423047580,
+["itemLevel"] = 684.25,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1061360750,
+["itemLevel"] = 684.25,
+["classId"] = 3,
+},
+},
+},
+},
+[3122] = {
+{
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 3075877089,
+["itemLevel"] = 716.625,
+["classId"] = 8,
+},
+["Bríggs-Stormrage"] = {
+["total"] = 3195478048,
+["itemLevel"] = 718.3125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 2299931634,
+["itemLevel"] = 716.625,
+["classId"] = 7,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1732877793,
+["itemLevel"] = 715.875,
+["classId"] = 6,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 2937067936,
+["itemLevel"] = 716.75,
+["classId"] = 4,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 1535199263,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 2696889241,
+["itemLevel"] = 717.9375,
+["classId"] = 6,
+},
+["Kixit-Kel'Thuzad"] = {
+["total"] = 3282276796,
+["itemLevel"] = 715.5,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 3489275942,
+["itemLevel"] = 715.75,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 3153341628,
+["itemLevel"] = 716.9375,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 3998617442,
+["itemLevel"] = 716.6875,
+["classId"] = 9,
+},
+["Caduzinhoo"] = {
+["total"] = 3511385338,
+["itemLevel"] = 717.125,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1937289869,
+["itemLevel"] = 717.9375,
+["classId"] = 1,
+},
+["Etallon"] = {
+["total"] = 3135784958,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 2741481166,
+["itemLevel"] = 718.5,
+["classId"] = 3,
+},
+},
+["time"] = 1758758184,
+["date"] = "19:56 24/09/25",
+["elapsed"] = 427.3580000000002,
+["servertime"] = 1758758182,
+["HEALER"] = {
+["Offma-Sargeras"] = {
+["total"] = 1475856252,
+["itemLevel"] = 715.3125,
+["classId"] = 7,
+},
+["Sozaa-Illidan"] = {
+["total"] = 2428730505,
+["itemLevel"] = 716.6875,
+["classId"] = 13,
+},
+["Temptree-Illidan"] = {
+["total"] = 2433062936,
+["itemLevel"] = 717.5625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1857777431,
+["itemLevel"] = 716.3125,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 2303045398,
+["itemLevel"] = 716.9375,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
 },
 },
 [3011] = {
 {
-["time"] = 1742956387,
-["guild"] = "sup breh",
-["elapsed"] = 396.2700000000041,
 ["date"] = "22:33 25/03/25",
-["servertime"] = 1742956386,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 982775341,
-["itemLevel"] = 663.375,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 1237494227,
-["itemLevel"] = 662.5,
-["classId"] = 7,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 893428725,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 697176508,
@@ -4602,20 +5827,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 664.75,
 ["classId"] = 5,
 },
-["Xitch-Sargeras"] = {
-["total"] = 395608465,
-["itemLevel"] = 662.125,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 709743259,
+["itemLevel"] = 663.75,
+["classId"] = 7,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 837046249,
 ["itemLevel"] = 664.8125,
 ["classId"] = 13,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 709743259,
-["itemLevel"] = 663.75,
-["classId"] = 7,
+["Xitch-Sargeras"] = {
+["total"] = 395608465,
+["itemLevel"] = 662.125,
+["classId"] = 8,
 },
 ["Rarelinesp-Illidan"] = {
 ["total"] = 606214208,
@@ -4633,11 +5858,28 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["elapsed"] = 396.2700000000041,
+["servertime"] = 1742956386,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 982775341,
+["itemLevel"] = 663.375,
+["classId"] = 2,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1237494227,
+["itemLevel"] = 662.5,
+["classId"] = 7,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 893428725,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["time"] = 1742956387,
 },
 {
-["guild"] = "sup breh",
-["time"] = 1743558822,
-["elapsed"] = 355.6990000000005,
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 684166929,
@@ -4694,10 +5936,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 665,
 ["classId"] = 5,
 },
-["Minitonka-Korgath"] = {
-["total"] = 632419816,
-["itemLevel"] = 664.6875,
-["classId"] = 12,
+["Jaedann-Stormrage"] = {
+["total"] = 296797296,
+["itemLevel"] = 665.625,
+["classId"] = 2,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 745821627,
@@ -4714,10 +5956,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 665.9375,
 ["classId"] = 5,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 296797296,
-["itemLevel"] = 665.625,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 632419816,
+["itemLevel"] = 664.6875,
+["classId"] = 12,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 609153225,
@@ -4725,6 +5967,9 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["time"] = 1743558822,
+["date"] = "21:53 01/04/25",
+["elapsed"] = 355.6990000000005,
 ["servertime"] = 1743558821,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -4743,11 +5988,12 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["date"] = "21:53 01/04/25",
+["guild"] = "sup breh",
 },
 {
-["date"] = "20:24 08/04/25",
 ["guild"] = "sup breh",
+["time"] = 1744158251,
+["elapsed"] = 341.961000000003,
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 713797266,
@@ -4804,10 +6050,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.6875,
 ["classId"] = 5,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 293117762,
-["itemLevel"] = 667.0625,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 689666322,
+["itemLevel"] = 666.5,
+["classId"] = 12,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 910459645,
@@ -4824,10 +6070,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.0625,
 ["classId"] = 7,
 },
-["Minitonka-Korgath"] = {
-["total"] = 689666322,
-["itemLevel"] = 666.5,
-["classId"] = 12,
+["Jaedann-Stormrage"] = {
+["total"] = 293117762,
+["itemLevel"] = 667.0625,
+["classId"] = 2,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 582154082,
@@ -4835,7 +6081,6 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
-["elapsed"] = 341.961000000003,
 ["servertime"] = 1744158251,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -4854,12 +6099,9 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["time"] = 1744158251,
+["date"] = "20:24 08/04/25",
 },
 {
-["guild"] = "sup breh",
-["time"] = 1744763432,
-["elapsed"] = 343.8190000000031,
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 699363185,
@@ -4906,20 +6148,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 667.0625,
 ["classId"] = 8,
 },
-["Caduzinho"] = {
-["total"] = 556916943,
-["itemLevel"] = 667.75,
-["classId"] = 11,
+["Minitonka-Korgath"] = {
+["total"] = 701713895,
+["itemLevel"] = 668.75,
+["classId"] = 12,
 },
 ["Bonquisha-Stormrage"] = {
 ["total"] = 440315475,
 ["itemLevel"] = 668.125,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 610812919,
-["itemLevel"] = 668.875,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 194874243,
+["itemLevel"] = 668.3125,
+["classId"] = 2,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 676040231,
@@ -4936,17 +6178,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 668.5625,
 ["classId"] = 6,
 },
-["Minitonka-Korgath"] = {
-["total"] = 701713895,
-["itemLevel"] = 668.75,
-["classId"] = 12,
+["Kbyz-Illidan"] = {
+["total"] = 610812919,
+["itemLevel"] = 668.875,
+["classId"] = 3,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 194874243,
-["itemLevel"] = 668.3125,
-["classId"] = 2,
+["Caduzinho"] = {
+["total"] = 556916943,
+["itemLevel"] = 667.75,
+["classId"] = 11,
 },
 },
+["time"] = 1744763432,
+["date"] = "20:30 15/04/25",
+["elapsed"] = 343.8190000000031,
 ["servertime"] = 1744763431,
 ["HEALER"] = {
 ["Sozah-Illidan"] = {
@@ -4965,31 +6210,11 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["date"] = "20:30 15/04/25",
+["guild"] = "sup breh",
 },
 {
-["time"] = 1745454804,
-["guild"] = "sup breh",
-["elapsed"] = 322.7539999999999,
 ["date"] = "20:33 23/04/25",
-["servertime"] = 1745454804,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 866266934,
-["itemLevel"] = 669.6875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 712809972,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 844875853,
-["itemLevel"] = 669.25,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 567306290,
@@ -5046,10 +6271,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 669.375,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 594695141,
-["itemLevel"] = 670.125,
-["classId"] = 3,
+["Minitonka-Korgath"] = {
+["total"] = 587338213,
+["itemLevel"] = 670.1875,
+["classId"] = 12,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 778251790,
@@ -5066,10 +6291,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 669.75,
 ["classId"] = 2,
 },
-["Minitonka-Korgath"] = {
-["total"] = 587338213,
-["itemLevel"] = 670.1875,
-["classId"] = 12,
+["Kbyz-Illidan"] = {
+["total"] = 594695141,
+["itemLevel"] = 670.125,
+["classId"] = 3,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 620014839,
@@ -5077,8 +6302,50 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["elapsed"] = 322.7539999999999,
+["servertime"] = 1745454804,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 866266934,
+["itemLevel"] = 669.6875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 712809972,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 844875853,
+["itemLevel"] = 669.25,
+["classId"] = 10,
+},
+},
+["time"] = 1745454804,
 },
 {
+["time"] = 1745971208,
+["guild"] = "sup breh",
+["elapsed"] = 313.3220000000001,
+["date"] = "20:00 29/04/25",
+["servertime"] = 1745971206,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 869736946,
+["itemLevel"] = 670.5,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 832455894,
+["itemLevel"] = 670,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 834092539,
+["itemLevel"] = 672.375,
+["classId"] = 10,
+},
+},
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 615125630,
@@ -5135,30 +6402,30 @@ DetailsDataStorage = {
 ["itemLevel"] = 670.1875,
 ["classId"] = 5,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 269000568,
-["itemLevel"] = 671.625,
-["classId"] = 2,
+["Minitonka-Korgath"] = {
+["total"] = 636333787,
+["itemLevel"] = 671,
+["classId"] = 12,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 827714807,
 ["itemLevel"] = 670.875,
 ["classId"] = 13,
 },
-["Kbyz-Illidan"] = {
-["total"] = 510081775,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
 ["Psilocnn-Mal'Ganis"] = {
 ["total"] = 635643273,
 ["itemLevel"] = 670.9375,
 ["classId"] = 6,
 },
-["Minitonka-Korgath"] = {
-["total"] = 636333787,
+["Kbyz-Illidan"] = {
+["total"] = 510081775,
 ["itemLevel"] = 671,
-["classId"] = 12,
+["classId"] = 3,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 269000568,
+["itemLevel"] = 671.625,
+["classId"] = 2,
 },
 ["Spicytuah-Illidan"] = {
 ["total"] = 626271281,
@@ -5166,33 +6433,8 @@ DetailsDataStorage = {
 ["classId"] = 7,
 },
 },
-["time"] = 1745971208,
-["date"] = "20:00 29/04/25",
-["elapsed"] = 313.3220000000001,
-["servertime"] = 1745971206,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 869736946,
-["itemLevel"] = 670.5,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 832455894,
-["itemLevel"] = 670,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 834092539,
-["itemLevel"] = 672.375,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
 },
 {
-["guild"] = "sup breh",
-["time"] = 1746576838,
-["elapsed"] = 320.2980000000025,
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 567474925,
@@ -5249,10 +6491,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 673.375,
 ["classId"] = 5,
 },
-["Spicytuah-Illidan"] = {
-["total"] = 631167843,
-["itemLevel"] = 671.125,
-["classId"] = 7,
+["Thebud-Mal'Ganis"] = {
+["total"] = 522522971,
+["itemLevel"] = 670,
+["classId"] = 10,
 },
 ["Gunzvoker-Illidan"] = {
 ["total"] = 861450416,
@@ -5264,22 +6506,25 @@ DetailsDataStorage = {
 ["itemLevel"] = 673.5625,
 ["classId"] = 8,
 },
-["Minitonka-Korgath"] = {
-["total"] = 711597879,
-["itemLevel"] = 671.625,
-["classId"] = 12,
-},
 ["Jaedann-Stormrage"] = {
 ["total"] = 273745850,
 ["itemLevel"] = 673.5,
 ["classId"] = 2,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 522522971,
-["itemLevel"] = 670,
-["classId"] = 10,
+["Minitonka-Korgath"] = {
+["total"] = 711597879,
+["itemLevel"] = 671.625,
+["classId"] = 12,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 631167843,
+["itemLevel"] = 671.125,
+["classId"] = 7,
 },
 },
+["time"] = 1746576838,
+["date"] = "20:13 06/05/25",
+["elapsed"] = 320.2980000000025,
 ["servertime"] = 1746576837,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -5298,1035 +6543,235 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["date"] = "20:13 06/05/25",
-},
-},
-[3012] = {
-{
-["date"] = "21:46 08/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Vawtism-Tichondrius"] = {
-["total"] = 1144455443,
-["itemLevel"] = 663.3125,
-["classId"] = 7,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 1166771169,
-["itemLevel"] = 666.8125,
-["classId"] = 4,
-},
-["Caduzinho"] = {
-["total"] = 1446497283,
-["itemLevel"] = 666,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 327684726,
-["itemLevel"] = 667.0625,
-["classId"] = 2,
-},
-["Sikonos-Illidan"] = {
-["total"] = 669904958,
-["itemLevel"] = 667.1333333333333,
-["classId"] = 6,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 1064056537,
-["itemLevel"] = 663.6875,
-["classId"] = 8,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 934052327,
-["itemLevel"] = 667.5625,
-["classId"] = 2,
-},
-["Woked-Illidan"] = {
-["total"] = 979035958,
-["itemLevel"] = 667.1875,
-["classId"] = 8,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1331950171,
-["itemLevel"] = 666.75,
-["classId"] = 13,
-},
-["Kida-Illidan"] = {
-["total"] = 993054890,
-["itemLevel"] = 664.1875,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 1322919092,
-["itemLevel"] = 665.8125,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 1155152655,
-["itemLevel"] = 665.875,
-["classId"] = 9,
-},
-["Xitch-Sargeras"] = {
-["total"] = 1043009770,
-["itemLevel"] = 666.0625,
-["classId"] = 8,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 1017601016,
-["itemLevel"] = 666.6875,
-["classId"] = 5,
-},
-["Minitonka-Korgath"] = {
-["total"] = 1106642938,
-["itemLevel"] = 666.5,
-["classId"] = 12,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 1144068142,
-["itemLevel"] = 668.625,
-["classId"] = 3,
-},
-},
-["elapsed"] = 379.6460000000006,
-["servertime"] = 1744163161,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 952142696,
-["itemLevel"] = 665.625,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 778995825,
-["itemLevel"] = 665.8125,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 963077996,
-["itemLevel"] = 667,
-["classId"] = 11,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 871645724,
-["itemLevel"] = 666.125,
-["classId"] = 10,
-},
-},
-["time"] = 1744163162,
-},
-{
-["DAMAGER"] = {
-["Caduzinho"] = {
-["total"] = 1153052278,
-["itemLevel"] = 668,
-["classId"] = 11,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 1188807083,
-["itemLevel"] = 669.75,
-["classId"] = 4,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 1179322947,
-["itemLevel"] = 668.8666666666667,
-["classId"] = 1,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 298535534,
-["itemLevel"] = 668.3125,
-["classId"] = 2,
-},
-["Sikonos-Illidan"] = {
-["total"] = 771464001,
-["itemLevel"] = 668.875,
-["classId"] = 6,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 874443272,
-["itemLevel"] = 666.25,
-["classId"] = 7,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 1013806676,
-["itemLevel"] = 667.9333333333333,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 1101101217,
-["itemLevel"] = 667.875,
-["classId"] = 8,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 1174723271,
-["itemLevel"] = 667.3125,
-["classId"] = 9,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 944669549,
-["itemLevel"] = 668.125,
-["classId"] = 5,
-},
-["Lorsha"] = {
-["total"] = 1226734554,
-["itemLevel"] = 668.75,
-["classId"] = 11,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1084281511,
-["itemLevel"] = 668.375,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 1069146425,
-["itemLevel"] = 667.6875,
-["classId"] = 8,
-},
-["Kida-Illidan"] = {
-["total"] = 1046749263,
-["itemLevel"] = 668.75,
-["classId"] = 9,
-},
-["Minitonka-Korgath"] = {
-["total"] = 1097004150,
-["itemLevel"] = 668.75,
-["classId"] = 12,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 1161282988,
-["itemLevel"] = 670.125,
-["classId"] = 3,
-},
-},
-["time"] = 1744766128,
-["date"] = "21:15 15/04/25",
-["elapsed"] = 373.9330000000045,
-["servertime"] = 1744766127,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 898179674,
-["itemLevel"] = 667.6875,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 757579313,
-["itemLevel"] = 667.6875,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 998903968,
-["itemLevel"] = 668.4375,
-["classId"] = 11,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 866346311,
-["itemLevel"] = 669.25,
-["classId"] = 10,
-},
-},
 ["guild"] = "sup breh",
 },
 {
+["guild"] = "sup breh",
+["time"] = 1750296621,
+["elapsed"] = 185.270999999997,
 ["DAMAGER"] = {
-["Kzashot-Sargeras"] = {
-["total"] = 1234343701,
-["itemLevel"] = 674.375,
-["classId"] = 3,
-},
 ["Prinzip-BleedingHollow"] = {
-["total"] = 568417731,
-["itemLevel"] = 671,
+["total"] = 560300472,
+["itemLevel"] = 683.875,
 ["classId"] = 4,
 },
-["Deadnightx-Stormrage"] = {
-["total"] = 1253682567,
-["itemLevel"] = 672.375,
-["classId"] = 1,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 378989653,
-["itemLevel"] = 671.625,
-["classId"] = 2,
-},
-["Sikonos-Illidan"] = {
-["total"] = 766194447,
-["itemLevel"] = 672.375,
-["classId"] = 6,
-},
 ["Vawtism-Tichondrius"] = {
-["total"] = 1287953805,
-["itemLevel"] = 668.875,
+["total"] = 511312260,
+["itemLevel"] = 682.25,
 ["classId"] = 7,
 },
-["Minitonka-Korgath"] = {
-["total"] = 1090102115,
-["itemLevel"] = 671,
-["classId"] = 12,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 1042878362,
-["itemLevel"] = 670.375,
-["classId"] = 8,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1195341870,
-["itemLevel"] = 670.875,
+["Mokoko-Stormscale"] = {
+["total"] = 594220024,
+["itemLevel"] = 681.875,
 ["classId"] = 13,
 },
 ["Kida-Illidan"] = {
-["total"] = 982264613,
-["itemLevel"] = 670,
+["total"] = 609192964,
+["itemLevel"] = 684.0625,
 ["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 1158169994,
-["itemLevel"] = 671.125,
-["classId"] = 11,
 },
 ["Benduwrr-Thrall"] = {
-["total"] = 1112108851,
-["itemLevel"] = 670.625,
+["total"] = 557603835,
+["itemLevel"] = 683.875,
 ["classId"] = 9,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 926751032,
-["itemLevel"] = 670.1875,
-["classId"] = 5,
-},
-["Caduzinho"] = {
-["total"] = 1217926317,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Kbyz-Illidan"] = {
-["total"] = 871894159,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 1188955973,
-["itemLevel"] = 670.3125,
-["classId"] = 7,
-},
-},
-["time"] = 1745972802,
-["date"] = "20:26 29/04/25",
-["elapsed"] = 365.8820000000014,
-["servertime"] = 1745972800,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 961293796,
-["itemLevel"] = 672.5,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 752642268,
-["itemLevel"] = 670,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 877936610,
-["itemLevel"] = 670.5,
-["classId"] = 11,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 822382380,
-["itemLevel"] = 672.375,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["DAMAGER"] = {
-["Thebud-Mal'Ganis"] = {
-["total"] = 925865993,
-["itemLevel"] = 670,
-["classId"] = 10,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 336395729,
-["itemLevel"] = 673.5,
-["classId"] = 2,
-},
-["Caduzinho"] = {
-["total"] = 1399733989,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Minitonka-Korgath"] = {
-["total"] = 958781524,
-["itemLevel"] = 671.625,
-["classId"] = 12,
-},
-["Sikonos-Illidan"] = {
-["total"] = 616506454,
-["itemLevel"] = 672.375,
-["classId"] = 6,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 1009189540,
-["itemLevel"] = 673.5625,
-["classId"] = 5,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 949448331,
-["itemLevel"] = 673.75,
-["classId"] = 2,
-},
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 909800328,
-["itemLevel"] = 671.9375,
-["classId"] = 6,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 1020802820,
-["itemLevel"] = 673.3125,
-["classId"] = 9,
-},
-["Kida-Illidan"] = {
-["total"] = 1018394997,
-["itemLevel"] = 673.125,
-["classId"] = 9,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 944490350,
-["itemLevel"] = 671.125,
-["classId"] = 7,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1219889615,
-["itemLevel"] = 672.5625,
-["classId"] = 13,
 },
 ["Locochicken"] = {
-["total"] = 965580619,
-["itemLevel"] = 672.75,
+["total"] = 576465664,
+["itemLevel"] = 681.4375,
 ["classId"] = 11,
 },
-["Runamage-Illidan"] = {
-["total"] = 876006218,
-["itemLevel"] = 669.3125,
+["Spicychopz-Antonidas"] = {
+["total"] = 543515630,
+["itemLevel"] = 683.0625,
 ["classId"] = 8,
 },
-["Kbyz-Illidan"] = {
-["total"] = 974414708,
-["itemLevel"] = 675.625,
-["classId"] = 3,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 1134469895,
-["itemLevel"] = 675.625,
-["classId"] = 3,
-},
-},
-["time"] = 1746578158,
-["date"] = "20:35 06/05/25",
-["elapsed"] = 335.3329999999987,
-["servertime"] = 1746578157,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 779610849,
-["itemLevel"] = 673.75,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 816846343,
-["itemLevel"] = 671.875,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 850336660,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 846757641,
-["itemLevel"] = 673.375,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
-},
-},
-[3013] = {
-{
-["DAMAGER"] = {
-["Caduzinho"] = {
-["total"] = 575132678,
-["itemLevel"] = 670.3125,
-["classId"] = 11,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 847434539,
-["itemLevel"] = 671,
-["classId"] = 4,
-},
 ["Deadnightx-Stormrage"] = {
-["total"] = 527773929,
-["itemLevel"] = 670.9375,
+["total"] = 463997485,
+["itemLevel"] = 682.6875,
 ["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 326883045,
+["itemLevel"] = 683.0625,
+["classId"] = 6,
+},
+["Gridsquared-Stormrage"] = {
+["total"] = 541715573,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 582275850,
+["itemLevel"] = 683.25,
+["classId"] = 7,
 },
 ["Minitonka-Korgath"] = {
-["total"] = 785608629,
-["itemLevel"] = 670,
+["total"] = 544693375,
+["itemLevel"] = 684.0625,
 ["classId"] = 12,
-},
-["Sikonos-Illidan"] = {
-["total"] = 517334559,
-["itemLevel"] = 671.125,
-["classId"] = 6,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 810041487,
-["itemLevel"] = 670.125,
-["classId"] = 7,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 900808496,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 756228832,
-["itemLevel"] = 667.875,
-["classId"] = 8,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 773533143,
-["itemLevel"] = 670.4375,
-["classId"] = 13,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 746284586,
-["itemLevel"] = 669.375,
-["classId"] = 5,
-},
-["Lorsha"] = {
-["total"] = 693206090,
-["itemLevel"] = 669.1875,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 697350885,
-["itemLevel"] = 669,
-["classId"] = 9,
-},
-["Xitch-Sargeras"] = {
-["total"] = 580134376,
-["itemLevel"] = 671.25,
-["classId"] = 8,
-},
-["Kbyz-Illidan"] = {
-["total"] = 747996612,
-["itemLevel"] = 670.125,
-["classId"] = 3,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 335316234,
-["itemLevel"] = 669.75,
-["classId"] = 2,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 816728586,
-["itemLevel"] = 670.9375,
-["classId"] = 3,
-},
-},
-["time"] = 1745451479,
-["date"] = "19:37 23/04/25",
-["elapsed"] = 354.828,
-["servertime"] = 1745451477,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 1042147474,
-["itemLevel"] = 669.25,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 1044369836,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-["Sozah-Illidan"] = {
-["total"] = 1009886684,
-["itemLevel"] = 670.4375,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 1039674574,
-["itemLevel"] = 669.25,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
-},
-{
-["time"] = 1745978888,
-["guild"] = "sup breh",
-["elapsed"] = 331.7169999999969,
-["date"] = "22:08 29/04/25",
-["servertime"] = 1745978887,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 1005128531,
-["itemLevel"] = 670.5,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 1013522695,
-["itemLevel"] = 670.1875,
-["classId"] = 2,
-},
-["Sozah-Illidan"] = {
-["total"] = 946732322,
-["itemLevel"] = 672.5,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 1039386488,
-["itemLevel"] = 672.375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Deadnightx-Stormrage"] = {
-["total"] = 844857414,
-["itemLevel"] = 672.375,
-["classId"] = 1,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 782037641,
-["itemLevel"] = 672.25,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 756878995,
-["itemLevel"] = 671.1875,
-["classId"] = 7,
-},
-["Kbyz-Illidan"] = {
-["total"] = 547411265,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Sikonos-Illidan"] = {
-["total"] = 507549383,
-["itemLevel"] = 672.375,
-["classId"] = 6,
 },
 ["Caduzinho"] = {
-["total"] = 800284483,
-["itemLevel"] = 671.9375,
+["total"] = 478230318,
+["itemLevel"] = 681.625,
 ["classId"] = 11,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 792561217,
-["itemLevel"] = 672.75,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 685413882,
-["itemLevel"] = 670.375,
-["classId"] = 8,
 },
 ["Gunzvoker-Illidan"] = {
-["total"] = 533631367,
-["itemLevel"] = 670.875,
+["total"] = 604418948,
+["itemLevel"] = 682.25,
 ["classId"] = 13,
 },
-["Bonquisha-Stormrage"] = {
-["total"] = 771249300,
-["itemLevel"] = 670.1875,
-["classId"] = 5,
-},
-["Lorsha"] = {
-["total"] = 720333334,
-["itemLevel"] = 671.5,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 729905721,
-["itemLevel"] = 670.8125,
-["classId"] = 9,
-},
 ["Xitch-Sargeras"] = {
-["total"] = 635174835,
-["itemLevel"] = 672.5,
+["total"] = 548743925,
+["itemLevel"] = 681.4375,
 ["classId"] = 8,
 },
-["Minitonka-Korgath"] = {
-["total"] = 757393504,
-["itemLevel"] = 671,
-["classId"] = 12,
+["Kbyz-Illidan"] = {
+["total"] = 525640981,
+["itemLevel"] = 683.875,
+["classId"] = 3,
 },
 ["Jaedann-Stormrage"] = {
-["total"] = 351768266,
-["itemLevel"] = 671.625,
+["total"] = 221130792,
+["itemLevel"] = 683.875,
 ["classId"] = 2,
 },
 ["Kzashot-Sargeras"] = {
-["total"] = 850259885,
-["itemLevel"] = 674.375,
+["total"] = 584101326,
+["itemLevel"] = 684.0625,
 ["classId"] = 3,
 },
 },
-},
-},
-[2902] = {
-{
-["time"] = 1739925094,
-["guild"] = "sup breh",
-["elapsed"] = 267.1169999999984,
-["date"] = "21:31 18/02/25",
-["servertime"] = 1739925093,
+["servertime"] = 1750296621,
 ["HEALER"] = {
-["Foxadin"] = {
-["total"] = 283595789,
-["itemLevel"] = 637.75,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 153583287,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
+["Sozah-Illidan"] = {
+["total"] = 640065111,
+["itemLevel"] = 682.875,
+["classId"] = 5,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 481523477,
-["itemLevel"] = 639.4375,
+["total"] = 606423688,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["date"] = "21:30 18/06/25",
+},
+{
+["time"] = 1750904592,
+["guild"] = "sup breh",
+["elapsed"] = 207.913999999997,
+["date"] = "22:23 25/06/25",
+["servertime"] = 1750904591,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 388601563,
+["itemLevel"] = 682.25,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 449903532,
+["itemLevel"] = 683.4375,
+["classId"] = 2,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 347790542,
+["itemLevel"] = 682.4375,
+["classId"] = 7,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 525809813,
+["itemLevel"] = 684.0625,
 ["classId"] = 10,
 },
 },
 ["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 418338246,
-["itemLevel"] = 627.75,
-["classId"] = 3,
-},
-["Cypoc-Area52"] = {
-["total"] = 293612110,
-["itemLevel"] = 636.8125,
+["Spicychopz-Antonidas"] = {
+["total"] = 660326951,
+["itemLevel"] = 684.25,
 ["classId"] = 8,
 },
-["Iriclaw-Area52"] = {
-["total"] = 492384843,
-["itemLevel"] = 638.1875,
-["classId"] = 3,
+["Mokoko-Stormscale"] = {
+["total"] = 620956241,
+["itemLevel"] = 683.0625,
+["classId"] = 13,
 },
-["Benduwrr-Thrall"] = {
-["total"] = 420697269,
-["itemLevel"] = 639.8125,
-["classId"] = 9,
+["Deadnightx-Stormrage"] = {
+["total"] = 521004015,
+["itemLevel"] = 683.6875,
+["classId"] = 1,
 },
-["Dreadwynd-Sargeras"] = {
-["total"] = 363925254,
-["itemLevel"] = 638.8125,
-["classId"] = 6,
+["Kzar-Sargeras"] = {
+["total"] = 594766240,
+["itemLevel"] = 681.4375,
+["classId"] = 5,
 },
 ["Sikonos-Illidan"] = {
-["total"] = 339284037,
-["itemLevel"] = 639.625,
+["total"] = 331546840,
+["itemLevel"] = 683.25,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 351035841,
-["itemLevel"] = 638.625,
+["Gridsquared-Stormrage"] = {
+["total"] = 647692469,
+["itemLevel"] = 684.25,
 ["classId"] = 3,
 },
 ["Dookiepally-Illidan"] = {
-["total"] = 284969409,
-["itemLevel"] = 638,
+["total"] = 654619159,
+["itemLevel"] = 684.25,
 ["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 528928148,
+["itemLevel"] = 683.0625,
+["classId"] = 6,
 },
 ["Kbyz-Illidan"] = {
-["total"] = 175587899,
-["itemLevel"] = 639,
+["total"] = 631099493,
+["itemLevel"] = 684.0666666666667,
 ["classId"] = 3,
 },
-["Caduu"] = {
-["total"] = 381061237,
-["itemLevel"] = 629.8125,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 385579326,
-["itemLevel"] = 639.4375,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 318179083,
-["itemLevel"] = 629.6875,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 357986577,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 401283360,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Vawtism"] = {
-["total"] = 349007850,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 254113851,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 65784347,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-{
-["time"] = 1740530724,
-["guild"] = "sup breh",
-["elapsed"] = 232.2099999999991,
-["date"] = "21:45 25/02/25",
-["servertime"] = 1740530724,
-["HEALER"] = {
-["Glutton-Cenarius"] = {
-["total"] = 291321274,
-["itemLevel"] = 638.8125,
-["classId"] = 11,
-},
-["Marpally-Area52"] = {
-["total"] = 307266972,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 392066752,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Vawtism"] = {
-["total"] = 378483049,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 410361113,
-["itemLevel"] = 636.375,
-["classId"] = 13,
-},
-["Fartwìzard-Stormrage"] = {
-["total"] = 300724345,
-["itemLevel"] = 636.4375,
-["classId"] = 8,
-},
 ["Kida-Illidan"] = {
-["total"] = 350820096,
-["itemLevel"] = 638,
+["total"] = 718313930,
+["itemLevel"] = 684.25,
 ["classId"] = 9,
 },
-["Nonsocial-Area52"] = {
-["total"] = 309709959,
-["itemLevel"] = 638,
-["classId"] = 8,
+["Prncp-BleedingHollow"] = {
+["total"] = 598267746,
+["itemLevel"] = 682.875,
+["classId"] = 12,
 },
-["Deadnightx-Stormrage"] = {
-["total"] = 345194879,
-["itemLevel"] = 639,
+["Linccstyle-Sargeras"] = {
+["total"] = 477561341,
+["itemLevel"] = 679.5,
 ["classId"] = 1,
 },
-["Caduu"] = {
-["total"] = 366677640,
-["itemLevel"] = 632.75,
+["Caduzinho"] = {
+["total"] = 682035748,
+["itemLevel"] = 682.625,
 ["classId"] = 11,
 },
-["Sikonos-Illidan"] = {
-["total"] = 354371725,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 290228674,
-["itemLevel"] = 638.625,
-["classId"] = 3,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 302827850,
-["itemLevel"] = 639,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 354396838,
-["itemLevel"] = 639.25,
-["classId"] = 5,
-},
-["Dreadwynd-Sargeras"] = {
-["total"] = 432882448,
-["itemLevel"] = 638.8125,
-["classId"] = 6,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 337076766,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 313305479,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 361961487,
-["itemLevel"] = 634.75,
-["classId"] = 7,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 251061606,
-["itemLevel"] = 639.8125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 200538342,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-},
-[2918] = {
-{
-["time"] = 1739928044,
-["guild"] = "sup breh",
-["elapsed"] = 281.9809999999998,
-["date"] = "22:20 18/02/25",
-["servertime"] = 1739928044,
-["HEALER"] = {
-["Foxadin"] = {
-["total"] = 339797892,
-["itemLevel"] = 637.75,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 399027584,
-["itemLevel"] = 639.6666666666666,
-["classId"] = 5,
-},
-["Sozaa-Illidan"] = {
-["total"] = 531633224,
-["itemLevel"] = 639.4375,
+["Gunzvoker-Illidan"] = {
+["total"] = 672718627,
+["itemLevel"] = 682.4375,
 ["classId"] = 13,
 },
-["Primomonk-Stormrage"] = {
-["total"] = 544189923,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Vawtism"] = {
-["total"] = 480999474,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 386852654,
-["itemLevel"] = 638.625,
-["classId"] = 3,
-},
-["Cypoc-Area52"] = {
-["total"] = 126490346,
-["itemLevel"] = 636.8125,
-["classId"] = 8,
-},
-["Caduu"] = {
-["total"] = 327413070,
-["itemLevel"] = 629.8125,
-["classId"] = 11,
-},
-["Sikonos-Illidan"] = {
-["total"] = 414212720,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Vocumyum-Illidan"] = {
-["total"] = 135912241,
-["itemLevel"] = 635.5625,
-["classId"] = 13,
-},
-["Minitona-Dalaran"] = {
-["total"] = 471545179,
-["itemLevel"] = 639,
-["classId"] = 4,
-},
-["Iriclaw-Area52"] = {
-["total"] = 315544940,
-["itemLevel"] = 638.1875,
-["classId"] = 3,
-},
-["Lorsha-Area52"] = {
-["total"] = 409290816,
-["itemLevel"] = 637.8125,
-["classId"] = 11,
-},
-["Kida-Illidan"] = {
-["total"] = 153920257,
-["itemLevel"] = 638,
-["classId"] = 9,
-},
-["Dreadwynd-Sargeras"] = {
-["total"] = 393647542,
-["itemLevel"] = 638.8125,
-["classId"] = 6,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 387663714,
-["itemLevel"] = 639.625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 392831190,
-["itemLevel"] = 630.125,
-["classId"] = 7,
-},
-["Rarelineh-Illidan"] = {
-["total"] = 359694473,
-["itemLevel"] = 627.75,
-["classId"] = 3,
-},
 ["Jaedann-Stormrage"] = {
-["total"] = 212373114,
-["itemLevel"] = 639.8125,
+["total"] = 287669849,
+["itemLevel"] = 684.25,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 177778103,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
+["Spicytuah-Illidan"] = {
+["total"] = 714662838,
+["itemLevel"] = 684.25,
+["classId"] = 7,
 },
 },
 },
 },
 [2917] = {
 {
-["time"] = 1739925791,
-["guild"] = "sup breh",
-["elapsed"] = 153.185000000005,
 ["date"] = "21:43 18/02/25",
-["servertime"] = 1739925790,
-["HEALER"] = {
-["Foxadin"] = {
-["total"] = 190137160,
-["itemLevel"] = 637.75,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 244591587,
-["itemLevel"] = 639.4375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 215736135,
@@ -6348,10 +6793,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 639.8125,
 ["classId"] = 9,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 234416285,
-["itemLevel"] = 638.625,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 89004870,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
 },
 ["Dreadwynd-Sargeras"] = {
 ["total"] = 227163020,
@@ -6363,25 +6808,25 @@ DetailsDataStorage = {
 ["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
-["Kbyz-Illidan"] = {
-["total"] = 256700779,
-["itemLevel"] = 639,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 129717101,
+["itemLevel"] = 639.8125,
+["classId"] = 2,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 255849858,
 ["itemLevel"] = 638,
 ["classId"] = 2,
 },
-["Vawtism"] = {
-["total"] = 292723452,
-["itemLevel"] = 639.8125,
-["classId"] = 7,
+["Lorsha-Area52"] = {
+["total"] = 236556825,
+["itemLevel"] = 637,
+["classId"] = 11,
 },
-["Xitch-Sargeras"] = {
-["total"] = 225509276,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 223727393,
+["itemLevel"] = 629.6875,
+["classId"] = 7,
 },
 ["Bonquisha-Stormrage"] = {
 ["total"] = 232285765,
@@ -6398,46 +6843,46 @@ DetailsDataStorage = {
 ["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
-["Lorsha-Area52"] = {
-["total"] = 236556825,
-["itemLevel"] = 637,
-["classId"] = 11,
+["Xitch-Sargeras"] = {
+["total"] = 225509276,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 223727393,
-["itemLevel"] = 629.6875,
+["Vawtism"] = {
+["total"] = 292723452,
+["itemLevel"] = 639.8125,
 ["classId"] = 7,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 129717101,
-["itemLevel"] = 639.8125,
+["Kbyz-Illidan"] = {
+["total"] = 256700779,
+["itemLevel"] = 639,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 234416285,
+["itemLevel"] = 638.625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 153.185000000005,
+["servertime"] = 1739925790,
+["HEALER"] = {
+["Foxadin"] = {
+["total"] = 190137160,
+["itemLevel"] = 637.75,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 89004870,
-["itemLevel"] = 639.8125,
-["classId"] = 12,
-},
-},
-},
-{
-["time"] = 1740531241,
-["guild"] = "sup breh",
-["elapsed"] = 141.3389999999999,
-["date"] = "21:54 25/02/25",
-["servertime"] = 1740531241,
-["HEALER"] = {
 ["Primomonk-Stormrage"] = {
-["total"] = 271854391,
+["total"] = 244591587,
 ["itemLevel"] = 639.4375,
 ["classId"] = 10,
 },
-["Marpally-Area52"] = {
-["total"] = 232676159,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
 },
+["time"] = 1739925791,
 },
+{
+["date"] = "21:54 25/02/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Vawtism"] = {
 ["total"] = 233624269,
@@ -6479,34 +6924,14 @@ DetailsDataStorage = {
 ["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 223148406,
-["itemLevel"] = 638.625,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 110771805,
+["itemLevel"] = 639.8125,
+["classId"] = 12,
 },
 ["Dreadwynd-Sargeras"] = {
 ["total"] = 276594736,
 ["itemLevel"] = 638.8125,
-["classId"] = 6,
-},
-["Sacredsavior-Illidan"] = {
-["total"] = 230773597,
-["itemLevel"] = 639,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 249738892,
-["itemLevel"] = 639.25,
-["classId"] = 5,
-},
-["Xitch-Sargeras"] = {
-["total"] = 288951324,
-["itemLevel"] = 638.8125,
-["classId"] = 8,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 267581360,
-["itemLevel"] = 639.625,
 ["classId"] = 6,
 },
 ["Lorsha-Area52"] = {
@@ -6514,22 +6939,1847 @@ DetailsDataStorage = {
 ["itemLevel"] = 638.8125,
 ["classId"] = 11,
 },
+["Bonquisha-Stormrage"] = {
+["total"] = 249738892,
+["itemLevel"] = 639.25,
+["classId"] = 5,
+},
 ["Cräzypôstman-Zul'jin"] = {
 ["total"] = 217463586,
 ["itemLevel"] = 634.75,
 ["classId"] = 7,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 267581360,
+["itemLevel"] = 639.625,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 288951324,
+["itemLevel"] = 638.8125,
+["classId"] = 8,
+},
+["Sacredsavior-Illidan"] = {
+["total"] = 230773597,
+["itemLevel"] = 639,
+["classId"] = 5,
 },
 ["Jaedann-Stormrage"] = {
 ["total"] = 108039400,
 ["itemLevel"] = 639.8125,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 110771805,
-["itemLevel"] = 639.8125,
+["Kzashot-Sargeras"] = {
+["total"] = 223148406,
+["itemLevel"] = 638.625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 141.3389999999999,
+["servertime"] = 1740531241,
+["HEALER"] = {
+["Marpally-Area52"] = {
+["total"] = 232676159,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 271854391,
+["itemLevel"] = 639.4375,
+["classId"] = 10,
+},
+},
+["time"] = 1740531241,
+},
+},
+[3130] = {
+{
+["DAMAGER"] = {
+["Koitek"] = {
+["total"] = 2614221975,
+["itemLevel"] = 714.75,
+["classId"] = 10,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 2498981255,
+["itemLevel"] = 713.875,
+["classId"] = 7,
+},
+["Mokoko-Stormscale"] = {
+["total"] = 1862348962,
+["itemLevel"] = 714.125,
+["classId"] = 13,
+},
+["Raredk-Illidan"] = {
+["total"] = 2302015746,
+["itemLevel"] = 714.75,
+["classId"] = 6,
+},
+["Offma-Sargeras"] = {
+["total"] = 2166642874,
+["itemLevel"] = 714.3125,
+["classId"] = 7,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1949170902,
+["itemLevel"] = 709.625,
 ["classId"] = 12,
 },
+["Locochicken"] = {
+["total"] = 2099283857,
+["itemLevel"] = 713.375,
+["classId"] = 11,
 },
+["Spicychopz-Antonidas"] = {
+["total"] = 2463250913,
+["itemLevel"] = 715,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1243327104,
+["itemLevel"] = 713.5,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1990687074,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 2143455748,
+["itemLevel"] = 714.125,
+["classId"] = 1,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 1200223723,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 2186579996,
+["itemLevel"] = 713.6875,
+["classId"] = 13,
+},
+["Caduzinhoo"] = {
+["total"] = 1799583612,
+["itemLevel"] = 713,
+["classId"] = 8,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1712126691,
+["itemLevel"] = 715.375,
+["classId"] = 3,
+},
+["Etallon"] = {
+["total"] = 2163583167,
+["itemLevel"] = 714.0625,
+["classId"] = 5,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 2168926775,
+["itemLevel"] = 715.5,
+["classId"] = 9,
+},
+},
+["time"] = 1758067213,
+["date"] = "20:00 16/09/25",
+["elapsed"] = 300.2009999999991,
+["servertime"] = 1758067211,
+["HEALER"] = {
+["Sozaa-Illidan"] = {
+["total"] = 2089440507,
+["itemLevel"] = 715.125,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 1887261337,
+["itemLevel"] = 714.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1928961192,
+["itemLevel"] = 712.75,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
+},
+},
+[3132] = {
+{
+["DAMAGER"] = {
+["Bríggs-Stormrage"] = {
+["total"] = 2886852712,
+["itemLevel"] = 716.3125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 2645874507,
+["itemLevel"] = 713.875,
+["classId"] = 7,
+},
+["Raredk-Illidan"] = {
+["total"] = 2968686817,
+["itemLevel"] = 714.75,
+["classId"] = 6,
+},
+["Kida-Illidan"] = {
+["total"] = 2795724716,
+["itemLevel"] = 713.5625,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 2084620351,
+["itemLevel"] = 710,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 2021073628,
+["itemLevel"] = 713.375,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 2840321313,
+["itemLevel"] = 715.375,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1307928111,
+["itemLevel"] = 713.5,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 2207595809,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1958679373,
+["itemLevel"] = 714.125,
+["classId"] = 1,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 906302033,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Kbyz-Illidan"] = {
+["total"] = 2123384738,
+["itemLevel"] = 714.375,
+["classId"] = 3,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1114687887,
+["itemLevel"] = 713.6875,
+["classId"] = 13,
+},
+["Caduzinhoo"] = {
+["total"] = 1640201408,
+["itemLevel"] = 714.1875,
+["classId"] = 8,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 2602993623,
+["itemLevel"] = 715.5,
+["classId"] = 9,
+},
+["Etallon"] = {
+["total"] = 2684398586,
+["itemLevel"] = 714.0625,
+["classId"] = 5,
+},
+["Koitek"] = {
+["total"] = 2663990482,
+["itemLevel"] = 714.75,
+["classId"] = 10,
+},
+},
+["time"] = 1758071968,
+["date"] = "21:19 16/09/25",
+["elapsed"] = 349.8400000000002,
+["servertime"] = 1758071966,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1701063869,
+["itemLevel"] = 714.5625,
+["classId"] = 11,
+},
+["Sozaa-Illidan"] = {
+["total"] = 1569244979,
+["itemLevel"] = 715.125,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1549057881,
+["itemLevel"] = 712.75,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1758673729,
+["elapsed"] = 334.3990000000013,
+["DAMAGER"] = {
+["Bríggs-Stormrage"] = {
+["total"] = 2707808153,
+["itemLevel"] = 718.3125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 2308542679,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
+},
+["Raredk-Illidan"] = {
+["total"] = 2870770266,
+["itemLevel"] = 717.9375,
+["classId"] = 6,
+},
+["Offma-Sargeras"] = {
+["total"] = 1685148625,
+["itemLevel"] = 715.125,
+["classId"] = 7,
+},
+["Kida-Illidan"] = {
+["total"] = 2317024428,
+["itemLevel"] = 715.75,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1764290955,
+["itemLevel"] = 716.3125,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 2161916567,
+["itemLevel"] = 716.5625,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 2368070052,
+["itemLevel"] = 716.4375,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 2091492128,
+["itemLevel"] = 717.125,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 1146973200,
+["itemLevel"] = 714.4375,
+["classId"] = 6,
+},
+["Kixit-Kel'Thuzad"] = {
+["total"] = 2403724060,
+["itemLevel"] = 715.5,
+["classId"] = 12,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 2182713516,
+["itemLevel"] = 715.9375,
+["classId"] = 4,
+},
+["Etallon"] = {
+["total"] = 2168563953,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Caduzinhoo"] = {
+["total"] = 2642869003,
+["itemLevel"] = 715.75,
+["classId"] = 8,
+},
+["Koitek"] = {
+["total"] = 1809006540,
+["itemLevel"] = 718.5,
+["classId"] = 10,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 783574041,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 2291615636,
+["itemLevel"] = 716.0625,
+["classId"] = 3,
+},
+},
+["servertime"] = 1758673727,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1767238780,
+["itemLevel"] = 717,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1620717702,
+["itemLevel"] = 715.375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 1644912132,
+["itemLevel"] = 716.6875,
+["classId"] = 13,
+},
+},
+["date"] = "20:28 23/09/25",
+},
+},
+[3010] = {
+{
+["time"] = 1742951153,
+["guild"] = "sup breh",
+["elapsed"] = 407.375,
+["date"] = "21:05 25/03/25",
+["servertime"] = 1742951152,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 992103375,
+["itemLevel"] = 662.5,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1050051850,
+["itemLevel"] = 662.125,
+["classId"] = 7,
+},
+["Marpally"] = {
+["total"] = 892067537,
+["itemLevel"] = 663.375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 773081508,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Vawtism-Tichondrius"] = {
+["total"] = 726134448,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 678245033,
+["itemLevel"] = 661.625,
+["classId"] = 4,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 799269997,
+["itemLevel"] = 664.875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 560451132,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 523766281,
+["itemLevel"] = 663.875,
+["classId"] = 6,
+},
+["Kbyz-Illidan"] = {
+["total"] = 432608978,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 796836395,
+["itemLevel"] = 663.4375,
+["classId"] = 2,
+},
+["Kida-Illidan"] = {
+["total"] = 793314159,
+["itemLevel"] = 659.875,
+["classId"] = 9,
+},
+["Ruunya"] = {
+["total"] = 791604565,
+["itemLevel"] = 663.0625,
+["classId"] = 12,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 806459504,
+["itemLevel"] = 664.3125,
+["classId"] = 5,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 942716790,
+["itemLevel"] = 663.5,
+["classId"] = 9,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 639173381,
+["itemLevel"] = 661.6875,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 769631216,
+["itemLevel"] = 663.75,
+["classId"] = 7,
+},
+["Caduzinho"] = {
+["total"] = 755983282,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 354157011,
+["itemLevel"] = 664.5625,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 726646566,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+},
+{
+["date"] = "20:18 01/04/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Vawtism-Tichondrius"] = {
+["total"] = 733893320,
+["itemLevel"] = 663.3125,
+["classId"] = 7,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 700466373,
+["itemLevel"] = 664.75,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 764142266,
+["itemLevel"] = 663.4375,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 357649263,
+["itemLevel"] = 665.625,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 515965347,
+["itemLevel"] = 665.125,
+["classId"] = 6,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 582362809,
+["itemLevel"] = 666.3125,
+["classId"] = 1,
+},
+["Goargrim-Illidan"] = {
+["total"] = 681971194,
+["itemLevel"] = 662.75,
+["classId"] = 1,
+},
+["Woked-Illidan"] = {
+["total"] = 728754337,
+["itemLevel"] = 665.4375,
+["classId"] = 8,
+},
+["Kida-Illidan"] = {
+["total"] = 861290833,
+["itemLevel"] = 663.375,
+["classId"] = 9,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 832885225,
+["itemLevel"] = 665,
+["classId"] = 5,
+},
+["Vandium-Zul'jin"] = {
+["total"] = 749619862,
+["itemLevel"] = 664,
+["classId"] = 10,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 977068613,
+["itemLevel"] = 663.3125,
+["classId"] = 9,
+},
+["Xitch-Sargeras"] = {
+["total"] = 386471070,
+["itemLevel"] = 664.625,
+["classId"] = 8,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 747254655,
+["itemLevel"] = 665.5,
+["classId"] = 5,
+},
+["Minitonka-Korgath"] = {
+["total"] = 789401224,
+["itemLevel"] = 664.6875,
+["classId"] = 12,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 693301459,
+["itemLevel"] = 665.875,
+["classId"] = 3,
+},
+},
+["elapsed"] = 401.9939999999988,
+["servertime"] = 1743553087,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 964421618,
+["itemLevel"] = 664.5625,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 869852051,
+["itemLevel"] = 666.0625,
+["classId"] = 2,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 912239048,
+["itemLevel"] = 664.5625,
+["classId"] = 7,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 958296530,
+["itemLevel"] = 664.8125,
+["classId"] = 10,
+},
+},
+["time"] = 1743553087,
+},
+{
+["date"] = "20:18 23/04/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 836127517,
+["itemLevel"] = 670.9375,
+["classId"] = 1,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 698662153,
+["itemLevel"] = 671,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 727802069,
+["itemLevel"] = 670.5625,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 333387109,
+["itemLevel"] = 669.75,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 536901888,
+["itemLevel"] = 671.125,
+["classId"] = 6,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 751311562,
+["itemLevel"] = 670.125,
+["classId"] = 7,
+},
+["Runamage-Illidan"] = {
+["total"] = 599801605,
+["itemLevel"] = 655.9375,
+["classId"] = 8,
+},
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 667902356,
+["itemLevel"] = 670.125,
+["classId"] = 6,
+},
+["Goargrim-Illidan"] = {
+["total"] = 743740977,
+["itemLevel"] = 669.5625,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 802707705,
+["itemLevel"] = 669.375,
+["classId"] = 5,
+},
+["Vändïum-Zul'jin"] = {
+["total"] = 464586544,
+["itemLevel"] = 668.25,
+["classId"] = 6,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 993760818,
+["itemLevel"] = 669,
+["classId"] = 9,
+},
+["Xitch-Sargeras"] = {
+["total"] = 747871014,
+["itemLevel"] = 671.25,
+["classId"] = 8,
+},
+["Larry-Zul'jin"] = {
+["total"] = 848968034,
+["itemLevel"] = 669,
+["classId"] = 1,
+},
+["Minitonka-Korgath"] = {
+["total"] = 651692988,
+["itemLevel"] = 670.1875,
+["classId"] = 12,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 713440047,
+["itemLevel"] = 670.9375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 354.2479999999996,
+["servertime"] = 1745453923,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 817263820,
+["itemLevel"] = 670.625,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 872949575,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 926415139,
+["itemLevel"] = 669.6875,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 900349839,
+["itemLevel"] = 669.25,
+["classId"] = 10,
+},
+},
+["time"] = 1745453925,
+},
+},
+[3012] = {
+{
+["guild"] = "sup breh",
+["time"] = 1744163162,
+["elapsed"] = 379.6460000000006,
+["DAMAGER"] = {
+["Caduzinho"] = {
+["total"] = 1446497283,
+["itemLevel"] = 666,
+["classId"] = 11,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1166771169,
+["itemLevel"] = 666.8125,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1144455443,
+["itemLevel"] = 663.3125,
+["classId"] = 7,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1106642938,
+["itemLevel"] = 666.5,
+["classId"] = 12,
+},
+["Sikonos-Illidan"] = {
+["total"] = 669904958,
+["itemLevel"] = 667.1333333333333,
+["classId"] = 6,
+},
+["Kida-Illidan"] = {
+["total"] = 993054890,
+["itemLevel"] = 664.1875,
+["classId"] = 9,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 934052327,
+["itemLevel"] = 667.5625,
+["classId"] = 2,
+},
+["Woked-Illidan"] = {
+["total"] = 979035958,
+["itemLevel"] = 667.1875,
+["classId"] = 8,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1155152655,
+["itemLevel"] = 665.875,
+["classId"] = 9,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 1017601016,
+["itemLevel"] = 666.6875,
+["classId"] = 5,
+},
+["Lorsha"] = {
+["total"] = 1322919092,
+["itemLevel"] = 665.8125,
+["classId"] = 11,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1331950171,
+["itemLevel"] = 666.75,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1043009770,
+["itemLevel"] = 666.0625,
+["classId"] = 8,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 1064056537,
+["itemLevel"] = 663.6875,
+["classId"] = 8,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 327684726,
+["itemLevel"] = 667.0625,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1144068142,
+["itemLevel"] = 668.625,
+["classId"] = 3,
+},
+},
+["servertime"] = 1744163161,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 952142696,
+["itemLevel"] = 665.625,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 778995825,
+["itemLevel"] = 665.8125,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 963077996,
+["itemLevel"] = 667,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 871645724,
+["itemLevel"] = 666.125,
+["classId"] = 10,
+},
+},
+["date"] = "21:46 08/04/25",
+},
+{
+["time"] = 1744766128,
+["guild"] = "sup breh",
+["elapsed"] = 373.9330000000045,
+["date"] = "21:15 15/04/25",
+["servertime"] = 1744766127,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 898179674,
+["itemLevel"] = 667.6875,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 757579313,
+["itemLevel"] = 667.6875,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 998903968,
+["itemLevel"] = 668.4375,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 866346311,
+["itemLevel"] = 669.25,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 1179322947,
+["itemLevel"] = 668.8666666666667,
+["classId"] = 1,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1188807083,
+["itemLevel"] = 669.75,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 1153052278,
+["itemLevel"] = 668,
+["classId"] = 11,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1097004150,
+["itemLevel"] = 668.75,
+["classId"] = 12,
+},
+["Sikonos-Illidan"] = {
+["total"] = 771464001,
+["itemLevel"] = 668.875,
+["classId"] = 6,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 944669549,
+["itemLevel"] = 668.125,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1013806676,
+["itemLevel"] = 667.9333333333333,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 1101101217,
+["itemLevel"] = 667.875,
+["classId"] = 8,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1084281511,
+["itemLevel"] = 668.375,
+["classId"] = 13,
+},
+["Kida-Illidan"] = {
+["total"] = 1046749263,
+["itemLevel"] = 668.75,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 1226734554,
+["itemLevel"] = 668.75,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1174723271,
+["itemLevel"] = 667.3125,
+["classId"] = 9,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1069146425,
+["itemLevel"] = 667.6875,
+["classId"] = 8,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 874443272,
+["itemLevel"] = 666.25,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 298535534,
+["itemLevel"] = 668.3125,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1161282988,
+["itemLevel"] = 670.125,
+["classId"] = 3,
+},
+},
+},
+{
+["time"] = 1745972802,
+["guild"] = "sup breh",
+["elapsed"] = 365.8820000000014,
+["date"] = "20:26 29/04/25",
+["servertime"] = 1745972800,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 961293796,
+["itemLevel"] = 672.5,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 752642268,
+["itemLevel"] = 670,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 877936610,
+["itemLevel"] = 670.5,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 822382380,
+["itemLevel"] = 672.375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Spicytuah-Illidan"] = {
+["total"] = 1188955973,
+["itemLevel"] = 670.3125,
+["classId"] = 7,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 568417731,
+["itemLevel"] = 671,
+["classId"] = 4,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1253682567,
+["itemLevel"] = 672.375,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 871894159,
+["itemLevel"] = 671,
+["classId"] = 3,
+},
+["Sikonos-Illidan"] = {
+["total"] = 766194447,
+["itemLevel"] = 672.375,
+["classId"] = 6,
+},
+["Caduzinho"] = {
+["total"] = 1217926317,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Kida-Illidan"] = {
+["total"] = 982264613,
+["itemLevel"] = 670,
+["classId"] = 9,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 1042878362,
+["itemLevel"] = 670.375,
+["classId"] = 8,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1112108851,
+["itemLevel"] = 670.625,
+["classId"] = 9,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 926751032,
+["itemLevel"] = 670.1875,
+["classId"] = 5,
+},
+["Lorsha"] = {
+["total"] = 1158169994,
+["itemLevel"] = 671.125,
+["classId"] = 11,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1195341870,
+["itemLevel"] = 670.875,
+["classId"] = 13,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1090102115,
+["itemLevel"] = 671,
+["classId"] = 12,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1287953805,
+["itemLevel"] = 668.875,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 378989653,
+["itemLevel"] = 671.625,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1234343701,
+["itemLevel"] = 674.375,
+["classId"] = 3,
+},
+},
+},
+{
+["time"] = 1746578158,
+["guild"] = "sup breh",
+["elapsed"] = 335.3329999999987,
+["date"] = "20:35 06/05/25",
+["servertime"] = 1746578157,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 779610849,
+["itemLevel"] = 673.75,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 816846343,
+["itemLevel"] = 671.875,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 850336660,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 846757641,
+["itemLevel"] = 673.375,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Kzashot-Sargeras"] = {
+["total"] = 1134469895,
+["itemLevel"] = 675.625,
+["classId"] = 3,
+},
+["Kbyz-Illidan"] = {
+["total"] = 974414708,
+["itemLevel"] = 675.625,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 1399733989,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 949448331,
+["itemLevel"] = 673.75,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 616506454,
+["itemLevel"] = 672.375,
+["classId"] = 6,
+},
+["Kida-Illidan"] = {
+["total"] = 1018394997,
+["itemLevel"] = 673.125,
+["classId"] = 9,
+},
+["Runamage-Illidan"] = {
+["total"] = 876006218,
+["itemLevel"] = 669.3125,
+["classId"] = 8,
+},
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 909800328,
+["itemLevel"] = 671.9375,
+["classId"] = 6,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1219889615,
+["itemLevel"] = 672.5625,
+["classId"] = 13,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 1009189540,
+["itemLevel"] = 673.5625,
+["classId"] = 5,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 944490350,
+["itemLevel"] = 671.125,
+["classId"] = 7,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1020802820,
+["itemLevel"] = 673.3125,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 965580619,
+["itemLevel"] = 672.75,
+["classId"] = 11,
+},
+["Minitonka-Korgath"] = {
+["total"] = 958781524,
+["itemLevel"] = 671.625,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 336395729,
+["itemLevel"] = 673.5,
+["classId"] = 2,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 925865993,
+["itemLevel"] = 670,
+["classId"] = 10,
+},
+},
+},
+{
+["guild"] = "sup breh",
+["time"] = 1750297274,
+["elapsed"] = 248.260000000002,
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 970293722,
+["itemLevel"] = 683.875,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 883577753,
+["itemLevel"] = 682.25,
+["classId"] = 7,
+},
+["Mokoko-Stormscale"] = {
+["total"] = 780614429,
+["itemLevel"] = 681.875,
+["classId"] = 13,
+},
+["Kida-Illidan"] = {
+["total"] = 877134163,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 838994719,
+["itemLevel"] = 683.875,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 1024832413,
+["itemLevel"] = 682.875,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 911580180,
+["itemLevel"] = 683.875,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 834804892,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 494638628,
+["itemLevel"] = 683.0625,
+["classId"] = 6,
+},
+["Gridsquared-Stormrage"] = {
+["total"] = 799991874,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 963159216,
+["itemLevel"] = 683.25,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 301387979,
+["itemLevel"] = 683.875,
+["classId"] = 2,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 938497317,
+["itemLevel"] = 682.25,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 940450648,
+["itemLevel"] = 681.4375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 929708450,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Minitonka-Korgath"] = {
+["total"] = 902205284,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 932668640,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+},
+["servertime"] = 1750297274,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 747422328,
+["itemLevel"] = 682.875,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 676365300,
+["itemLevel"] = 683.0625,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 673469992,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["date"] = "21:41 18/06/25",
+},
+},
+[3014] = {
+{
+["date"] = "20:27 17/06/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 1052498579,
+["itemLevel"] = 683.875,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 866542295,
+["itemLevel"] = 682.25,
+["classId"] = 7,
+},
+["Raredk-Illidan"] = {
+["total"] = 1056144110,
+["itemLevel"] = 682.0625,
+["classId"] = 6,
+},
+["Kida-Illidan"] = {
+["total"] = 1071158651,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1069772892,
+["itemLevel"] = 683.875,
+["classId"] = 9,
+},
+["Locochicken"] = {
+["total"] = 1013137757,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Spicychopz-Antonidas"] = {
+["total"] = 1012053770,
+["itemLevel"] = 683.0625,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 980451777,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 546408247,
+["itemLevel"] = 681.625,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1058152727,
+["itemLevel"] = 683.25,
+["classId"] = 2,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 1232750052,
+["itemLevel"] = 683.0625,
+["classId"] = 5,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 871681152,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 389049161,
+["itemLevel"] = 683.875,
+["classId"] = 2,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1011961942,
+["itemLevel"] = 681.4375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 1063453927,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1123869435,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 1023098586,
+["itemLevel"] = 682.25,
+["classId"] = 7,
+},
+},
+["elapsed"] = 295.8499999999767,
+["servertime"] = 1750206468,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 922551209,
+["itemLevel"] = 682.875,
+["classId"] = 5,
+},
+["Temptree-Illidan"] = {
+["total"] = 908526589,
+["itemLevel"] = 680.4375,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1054575664,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["time"] = 1750206468,
+},
+},
+[3016] = {
+{
+["guild"] = "sup breh",
+["time"] = 1750295055,
+["elapsed"] = 435.3029999999999,
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1387373313,
+["itemLevel"] = 683.0625,
+["classId"] = 8,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1087889776,
+["itemLevel"] = 683.875,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1387040160,
+["itemLevel"] = 682.25,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 667776560,
+["itemLevel"] = 683.875,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 885882887,
+["itemLevel"] = 683.0625,
+["classId"] = 6,
+},
+["Minitonka-Korgath"] = {
+["total"] = 1411853937,
+["itemLevel"] = 684.0625,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1657548915,
+["itemLevel"] = 683.25,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 1339566457,
+["itemLevel"] = 682.0625,
+["classId"] = 6,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1494493894,
+["itemLevel"] = 682.6875,
+["classId"] = 1,
+},
+["Kida-Illidan"] = {
+["total"] = 1159721219,
+["itemLevel"] = 684.0625,
+["classId"] = 9,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1485365175,
+["itemLevel"] = 683.875,
+["classId"] = 9,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1647965345,
+["itemLevel"] = 681.6875,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1308589426,
+["itemLevel"] = 681.4375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 1552320238,
+["itemLevel"] = 681.625,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1482667007,
+["itemLevel"] = 683.875,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1555121902,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+},
+["servertime"] = 1750295054,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1584603092,
+["itemLevel"] = 681.25,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1505395042,
+["itemLevel"] = 683.0625,
+["classId"] = 2,
+},
+["Sozah-Illidan"] = {
+["total"] = 1516203405,
+["itemLevel"] = 682.875,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1293610310,
+["itemLevel"] = 683.875,
+["classId"] = 10,
+},
+},
+["date"] = "21:04 18/06/25",
+},
+{
+["time"] = 1750903363,
+["guild"] = "sup breh",
+["elapsed"] = 437.4590000000026,
+["date"] = "22:02 25/06/25",
+["servertime"] = 1750903362,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1593021442,
+["itemLevel"] = 682.25,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1467888131,
+["itemLevel"] = 683.4375,
+["classId"] = 2,
+},
+["Sozah-Illidan"] = {
+["total"] = 1683506631,
+["itemLevel"] = 684.0625,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1375598150,
+["itemLevel"] = 684.0625,
+["classId"] = 10,
+},
+},
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1343834762,
+["itemLevel"] = 684.25,
+["classId"] = 8,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 1601987570,
+["itemLevel"] = 684.25,
+["classId"] = 7,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1221315384,
+["itemLevel"] = 683.6875,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1468419656,
+["itemLevel"] = 684.0625,
+["classId"] = 3,
+},
+["Sikonos-Illidan"] = {
+["total"] = 860976918,
+["itemLevel"] = 683.25,
+["classId"] = 6,
+},
+["Caduzinho"] = {
+["total"] = 1558371578,
+["itemLevel"] = 682.625,
+["classId"] = 11,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1670762501,
+["itemLevel"] = 684.25,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 1178927346,
+["itemLevel"] = 683.875,
+["classId"] = 6,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1385667022,
+["itemLevel"] = 684.25,
+["classId"] = 9,
+},
+["Kida-Illidan"] = {
+["total"] = 1257352909,
+["itemLevel"] = 684.25,
+["classId"] = 9,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1560030355,
+["itemLevel"] = 682.4375,
+["classId"] = 13,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1303406469,
+["itemLevel"] = 682.875,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 1412779641,
+["itemLevel"] = 681.8125,
+["classId"] = 11,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1408290579,
+["itemLevel"] = 682.4375,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 687874960,
+["itemLevel"] = 684.25,
+["classId"] = 2,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1583600707,
+["itemLevel"] = 684.25,
+["classId"] = 3,
+},
+},
+},
+},
+[3133] = {
+{
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1578321917,
+["itemLevel"] = 715.375,
+["classId"] = 8,
+},
+["Koitek"] = {
+["total"] = 1458641965,
+["itemLevel"] = 714.1875,
+["classId"] = 10,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1515193394,
+["itemLevel"] = 713.875,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 644904221,
+["itemLevel"] = 713.9375,
+["classId"] = 2,
+},
+["Sikonos-Illidan"] = {
+["total"] = 927786687,
+["itemLevel"] = 713.5,
+["classId"] = 6,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 913067719,
+["itemLevel"] = 714.125,
+["classId"] = 1,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1546477059,
+["itemLevel"] = 715.5625,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 1729875966,
+["itemLevel"] = 714.75,
+["classId"] = 6,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1469426601,
+["itemLevel"] = 716,
+["classId"] = 3,
+},
+["Kida-Illidan"] = {
+["total"] = 1361609005,
+["itemLevel"] = 713.5625,
+["classId"] = 9,
+},
+["Caduzinhoo"] = {
+["total"] = 1503769504,
+["itemLevel"] = 714.1875,
+["classId"] = 8,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1379129140,
+["itemLevel"] = 710,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 1150001998,
+["itemLevel"] = 714.1875,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1461183565,
+["itemLevel"] = 715.5,
+["classId"] = 9,
+},
+["Etallon"] = {
+["total"] = 1258982226,
+["itemLevel"] = 714.0625,
+["classId"] = 5,
+},
+["Bríggs-Stormrage"] = {
+["total"] = 1559781629,
+["itemLevel"] = 716.3125,
+["classId"] = 6,
+},
+},
+["time"] = 1758076450,
+["date"] = "22:34 16/09/25",
+["elapsed"] = 309.4850000000006,
+["servertime"] = 1758076448,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1620369764,
+["itemLevel"] = 714.5625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 1345300643,
+["itemLevel"] = 714.375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 1231272466,
+["itemLevel"] = 715.125,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1243475753,
+["itemLevel"] = 713.375,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1758674865,
+["elapsed"] = 275.9429999999993,
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1471993868,
+["itemLevel"] = 716.4375,
+["classId"] = 8,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 1353190969,
+["itemLevel"] = 715.9375,
+["classId"] = 4,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1286532036,
+["itemLevel"] = 717.75,
+["classId"] = 1,
+},
+["Bríggs-Stormrage"] = {
+["total"] = 1390488981,
+["itemLevel"] = 718.3125,
+["classId"] = 6,
+},
+["Sikonos-Illidan"] = {
+["total"] = 841381441,
+["itemLevel"] = 714.4375,
+["classId"] = 6,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 672638870,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1338468986,
+["itemLevel"] = 717.3125,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 1354593696,
+["itemLevel"] = 717.9375,
+["classId"] = 6,
+},
+["Kixit-Kel'Thuzad"] = {
+["total"] = 1505770024,
+["itemLevel"] = 715.5,
+["classId"] = 12,
+},
+["Etallon"] = {
+["total"] = 1294254483,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Locochicken"] = {
+["total"] = 1454889325,
+["itemLevel"] = 716.5625,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 1283776310,
+["itemLevel"] = 716.3125,
+["classId"] = 9,
+},
+["Caduzinhoo"] = {
+["total"] = 1526602990,
+["itemLevel"] = 716.75,
+["classId"] = 8,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 1616634142,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
+},
+["Pcpbtw-Illidan"] = {
+["total"] = 1399349678,
+["itemLevel"] = 716.3125,
+["classId"] = 1,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1766719496,
+["itemLevel"] = 717.9375,
+["classId"] = 3,
+},
+},
+["servertime"] = 1758674865,
+["HEALER"] = {
+["Offma-Sargeras"] = {
+["total"] = 1172695545,
+["itemLevel"] = 714.125,
+["classId"] = 7,
+},
+["Sozaa-Illidan"] = {
+["total"] = 995232902,
+["itemLevel"] = 716.6875,
+["classId"] = 13,
+},
+["Temptree-Illidan"] = {
+["total"] = 1276412092,
+["itemLevel"] = 717,
+["classId"] = 11,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1299488142,
+["itemLevel"] = 716.3125,
+["classId"] = 10,
+},
+},
+["date"] = "20:47 23/09/25",
 },
 },
 },
@@ -6543,10 +8793,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 4,
 ["dps_best"] = 1524161.28033339,
-["dps_best_raid"] = 20616060.26136705,
-["time_fasterkill_when"] = 1739311709,
 ["dps_best_when"] = 1740188739,
+["time_fasterkill_when"] = 1739311709,
 ["dps_best_raid_when"] = 1740188739,
+["dps_best_raid"] = 20616060.26136705,
 },
 ["mythic"] = {
 ["time_incombat"] = 662.849000000002,
@@ -6554,10 +8804,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 3,
 ["dps_best"] = 1599175.932002251,
-["dps_best_raid_when"] = 1740531846,
+["dps_best_raid"] = 22005883.74952638,
 ["time_fasterkill_when"] = 1740531846,
 ["dps_best_when"] = 1740531846,
-["dps_best_raid"] = 22005883.74952638,
+["dps_best_raid_when"] = 1740531846,
 },
 ["heroic"] = {
 ["time_incombat"] = 748.5129999999972,
@@ -6565,10 +8815,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 4,
 ["dps_best"] = 1500078.671903324,
-["dps_best_raid"] = 20132546.00761596,
-["time_fasterkill_when"] = 1739908367,
 ["dps_best_raid_when"] = 1739908367,
+["time_fasterkill_when"] = 1739908367,
 ["dps_best_when"] = 1739908367,
+["dps_best_raid"] = 20132546.00761596,
 },
 ["raidfinder"] = {
 ["time_incombat"] = 540.239000000005,
@@ -6576,100 +8826,23 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 4,
 ["dps_best"] = 1366603.700011183,
-["dps_best_raid"] = 13387342.65611821,
-["time_fasterkill_when"] = 1739844079,
 ["dps_best_when"] = 1739844079,
+["time_fasterkill_when"] = 1739844079,
 ["dps_best_raid_when"] = 1739844079,
+["dps_best_raid"] = 13387342.65611821,
 },
 },
 ["heroic"] = {
-[3016] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 58,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3009] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 4,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3010] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 10,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
 [2898] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
 ["wipes"] = 1,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3011] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 16,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid_when"] = 0,
-},
-[2922] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 7,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[2919] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 3,
-["kills"] = 0,
-["dps_best"] = 0,
 ["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
 ["dps_best_when"] = 0,
-},
-[3013] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 11,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
 },
 [2902] = {
 ["time_incombat"] = 0,
@@ -6677,15 +8850,15 @@ DetailsDataStorage = {
 ["wipes"] = 1,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
+["dps_best_when"] = 0,
 },
-[3014] = {
+[3129] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 18,
+["wipes"] = 1,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_when"] = 0,
@@ -6693,10 +8866,43 @@ DetailsDataStorage = {
 ["dps_best_raid_when"] = 0,
 ["dps_best_raid"] = 0,
 },
-[2917] = {
+[3131] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
 ["wipes"] = 4,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3133] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[2918] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3013] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 11,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
@@ -6710,201 +8916,15 @@ DetailsDataStorage = {
 ["wipes"] = 74,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[2918] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 1,
-["kills"] = 0,
-["dps_best"] = 0,
 ["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
 ["dps_best_when"] = 0,
-},
-[3012] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 6,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-},
-[3009] = {
-["heroic"] = {
-["time_incombat"] = 2603.746000000013,
-["time_fasterkill"] = 167.8240000000005,
-["wipes"] = 0,
-["kills"] = 12,
-["dps_best"] = 3643244.148644682,
-["dps_best_when"] = 1746143299,
-["time_fasterkill_when"] = 1746143299,
-["dps_best_raid_when"] = 1744133232,
-["dps_best_raid"] = 50425028.09056428,
-},
-["mythic"] = {
-["time_incombat"] = 2893.253000000007,
-["time_fasterkill"] = 290.5620000000008,
-["wipes"] = 0,
-["kills"] = 8,
-["dps_best"] = 3134586.139967372,
-["dps_best_raid_when"] = 1745453181,
-["time_fasterkill_when"] = 1745453181,
-["dps_best_when"] = 1745453181,
-["dps_best_raid"] = 45011521.57542956,
-},
-["normal"] = {
-["time_incombat"] = 680.8079999999918,
-["time_fasterkill"] = 131.7240000000002,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 2684812.265637681,
-["dps_best_when"] = 1742512899,
-["time_fasterkill_when"] = 1741735910,
-["dps_best_raid_when"] = 1741735910,
-["dps_best_raid"] = 45893726.39002758,
-},
-["raidfinder"] = {
-["time_incombat"] = 492.973999999997,
-["time_fasterkill"] = 243.4859999999972,
-["wipes"] = 0,
-["kills"] = 2,
-["dps_best"] = 59457.13103090186,
-["dps_best_raid"] = 16673175.23087284,
-["time_fasterkill_when"] = 1744573011,
-["dps_best_when"] = 1744573011,
-["dps_best_raid_when"] = 1744559175,
-},
-},
-[2918] = {
-["normal"] = {
-["time_incombat"] = 553.0249999999978,
-["time_fasterkill"] = 123.3369999999995,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 1420355.649369143,
-["dps_best_raid"] = 19744397.77571414,
-["time_fasterkill_when"] = 1739312068,
-["dps_best_when"] = 1740257404,
-["dps_best_raid_when"] = 1740189085,
-},
-["mythic"] = {
-["time_incombat"] = 281.9809999999998,
-["time_fasterkill"] = 281.9809999999998,
-["wipes"] = 0,
-["kills"] = 1,
-["dps_best"] = 1161117.486654864,
-["dps_best_when"] = 1739928044,
-["time_fasterkill_when"] = 1739928044,
-["dps_best_raid_when"] = 1739928044,
-["dps_best_raid"] = 13668131.22515348,
-},
-["heroic"] = {
-["time_incombat"] = 620.4560000000056,
-["time_fasterkill"] = 164.7489999999998,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1242966.943688145,
-["dps_best_raid"] = 22063068.04165242,
-["time_fasterkill_when"] = 1739908816,
-["dps_best_raid_when"] = 1739210679,
-["dps_best_when"] = 1739908816,
-},
-["raidfinder"] = {
-["time_incombat"] = 634.9799999999959,
-["time_fasterkill"] = 187.8329999999987,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1229099.311637037,
-["dps_best_raid"] = 10256646.79486175,
-["time_fasterkill_when"] = 1739846009,
-["dps_best_when"] = 1739846009,
-["dps_best_raid_when"] = 1738973882,
-},
-},
-[2920] = {
-["normal"] = {
-["time_incombat"] = 589.3679999999986,
-["time_fasterkill"] = 125.8709999999992,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 1519510.319701347,
-["dps_best_raid"] = 15802095.06049904,
-["time_fasterkill_when"] = 1739313013,
-["dps_best_when"] = 1740257938,
-["dps_best_raid_when"] = 1740257938,
-},
-["heroic"] = {
-["time_incombat"] = 739.8509999999987,
-["time_fasterkill"] = 207.4429999999993,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1440415.935986179,
-["dps_best_raid"] = 20182685.77499612,
-["time_fasterkill_when"] = 1739909761,
-["dps_best_raid_when"] = 1739211520,
-["dps_best_when"] = 1739909761,
-},
-["raidfinder"] = {
-["time_incombat"] = 623.4409999999953,
-["time_fasterkill"] = 161.3399999999965,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1436926.527876007,
-["dps_best_raid"] = 9163628.480228288,
-["time_fasterkill_when"] = 1739847031,
-["dps_best_when"] = 1739847031,
-["dps_best_raid_when"] = 1739847031,
-},
 },
 [2922] = {
-["normal"] = {
-["time_incombat"] = 776.3739999999925,
-["time_fasterkill"] = 238.9689999999973,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 664902.8032999417,
-["dps_best_raid"] = 11549922.91936457,
-["time_fasterkill_when"] = 1740255807,
-["dps_best_when"] = 1740255807,
-["dps_best_raid_when"] = 1739313928,
-},
-["heroic"] = {
-["time_incombat"] = 338.400999999998,
-["time_fasterkill"] = 338.400999999998,
-["wipes"] = 0,
-["kills"] = 1,
-["dps_best"] = 1075436.168946791,
-["dps_best_raid"] = 15456186.7281717,
-["time_fasterkill_when"] = 1739911867,
-["dps_best_when"] = 1739911867,
-["dps_best_raid_when"] = 1739911867,
-},
-["raidfinder"] = {
-["time_incombat"] = 743.9829999999965,
-["time_fasterkill"] = 223.0829999999987,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 982342.639587805,
-["dps_best_when"] = 1740185862,
-["time_fasterkill_when"] = 1739309920,
-["dps_best_raid_when"] = 1739309920,
-["dps_best_raid"] = 9896361.28705465,
-},
-},
-["normal"] = {
-[3016] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 5,
+["wipes"] = 7,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
@@ -6912,358 +8932,126 @@ DetailsDataStorage = {
 ["dps_best_raid_when"] = 0,
 ["dps_best_when"] = 0,
 },
-[2919] = {
+[3122] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
 ["wipes"] = 3,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
 ["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
 },
-[2920] = {
+[3009] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 3,
+["wipes"] = 4,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
 ["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
 },
 [3011] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 2,
+["wipes"] = 18,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
 ["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
 },
 [3012] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 1,
+["wipes"] = 7,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
+["dps_best_when"] = 0,
 },
-[3014] = {
+[3134] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 3,
+["wipes"] = 13,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
 ["dps_best_raid"] = 0,
 },
-[2902] = {
+[3010] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 2,
+["wipes"] = 13,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
 ["dps_best_raid_when"] = 0,
-},
-[3015] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 3,
-["kills"] = 0,
-["dps_best"] = 0,
 ["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[2918] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 2,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid_when"] = 0,
 },
 [2917] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
+["wipes"] = 4,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[2919] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
 ["wipes"] = 3,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid"] = 0,
+["dps_best_raid_when"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_when"] = 0,
-["dps_best_raid_when"] = 0,
-},
-},
-[3013] = {
-["normal"] = {
-["time_incombat"] = 511.9539999999907,
-["time_fasterkill"] = 146.5339999999997,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 2121668.326147644,
-["dps_best_when"] = 1742514473,
-["time_fasterkill_when"] = 1741737656,
-["dps_best_raid_when"] = 1741737656,
-["dps_best_raid"] = 34349814.78701197,
-},
-["mythic"] = {
-["time_incombat"] = 686.5449999999969,
-["time_fasterkill"] = 331.7169999999969,
-["wipes"] = 0,
-["kills"] = 2,
-["dps_best"] = 2412551.913241662,
-["dps_best_raid"] = 28793245.27534039,
-["time_fasterkill_when"] = 1745978888,
-["dps_best_when"] = 1745978888,
-["dps_best_raid_when"] = 1745978888,
-},
-["heroic"] = {
-["time_incombat"] = 2338.378999999989,
-["time_fasterkill"] = 195.255000000001,
-["wipes"] = 0,
-["kills"] = 9,
-["dps_best"] = 2571605.628208195,
-["dps_best_when"] = 1745540061,
-["time_fasterkill_when"] = 1746145277,
-["dps_best_raid_when"] = 1742944433,
-["dps_best_raid"] = 34152756.01513106,
-},
-["raidfinder"] = {
-["time_incombat"] = 679.6329999999989,
-["time_fasterkill"] = 200.1589999999997,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 2080992.026347607,
-["dps_best_raid"] = 16310334.16933541,
-["time_fasterkill_when"] = 1744575660,
-["dps_best_when"] = 1744575660,
-["dps_best_raid_when"] = 1744575660,
-},
-},
-[3015] = {
-["heroic"] = {
-["time_incombat"] = 1715.675000000002,
-["time_fasterkill"] = 214.6139999999978,
-["wipes"] = 0,
-["kills"] = 6,
-["dps_best"] = 2524648.65417937,
-["dps_best_raid"] = 40793570.42020998,
-["time_fasterkill_when"] = 1746146332,
-["dps_best_raid_when"] = 1742947138,
-["dps_best_when"] = 1746901549,
-},
-["normal"] = {
-["time_incombat"] = 1235.857999999999,
-["time_fasterkill"] = 181.8450000000012,
-["wipes"] = 0,
-["kills"] = 6,
-["dps_best"] = 2209834.169144582,
-["dps_best_raid"] = 33480716.42691271,
-["time_fasterkill_when"] = 1742515424,
-["dps_best_raid_when"] = 1741738761,
-["dps_best_when"] = 1744131397,
-},
-["raidfinder"] = {
-["time_incombat"] = 722.3790000000017,
-["time_fasterkill"] = 342.3680000000022,
-["wipes"] = 0,
-["kills"] = 2,
-["dps_best"] = 53091.73945708684,
-["dps_best_raid"] = 12379300.80498169,
-["time_fasterkill_when"] = 1744574399,
-["dps_best_when"] = 1744560795,
-["dps_best_raid_when"] = 1744574399,
-},
+["dps_best_raid"] = 0,
 },
 [3014] = {
-["heroic"] = {
-["time_incombat"] = 2254.287000000003,
-["time_fasterkill"] = 242.3729999999996,
-["wipes"] = 0,
-["kills"] = 8,
-["dps_best"] = 2947406.160888672,
-["dps_best_when"] = 1746145816,
-["time_fasterkill_when"] = 1745540805,
-["dps_best_raid_when"] = 1742945885,
-["dps_best_raid"] = 45152990.32787308,
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 18,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
 },
-["normal"] = {
-["time_incombat"] = 555.6779999999981,
-["time_fasterkill"] = 170.7980000000007,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1948476.222995886,
-["dps_best_when"] = 1742515033,
-["time_fasterkill_when"] = 1741738380,
-["dps_best_raid_when"] = 1741738380,
-["dps_best_raid"] = 36746419.85854621,
-},
-["raidfinder"] = {
-["time_incombat"] = 641.174,
-["time_fasterkill"] = 315.4639999999999,
-["wipes"] = 0,
-["kills"] = 2,
-["dps_best"] = 66634.87753182297,
-["dps_best_raid"] = 12032610.50627859,
-["time_fasterkill_when"] = 1744573828,
-["dps_best_when"] = 1744573828,
-["dps_best_raid_when"] = 1744560116,
-},
-},
-[2919] = {
-["normal"] = {
-["time_incombat"] = 494.5859999999993,
-["time_fasterkill"] = 144.1790000000001,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1601241.411551257,
-["dps_best_raid"] = 18456345.80148785,
-["time_fasterkill_when"] = 1739312633,
-["dps_best_when"] = 1740258471,
-["dps_best_raid_when"] = 1738979621,
-},
-["heroic"] = {
-["time_incombat"] = 814.3710000000028,
-["time_fasterkill"] = 214.1179999999986,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1721140.590718232,
-["dps_best_raid"] = 26235545.42657524,
-["time_fasterkill_when"] = 1739909335,
-["dps_best_raid_when"] = 1739212450,
-["dps_best_when"] = 1739909335,
-},
-["raidfinder"] = {
-["time_incombat"] = 782.302000000007,
-["time_fasterkill"] = 229.2970000000059,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1503020.13547783,
-["dps_best_raid"] = 11196666.36720033,
-["time_fasterkill_when"] = 1739846653,
-["dps_best_when"] = 1739846653,
-["dps_best_raid_when"] = 1739846653,
-},
-},
-["raidfinder"] = {
 [3016] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 1,
+["wipes"] = 59,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
+["dps_best_when"] = 0,
 },
-[2919] = {
+[3135] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 2,
+["wipes"] = 12,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
 ["dps_best_when"] = 0,
-},
-[3011] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 2,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_when"] = 0,
-},
-[3012] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 2,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3013] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 1,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid_when"] = 0,
-},
-},
-[3010] = {
-["normal"] = {
-["time_incombat"] = 416.4829999999892,
-["time_fasterkill"] = 123.7779999999984,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 2065125.708972105,
-["dps_best_when"] = 1742513235,
-["time_fasterkill_when"] = 1742513235,
-["dps_best_raid_when"] = 1741736293,
-["dps_best_raid"] = 35065743.47572439,
-},
-["mythic"] = {
-["time_incombat"] = 1163.616999999998,
-["time_fasterkill"] = 354.2479999999996,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 2054498.738190439,
-["dps_best_raid"] = 29098460.71396313,
-["time_fasterkill_when"] = 1745453925,
-["dps_best_when"] = 1745453925,
-["dps_best_raid_when"] = 1745453925,
-},
-["heroic"] = {
-["time_incombat"] = 2786.109999999988,
-["time_fasterkill"] = 173.9490000000005,
-["wipes"] = 0,
-["kills"] = 12,
-["dps_best"] = 2664320.645991865,
-["dps_best_raid"] = 40114759.00520752,
-["time_fasterkill_when"] = 1745538587,
-["dps_best_when"] = 1746143798,
-["dps_best_raid_when"] = 1744133623,
-},
-["raidfinder"] = {
-["time_incombat"] = 864.0489999999972,
-["time_fasterkill"] = 165.1339999999982,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 2348912.846544729,
-["dps_best_raid_when"] = 1746044075,
-["time_fasterkill_when"] = 1746044075,
-["dps_best_when"] = 1746044075,
-["dps_best_raid"] = 18373917.31563478,
 },
 },
 [2902] = {
@@ -7273,10 +9061,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 3,
 ["dps_best"] = 1676956.164293931,
-["dps_best_raid"] = 21035479.59743943,
-["time_fasterkill_when"] = 1740187794,
 ["dps_best_when"] = 1740187794,
+["time_fasterkill_when"] = 1740187794,
 ["dps_best_raid_when"] = 1740187794,
+["dps_best_raid"] = 21035479.59743943,
 },
 ["mythic"] = {
 ["time_incombat"] = 960.864999999998,
@@ -7284,10 +9072,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 3,
 ["dps_best"] = 1579077.731389558,
-["dps_best_raid_when"] = 1740530724,
+["dps_best_raid"] = 21484602.29102975,
 ["time_fasterkill_when"] = 1740530724,
 ["dps_best_when"] = 1740530724,
-["dps_best_raid"] = 21484602.29102975,
+["dps_best_raid_when"] = 1740530724,
 },
 ["heroic"] = {
 ["time_incombat"] = 2167.89499999999,
@@ -7295,10 +9083,10 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 10,
 ["dps_best"] = 1302307.544707348,
-["dps_best_raid"] = 18583668.26510624,
-["time_fasterkill_when"] = 1739912590,
 ["dps_best_raid_when"] = 1739413307,
+["time_fasterkill_when"] = 1739912590,
 ["dps_best_when"] = 1739919746,
+["dps_best_raid"] = 18583668.26510624,
 },
 ["raidfinder"] = {
 ["time_incombat"] = 571.90600000001,
@@ -7306,17 +9094,1264 @@ DetailsDataStorage = {
 ["wipes"] = 0,
 ["kills"] = 4,
 ["dps_best"] = 1539532.216301325,
-["dps_best_raid"] = 13364954.6690839,
-["time_fasterkill_when"] = 1739843117,
 ["dps_best_when"] = 1739843117,
+["time_fasterkill_when"] = 1739843117,
 ["dps_best_raid_when"] = 1739843117,
+["dps_best_raid"] = 13364954.6690839,
+},
+},
+[3133] = {
+["normal"] = {
+["time_incombat"] = 160.595,
+["time_fasterkill"] = 160.595,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 4498828.42555148,
+["dps_best_raid"] = 73092836.11569475,
+["time_fasterkill_when"] = 1757385458,
+["dps_best_raid_when"] = 1757385458,
+["dps_best_when"] = 1757385458,
+},
+["heroic"] = {
+["time_incombat"] = 1384.336000000001,
+["time_fasterkill"] = 196.0279999999984,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 5638388.174172745,
+["dps_best_when"] = 1758850284,
+["time_fasterkill_when"] = 1758850284,
+["dps_best_raid_when"] = 1758850284,
+["dps_best_raid"] = 98956374.55873731,
+},
+["mythic"] = {
+["time_incombat"] = 585.4279999999999,
+["time_fasterkill"] = 275.9429999999993,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 5532312.796507536,
+["dps_best_raid"] = 79087512.34856494,
+["time_fasterkill_when"] = 1758674865,
+["dps_best_when"] = 1758674865,
+["dps_best_raid_when"] = 1758674865,
+},
+["raidfinder"] = {
+["time_incombat"] = 61.01400000000012,
+["time_fasterkill"] = 61.01400000000012,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 6554193.283554941,
+["dps_best_raid"] = 123028082.2761987,
+["time_fasterkill_when"] = 1759873853,
+["dps_best_raid_when"] = 1759873853,
+["dps_best_when"] = 1759873853,
+},
+},
+[2921] = {
+["normal"] = {
+["time_incombat"] = 1016.288000000001,
+["time_fasterkill"] = 190.9860000000008,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 1512802.818048425,
+["dps_best_when"] = 1739913571,
+["time_fasterkill_when"] = 1739313379,
+["dps_best_raid_when"] = 1739313379,
+["dps_best_raid"] = 20762026.61975215,
+},
+["heroic"] = {
+["time_incombat"] = 609.6869999999944,
+["time_fasterkill"] = 258.732,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 1610301.416158199,
+["dps_best_raid"] = 34292437.49903376,
+["time_fasterkill_when"] = 1739910456,
+["dps_best_raid_when"] = 1739910456,
+["dps_best_when"] = 1739910456,
+},
+["raidfinder"] = {
+["time_incombat"] = 563.5769999999975,
+["time_fasterkill"] = 165.7520000000004,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1399541.737904058,
+["dps_best_raid"] = 14994541.69690332,
+["time_fasterkill_when"] = 1739309625,
+["dps_best_raid_when"] = 1740185547,
+["dps_best_when"] = 1740185547,
+},
+},
+[3129] = {
+["normal"] = {
+["time_incombat"] = 347.6070000000023,
+["time_fasterkill"] = 119.6500000000001,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 5293696.723786089,
+["dps_best_raid_when"] = 1757440816,
+["time_fasterkill_when"] = 1757440816,
+["dps_best_when"] = 1757440816,
+["dps_best_raid"] = 68668462.2147931,
+},
+["heroic"] = {
+["time_incombat"] = 984.831000000002,
+["time_fasterkill"] = 229.1280000000006,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 4519460.2922596,
+["dps_best_raid"] = 62772491.24682495,
+["time_fasterkill_when"] = 1758240277,
+["dps_best_raid_when"] = 1757721364,
+["dps_best_when"] = 1756950615,
+},
+["mythic"] = {
+["time_incombat"] = 1095.161999999999,
+["time_fasterkill"] = 297.8129999999983,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 4456270.149401704,
+["dps_best_raid"] = 73130804.60557505,
+["time_fasterkill_when"] = 1758670551,
+["dps_best_when"] = 1758670551,
+["dps_best_raid_when"] = 1758670551,
+},
+["raidfinder"] = {
+["time_incombat"] = 203.9500000000007,
+["time_fasterkill"] = 56.69000000000051,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 5367503.307106002,
+["dps_best_raid"] = 120180295.854647,
+["time_fasterkill_when"] = 1759874022,
+["dps_best_when"] = 1759252487,
+["dps_best_raid_when"] = 1759874022,
+},
+},
+[3131] = {
+["normal"] = {
+["time_incombat"] = 354.3250000000007,
+["time_fasterkill"] = 125.3940000000002,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 6341999.920312954,
+["dps_best_raid_when"] = 1757441247,
+["time_fasterkill_when"] = 1757441247,
+["dps_best_when"] = 1757441247,
+["dps_best_raid"] = 78573733.02550347,
+},
+["mythic"] = {
+["time_incombat"] = 704.6879999999983,
+["time_fasterkill"] = 327.9099999999999,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 6062727.993694493,
+["dps_best_raid"] = 85527187.98145837,
+["time_fasterkill_when"] = 1758672392,
+["dps_best_when"] = 1758070199,
+["dps_best_raid_when"] = 1758672392,
+},
+["heroic"] = {
+["time_incombat"] = 1472.273999999997,
+["time_fasterkill"] = 210.3499999999985,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 6282591.875451923,
+["dps_best_raid"] = 94202666.20747568,
+["time_fasterkill_when"] = 1758848271,
+["dps_best_raid_when"] = 1757443696,
+["dps_best_when"] = 1758848271,
+},
+["raidfinder"] = {
+["time_incombat"] = 89.07899999999972,
+["time_fasterkill"] = 89.07899999999972,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 5794888.267810624,
+["dps_best_raid_when"] = 1759874343,
+["time_fasterkill_when"] = 1759874343,
+["dps_best_when"] = 1759874343,
+["dps_best_raid"] = 98837253.87577349,
+},
+},
+[3009] = {
+["heroic"] = {
+["time_incombat"] = 2886.450000000021,
+["time_fasterkill"] = 135.7030000000086,
+["wipes"] = 0,
+["kills"] = 14,
+["dps_best"] = 4806805.531971301,
+["dps_best_raid"] = 53518416.76307479,
+["time_fasterkill_when"] = 1748967195,
+["dps_best_raid_when"] = 1748967195,
+["dps_best_when"] = 1749604748,
+},
+["mythic"] = {
+["time_incombat"] = 3096.466000000054,
+["time_fasterkill"] = 203.213000000047,
+["wipes"] = 0,
+["kills"] = 9,
+["dps_best"] = 4515878.930013374,
+["dps_best_raid"] = 61518146.41286289,
+["time_fasterkill_when"] = 1750203388,
+["dps_best_when"] = 1750203388,
+["dps_best_raid_when"] = 1750203388,
+},
+["normal"] = {
+["time_incombat"] = 680.8079999999918,
+["time_fasterkill"] = 131.7240000000002,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 2684812.265637681,
+["dps_best_raid"] = 45893726.39002758,
+["time_fasterkill_when"] = 1741735910,
+["dps_best_raid_when"] = 1741735910,
+["dps_best_when"] = 1742512899,
+},
+["raidfinder"] = {
+["time_incombat"] = 601.0589999999961,
+["time_fasterkill"] = 108.0849999999991,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 3909582.957880866,
+["dps_best_when"] = 1749595663,
+["time_fasterkill_when"] = 1749595663,
+["dps_best_raid_when"] = 1749595663,
+["dps_best_raid"] = 35036381.4405332,
+},
+},
+[3135] = {
+["heroic"] = {
+["time_incombat"] = 1361.372999999992,
+["time_fasterkill"] = 426.5369999999966,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 4305511.812572223,
+["dps_best_raid"] = 57468005.70407771,
+["time_fasterkill_when"] = 1758854095,
+["dps_best_raid_when"] = 1758854095,
+["dps_best_when"] = 1757730862,
+},
+["raidfinder"] = {
+["time_incombat"] = 669.2150000000006,
+["time_fasterkill"] = 296.3380000000002,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 3317209.457828468,
+["dps_best_when"] = 1759249089,
+["time_fasterkill_when"] = 1757450108,
+["dps_best_raid_when"] = 1757450108,
+["dps_best_raid"] = 35385550.28379753,
+},
+},
+[2920] = {
+["normal"] = {
+["time_incombat"] = 589.3679999999986,
+["time_fasterkill"] = 125.8709999999992,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 1519510.319701347,
+["dps_best_when"] = 1740257938,
+["time_fasterkill_when"] = 1739313013,
+["dps_best_raid_when"] = 1740257938,
+["dps_best_raid"] = 15802095.06049904,
+},
+["heroic"] = {
+["time_incombat"] = 739.8509999999987,
+["time_fasterkill"] = 207.4429999999993,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1440415.935986179,
+["dps_best_raid_when"] = 1739211520,
+["time_fasterkill_when"] = 1739909761,
+["dps_best_when"] = 1739909761,
+["dps_best_raid"] = 20182685.77499612,
+},
+["raidfinder"] = {
+["time_incombat"] = 623.4409999999953,
+["time_fasterkill"] = 161.3399999999965,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1436926.527876007,
+["dps_best_when"] = 1739847031,
+["time_fasterkill_when"] = 1739847031,
+["dps_best_raid_when"] = 1739847031,
+["dps_best_raid"] = 9163628.480228288,
+},
+},
+[2922] = {
+["normal"] = {
+["time_incombat"] = 776.3739999999925,
+["time_fasterkill"] = 238.9689999999973,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 664902.8032999417,
+["dps_best_when"] = 1740255807,
+["time_fasterkill_when"] = 1740255807,
+["dps_best_raid_when"] = 1739313928,
+["dps_best_raid"] = 11549922.91936457,
+},
+["heroic"] = {
+["time_incombat"] = 338.400999999998,
+["time_fasterkill"] = 338.400999999998,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 1075436.168946791,
+["dps_best_when"] = 1739911867,
+["time_fasterkill_when"] = 1739911867,
+["dps_best_raid_when"] = 1739911867,
+["dps_best_raid"] = 15456186.7281717,
+},
+["raidfinder"] = {
+["time_incombat"] = 743.9829999999965,
+["time_fasterkill"] = 223.0829999999987,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 982342.639587805,
+["dps_best_raid"] = 9896361.28705465,
+["time_fasterkill_when"] = 1739309920,
+["dps_best_raid_when"] = 1739309920,
+["dps_best_when"] = 1740185862,
+},
+},
+[3012] = {
+["normal"] = {
+["time_incombat"] = 689.2219999999979,
+["time_fasterkill"] = 193.7350000000006,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2136633.530371068,
+["dps_best_raid"] = 36770735.8302022,
+["time_fasterkill_when"] = 1742514002,
+["dps_best_raid_when"] = 1741737224,
+["dps_best_when"] = 1742514002,
+},
+["mythic"] = {
+["time_incombat"] = 1703.054000000008,
+["time_fasterkill"] = 248.260000000002,
+["wipes"] = 0,
+["kills"] = 5,
+["dps_best"] = 4174161.174127278,
+["dps_best_raid_when"] = 1750297274,
+["time_fasterkill_when"] = 1750297274,
+["dps_best_when"] = 1746578158,
+["dps_best_raid"] = 50262195.54499274,
+},
+["heroic"] = {
+["time_incombat"] = 2718.104,
+["time_fasterkill"] = 208.3500000000058,
+["wipes"] = 0,
+["kills"] = 9,
+["dps_best"] = 3639048.873158591,
+["dps_best_raid"] = 40961367.82775488,
+["time_fasterkill_when"] = 1748968390,
+["dps_best_raid_when"] = 1742943656,
+["dps_best_when"] = 1750798766,
+},
+["raidfinder"] = {
+["time_incombat"] = 1110.923999999999,
+["time_fasterkill"] = 210.4339999999993,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 2838959.09252865,
+["dps_best_raid"] = 23922000.46570429,
+["time_fasterkill_when"] = 1741710516,
+["dps_best_when"] = 1744574993,
+["dps_best_raid_when"] = 1741710516,
+},
+},
+["normal"] = {
+[3016] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 5,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[2919] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3122] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[2920] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3011] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3012] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[2917] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3015] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[3014] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[2902] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3135] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[2918] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3130] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+},
+[2917] = {
+["normal"] = {
+["time_incombat"] = 412.0350000000036,
+["time_fasterkill"] = 119.2779999999984,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1378770.477383618,
+["dps_best_when"] = 1740188229,
+["time_fasterkill_when"] = 1740188229,
+["dps_best_raid_when"] = 1740188229,
+["dps_best_raid"] = 18551293.76750138,
+},
+["mythic"] = {
+["time_incombat"] = 558.9410000000062,
+["time_fasterkill"] = 141.3389999999999,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1491176.179299203,
+["dps_best_raid"] = 23044823.66508891,
+["time_fasterkill_when"] = 1740531241,
+["dps_best_when"] = 1740531241,
+["dps_best_raid_when"] = 1740531241,
+},
+["heroic"] = {
+["time_incombat"] = 983.9969999999976,
+["time_fasterkill"] = 147.3290000000015,
+["wipes"] = 0,
+["kills"] = 5,
+["dps_best"] = 1412987.867406126,
+["dps_best_raid_when"] = 1739209300,
+["time_fasterkill_when"] = 1739907806,
+["dps_best_when"] = 1739920871,
+["dps_best_raid"] = 20321291.34475365,
+},
+["raidfinder"] = {
+["time_incombat"] = 608.729000000003,
+["time_fasterkill"] = 119.5339999999997,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 1440681.856224191,
+["dps_best_when"] = 1739843664,
+["time_fasterkill_when"] = 1739843664,
+["dps_best_raid_when"] = 1739843664,
+["dps_best_raid"] = 12513228.98087577,
+},
+},
+[2918] = {
+["normal"] = {
+["time_incombat"] = 553.0249999999978,
+["time_fasterkill"] = 123.3369999999995,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 1420355.649369143,
+["dps_best_when"] = 1740257404,
+["time_fasterkill_when"] = 1739312068,
+["dps_best_raid_when"] = 1740189085,
+["dps_best_raid"] = 19744397.77571414,
+},
+["mythic"] = {
+["time_incombat"] = 281.9809999999998,
+["time_fasterkill"] = 281.9809999999998,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 1161117.486654864,
+["dps_best_raid"] = 13668131.22515348,
+["time_fasterkill_when"] = 1739928044,
+["dps_best_raid_when"] = 1739928044,
+["dps_best_when"] = 1739928044,
+},
+["heroic"] = {
+["time_incombat"] = 620.4560000000056,
+["time_fasterkill"] = 164.7489999999998,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1242966.943688145,
+["dps_best_raid_when"] = 1739210679,
+["time_fasterkill_when"] = 1739908816,
+["dps_best_when"] = 1739908816,
+["dps_best_raid"] = 22063068.04165242,
+},
+["raidfinder"] = {
+["time_incombat"] = 634.9799999999959,
+["time_fasterkill"] = 187.8329999999987,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1229099.311637037,
+["dps_best_when"] = 1739846009,
+["time_fasterkill_when"] = 1739846009,
+["dps_best_raid_when"] = 1738973882,
+["dps_best_raid"] = 10256646.79486175,
+},
+},
+[3010] = {
+["normal"] = {
+["time_incombat"] = 416.4829999999892,
+["time_fasterkill"] = 123.7779999999984,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2065125.708972105,
+["dps_best_raid"] = 35065743.47572439,
+["time_fasterkill_when"] = 1742513235,
+["dps_best_raid_when"] = 1741736293,
+["dps_best_when"] = 1742513235,
+},
+["mythic"] = {
+["time_incombat"] = 1163.616999999998,
+["time_fasterkill"] = 354.2479999999996,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2054498.738190439,
+["dps_best_when"] = 1745453925,
+["time_fasterkill_when"] = 1745453925,
+["dps_best_raid_when"] = 1745453925,
+["dps_best_raid"] = 29098460.71396313,
+},
+["heroic"] = {
+["time_incombat"] = 3086.419999999989,
+["time_fasterkill"] = 125.6710000000021,
+["wipes"] = 0,
+["kills"] = 14,
+["dps_best"] = 3132126.067314038,
+["dps_best_when"] = 1748967623,
+["time_fasterkill_when"] = 1748967623,
+["dps_best_raid_when"] = 1748967623,
+["dps_best_raid"] = 45377299.96578292,
+},
+["raidfinder"] = {
+["time_incombat"] = 1019.178999999995,
+["time_fasterkill"] = 155.1299999999974,
+["wipes"] = 0,
+["kills"] = 5,
+["dps_best"] = 2518774.51816767,
+["dps_best_raid"] = 19620919.11944854,
+["time_fasterkill_when"] = 1749594940,
+["dps_best_when"] = 1749594940,
+["dps_best_raid_when"] = 1749594940,
+},
+},
+[3013] = {
+["normal"] = {
+["time_incombat"] = 511.9539999999907,
+["time_fasterkill"] = 146.5339999999997,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2121668.326147644,
+["dps_best_raid"] = 34349814.78701197,
+["time_fasterkill_when"] = 1741737656,
+["dps_best_raid_when"] = 1741737656,
+["dps_best_when"] = 1742514473,
+},
+["mythic"] = {
+["time_incombat"] = 985.5559999999991,
+["time_fasterkill"] = 299.0110000000022,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2412551.913241662,
+["dps_best_when"] = 1745978888,
+["time_fasterkill_when"] = 1750298168,
+["dps_best_raid_when"] = 1750298168,
+["dps_best_raid"] = 31379976.78346258,
+},
+["heroic"] = {
+["time_incombat"] = 2338.378999999989,
+["time_fasterkill"] = 195.255000000001,
+["wipes"] = 0,
+["kills"] = 9,
+["dps_best"] = 2571605.628208195,
+["dps_best_raid"] = 34152756.01513106,
+["time_fasterkill_when"] = 1746145277,
+["dps_best_raid_when"] = 1742944433,
+["dps_best_when"] = 1745540061,
+},
+["raidfinder"] = {
+["time_incombat"] = 679.6329999999989,
+["time_fasterkill"] = 200.1589999999997,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 2080992.026347607,
+["dps_best_when"] = 1744575660,
+["time_fasterkill_when"] = 1744575660,
+["dps_best_raid_when"] = 1744575660,
+["dps_best_raid"] = 16310334.16933541,
+},
+},
+[3122] = {
+["normal"] = {
+["time_incombat"] = 221.5529999999999,
+["time_fasterkill"] = 221.5529999999999,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 4160576.674689264,
+["dps_best_raid_when"] = 1757026780,
+["time_fasterkill_when"] = 1757026780,
+["dps_best_when"] = 1757026780,
+["dps_best_raid"] = 76177501.4375793,
+},
+["mythic"] = {
+["time_incombat"] = 427.3580000000002,
+["time_fasterkill"] = 427.3580000000002,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 8216496.094628065,
+["dps_best_raid"] = 101234840.405468,
+["time_fasterkill_when"] = 1758758184,
+["dps_best_when"] = 1758758184,
+["dps_best_raid_when"] = 1758758184,
+},
+["heroic"] = {
+["time_incombat"] = 2040.711999999999,
+["time_fasterkill"] = 288.5149999999994,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 8297898.857954858,
+["dps_best_when"] = 1758851185,
+["time_fasterkill_when"] = 1758851185,
+["dps_best_raid_when"] = 1758851185,
+["dps_best_raid"] = 135685590.1668893,
+},
+["raidfinder"] = {
+["time_incombat"] = 371.2100000000009,
+["time_fasterkill"] = 101.3780000000006,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 9780598.749246247,
+["dps_best_when"] = 1759873696,
+["time_fasterkill_when"] = 1759873696,
+["dps_best_raid_when"] = 1759873696,
+["dps_best_raid"] = 167955873.0197863,
+},
+},
+[3015] = {
+["heroic"] = {
+["time_incombat"] = 1974.360000000002,
+["time_fasterkill"] = 214.6139999999978,
+["wipes"] = 0,
+["kills"] = 7,
+["dps_best"] = 2745087.477081583,
+["dps_best_raid_when"] = 1742947138,
+["time_fasterkill_when"] = 1746146332,
+["dps_best_when"] = 1749605660,
+["dps_best_raid"] = 40793570.42020998,
+},
+["mythic"] = {
+["time_incombat"] = 675.2089999999953,
+["time_fasterkill"] = 318.9749999999985,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 2985372.957141341,
+["dps_best_raid"] = 41259889.107297,
+["time_fasterkill_when"] = 1750899667,
+["dps_best_raid_when"] = 1750899667,
+["dps_best_when"] = 1750899667,
+},
+["normal"] = {
+["time_incombat"] = 1235.857999999999,
+["time_fasterkill"] = 181.8450000000012,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 2209834.169144582,
+["dps_best_raid_when"] = 1741738761,
+["time_fasterkill_when"] = 1742515424,
+["dps_best_when"] = 1744131397,
+["dps_best_raid"] = 33480716.42691271,
+},
+["raidfinder"] = {
+["time_incombat"] = 722.3790000000017,
+["time_fasterkill"] = 342.3680000000022,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 53091.73945708684,
+["dps_best_when"] = 1744560795,
+["time_fasterkill_when"] = 1744574399,
+["dps_best_raid_when"] = 1744574399,
+["dps_best_raid"] = 12379300.80498169,
+},
+},
+["raidfinder"] = {
+[3016] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[2919] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3011] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3012] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
+},
+[3013] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3132] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 1,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3135] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 2,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+},
+[3011] = {
+["normal"] = {
+["time_incombat"] = 895.4689999999919,
+["time_fasterkill"] = 173.5319999999992,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 1685618.652497927,
+["dps_best_raid"] = 28307282.16818341,
+["time_fasterkill_when"] = 1742513636,
+["dps_best_raid_when"] = 1741736725,
+["dps_best_when"] = 1742513636,
+},
+["mythic"] = {
+["time_incombat"] = 2787.308000000008,
+["time_fasterkill"] = 185.270999999997,
+["wipes"] = 0,
+["kills"] = 9,
+["dps_best"] = 3280374.327874558,
+["dps_best_raid"] = 46059658.05765683,
+["time_fasterkill_when"] = 1750296621,
+["dps_best_raid_when"] = 1750296621,
+["dps_best_when"] = 1750904592,
+},
+["heroic"] = {
+["time_incombat"] = 1969.382000000007,
+["time_fasterkill"] = 107.9870000000083,
+["wipes"] = 0,
+["kills"] = 10,
+["dps_best"] = 3039825.247539832,
+["dps_best_raid"] = 47510850.15788574,
+["time_fasterkill_when"] = 1748967987,
+["dps_best_raid_when"] = 1748967987,
+["dps_best_when"] = 1748967987,
+},
+["raidfinder"] = {
+["time_incombat"] = 1635.360000000002,
+["time_fasterkill"] = 194.607,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 2932174.705977519,
+["dps_best_raid"] = 16192511.33309696,
+["time_fasterkill_when"] = 1749595366,
+["dps_best_when"] = 1749595366,
+["dps_best_raid_when"] = 1749595366,
+},
+},
+[3130] = {
+["normal"] = {
+["time_incombat"] = 349.4830000000002,
+["time_fasterkill"] = 134.982,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 5842707.627695183,
+["dps_best_raid_when"] = 1758063926,
+["time_fasterkill_when"] = 1758063926,
+["dps_best_when"] = 1758063926,
+["dps_best_raid"] = 80330891.34847611,
+},
+["mythic"] = {
+["time_incombat"] = 704.3019999999997,
+["time_fasterkill"] = 300.2009999999991,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 6821810.36178223,
+["dps_best_when"] = 1757204593,
+["time_fasterkill_when"] = 1758067213,
+["dps_best_raid_when"] = 1758067213,
+["dps_best_raid"] = 116302786.8927822,
+},
+["heroic"] = {
+["time_incombat"] = 1355.148999999995,
+["time_fasterkill"] = 185.362000000001,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 8024973.354513834,
+["dps_best_raid"] = 119951419.5702782,
+["time_fasterkill_when"] = 1758241553,
+["dps_best_raid_when"] = 1758848870,
+["dps_best_when"] = 1758848870,
+},
+},
+[3132] = {
+["normal"] = {
+["time_incombat"] = 212.1899999999987,
+["time_fasterkill"] = 212.1899999999987,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 2757524.478069874,
+["dps_best_raid_when"] = 1757025234,
+["time_fasterkill_when"] = 1757025234,
+["dps_best_when"] = 1757025234,
+["dps_best_raid"] = 52978910.94773585,
+},
+["mythic"] = {
+["time_incombat"] = 684.2390000000014,
+["time_fasterkill"] = 334.3990000000013,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 7903340.030941535,
+["dps_best_raid"] = 108158950.8089412,
+["time_fasterkill_when"] = 1758673729,
+["dps_best_when"] = 1758673729,
+["dps_best_raid_when"] = 1758071968,
+},
+["heroic"] = {
+["time_incombat"] = 1551.681000000004,
+["time_fasterkill"] = 234.5539999999965,
+["wipes"] = 0,
+["kills"] = 5,
+["dps_best"] = 7214284.770277645,
+["dps_best_when"] = 1758242276,
+["time_fasterkill_when"] = 1758242276,
+["dps_best_raid_when"] = 1758242276,
+["dps_best_raid"] = 80974874.7239454,
+},
+["raidfinder"] = {
+["time_incombat"] = 290.277,
+["time_fasterkill"] = 85.60699999999997,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 6228861.010435923,
+["dps_best_when"] = 1759256008,
+["time_fasterkill_when"] = 1759873488,
+["dps_best_raid_when"] = 1759873488,
+["dps_best_raid"] = 100110699.4287851,
+},
+},
+[3134] = {
+["heroic"] = {
+["time_incombat"] = 1361.713000000008,
+["time_fasterkill"] = 317.6750000000029,
+["wipes"] = 0,
+["kills"] = 4,
+["dps_best"] = 7425777.039434389,
+["dps_best_raid"] = 93672714.12055944,
+["time_fasterkill_when"] = 1758244217,
+["dps_best_when"] = 1758244217,
+["dps_best_raid_when"] = 1757728773,
+},
+["raidfinder"] = {
+["time_incombat"] = 519.2299999999996,
+["time_fasterkill"] = 164.6469999999999,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 5721724.565916928,
+["dps_best_when"] = 1757449491,
+["time_fasterkill_when"] = 1759248577,
+["dps_best_raid_when"] = 1759248577,
+["dps_best_raid"] = 65251580.29602729,
+},
+},
+[2919] = {
+["normal"] = {
+["time_incombat"] = 494.5859999999993,
+["time_fasterkill"] = 144.1790000000001,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1601241.411551257,
+["dps_best_when"] = 1740258471,
+["time_fasterkill_when"] = 1739312633,
+["dps_best_raid_when"] = 1738979621,
+["dps_best_raid"] = 18456345.80148785,
+},
+["heroic"] = {
+["time_incombat"] = 814.3710000000028,
+["time_fasterkill"] = 214.1179999999986,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1721140.590718232,
+["dps_best_raid_when"] = 1739212450,
+["time_fasterkill_when"] = 1739909335,
+["dps_best_when"] = 1739909335,
+["dps_best_raid"] = 26235545.42657524,
+},
+["raidfinder"] = {
+["time_incombat"] = 782.302000000007,
+["time_fasterkill"] = 229.2970000000059,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1503020.13547783,
+["dps_best_when"] = 1739846653,
+["time_fasterkill_when"] = 1739846653,
+["dps_best_raid_when"] = 1739846653,
+["dps_best_raid"] = 11196666.36720033,
+},
+},
+[3014] = {
+["heroic"] = {
+["time_incombat"] = 2491.272000000003,
+["time_fasterkill"] = 236.9850000000001,
+["wipes"] = 0,
+["kills"] = 9,
+["dps_best"] = 3227254.05830533,
+["dps_best_raid"] = 45152990.32787308,
+["time_fasterkill_when"] = 1749605174,
+["dps_best_raid_when"] = 1742945885,
+["dps_best_when"] = 1749605174,
+},
+["mythic"] = {
+["time_incombat"] = 295.8499999999767,
+["time_fasterkill"] = 295.8499999999767,
+["wipes"] = 0,
+["kills"] = 1,
+["dps_best"] = 3594571.32671309,
+["dps_best_raid"] = 50438508.17982482,
+["time_fasterkill_when"] = 1750206468,
+["dps_best_raid_when"] = 1750206468,
+["dps_best_when"] = 1750206468,
+},
+["normal"] = {
+["time_incombat"] = 555.6779999999981,
+["time_fasterkill"] = 170.7980000000007,
+["wipes"] = 0,
+["kills"] = 3,
+["dps_best"] = 1948476.222995886,
+["dps_best_raid"] = 36746419.85854621,
+["time_fasterkill_when"] = 1741738380,
+["dps_best_raid_when"] = 1741738380,
+["dps_best_when"] = 1742515033,
+},
+["raidfinder"] = {
+["time_incombat"] = 641.174,
+["time_fasterkill"] = 315.4639999999999,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 66634.87753182297,
+["dps_best_when"] = 1744573828,
+["time_fasterkill_when"] = 1744573828,
+["dps_best_raid_when"] = 1744560116,
+["dps_best_raid"] = 12032610.50627859,
+},
+},
+[3016] = {
+["heroic"] = {
+["time_incombat"] = 3366.704999999997,
+["time_fasterkill"] = 329.252999999997,
+["wipes"] = 0,
+["kills"] = 8,
+["dps_best"] = 3305126.250981369,
+["dps_best_raid"] = 49477228.07688966,
+["time_fasterkill_when"] = 1748970169,
+["dps_best_when"] = 1749606275,
+["dps_best_raid_when"] = 1748970169,
+},
+["mythic"] = {
+["time_incombat"] = 872.7620000000024,
+["time_fasterkill"] = 435.3029999999999,
+["wipes"] = 0,
+["kills"] = 2,
+["dps_best"] = 3566068.320232956,
+["dps_best_raid_when"] = 1750295055,
+["time_fasterkill_when"] = 1750295055,
+["dps_best_when"] = 1750295055,
+["dps_best_raid"] = 44452067.84699395,
+},
+["normal"] = {
+["time_incombat"] = 2473.894000000006,
+["time_fasterkill"] = 231.1820000000007,
+["wipes"] = 0,
+["kills"] = 8,
+["dps_best"] = 2261458.087809955,
+["dps_best_raid_when"] = 1741739256,
+["time_fasterkill_when"] = 1742515828,
+["dps_best_when"] = 1744132158,
+["dps_best_raid"] = 32077055.81348117,
+},
+["raidfinder"] = {
+["time_incombat"] = 2101.978999999999,
+["time_fasterkill"] = 260.018,
+["wipes"] = 0,
+["kills"] = 6,
+["dps_best"] = 2277193.843089176,
+["dps_best_raid"] = 22748987.54701597,
+["time_fasterkill_when"] = 1749594163,
+["dps_best_when"] = 1744495699,
+["dps_best_raid_when"] = 1749594163,
 },
 },
 ["mythic"] = {
+[2898] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 8,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
+},
+[2902] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
+},
+[3129] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 3,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3131] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 5,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
+},
 [3009] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 7,
+["wipes"] = 8,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[2918] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 5,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[3013] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 182,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
+},
+[3015] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 27,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[3122] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 64,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
+},
+[3011] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 43,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
+},
+[3134] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 170,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
@@ -7330,48 +10365,15 @@ DetailsDataStorage = {
 ["wipes"] = 2,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid_when"] = 0,
-},
-[2898] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 8,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_raid_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3011] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 43,
-["kills"] = 0,
-["dps_best"] = 0,
 ["dps_best_when"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
 ["dps_best_raid"] = 0,
 },
-[3012] = {
+[3130] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
-["wipes"] = 128,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[3013] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 182,
+["wipes"] = 1,
 ["kills"] = 0,
 ["dps_best"] = 0,
 ["dps_best_raid"] = 0,
@@ -7379,38 +10381,16 @@ DetailsDataStorage = {
 ["dps_best_when"] = 0,
 ["dps_best_raid_when"] = 0,
 },
-[3014] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 48,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
-["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[2902] = {
+[3132] = {
 ["time_incombat"] = 0,
 ["time_fasterkill"] = 0,
 ["wipes"] = 3,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_when"] = 0,
-["dps_best_raid"] = 0,
-},
-[2918] = {
-["time_incombat"] = 0,
-["time_fasterkill"] = 0,
-["wipes"] = 5,
-["kills"] = 0,
-["dps_best"] = 0,
-["dps_best_when"] = 0,
-["time_fasterkill_when"] = 0,
 ["dps_best_raid_when"] = 0,
-["dps_best_raid"] = 0,
 },
 [2917] = {
 ["time_incombat"] = 0,
@@ -7418,720 +10398,123 @@ DetailsDataStorage = {
 ["wipes"] = 5,
 ["kills"] = 0,
 ["dps_best"] = 0,
-["dps_best_raid_when"] = 0,
+["dps_best_raid"] = 0,
 ["time_fasterkill_when"] = 0,
 ["dps_best_when"] = 0,
-["dps_best_raid"] = 0,
-},
-},
-[2917] = {
-["normal"] = {
-["time_incombat"] = 412.0350000000036,
-["time_fasterkill"] = 119.2779999999984,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1378770.477383618,
-["dps_best_raid"] = 18551293.76750138,
-["time_fasterkill_when"] = 1740188229,
-["dps_best_when"] = 1740188229,
-["dps_best_raid_when"] = 1740188229,
-},
-["mythic"] = {
-["time_incombat"] = 558.9410000000062,
-["time_fasterkill"] = 141.3389999999999,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1491176.179299203,
-["dps_best_raid_when"] = 1740531241,
-["time_fasterkill_when"] = 1740531241,
-["dps_best_when"] = 1740531241,
-["dps_best_raid"] = 23044823.66508891,
-},
-["heroic"] = {
-["time_incombat"] = 983.9969999999976,
-["time_fasterkill"] = 147.3290000000015,
-["wipes"] = 0,
-["kills"] = 5,
-["dps_best"] = 1412987.867406126,
-["dps_best_raid"] = 20321291.34475365,
-["time_fasterkill_when"] = 1739907806,
-["dps_best_raid_when"] = 1739209300,
-["dps_best_when"] = 1739920871,
-},
-["raidfinder"] = {
-["time_incombat"] = 608.729000000003,
-["time_fasterkill"] = 119.5339999999997,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 1440681.856224191,
-["dps_best_raid"] = 12513228.98087577,
-["time_fasterkill_when"] = 1739843664,
-["dps_best_when"] = 1739843664,
-["dps_best_raid_when"] = 1739843664,
-},
+["dps_best_raid_when"] = 0,
 },
 [3012] = {
-["normal"] = {
-["time_incombat"] = 689.2219999999979,
-["time_fasterkill"] = 193.7350000000006,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 2136633.530371068,
-["dps_best_when"] = 1742514002,
-["time_fasterkill_when"] = 1742514002,
-["dps_best_raid_when"] = 1741737224,
-["dps_best_raid"] = 36770735.8302022,
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 129,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
 },
-["mythic"] = {
-["time_incombat"] = 1454.794000000006,
-["time_fasterkill"] = 335.3329999999987,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 4174161.174127278,
-["dps_best_raid"] = 43117875.11523886,
-["time_fasterkill_when"] = 1746578158,
-["dps_best_raid_when"] = 1744163162,
-["dps_best_when"] = 1746578158,
-},
-["heroic"] = {
-["time_incombat"] = 2234.121999999993,
-["time_fasterkill"] = 251.3159999999989,
-["wipes"] = 0,
-["kills"] = 7,
-["dps_best"] = 3548747.908874014,
-["dps_best_when"] = 1746898894,
-["time_fasterkill_when"] = 1742943656,
-["dps_best_raid_when"] = 1742943656,
-["dps_best_raid"] = 40961367.82775488,
-},
-["raidfinder"] = {
-["time_incombat"] = 1110.923999999999,
-["time_fasterkill"] = 210.4339999999993,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 2838959.09252865,
-["dps_best_raid_when"] = 1741710516,
-["time_fasterkill_when"] = 1741710516,
-["dps_best_when"] = 1744574993,
-["dps_best_raid"] = 23922000.46570429,
-},
-},
-[2921] = {
-["normal"] = {
-["time_incombat"] = 1016.288000000001,
-["time_fasterkill"] = 190.9860000000008,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 1512802.818048425,
-["dps_best_raid"] = 20762026.61975215,
-["time_fasterkill_when"] = 1739313379,
-["dps_best_when"] = 1739913571,
-["dps_best_raid_when"] = 1739313379,
-},
-["heroic"] = {
-["time_incombat"] = 609.6869999999944,
-["time_fasterkill"] = 258.732,
-["wipes"] = 0,
-["kills"] = 2,
-["dps_best"] = 1610301.416158199,
-["dps_best_when"] = 1739910456,
-["time_fasterkill_when"] = 1739910456,
-["dps_best_raid_when"] = 1739910456,
-["dps_best_raid"] = 34292437.49903376,
-},
-["raidfinder"] = {
-["time_incombat"] = 563.5769999999975,
-["time_fasterkill"] = 165.7520000000004,
-["wipes"] = 0,
-["kills"] = 3,
-["dps_best"] = 1399541.737904058,
-["dps_best_when"] = 1740185547,
-["time_fasterkill_when"] = 1739309625,
-["dps_best_raid_when"] = 1740185547,
-["dps_best_raid"] = 14994541.69690332,
-},
+[3014] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 57,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_raid_when"] = 0,
+["dps_best_when"] = 0,
 },
 [3016] = {
-["heroic"] = {
-["time_incombat"] = 2241.71,
-["time_fasterkill"] = 366.2030000000013,
-["wipes"] = 0,
-["kills"] = 5,
-["dps_best"] = 2808958.359172637,
-["dps_best_raid_when"] = 1742948547,
-["time_fasterkill_when"] = 1746147810,
-["dps_best_when"] = 1746147810,
-["dps_best_raid"] = 36737031.63351344,
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 115,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid_when"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid"] = 0,
 },
-["normal"] = {
-["time_incombat"] = 2473.894000000006,
-["time_fasterkill"] = 231.1820000000007,
-["wipes"] = 0,
-["kills"] = 8,
-["dps_best"] = 2261458.087809955,
-["dps_best_raid"] = 32077055.81348117,
-["time_fasterkill_when"] = 1742515828,
-["dps_best_raid_when"] = 1741739256,
-["dps_best_when"] = 1744132158,
-},
-["raidfinder"] = {
-["time_incombat"] = 1566.116999999999,
-["time_fasterkill"] = 289.6329999999998,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 2277193.843089176,
-["dps_best_raid_when"] = 1745950701,
-["time_fasterkill_when"] = 1745950701,
-["dps_best_when"] = 1744495699,
-["dps_best_raid"] = 18431312.11567744,
-},
-},
-[3011] = {
-["normal"] = {
-["time_incombat"] = 895.4689999999919,
-["time_fasterkill"] = 173.5319999999992,
-["wipes"] = 0,
-["kills"] = 4,
-["dps_best"] = 1685618.652497927,
-["dps_best_when"] = 1742513636,
-["time_fasterkill_when"] = 1742513636,
-["dps_best_raid_when"] = 1741736725,
-["dps_best_raid"] = 28307282.16818341,
-},
-["mythic"] = {
-["time_incombat"] = 2394.123000000014,
-["time_fasterkill"] = 313.3220000000001,
-["wipes"] = 0,
-["kills"] = 7,
-["dps_best"] = 2190445.9501905,
-["dps_best_when"] = 1745971208,
-["time_fasterkill_when"] = 1745971208,
-["dps_best_raid_when"] = 1746576838,
-["dps_best_raid"] = 29853850.36747006,
-},
-["heroic"] = {
-["time_incombat"] = 1672.909999999998,
-["time_fasterkill"] = 175.7279999999955,
-["wipes"] = 0,
-["kills"] = 8,
-["dps_best"] = 2548670.320243514,
-["dps_best_when"] = 1746144314,
-["time_fasterkill_when"] = 1742942838,
-["dps_best_raid_when"] = 1744134119,
-["dps_best_raid"] = 35605496.04160955,
-},
-["raidfinder"] = {
-["time_incombat"] = 1440.753000000002,
-["time_fasterkill"] = 211.4880000000012,
-["wipes"] = 0,
-["kills"] = 5,
-["dps_best"] = 1757541.8700086,
-["dps_best_raid_when"] = 1746044682,
-["time_fasterkill_when"] = 1746044682,
-["dps_best_when"] = 1746044682,
-["dps_best_raid"] = 15045754.68111657,
+[3133] = {
+["time_incombat"] = 0,
+["time_fasterkill"] = 0,
+["wipes"] = 15,
+["kills"] = 0,
+["dps_best"] = 0,
+["dps_best_raid"] = 0,
+["time_fasterkill_when"] = 0,
+["dps_best_when"] = 0,
+["dps_best_raid_when"] = 0,
 },
 },
 },
 ["VERSION"] = 7,
-["heroic"] = {
-[3016] = {
-{
-["guild"] = "sup breh",
-["time"] = 1742428077,
-["elapsed"] = 501.6209999999992,
-["DAMAGER"] = {
-["Prinzip-BleedingHollow"] = {
-["total"] = 915840918,
-["itemLevel"] = 658.0625,
-["classId"] = 4,
+["raidfinder"] = {
+[2898] = {
 },
-["Caduzinho"] = {
-["total"] = 963840046,
-["itemLevel"] = 659.75,
-["classId"] = 11,
+[2902] = {
 },
-["Ruunya"] = {
-["total"] = 1082114804,
-["itemLevel"] = 657.5625,
-["classId"] = 12,
+[3129] = {
 },
-["Kida-Illidan"] = {
-["total"] = 992621349,
-["itemLevel"] = 657.1875,
-["classId"] = 9,
+[3131] = {
 },
-["Lorsha"] = {
-["total"] = 1011301403,
-["itemLevel"] = 661.5,
-["classId"] = 11,
+[3009] = {
 },
-["Benduwrr-Thrall"] = {
-["total"] = 980159519,
-["itemLevel"] = 661.875,
-["classId"] = 9,
+[2918] = {
 },
-["Cosmicsans-Stormrage"] = {
-["total"] = 947234248,
-["itemLevel"] = 658.3125,
-["classId"] = 11,
+[3013] = {
 },
-["Deadnightx-Stormrage"] = {
-["total"] = 1029912859,
-["itemLevel"] = 658.9375,
-["classId"] = 1,
+[3015] = {
 },
-["Sikonos-Illidan"] = {
-["total"] = 510462967,
-["itemLevel"] = 659.75,
-["classId"] = 6,
+[2922] = {
 },
-["Dookiepally-Illidan"] = {
-["total"] = 1064435102,
-["itemLevel"] = 662.25,
-["classId"] = 2,
+[3011] = {
 },
-["Rarelinesp-Illidan"] = {
-["total"] = 915461381,
-["itemLevel"] = 659.5625,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 793763502,
-["itemLevel"] = 660.3125,
-["classId"] = 3,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 625156168,
-["itemLevel"] = 661.125,
-["classId"] = 5,
-},
-["Xitch-Sargeras"] = {
-["total"] = 1122638111,
-["itemLevel"] = 657.75,
-["classId"] = 8,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 786069054,
-["itemLevel"] = 654.375,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 910573385,
-["itemLevel"] = 661.25,
-["classId"] = 7,
-},
-["Ilenia-Korgath"] = {
-["total"] = 999216247,
-["itemLevel"] = 654.625,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 496410422,
-["itemLevel"] = 661.25,
-["classId"] = 2,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 1011772303,
-["itemLevel"] = 663.0625,
-["classId"] = 3,
-},
-},
-["servertime"] = 1742428076,
-["HEALER"] = {
-["Bonquisha-Stormrage"] = {
-["total"] = 968121493,
-["itemLevel"] = 659.875,
-["classId"] = 5,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 871273245,
-["itemLevel"] = 656.5625,
-["classId"] = 7,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 1118505726,
-["itemLevel"] = 659.0625,
-["classId"] = 13,
-},
-["Sozah-Illidan"] = {
-["total"] = 672123451,
-["itemLevel"] = 660.4375,
-["classId"] = 5,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 1330944050,
-["itemLevel"] = 659.5625,
-["classId"] = 7,
-},
-["Marpally"] = {
-["total"] = 1064806417,
-["itemLevel"] = 658.9375,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 1161036646,
-["itemLevel"] = 661.25,
-["classId"] = 10,
-},
-},
-["date"] = "19:47 19/03/25",
-},
-{
-["time"] = 1742948547,
-["guild"] = "sup breh",
-["elapsed"] = 435.2030000000013,
-["date"] = "20:22 25/03/25",
-["servertime"] = 1742948546,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 900258878,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 825661443,
-["itemLevel"] = 659.1875,
-["classId"] = 7,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 987246950,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Sozaa-Illidan"] = {
-["total"] = 777294373,
-["itemLevel"] = 655.4375,
-["classId"] = 13,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 1130762215,
-["itemLevel"] = 661.25,
-["classId"] = 7,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 780194389,
-["itemLevel"] = 662.8125,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 958617900,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Prinzip-BleedingHollow"] = {
-["total"] = 944747361,
-["itemLevel"] = 661.625,
-["classId"] = 4,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 740257802,
-["itemLevel"] = 663.5625,
-["classId"] = 5,
-},
-["Ruunya"] = {
-["total"] = 900092840,
-["itemLevel"] = 662.0625,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 821348756,
-["itemLevel"] = 657.8125,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 879122281,
-["itemLevel"] = 663.75,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 880995578,
-["itemLevel"] = 663.5,
-["classId"] = 9,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 922037961,
-["itemLevel"] = 660.4375,
-["classId"] = 11,
-},
-["Goargrim-Illidan"] = {
-["total"] = 530762693,
-["itemLevel"] = 655.4375,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 854900751,
-["itemLevel"] = 0,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 602475630,
-["itemLevel"] = 663.875,
-["classId"] = 6,
-},
-["Rarelinesp-Illidan"] = {
-["total"] = 763625581,
-["itemLevel"] = 661.6875,
-["classId"] = 5,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 1069928184,
-["itemLevel"] = 663.0625,
-["classId"] = 2,
-},
-["Kbyz-Illidan"] = {
-["total"] = 837262889,
-["itemLevel"] = 663.5,
-["classId"] = 3,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 933517333,
-["itemLevel"] = 664.1875,
-["classId"] = 1,
-},
-["Xitch-Sargeras"] = {
-["total"] = 882038545,
-["itemLevel"] = 661.125,
-["classId"] = 8,
-},
-["Minitonka-Korgath"] = {
-["total"] = 942236710,
-["itemLevel"] = 661.875,
-["classId"] = 12,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 895114299,
-["itemLevel"] = 661.6875,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 849789069,
-["itemLevel"] = 663.75,
-["classId"] = 7,
-},
-["Caduzinho"] = {
-["total"] = 803906796,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 406522556,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 866491881,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
-},
-},
-},
-{
-["date"] = "20:55 24/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Vawterx-Tichondrius"] = {
-["total"] = 372817213,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
-},
-["Runamage-Illidan"] = {
-["total"] = 642366299,
-["itemLevel"] = 664.375,
-["classId"] = 8,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 920149634,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
-},
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 850329729,
-["itemLevel"] = 669.6875,
-["classId"] = 6,
-},
-["Goargrim-Illidan"] = {
-["total"] = 720092718,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Dallhunter"] = {
-["total"] = 805798300,
-["itemLevel"] = 664.6875,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 955492370,
-["itemLevel"] = 670.75,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 719848825,
-["itemLevel"] = 670,
-["classId"] = 9,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 290773864,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Slagithor"] = {
-["total"] = 938039256,
-["itemLevel"] = 667.0666666666667,
-["classId"] = 6,
-},
-["Kbyz-Illidan"] = {
-["total"] = 864420594,
-["itemLevel"] = 670.5625,
-["classId"] = 3,
-},
-["Raredk-Illidan"] = {
-["total"] = 748251780,
-["itemLevel"] = 665.6875,
-["classId"] = 6,
-},
-},
-["elapsed"] = 398.9409999999989,
-["servertime"] = 1745542545,
-["HEALER"] = {
-["Primopriest-Illidan"] = {
-["total"] = 568317658,
-["itemLevel"] = 665.8666666666667,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 1109730874,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 1230376913,
-["itemLevel"] = 670.5,
-["classId"] = 11,
-},
-},
-["time"] = 1745542546,
-},
-{
-["time"] = 1746147810,
-["guild"] = "sup breh",
-["elapsed"] = 366.2030000000013,
-["date"] = "21:03 01/05/25",
-["servertime"] = 1746147807,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 1177062154,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 784307822,
-["itemLevel"] = 669.0625,
-["classId"] = 7,
-},
-},
-["DAMAGER"] = {
-["Rezaria-Stormrage"] = {
-["total"] = 170193456,
-["itemLevel"] = 657.625,
-["classId"] = 11,
-},
-["Caduzinho"] = {
-["total"] = 1028648978,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Novarin"] = {
-["total"] = 467670200,
-["itemLevel"] = 656.75,
-["classId"] = 9,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 957662760,
-["itemLevel"] = 672.9375,
-["classId"] = 2,
-},
-["Raredk-Illidan"] = {
-["total"] = 884094602,
-["itemLevel"] = 665.9333333333333,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 916309979,
-["itemLevel"] = 674,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 743932950,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 828946189,
-["itemLevel"] = 671.625,
-["classId"] = 9,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 421400368,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 960269438,
-["itemLevel"] = 671.125,
-["classId"] = 6,
-},
-["Kbyz-Illidan"] = {
-["total"] = 924932295,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Thebud-Mal'Ganis"] = {
-["total"] = 280249393,
-["itemLevel"] = 665.625,
-["classId"] = 10,
-},
-},
-},
+[2921] = {
 },
 [2919] = {
 },
+[3122] = {
+},
+[3010] = {
+},
+[3135] = {
+},
+[2920] = {
+},
+[3134] = {
+},
+[3132] = {
+},
+[2917] = {
+},
+[3012] = {
+},
+[3014] = {
+},
+[3016] = {
+},
+[3133] = {
+},
+},
+["Data"] = {
+},
+["saved_encounters"] = {
+},
+["heroic"] = {
+[2898] = {
+},
+[2902] = {
+},
+[3129] = {
+},
+[3131] = {
+},
 [3009] = {
 {
-["time"] = 1741140154,
-["guild"] = "sup breh",
-["elapsed"] = 248.7550000000047,
 ["date"] = "23:02 04/03/25",
-["servertime"] = 1741140154,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 342172242,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 460901785,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 488750056,
-["itemLevel"] = 638.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 319552679,
-["itemLevel"] = 632.5,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 467021312,
-["itemLevel"] = 640.4375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 506456370,
@@ -8203,101 +10586,96 @@ DetailsDataStorage = {
 ["itemLevel"] = 641.25,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 668571241,
-["itemLevel"] = 639.9375,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 183803097,
+["itemLevel"] = 640.9375,
+["classId"] = 12,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 472461806,
 ["itemLevel"] = 640,
 ["classId"] = 4,
 },
-["Kbyz-Illidan"] = {
-["total"] = 446204703,
-["itemLevel"] = 640.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 522193755,
-["itemLevel"] = 640.5625,
+["Jaedann-Stormrage"] = {
+["total"] = 299370035,
+["itemLevel"] = 640.1875,
 ["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 496727469,
-["itemLevel"] = 641.5,
-["classId"] = 5,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 455278693,
-["itemLevel"] = 635.75,
-["classId"] = 7,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 498557711,
-["itemLevel"] = 640,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 624500991,
-["itemLevel"] = 639.1875,
-["classId"] = 8,
 },
 ["Caduzinho"] = {
 ["total"] = 449174660,
 ["itemLevel"] = 637.75,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 299370035,
-["itemLevel"] = 640.1875,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 183803097,
-["itemLevel"] = 640.9375,
-["classId"] = 12,
-},
-},
-},
-{
-["time"] = 1741740510,
-["guild"] = "sup breh",
-["elapsed"] = 263.6130000000012,
-["date"] = "20:48 11/03/25",
-["servertime"] = 1741740508,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 191962527,
-["itemLevel"] = 643.8125,
-["classId"] = 13,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 392732654,
-["itemLevel"] = 653.875,
+["Bonquisha-Stormrage"] = {
+["total"] = 496727469,
+["itemLevel"] = 641.5,
 ["classId"] = 5,
 },
-["Marpally"] = {
-["total"] = 310245473,
-["itemLevel"] = 647.6875,
+["Xitch-Sargeras"] = {
+["total"] = 624500991,
+["itemLevel"] = 639.1875,
+["classId"] = 8,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 498557711,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 455278693,
+["itemLevel"] = 635.75,
+["classId"] = 7,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 522193755,
+["itemLevel"] = 640.5625,
 ["classId"] = 2,
 },
+["Kbyz-Illidan"] = {
+["total"] = 446204703,
+["itemLevel"] = 640.5625,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 668571241,
+["itemLevel"] = 639.9375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 248.7550000000047,
+["servertime"] = 1741140154,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 342172242,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 460901785,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
 ["Tempestt-Mal'Ganis"] = {
-["total"] = 491023089,
-["itemLevel"] = 654.25,
+["total"] = 488750056,
+["itemLevel"] = 638.3125,
 ["classId"] = 7,
 },
 ["Meterdoomer-Illidan"] = {
-["total"] = 356052303,
-["itemLevel"] = 649,
+["total"] = 319552679,
+["itemLevel"] = 632.5,
 ["classId"] = 5,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 423904791,
-["itemLevel"] = 653.3125,
+["total"] = 467021312,
+["itemLevel"] = 640.4375,
 ["classId"] = 10,
 },
 },
+["time"] = 1741140154,
+},
+{
+["date"] = "20:48 11/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 538522051,
@@ -8329,19 +10707,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.9375,
 ["classId"] = 8,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 675743947,
-["itemLevel"] = 656.0625,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 219877897,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
-["Kbyz-Illidan"] = {
-["total"] = 458423630,
-["itemLevel"] = 646,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 288455857,
+["itemLevel"] = 651.3125,
+["classId"] = 2,
 },
-["Caduzinho"] = {
-["total"] = 499476641,
-["itemLevel"] = 646.875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 471976550,
+["itemLevel"] = 645.75,
 ["classId"] = 11,
 },
 ["Deadnightx-Stormrage"] = {
@@ -8359,64 +10737,126 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 545837935,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 617092562,
+["itemLevel"] = 650.875,
+["classId"] = 7,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 550485212,
 ["itemLevel"] = 643.1875,
 ["classId"] = 4,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 427198285,
-["itemLevel"] = 647.375,
-["classId"] = 13,
-},
-["Goargrim-Illidan"] = {
-["total"] = 407050584,
-["itemLevel"] = 633.0625,
-["classId"] = 1,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 608151233,
-["itemLevel"] = 649.9375,
-["classId"] = 5,
+["Wilhurt-Whisperwind"] = {
+["total"] = 467706129,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 540663022,
 ["itemLevel"] = 650.8125,
 ["classId"] = 2,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 467706129,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
+["Bonquisha-Stormrage"] = {
+["total"] = 608151233,
+["itemLevel"] = 649.9375,
+["classId"] = 5,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 617092562,
-["itemLevel"] = 650.875,
-["classId"] = 7,
+["Goargrim-Illidan"] = {
+["total"] = 407050584,
+["itemLevel"] = 633.0625,
+["classId"] = 1,
 },
-["Cosmicsans-Stormrage"] = {
-["total"] = 471976550,
-["itemLevel"] = 645.75,
+["Gunzvoker-Illidan"] = {
+["total"] = 427198285,
+["itemLevel"] = 647.375,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 545837935,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 499476641,
+["itemLevel"] = 646.875,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 288455857,
-["itemLevel"] = 651.3125,
+["Kbyz-Illidan"] = {
+["total"] = 458423630,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 675743947,
+["itemLevel"] = 656.0625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 263.6130000000012,
+["servertime"] = 1741740508,
+["HEALER"] = {
+["Sozaa-Illidan"] = {
+["total"] = 191962527,
+["itemLevel"] = 643.8125,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 423904791,
+["itemLevel"] = 653.3125,
+["classId"] = 10,
+},
+["Marpally"] = {
+["total"] = 310245473,
+["itemLevel"] = 647.6875,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 219877897,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Tempestt-Mal'Ganis"] = {
+["total"] = 491023089,
+["itemLevel"] = 654.25,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 356052303,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 392732654,
+["itemLevel"] = 653.875,
+["classId"] = 5,
 },
 },
+["time"] = 1741740510,
 },
 {
+["time"] = 1742340672,
+["guild"] = "sup breh",
+["elapsed"] = 208.6419999999998,
+["date"] = "19:31 18/03/25",
+["servertime"] = 1742340671,
+["HEALER"] = {
+["Sozah-Illidan"] = {
+["total"] = 291098628,
+["itemLevel"] = 651.25,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 360638481,
+["itemLevel"] = 657.0625,
+["classId"] = 2,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 557346529,
+["itemLevel"] = 659.375,
+["classId"] = 7,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 455097356,
+["itemLevel"] = 658.0625,
+["classId"] = 10,
+},
+},
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 481493909,
@@ -8458,19 +10898,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 658.5625,
 ["classId"] = 5,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 336449617,
-["itemLevel"] = 660.875,
-["classId"] = 2,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 436918435,
-["itemLevel"] = 657.8125,
-["classId"] = 5,
+["Kbyz-Illidan"] = {
+["total"] = 476279736,
+["itemLevel"] = 658.4375,
+["classId"] = 3,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 359207627,
 ["itemLevel"] = 646.6875,
+["classId"] = 1,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 579551408,
+["itemLevel"] = 658,
 ["classId"] = 1,
 },
 ["Dhoei-Sargeras"] = {
@@ -8483,10 +10923,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.5625,
 ["classId"] = 6,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 588314758,
-["itemLevel"] = 657.875,
-["classId"] = 7,
+["Ilenia-Korgath"] = {
+["total"] = 420619135,
+["itemLevel"] = 652.125,
+["classId"] = 12,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 434520061,
@@ -8518,20 +10958,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 654.75,
 ["classId"] = 6,
 },
-["Ilenia-Korgath"] = {
-["total"] = 420619135,
-["itemLevel"] = 652.125,
-["classId"] = 12,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 588314758,
+["itemLevel"] = 657.875,
+["classId"] = 7,
 },
-["Deadnightx-Stormrage"] = {
-["total"] = 579551408,
-["itemLevel"] = 658,
-["classId"] = 1,
+["Kreepyuncle-Illidan"] = {
+["total"] = 436918435,
+["itemLevel"] = 657.8125,
+["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 476279736,
-["itemLevel"] = 658.4375,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 336449617,
+["itemLevel"] = 660.875,
+["classId"] = 2,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 597838929,
@@ -8539,57 +10979,10 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
-["time"] = 1742340672,
-["date"] = "19:31 18/03/25",
-["elapsed"] = 208.6419999999998,
-["servertime"] = 1742340671,
-["HEALER"] = {
-["Sozah-Illidan"] = {
-["total"] = 291098628,
-["itemLevel"] = 651.25,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 360638481,
-["itemLevel"] = 657.0625,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 557346529,
-["itemLevel"] = 659.375,
-["classId"] = 7,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 455097356,
-["itemLevel"] = 658.0625,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
 },
 {
-["time"] = 1742942360,
-["guild"] = "sup breh",
-["elapsed"] = 168.086000000003,
 ["date"] = "18:39 25/03/25",
-["servertime"] = 1742942360,
-["HEALER"] = {
-["Trendsetter-Stormrage"] = {
-["total"] = 321952413,
-["itemLevel"] = 660.8125,
-["classId"] = 10,
-},
-["Marpally"] = {
-["total"] = 278869491,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
-["Temptree-Illidan"] = {
-["total"] = 345636740,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Ngp-Stormrage"] = {
 ["total"] = 477526567,
@@ -8626,25 +11019,25 @@ DetailsDataStorage = {
 ["itemLevel"] = 662.9375,
 ["classId"] = 7,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 516084593,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
+["Hordegazem-Zul'jin"] = {
+["total"] = 179077508,
+["itemLevel"] = 660.375,
+["classId"] = 12,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 401576088,
 ["itemLevel"] = 663.0625,
 ["classId"] = 2,
 },
-["Minitonka-Korgath"] = {
-["total"] = 498715699,
-["itemLevel"] = 661.875,
-["classId"] = 12,
+["Jaedann-Stormrage"] = {
+["total"] = 269799378,
+["itemLevel"] = 663.875,
+["classId"] = 2,
 },
-["Kreepyuncle-Illidan"] = {
-["total"] = 447338261,
-["itemLevel"] = 663.5625,
-["classId"] = 5,
+["Caduzinho"] = {
+["total"] = 511461566,
+["itemLevel"] = 662,
+["classId"] = 11,
 },
 ["Bonquisha-Stormrage"] = {
 ["total"] = 513390107,
@@ -8666,26 +11059,47 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.75,
 ["classId"] = 8,
 },
-["Caduzinho"] = {
-["total"] = 511461566,
-["itemLevel"] = 662,
-["classId"] = 11,
+["Kreepyuncle-Illidan"] = {
+["total"] = 447338261,
+["itemLevel"] = 663.5625,
+["classId"] = 5,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 269799378,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 179077508,
-["itemLevel"] = 660.375,
+["Minitonka-Korgath"] = {
+["total"] = 498715699,
+["itemLevel"] = 661.875,
 ["classId"] = 12,
 },
+["Kzashot-Sargeras"] = {
+["total"] = 516084593,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
 },
+},
+["elapsed"] = 168.086000000003,
+["servertime"] = 1742942360,
+["HEALER"] = {
+["Trendsetter-Stormrage"] = {
+["total"] = 321952413,
+["itemLevel"] = 660.8125,
+["classId"] = 10,
+},
+["Marpally"] = {
+["total"] = 278869491,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 345636740,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+},
+["time"] = 1742942360,
 },
 {
-["date"] = "19:37 03/04/25",
 ["guild"] = "sup breh",
+["time"] = 1743723459,
+["elapsed"] = 178.7229999999981,
 ["DAMAGER"] = {
 ["Vandium-Zul'jin"] = {
 ["total"] = 465358973,
@@ -8748,7 +11162,6 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["elapsed"] = 178.7229999999981,
 ["servertime"] = 1743723458,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -8757,11 +11170,12 @@ DetailsDataStorage = {
 ["classId"] = 11,
 },
 },
-["time"] = 1743723459,
+["date"] = "19:37 03/04/25",
 },
 {
-["date"] = "19:43 24/04/25",
 ["guild"] = "sup breh",
+["time"] = 1745538231,
+["elapsed"] = 209.461000000003,
 ["DAMAGER"] = {
 ["Mudagu-Illidan"] = {
 ["total"] = 298107735,
@@ -8793,10 +11207,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 663.875,
 ["classId"] = 12,
 },
-["Vawterx-Tichondrius"] = {
-["total"] = 267921623,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
+["Dookiepally-Illidan"] = {
+["total"] = 714119626,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
 },
 ["Benduwrr-Thrall"] = {
 ["total"] = 553287215,
@@ -8808,13 +11222,12 @@ DetailsDataStorage = {
 ["itemLevel"] = 670.0666666666667,
 ["classId"] = 3,
 },
-["Dookiepally-Illidan"] = {
-["total"] = 714119626,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
+["Vawterx-Tichondrius"] = {
+["total"] = 267921623,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
 },
 },
-["elapsed"] = 209.461000000003,
 ["servertime"] = 1745538230,
 ["HEALER"] = {
 ["Caduzinho"] = {
@@ -8828,9 +11241,26 @@ DetailsDataStorage = {
 ["classId"] = 11,
 },
 },
-["time"] = 1745538231,
+["date"] = "19:43 24/04/25",
 },
 {
+["time"] = 1746143299,
+["guild"] = "sup breh",
+["elapsed"] = 167.8240000000005,
+["date"] = "19:48 01/05/25",
+["servertime"] = 1746143296,
+["HEALER"] = {
+["Tempchi-Mal'Ganis"] = {
+["total"] = 340732446,
+["itemLevel"] = 645,
+["classId"] = 10,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 352535514,
+["itemLevel"] = 668.6666666666666,
+["classId"] = 7,
+},
+},
 ["DAMAGER"] = {
 ["Rezaria-Stormrage"] = {
 ["total"] = 353861776,
@@ -8857,10 +11287,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.5,
 ["classId"] = 6,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 155886432,
-["itemLevel"] = 665.625,
-["classId"] = 10,
+["Kzashot-Sargeras"] = {
+["total"] = 558050133,
+["itemLevel"] = 674,
+["classId"] = 3,
 },
 ["Prncp-BleedingHollow"] = {
 ["total"] = 249728671,
@@ -8882,564 +11312,986 @@ DetailsDataStorage = {
 ["itemLevel"] = 671,
 ["classId"] = 3,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 558050133,
-["itemLevel"] = 674,
-["classId"] = 3,
-},
-},
-["time"] = 1746143299,
-["date"] = "19:48 01/05/25",
-["elapsed"] = 167.8240000000005,
-["servertime"] = 1746143296,
-["HEALER"] = {
-["Tempchi-Mal'Ganis"] = {
-["total"] = 340732446,
-["itemLevel"] = 645,
-["classId"] = 10,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 352535514,
-["itemLevel"] = 668.6666666666666,
-["classId"] = 7,
-},
-},
-["guild"] = "sup breh",
-},
-},
-[2920] = {
-},
-[2898] = {
-},
-[3011] = {
-{
-["time"] = 1741741627,
-["guild"] = "sup breh",
-["elapsed"] = 247.3670000000002,
-["date"] = "21:07 11/03/25",
-["servertime"] = 1741741625,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 280248107,
-["itemLevel"] = 643.8125,
-["classId"] = 13,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 386113768,
-["itemLevel"] = 653.875,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 323533662,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 503352532,
-["itemLevel"] = 654.25,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 317756712,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 406737185,
-["itemLevel"] = 653.3125,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 338587712,
-["itemLevel"] = 646.125,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 470374070,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 392697444,
-["itemLevel"] = 653.0625,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 378373402,
-["itemLevel"] = 646.75,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 328982980,
-["itemLevel"] = 648.375,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 458403764,
-["itemLevel"] = 654.4375,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 342965317,
-["itemLevel"] = 650.9375,
-["classId"] = 8,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 418615666,
-["itemLevel"] = 655.4666666666667,
-["classId"] = 3,
-},
-["Kbyz-Illidan"] = {
-["total"] = 366404116,
-["itemLevel"] = 646,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 387887055,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 403526579,
-["itemLevel"] = 652.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 400289759,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 375926469,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 405362708,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
-},
-["Minitona-Dalaran"] = {
-["total"] = 424603565,
-["itemLevel"] = 643.1875,
-["classId"] = 4,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 379958479,
-["itemLevel"] = 647.375,
-["classId"] = 13,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 416746184,
-["itemLevel"] = 650.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 447903662,
-["itemLevel"] = 650.75,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 251181021,
-["itemLevel"] = 633.5333333333333,
-["classId"] = 1,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 359120890,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 398974339,
-["itemLevel"] = 650.875,
-["classId"] = 7,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 351897277,
-["itemLevel"] = 645.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 196439347,
-["itemLevel"] = 651.3125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 175872237,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-},
-},
-{
-["time"] = 1742942838,
-["guild"] = "sup breh",
-["elapsed"] = 175.7279999999955,
-["date"] = "18:47 25/03/25",
-["servertime"] = 1742942838,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 355634300,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 320613793,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 352242381,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Ngp-Stormrage"] = {
-["total"] = 270752762,
-["itemLevel"] = 662.625,
-["classId"] = 8,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 293064387,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Lorsha"] = {
-["total"] = 335217930,
-["itemLevel"] = 663,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 358928633,
-["itemLevel"] = 663.5,
-["classId"] = 9,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 353829019,
-["itemLevel"] = 660.4375,
-["classId"] = 11,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 363518648,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 273182338,
-["itemLevel"] = 655.0625,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 327570613,
-["itemLevel"] = 0,
-["classId"] = 8,
-},
-["Myruul-Stormrage"] = {
-["total"] = 323142425,
-["itemLevel"] = 662.9375,
-["classId"] = 7,
-},
-["Kbyz-Illidan"] = {
-["total"] = 221073599,
-["itemLevel"] = 663.5,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 328215957,
-["itemLevel"] = 663.0625,
-["classId"] = 2,
-},
-["Caduzinho"] = {
-["total"] = 334670268,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 296598142,
-["itemLevel"] = 663.5625,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 396975038,
-["itemLevel"] = 662.8125,
-["classId"] = 5,
-},
-["Minitonka-Korgath"] = {
-["total"] = 309465853,
-["itemLevel"] = 661.875,
-["classId"] = 12,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 384804294,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 305114890,
-["itemLevel"] = 659.75,
-["classId"] = 8,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 320919170,
-["itemLevel"] = 664.1875,
-["classId"] = 1,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 147650017,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 120109374,
-["itemLevel"] = 660.375,
-["classId"] = 12,
-},
-},
-},
-{
-["date"] = "19:51 03/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Deadnightx-Stormrage"] = {
-["total"] = 295213028,
-["itemLevel"] = 666.3125,
-["classId"] = 1,
-},
-["Vandium-Zul'jin"] = {
-["total"] = 303138263,
-["itemLevel"] = 664,
-["classId"] = 10,
-},
-["Caduzinho"] = {
-["total"] = 375421919,
-["itemLevel"] = 664.5,
-["classId"] = 11,
-},
-["Zaeon-Illidan"] = {
-["total"] = 285678741,
-["itemLevel"] = 664.75,
-["classId"] = 2,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 331479082,
-["itemLevel"] = 665.25,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 274361831,
-["itemLevel"] = 662.4375,
-["classId"] = 8,
-},
-["Kryssix"] = {
-["total"] = 222149457,
-["itemLevel"] = 657.8125,
-["classId"] = 1,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 385678718,
-["itemLevel"] = 665,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 290262695,
-["itemLevel"] = 663.125,
-["classId"] = 1,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 222821777,
-["itemLevel"] = 655.25,
-["classId"] = 12,
-},
-["Xitch-Sargeras"] = {
-["total"] = 319998073,
-["itemLevel"] = 665,
-["classId"] = 8,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 326081458,
-["itemLevel"] = 664.875,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 124909564,
-["itemLevel"] = 666.875,
-["classId"] = 2,
-},
 ["Thebud-Mal'Ganis"] = {
-["total"] = 87959047,
-["itemLevel"] = 652.75,
-["classId"] = 10,
-},
-},
-["elapsed"] = 175.9089999999997,
-["servertime"] = 1743724291,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 574570447,
-["itemLevel"] = 665.125,
-["classId"] = 11,
-},
-},
-["time"] = 1743724292,
-},
-{
-["date"] = "19:56 24/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Mudagu-Illidan"] = {
-["total"] = 211912309,
-["itemLevel"] = 650.375,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 337255552,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Runamage-Illidan"] = {
-["total"] = 284877087,
-["itemLevel"] = 664.375,
-["classId"] = 8,
-},
-["Raredk-Illidan"] = {
-["total"] = 310855116,
-["itemLevel"] = 665.6875,
-["classId"] = 6,
-},
-["Vawterx-Tichondrius"] = {
-["total"] = 128855553,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
-},
-["Dallhunter"] = {
-["total"] = 349898299,
-["itemLevel"] = 664.6875,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 323390528,
-["itemLevel"] = 670.75,
-["classId"] = 11,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 112407426,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Temptree-Illidan"] = {
-["total"] = 209528890,
-["itemLevel"] = 669.7333333333333,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 425255625,
-["itemLevel"] = 670,
-["classId"] = 9,
-},
-["Kbyz-Illidan"] = {
-["total"] = 294970077,
-["itemLevel"] = 670.5625,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 351953005,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
-},
-},
-["elapsed"] = 183.3950000000041,
-["servertime"] = 1745538975,
-["HEALER"] = {
-["Marpally"] = {
-["total"] = 536718077,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-},
-["time"] = 1745538976,
-},
-{
-["time"] = 1746144314,
-["guild"] = "sup breh",
-["elapsed"] = 181.6489999999976,
-["date"] = "20:05 01/05/25",
-["servertime"] = 1746144311,
-["HEALER"] = {
-["Tempchi-Mal'Ganis"] = {
-["total"] = 283873338,
-["itemLevel"] = 645,
-["classId"] = 10,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 366420233,
-["itemLevel"] = 669.0625,
-["classId"] = 7,
-},
-},
-["DAMAGER"] = {
-["Rezaria-Stormrage"] = {
-["total"] = 220922932,
-["itemLevel"] = 657.625,
-["classId"] = 11,
-},
-["Caduzinho"] = {
-["total"] = 462963415,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Novarin"] = {
-["total"] = 212940705,
-["itemLevel"] = 656.75,
-["classId"] = 9,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 403897337,
-["itemLevel"] = 672.9375,
-["classId"] = 2,
-},
-["Raredk-Illidan"] = {
-["total"] = 73629601,
-["itemLevel"] = 666.5,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 442344652,
-["itemLevel"] = 674.1333333333333,
-["classId"] = 3,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 449710322,
-["itemLevel"] = 671.625,
-["classId"] = 9,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 157698851,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Goargrim-Illidan"] = {
-["total"] = 292236989,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Kbyz-Illidan"] = {
-["total"] = 415799080,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Thebud-Mal'Ganis"] = {
-["total"] = 102250806,
+["total"] = 155886432,
 ["itemLevel"] = 665.625,
 ["classId"] = 10,
 },
 },
 },
 },
+[2918] = {
+},
+[3013] = {
+{
+["date"] = "21:40 11/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 542358015,
+["itemLevel"] = 646.9375,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 532060345,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 532563748,
+["itemLevel"] = 653.0625,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 398995358,
+["itemLevel"] = 649.5625,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 399938976,
+["itemLevel"] = 648.375,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 557270218,
+["itemLevel"] = 654.4375,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 452511429,
+["itemLevel"] = 650.9375,
+["classId"] = 8,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 164131461,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 157087365,
+["itemLevel"] = 651.3125,
+["classId"] = 2,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 506919759,
+["itemLevel"] = 648.1875,
+["classId"] = 11,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 580774512,
+["itemLevel"] = 652.375,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 495193147,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 464132529,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 517178780,
+["itemLevel"] = 650.875,
+["classId"] = 7,
+},
+["Minitona-Dalaran"] = {
+["total"] = 497423505,
+["itemLevel"] = 645,
+["classId"] = 4,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 520215060,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
+},
+["Goargrim-Illidan"] = {
+["total"] = 84597389,
+["itemLevel"] = 635.9375,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 568400947,
+["itemLevel"] = 650.75,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 581726337,
+["itemLevel"] = 650.8125,
+["classId"] = 2,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 437062506,
+["itemLevel"] = 649,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 486567462,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 213490697,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 432732874,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 582224351,
+["itemLevel"] = 656.0625,
+["classId"] = 3,
+},
+},
+["elapsed"] = 319.0709999999999,
+["servertime"] = 1741743639,
+["HEALER"] = {
+["Sozaa-Illidan"] = {
+["total"] = 542722183,
+["itemLevel"] = 644.8125,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 574311033,
+["itemLevel"] = 653.9375,
+["classId"] = 10,
+},
+["Marpally"] = {
+["total"] = 370581705,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 687269722,
+["itemLevel"] = 654.6875,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 152127450,
+["itemLevel"] = 649.75,
+["classId"] = 5,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 493024742,
+["itemLevel"] = 653.875,
+["classId"] = 5,
+},
+},
+["time"] = 1741743641,
+},
+{
+["date"] = "19:13 25/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Ngp-Stormrage"] = {
+["total"] = 340543345,
+["itemLevel"] = 662.625,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 449111686,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Lorsha"] = {
+["total"] = 403582677,
+["itemLevel"] = 663,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 436755982,
+["itemLevel"] = 663.5,
+["classId"] = 9,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 411706206,
+["itemLevel"] = 660.4375,
+["classId"] = 11,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 199543907,
+["itemLevel"] = 660.375,
+["classId"] = 12,
+},
+["Goargrim-Illidan"] = {
+["total"] = 386638048,
+["itemLevel"] = 655.0625,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 401875160,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Myruul-Stormrage"] = {
+["total"] = 430369627,
+["itemLevel"] = 662.9375,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 186376551,
+["itemLevel"] = 663.875,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 526598379,
+["itemLevel"] = 663.0625,
+["classId"] = 2,
+},
+["Minitonka-Korgath"] = {
+["total"] = 452588822,
+["itemLevel"] = 661.875,
+["classId"] = 12,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 384802378,
+["itemLevel"] = 663.5625,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 467866865,
+["itemLevel"] = 662.8125,
+["classId"] = 5,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 432453960,
+["itemLevel"] = 664.1875,
+["classId"] = 1,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 519734680,
+["itemLevel"] = 663.75,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 402037569,
+["itemLevel"] = 660.5625,
+["classId"] = 8,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 434362507,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Kbyz-Illidan"] = {
+["total"] = 396804159,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 419662865,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+["elapsed"] = 213.3369999999995,
+["servertime"] = 1742944432,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 510362161,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 459637352,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 524803683,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["time"] = 1742944433,
+},
+{
+["guild"] = "sup breh",
+["time"] = 1743725714,
+["elapsed"] = 213.5689999999959,
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 512564752,
+["itemLevel"] = 666.3125,
+["classId"] = 1,
+},
+["Vandium-Zul'jin"] = {
+["total"] = 482850644,
+["itemLevel"] = 664,
+["classId"] = 10,
+},
+["Zaeon-Illidan"] = {
+["total"] = 436291521,
+["itemLevel"] = 664.75,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 514002018,
+["itemLevel"] = 665.25,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 421471390,
+["itemLevel"] = 662.4375,
+["classId"] = 8,
+},
+["Kryssix"] = {
+["total"] = 418981450,
+["itemLevel"] = 657.8125,
+["classId"] = 1,
+},
+["Caduzinho"] = {
+["total"] = 470072663,
+["itemLevel"] = 664.5,
+["classId"] = 11,
+},
+["Goargrim-Illidan"] = {
+["total"] = 278500069,
+["itemLevel"] = 663.125,
+["classId"] = 1,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 339486946,
+["itemLevel"] = 655.25,
+["classId"] = 12,
+},
+["Xitch-Sargeras"] = {
+["total"] = 432085331,
+["itemLevel"] = 665,
+["classId"] = 8,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 465865337,
+["itemLevel"] = 664.875,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 162272379,
+["itemLevel"] = 666.875,
+["classId"] = 2,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 123052256,
+["itemLevel"] = 653.75,
+["classId"] = 10,
+},
+},
+["servertime"] = 1743725713,
+["HEALER"] = {
+["Bonquisha-Stormrage"] = {
+["total"] = 429247669,
+["itemLevel"] = 665,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 539081283,
+["itemLevel"] = 664.75,
+["classId"] = 7,
+},
+},
+["date"] = "20:15 03/04/25",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1745540061,
+["elapsed"] = 210.3699999999953,
+["DAMAGER"] = {
+["Goargrim-Illidan"] = {
+["total"] = 438668683,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Runamage-Illidan"] = {
+["total"] = 291609217,
+["itemLevel"] = 664.375,
+["classId"] = 8,
+},
+["Raredk-Illidan"] = {
+["total"] = 399979525,
+["itemLevel"] = 665.6875,
+["classId"] = 6,
+},
+["Dallhunter"] = {
+["total"] = 470933992,
+["itemLevel"] = 664.6875,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 540988676,
+["itemLevel"] = 670.75,
+["classId"] = 11,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 168357745,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 524411178,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 431027682,
+["itemLevel"] = 670,
+["classId"] = 9,
+},
+["Kbyz-Illidan"] = {
+["total"] = 511949447,
+["itemLevel"] = 670.5625,
+["classId"] = 3,
+},
+["Vawterx-Tichondrius"] = {
+["total"] = 87548240,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
+},
+},
+["servertime"] = 1745540061,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 465640103,
+["itemLevel"] = 669.6875,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 356503166,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+},
+["date"] = "20:14 24/04/25",
+},
+{
+["date"] = "20:21 01/05/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rezaria-Stormrage"] = {
+["total"] = 186589209,
+["itemLevel"] = 657.625,
+["classId"] = 11,
+},
+["Caduzinho"] = {
+["total"] = 489215193,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Novarin"] = {
+["total"] = 266469593,
+["itemLevel"] = 656.75,
+["classId"] = 9,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 562228499,
+["itemLevel"] = 672.9375,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 419078563,
+["itemLevel"] = 666.5,
+["classId"] = 6,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 140272644,
+["itemLevel"] = 665.625,
+["classId"] = 10,
+},
+["Goargrim-Illidan"] = {
+["total"] = 411647605,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 403229254,
+["itemLevel"] = 671.625,
+["classId"] = 9,
+},
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 436270257,
+["itemLevel"] = 671.125,
+["classId"] = 6,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 208270671,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Kbyz-Illidan"] = {
+["total"] = 514343240,
+["itemLevel"] = 671,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 554137897,
+["itemLevel"] = 674.375,
+["classId"] = 3,
+},
+},
+["elapsed"] = 195.255000000001,
+["servertime"] = 1746145274,
+["HEALER"] = {
+["Tempchi-Mal'Ganis"] = {
+["total"] = 392457624,
+["itemLevel"] = 645,
+["classId"] = 10,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 375954449,
+["itemLevel"] = 669.0625,
+["classId"] = 7,
+},
+},
+["time"] = 1746145277,
+},
+},
+[3015] = {
+{
+["date"] = "19:58 25/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 695610103,
+["itemLevel"] = 661.625,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 651556549,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 578630339,
+["itemLevel"] = 662.0625,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 512435088,
+["itemLevel"] = 657.8125,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 552679825,
+["itemLevel"] = 663.75,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 665202976,
+["itemLevel"] = 663.5,
+["classId"] = 9,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 603222887,
+["itemLevel"] = 659.4666666666667,
+["classId"] = 11,
+},
+["Rarelinesp-Illidan"] = {
+["total"] = 522311148,
+["itemLevel"] = 661.25,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 274584504,
+["itemLevel"] = 663.875,
+["classId"] = 2,
+},
+["Minitonka-Korgath"] = {
+["total"] = 528602153,
+["itemLevel"] = 661.875,
+["classId"] = 12,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 519333398,
+["itemLevel"] = 664.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 538447103,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 372485830,
+["itemLevel"] = 663.875,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 512165381,
+["itemLevel"] = 661.125,
+["classId"] = 8,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 514676543,
+["itemLevel"] = 663.0625,
+["classId"] = 2,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 532670044,
+["itemLevel"] = 661.6875,
+["classId"] = 6,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 497847834,
+["itemLevel"] = 663.5625,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 616133150,
+["itemLevel"] = 662.8125,
+["classId"] = 5,
+},
+["Caduzinho"] = {
+["total"] = 601703481,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 585919918,
+["itemLevel"] = 663.75,
+["classId"] = 13,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 551512935,
+["itemLevel"] = 663.75,
+["classId"] = 7,
+},
+["Goargrim-Illidan"] = {
+["total"] = 454179889,
+["itemLevel"] = 655.4375,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 450668605,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 578977082,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+["elapsed"] = 287.737000000001,
+["servertime"] = 1742947138,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 614146021,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 534924443,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 432549551,
+["itemLevel"] = 655.4375,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 687452527,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["time"] = 1742947138,
+},
+{
+["guild"] = "sup breh",
+["time"] = 1743726308,
+["elapsed"] = 302.0149999999994,
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 542629737,
+["itemLevel"] = 666.3125,
+["classId"] = 1,
+},
+["Vandium-Zul'jin"] = {
+["total"] = 527263809,
+["itemLevel"] = 664,
+["classId"] = 10,
+},
+["Zaeon-Illidan"] = {
+["total"] = 470415722,
+["itemLevel"] = 664.75,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 556130982,
+["itemLevel"] = 665.2666666666667,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 605662935,
+["itemLevel"] = 662.4375,
+["classId"] = 8,
+},
+["Kryssix"] = {
+["total"] = 413461041,
+["itemLevel"] = 657.8125,
+["classId"] = 1,
+},
+["Caduzinho"] = {
+["total"] = 684058769,
+["itemLevel"] = 664.5,
+["classId"] = 11,
+},
+["Goargrim-Illidan"] = {
+["total"] = 495336559,
+["itemLevel"] = 663.125,
+["classId"] = 1,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 376732866,
+["itemLevel"] = 655.25,
+["classId"] = 12,
+},
+["Xitch-Sargeras"] = {
+["total"] = 461490046,
+["itemLevel"] = 665,
+["classId"] = 8,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 507015997,
+["itemLevel"] = 664.875,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 172593825,
+["itemLevel"] = 666.875,
+["classId"] = 2,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 211406105,
+["itemLevel"] = 653.75,
+["classId"] = 10,
+},
+},
+["servertime"] = 1743726308,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 766194638,
+["itemLevel"] = 665.125,
+["classId"] = 11,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 492309528,
+["itemLevel"] = 665,
+["classId"] = 5,
+},
+},
+["date"] = "20:25 03/04/25",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1745541474,
+["elapsed"] = 238.1280000000043,
+["DAMAGER"] = {
+["Goargrim-Illidan"] = {
+["total"] = 450136759,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Runamage-Illidan"] = {
+["total"] = 420693755,
+["itemLevel"] = 664.375,
+["classId"] = 8,
+},
+["Raredk-Illidan"] = {
+["total"] = 438117555,
+["itemLevel"] = 665.6875,
+["classId"] = 6,
+},
+["Dallhunter"] = {
+["total"] = 392264808,
+["itemLevel"] = 664.6875,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 558157916,
+["itemLevel"] = 670.75,
+["classId"] = 11,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 177992087,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 496399505,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 549145170,
+["itemLevel"] = 670,
+["classId"] = 9,
+},
+["Kbyz-Illidan"] = {
+["total"] = 464019228,
+["itemLevel"] = 670.5625,
+["classId"] = 3,
+},
+["Vawterx-Tichondrius"] = {
+["total"] = 179236640,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
+},
+},
+["servertime"] = 1745541473,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 428248732,
+["itemLevel"] = 670.5,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 347663830,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+},
+["date"] = "20:37 24/04/25",
+},
+{
+["date"] = "20:38 01/05/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rezaria-Stormrage"] = {
+["total"] = 290722776,
+["itemLevel"] = 657.625,
+["classId"] = 11,
+},
+["Caduzinho"] = {
+["total"] = 514469255,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Novarin"] = {
+["total"] = 304156112,
+["itemLevel"] = 656.75,
+["classId"] = 9,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 520492596,
+["itemLevel"] = 672.9375,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 493106373,
+["itemLevel"] = 666.5,
+["classId"] = 6,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 160503283,
+["itemLevel"] = 665.625,
+["classId"] = 10,
+},
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 520628635,
+["itemLevel"] = 671.125,
+["classId"] = 6,
+},
+["Vändïum-Zul'jin"] = {
+["total"] = 478529478,
+["itemLevel"] = 669.875,
+["classId"] = 6,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 552223328,
+["itemLevel"] = 671.625,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 217033632,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Goargrim-Illidan"] = {
+["total"] = 373638015,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 553241769,
+["itemLevel"] = 671,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 558995111,
+["itemLevel"] = 674.1333333333333,
+["classId"] = 3,
+},
+},
+["elapsed"] = 214.6139999999978,
+["servertime"] = 1746146329,
+["HEALER"] = {
+["Tempchi-Mal'Ganis"] = {
+["total"] = 331701061,
+["itemLevel"] = 645.8125,
+["classId"] = 10,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 333487321,
+["itemLevel"] = 669.0625,
+["classId"] = 7,
+},
+},
+["time"] = 1746146332,
+},
+},
+[3133] = {
+},
+[2922] = {
+},
+[2921] = {
+},
+[2919] = {
+},
 [3010] = {
 {
+["time"] = 1741142617,
+["guild"] = "sup breh",
+["elapsed"] = 298.8249999999971,
+["date"] = "23:43 04/03/25",
+["servertime"] = 1741142617,
+["HEALER"] = {
+["Bonquisha-Stormrage"] = {
+["total"] = 414326551,
+["itemLevel"] = 641.5,
+["classId"] = 5,
+},
+["Sozaa-Illidan"] = {
+["total"] = 418660717,
+["itemLevel"] = 639.4375,
+["classId"] = 13,
+},
+["Marpally"] = {
+["total"] = 317037462,
+["itemLevel"] = 639.4375,
+["classId"] = 2,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 381135526,
+["itemLevel"] = 638.3125,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 348759572,
+["itemLevel"] = 632.5,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 443983543,
+["itemLevel"] = 640.4375,
+["classId"] = 10,
+},
+},
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 317588143,
@@ -9521,35 +12373,35 @@ DetailsDataStorage = {
 ["itemLevel"] = 637.75,
 ["classId"] = 11,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 202358828,
-["itemLevel"] = 640.1875,
-["classId"] = 2,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 435295515,
+["Kbyz-Illidan"] = {
+["total"] = 390755272,
 ["itemLevel"] = 640.5625,
-["classId"] = 2,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 366880879,
-["itemLevel"] = 640,
-["classId"] = 6,
+["classId"] = 3,
 },
 ["Xitch-Sargeras"] = {
 ["total"] = 408319014,
 ["itemLevel"] = 639.1875,
 ["classId"] = 8,
 },
+["Wilhurt-Whisperwind"] = {
+["total"] = 366880879,
+["itemLevel"] = 640,
+["classId"] = 6,
+},
 ["Cräzypôstman-Zul'jin"] = {
 ["total"] = 342255878,
 ["itemLevel"] = 635.75,
 ["classId"] = 7,
 },
-["Kbyz-Illidan"] = {
-["total"] = 390755272,
+["Dookiepally-Illidan"] = {
+["total"] = 435295515,
 ["itemLevel"] = 640.5625,
-["classId"] = 3,
+["classId"] = 2,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 202358828,
+["itemLevel"] = 640.1875,
+["classId"] = 2,
 },
 ["Spyderlol-Kil'jaeden"] = {
 ["total"] = 163267647,
@@ -9557,82 +12409,10 @@ DetailsDataStorage = {
 ["classId"] = 12,
 },
 },
-["time"] = 1741142617,
-["date"] = "23:43 04/03/25",
-["elapsed"] = 298.8249999999971,
-["servertime"] = 1741142617,
-["HEALER"] = {
-["Bonquisha-Stormrage"] = {
-["total"] = 414326551,
-["itemLevel"] = 641.5,
-["classId"] = 5,
-},
-["Sozaa-Illidan"] = {
-["total"] = 418660717,
-["itemLevel"] = 639.4375,
-["classId"] = 13,
-},
-["Marpally"] = {
-["total"] = 317037462,
-["itemLevel"] = 639.4375,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 381135526,
-["itemLevel"] = 638.3125,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 348759572,
-["itemLevel"] = 632.5,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 443983543,
-["itemLevel"] = 640.4375,
-["classId"] = 10,
-},
-},
-["guild"] = "sup breh",
 },
 {
-["time"] = 1741741009,
-["guild"] = "sup breh",
-["elapsed"] = 270.5789999999997,
 ["date"] = "20:56 11/03/25",
-["servertime"] = 1741741007,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 275064374,
-["itemLevel"] = 643.8125,
-["classId"] = 13,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 315161228,
-["itemLevel"] = 653.875,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 300273584,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 397287664,
-["itemLevel"] = 654.25,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 328502305,
-["itemLevel"] = 649,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 398084876,
-["itemLevel"] = 653.3125,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 440674403,
@@ -9669,19 +12449,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.9375,
 ["classId"] = 8,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 526511625,
-["itemLevel"] = 655.4666666666667,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 187863502,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
-["Kbyz-Illidan"] = {
-["total"] = 398429090,
-["itemLevel"] = 646,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 192907248,
+["itemLevel"] = 651.3125,
+["classId"] = 2,
 },
-["Caduzinho"] = {
-["total"] = 104972811,
-["itemLevel"] = 646.875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 405315246,
+["itemLevel"] = 645.75,
 ["classId"] = 11,
 },
 ["Deadnightx-Stormrage"] = {
@@ -9699,86 +12479,101 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 443105600,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 440317704,
+["itemLevel"] = 650.875,
+["classId"] = 7,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 472877860,
 ["itemLevel"] = 643.1875,
 ["classId"] = 4,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 260195038,
-["itemLevel"] = 647.375,
-["classId"] = 13,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 413531126,
-["itemLevel"] = 650.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 464015043,
-["itemLevel"] = 649.9375,
-["classId"] = 5,
+["Wilhurt-Whisperwind"] = {
+["total"] = 406556087,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 230834112,
 ["itemLevel"] = 633.0625,
 ["classId"] = 1,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 406556087,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
+["Bonquisha-Stormrage"] = {
+["total"] = 464015043,
+["itemLevel"] = 649.9375,
+["classId"] = 5,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 440317704,
-["itemLevel"] = 650.875,
-["classId"] = 7,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 405315246,
-["itemLevel"] = 645.75,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 192907248,
-["itemLevel"] = 651.3125,
+["Dookiepally-Illidan"] = {
+["total"] = 413531126,
+["itemLevel"] = 650.8125,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 187863502,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Gunzvoker-Illidan"] = {
+["total"] = 260195038,
+["itemLevel"] = 647.375,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 443105600,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 104972811,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 398429090,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 526511625,
+["itemLevel"] = 655.4666666666667,
+["classId"] = 3,
 },
 },
-},
-{
-["time"] = 1742943219,
-["guild"] = "sup breh",
-["elapsed"] = 181.6569999999992,
-["date"] = "18:53 25/03/25",
-["servertime"] = 1742943219,
+["elapsed"] = 270.5789999999997,
+["servertime"] = 1741741007,
 ["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 322952232,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 288278582,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
+["Sozaa-Illidan"] = {
+["total"] = 275064374,
+["itemLevel"] = 643.8125,
+["classId"] = 13,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 349016894,
-["itemLevel"] = 662.9375,
+["total"] = 398084876,
+["itemLevel"] = 653.3125,
 ["classId"] = 10,
 },
+["Marpally"] = {
+["total"] = 300273584,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
 },
+["Tempestt-Mal'Ganis"] = {
+["total"] = 397287664,
+["itemLevel"] = 654.25,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 328502305,
+["itemLevel"] = 649,
+["classId"] = 5,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 315161228,
+["itemLevel"] = 653.875,
+["classId"] = 5,
+},
+},
+["time"] = 1741741009,
+},
+{
+["date"] = "18:53 25/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Ngp-Stormrage"] = {
 ["total"] = 339218961,
@@ -9805,10 +12600,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 660.4375,
 ["classId"] = 11,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 427465791,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
+["Hordegazem-Zul'jin"] = {
+["total"] = 142392982,
+["itemLevel"] = 660.375,
+["classId"] = 12,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 276892923,
@@ -9825,20 +12620,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 662.9375,
 ["classId"] = 7,
 },
-["Kbyz-Illidan"] = {
-["total"] = 365168804,
-["itemLevel"] = 663.4,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 161315644,
+["itemLevel"] = 663.875,
+["classId"] = 2,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 388807836,
 ["itemLevel"] = 663.0625,
 ["classId"] = 2,
 },
-["Vawtism-Tichondrius"] = {
-["total"] = 367844465,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
+["Minitonka-Korgath"] = {
+["total"] = 401615015,
+["itemLevel"] = 661.875,
+["classId"] = 12,
 },
 ["Kreepyuncle-Illidan"] = {
 ["total"] = 324737404,
@@ -9865,26 +12660,47 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.75,
 ["classId"] = 8,
 },
-["Minitonka-Korgath"] = {
-["total"] = 401615015,
-["itemLevel"] = 661.875,
-["classId"] = 12,
+["Vawtism-Tichondrius"] = {
+["total"] = 367844465,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 161315644,
-["itemLevel"] = 663.875,
+["Kbyz-Illidan"] = {
+["total"] = 365168804,
+["itemLevel"] = 663.4,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 427465791,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+["elapsed"] = 181.6569999999992,
+["servertime"] = 1742943219,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 322952232,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 288278582,
+["itemLevel"] = 663.1875,
 ["classId"] = 2,
 },
-["Hordegazem-Zul'jin"] = {
-["total"] = 142392982,
-["itemLevel"] = 660.375,
-["classId"] = 12,
+["Primomonk-Stormrage"] = {
+["total"] = 349016894,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
 },
 },
+["time"] = 1742943219,
 },
 {
-["date"] = "19:44 03/04/25",
 ["guild"] = "sup breh",
+["time"] = 1743723845,
+["elapsed"] = 187.3419999999969,
 ["DAMAGER"] = {
 ["Deadnightx-Stormrage"] = {
 ["total"] = 402038226,
@@ -9947,7 +12763,6 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["elapsed"] = 187.3419999999969,
 ["servertime"] = 1743723844,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -9961,11 +12776,12 @@ DetailsDataStorage = {
 ["classId"] = 5,
 },
 },
-["time"] = 1743723845,
+["date"] = "19:44 03/04/25",
 },
 {
-["date"] = "19:49 24/04/25",
 ["guild"] = "sup breh",
+["time"] = 1745538587,
+["elapsed"] = 173.9490000000005,
 ["DAMAGER"] = {
 ["Mudagu-Illidan"] = {
 ["total"] = 243534729,
@@ -9997,10 +12813,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 663.875,
 ["classId"] = 12,
 },
-["Vawterx-Tichondrius"] = {
-["total"] = 153017089,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
+["Dookiepally-Illidan"] = {
+["total"] = 397478002,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
 },
 ["Benduwrr-Thrall"] = {
 ["total"] = 564125615,
@@ -10012,13 +12828,12 @@ DetailsDataStorage = {
 ["itemLevel"] = 670.5625,
 ["classId"] = 3,
 },
-["Dookiepally-Illidan"] = {
-["total"] = 397478002,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
+["Vawterx-Tichondrius"] = {
+["total"] = 153017089,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
 },
 },
-["elapsed"] = 173.9490000000005,
 ["servertime"] = 1745538586,
 ["HEALER"] = {
 ["Caduzinho"] = {
@@ -10032,26 +12847,11 @@ DetailsDataStorage = {
 ["classId"] = 11,
 },
 },
-["time"] = 1745538587,
+["date"] = "19:49 24/04/25",
 },
 {
-["time"] = 1746143798,
-["guild"] = "sup breh",
-["elapsed"] = 180.9409999999989,
 ["date"] = "19:56 01/05/25",
-["servertime"] = 1746143795,
-["HEALER"] = {
-["Tempchi-Mal'Ganis"] = {
-["total"] = 250769786,
-["itemLevel"] = 645,
-["classId"] = 10,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 336273320,
-["itemLevel"] = 669.0625,
-["classId"] = 7,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rezaria-Stormrage"] = {
 ["total"] = 71074330,
@@ -10073,10 +12873,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.5,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 426990734,
-["itemLevel"] = 674,
-["classId"] = 3,
+["Thebud-Mal'Ganis"] = {
+["total"] = 150577917,
+["itemLevel"] = 665.625,
+["classId"] = 10,
 },
 ["Benduwrr-Thrall"] = {
 ["total"] = 568755315,
@@ -10098,55 +12898,668 @@ DetailsDataStorage = {
 ["itemLevel"] = 671,
 ["classId"] = 3,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 150577917,
-["itemLevel"] = 665.625,
+["Kzashot-Sargeras"] = {
+["total"] = 426990734,
+["itemLevel"] = 674,
+["classId"] = 3,
+},
+},
+["elapsed"] = 180.9409999999989,
+["servertime"] = 1746143795,
+["HEALER"] = {
+["Tempchi-Mal'Ganis"] = {
+["total"] = 250769786,
+["itemLevel"] = 645,
 ["classId"] = 10,
 },
+["Spicytuah-Illidan"] = {
+["total"] = 336273320,
+["itemLevel"] = 669.0625,
+["classId"] = 7,
 },
 },
+["time"] = 1746143798,
 },
-[2922] = {
 },
-[3012] = {
+[3122] = {
+},
+[3011] = {
 {
-["time"] = 1741742446,
+["date"] = "21:07 11/03/25",
 ["guild"] = "sup breh",
-["elapsed"] = 385.3199999999997,
-["date"] = "21:20 11/03/25",
-["servertime"] = 1741742444,
+["DAMAGER"] = {
+["Rarelineh-Illidan"] = {
+["total"] = 338587712,
+["itemLevel"] = 646.125,
+["classId"] = 3,
+},
+["Prinzip-BleedingHollow"] = {
+["total"] = 470374070,
+["itemLevel"] = 652.4375,
+["classId"] = 4,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 392697444,
+["itemLevel"] = 653.0625,
+["classId"] = 7,
+},
+["Ruunya"] = {
+["total"] = 378373402,
+["itemLevel"] = 646.75,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 328982980,
+["itemLevel"] = 648.375,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 458403764,
+["itemLevel"] = 654.4375,
+["classId"] = 11,
+},
+["Nonsocial"] = {
+["total"] = 342965317,
+["itemLevel"] = 650.9375,
+["classId"] = 8,
+},
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 175872237,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 196439347,
+["itemLevel"] = 651.3125,
+["classId"] = 2,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 351897277,
+["itemLevel"] = 645.75,
+["classId"] = 11,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 403526579,
+["itemLevel"] = 652.1875,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 400289759,
+["itemLevel"] = 651.5625,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 375926469,
+["itemLevel"] = 647.625,
+["classId"] = 6,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 398974339,
+["itemLevel"] = 650.875,
+["classId"] = 7,
+},
+["Minitona-Dalaran"] = {
+["total"] = 424603565,
+["itemLevel"] = 643.1875,
+["classId"] = 4,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 359120890,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
+},
+["Goargrim-Illidan"] = {
+["total"] = 251181021,
+["itemLevel"] = 633.5333333333333,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 447903662,
+["itemLevel"] = 650.75,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 416746184,
+["itemLevel"] = 650.8125,
+["classId"] = 2,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 379958479,
+["itemLevel"] = 647.375,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 405362708,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 387887055,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 366404116,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 418615666,
+["itemLevel"] = 655.4666666666667,
+["classId"] = 3,
+},
+},
+["elapsed"] = 247.3670000000002,
+["servertime"] = 1741741625,
 ["HEALER"] = {
 ["Sozaa-Illidan"] = {
-["total"] = 667991166,
+["total"] = 280248107,
 ["itemLevel"] = 643.8125,
 ["classId"] = 13,
 },
-["Sewenity-Stormrage"] = {
-["total"] = 556997977,
-["itemLevel"] = 653.875,
-["classId"] = 5,
+["Primomonk-Stormrage"] = {
+["total"] = 406737185,
+["itemLevel"] = 653.3125,
+["classId"] = 10,
 },
 ["Marpally"] = {
-["total"] = 482193303,
+["total"] = 323533662,
 ["itemLevel"] = 647.6875,
 ["classId"] = 2,
 },
 ["Tempestt-Mal'Ganis"] = {
-["total"] = 800014487,
-["itemLevel"] = 654.6875,
+["total"] = 503352532,
+["itemLevel"] = 654.25,
 ["classId"] = 7,
 },
 ["Meterdoomer-Illidan"] = {
-["total"] = 599021804,
-["itemLevel"] = 649.75,
+["total"] = 317756712,
+["itemLevel"] = 649,
 ["classId"] = 5,
 },
+["Sewenity-Stormrage"] = {
+["total"] = 386113768,
+["itemLevel"] = 653.875,
+["classId"] = 5,
+},
+},
+["time"] = 1741741627,
+},
+{
+["date"] = "18:47 25/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Ngp-Stormrage"] = {
+["total"] = 270752762,
+["itemLevel"] = 662.625,
+["classId"] = 8,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 293064387,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
+},
+["Lorsha"] = {
+["total"] = 335217930,
+["itemLevel"] = 663,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 358928633,
+["itemLevel"] = 663.5,
+["classId"] = 9,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 353829019,
+["itemLevel"] = 660.4375,
+["classId"] = 11,
+},
+["Hordegazem-Zul'jin"] = {
+["total"] = 120109374,
+["itemLevel"] = 660.375,
+["classId"] = 12,
+},
+["Goargrim-Illidan"] = {
+["total"] = 273182338,
+["itemLevel"] = 655.0625,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 327570613,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Myruul-Stormrage"] = {
+["total"] = 323142425,
+["itemLevel"] = 662.9375,
+["classId"] = 7,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 147650017,
+["itemLevel"] = 663.875,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 328215957,
+["itemLevel"] = 663.0625,
+["classId"] = 2,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 320919170,
+["itemLevel"] = 664.1875,
+["classId"] = 1,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 296598142,
+["itemLevel"] = 663.5625,
+["classId"] = 5,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 396975038,
+["itemLevel"] = 662.8125,
+["classId"] = 5,
+},
+["Minitonka-Korgath"] = {
+["total"] = 309465853,
+["itemLevel"] = 661.875,
+["classId"] = 12,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 384804294,
+["itemLevel"] = 663.75,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 305114890,
+["itemLevel"] = 659.75,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 334670268,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 221073599,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 363518648,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+["elapsed"] = 175.7279999999955,
+["servertime"] = 1742942838,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 355634300,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 320613793,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
 ["Primomonk-Stormrage"] = {
-["total"] = 712873326,
-["itemLevel"] = 653.9375,
+["total"] = 352242381,
+["itemLevel"] = 662.9375,
 ["classId"] = 10,
 },
 },
+["time"] = 1742942838,
+},
+{
+["guild"] = "sup breh",
+["time"] = 1743724292,
+["elapsed"] = 175.9089999999997,
+["DAMAGER"] = {
+["Deadnightx-Stormrage"] = {
+["total"] = 295213028,
+["itemLevel"] = 666.3125,
+["classId"] = 1,
+},
+["Vandium-Zul'jin"] = {
+["total"] = 303138263,
+["itemLevel"] = 664,
+["classId"] = 10,
+},
+["Caduzinho"] = {
+["total"] = 375421919,
+["itemLevel"] = 664.5,
+["classId"] = 11,
+},
+["Zaeon-Illidan"] = {
+["total"] = 285678741,
+["itemLevel"] = 664.75,
+["classId"] = 2,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 331479082,
+["itemLevel"] = 665.25,
+["classId"] = 2,
+},
+["Rarelinefm-Illidan"] = {
+["total"] = 274361831,
+["itemLevel"] = 662.4375,
+["classId"] = 8,
+},
+["Kryssix"] = {
+["total"] = 222149457,
+["itemLevel"] = 657.8125,
+["classId"] = 1,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 385678718,
+["itemLevel"] = 665,
+["classId"] = 5,
+},
+["Goargrim-Illidan"] = {
+["total"] = 290262695,
+["itemLevel"] = 663.125,
+["classId"] = 1,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 222821777,
+["itemLevel"] = 655.25,
+["classId"] = 12,
+},
+["Xitch-Sargeras"] = {
+["total"] = 319998073,
+["itemLevel"] = 665,
+["classId"] = 8,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 326081458,
+["itemLevel"] = 664.875,
+["classId"] = 11,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 124909564,
+["itemLevel"] = 666.875,
+["classId"] = 2,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 87959047,
+["itemLevel"] = 652.75,
+["classId"] = 10,
+},
+},
+["servertime"] = 1743724291,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 574570447,
+["itemLevel"] = 665.125,
+["classId"] = 11,
+},
+},
+["date"] = "19:51 03/04/25",
+},
+{
+["guild"] = "sup breh",
+["time"] = 1745538976,
+["elapsed"] = 183.3950000000041,
+["DAMAGER"] = {
+["Mudagu-Illidan"] = {
+["total"] = 211912309,
+["itemLevel"] = 650.375,
+["classId"] = 3,
+},
+["Goargrim-Illidan"] = {
+["total"] = 337255552,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Runamage-Illidan"] = {
+["total"] = 284877087,
+["itemLevel"] = 664.375,
+["classId"] = 8,
+},
+["Raredk-Illidan"] = {
+["total"] = 310855116,
+["itemLevel"] = 665.6875,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 351953005,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
+},
+["Dallhunter"] = {
+["total"] = 349898299,
+["itemLevel"] = 664.6875,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 323390528,
+["itemLevel"] = 670.75,
+["classId"] = 11,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 112407426,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Temptree-Illidan"] = {
+["total"] = 209528890,
+["itemLevel"] = 669.7333333333333,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 425255625,
+["itemLevel"] = 670,
+["classId"] = 9,
+},
+["Kbyz-Illidan"] = {
+["total"] = 294970077,
+["itemLevel"] = 670.5625,
+["classId"] = 3,
+},
+["Vawterx-Tichondrius"] = {
+["total"] = 128855553,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
+},
+},
+["servertime"] = 1745538975,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 536718077,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+},
+["date"] = "19:56 24/04/25",
+},
+{
+["date"] = "20:05 01/05/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Rezaria-Stormrage"] = {
+["total"] = 220922932,
+["itemLevel"] = 657.625,
+["classId"] = 11,
+},
+["Caduzinho"] = {
+["total"] = 462963415,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Novarin"] = {
+["total"] = 212940705,
+["itemLevel"] = 656.75,
+["classId"] = 9,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 403897337,
+["itemLevel"] = 672.9375,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 73629601,
+["itemLevel"] = 666.5,
+["classId"] = 6,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 102250806,
+["itemLevel"] = 665.625,
+["classId"] = 10,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 449710322,
+["itemLevel"] = 671.625,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 157698851,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Goargrim-Illidan"] = {
+["total"] = 292236989,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 415799080,
+["itemLevel"] = 671,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 442344652,
+["itemLevel"] = 674.1333333333333,
+["classId"] = 3,
+},
+},
+["elapsed"] = 181.6489999999976,
+["servertime"] = 1746144311,
+["HEALER"] = {
+["Tempchi-Mal'Ganis"] = {
+["total"] = 283873338,
+["itemLevel"] = 645,
+["classId"] = 10,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 366420233,
+["itemLevel"] = 669.0625,
+["classId"] = 7,
+},
+},
+["time"] = 1746144314,
+},
+},
+[2917] = {
+},
+[2920] = {
+},
+[3130] = {
+},
+[3132] = {
+},
+[3134] = {
+{
+["time"] = 1758852272,
+["guild"] = "sup breh",
+["elapsed"] = 337.9789999999994,
+["date"] = "22:04 25/09/25",
+["servertime"] = 1758852272,
+["HEALER"] = {
+["Bendurrp-Thrall"] = {
+["total"] = 1191953361,
+["itemLevel"] = 712.75,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 1067254183,
+["itemLevel"] = 716.3125,
+["classId"] = 2,
+},
+["Shocksaywhat-Stormrage"] = {
+["total"] = 861952100,
+["itemLevel"] = 713.5625,
+["classId"] = 7,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1114915460,
+["itemLevel"] = 711.9375,
+["classId"] = 7,
+},
+},
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 2383825439,
+["itemLevel"] = 717.4375,
+["classId"] = 8,
+},
+["Phureal-Stormrage"] = {
+["total"] = 1086969954,
+["itemLevel"] = 714.75,
+["classId"] = 11,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 2337159672,
+["itemLevel"] = 718.5,
+["classId"] = 3,
+},
+["Etallon"] = {
+["total"] = 1648990672,
+["itemLevel"] = 715.25,
+["classId"] = 5,
+},
+["Rarelineh-Illidan"] = {
+["total"] = 1474050969,
+["itemLevel"] = 703.5625,
+["classId"] = 3,
+},
+["Offma-Sargeras"] = {
+["total"] = 1899301989,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
+},
+["Caduzinhoo"] = {
+["total"] = 2364463491,
+["itemLevel"] = 717.125,
+["classId"] = 8,
+},
+["Kbyz-Illidan"] = {
+["total"] = 2016589961,
+["itemLevel"] = 717.5625,
+["classId"] = 3,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1742658708,
+["itemLevel"] = 712.375,
+["classId"] = 12,
+},
+["Locochicken"] = {
+["total"] = 2505313691,
+["itemLevel"] = 717.125,
+["classId"] = 11,
+},
+["Felavin-Stormrage"] = {
+["total"] = 1763808843,
+["itemLevel"] = 713.75,
+["classId"] = 12,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 1090496562,
+["itemLevel"] = 715.125,
+["classId"] = 2,
+},
+["Thebud-Mal'Ganis"] = {
+["total"] = 994723563,
+["itemLevel"] = 715.3125,
+["classId"] = 10,
+},
+},
+},
+},
+[3012] = {
+{
+["date"] = "21:20 11/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 764554919,
@@ -10183,19 +13596,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.9375,
 ["classId"] = 8,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 850267447,
-["itemLevel"] = 656.0625,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 250378377,
+["itemLevel"] = 644.9375,
+["classId"] = 12,
 },
-["Kbyz-Illidan"] = {
-["total"] = 463735943,
-["itemLevel"] = 646,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 315234261,
+["itemLevel"] = 651.3125,
+["classId"] = 2,
 },
-["Caduzinho"] = {
-["total"] = 581119378,
-["itemLevel"] = 646.875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 889355892,
+["itemLevel"] = 648.1875,
 ["classId"] = 11,
 },
 ["Deadnightx-Stormrage"] = {
@@ -10213,86 +13626,101 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 935430578,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 730966278,
+["itemLevel"] = 650.875,
+["classId"] = 7,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 588116523,
 ["itemLevel"] = 643.1875,
 ["classId"] = 4,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 835239053,
-["itemLevel"] = 649,
-["classId"] = 13,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 530172910,
-["itemLevel"] = 650.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 771205161,
-["itemLevel"] = 650.75,
-["classId"] = 5,
+["Wilhurt-Whisperwind"] = {
+["total"] = 651670692,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 484609144,
 ["itemLevel"] = 635.9375,
 ["classId"] = 1,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 651670692,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
+["Bonquisha-Stormrage"] = {
+["total"] = 771205161,
+["itemLevel"] = 650.75,
+["classId"] = 5,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 730966278,
-["itemLevel"] = 650.875,
-["classId"] = 7,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 889355892,
-["itemLevel"] = 648.1875,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 315234261,
-["itemLevel"] = 651.3125,
+["Dookiepally-Illidan"] = {
+["total"] = 530172910,
+["itemLevel"] = 650.8125,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 250378377,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
+["Gunzvoker-Illidan"] = {
+["total"] = 835239053,
+["itemLevel"] = 649,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 935430578,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 581119378,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 463735943,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 850267447,
+["itemLevel"] = 656.0625,
+["classId"] = 3,
 },
 },
-},
-{
-["time"] = 1742943656,
-["guild"] = "sup breh",
-["elapsed"] = 251.3159999999989,
-["date"] = "19:00 25/03/25",
-["servertime"] = 1742943656,
+["elapsed"] = 385.3199999999997,
+["servertime"] = 1741742444,
 ["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 499198995,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 431151502,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
+["Sozaa-Illidan"] = {
+["total"] = 667991166,
+["itemLevel"] = 643.8125,
+["classId"] = 13,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 567515595,
-["itemLevel"] = 662.9375,
+["total"] = 712873326,
+["itemLevel"] = 653.9375,
 ["classId"] = 10,
 },
+["Marpally"] = {
+["total"] = 482193303,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
 },
+["Tempestt-Mal'Ganis"] = {
+["total"] = 800014487,
+["itemLevel"] = 654.6875,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 599021804,
+["itemLevel"] = 649.75,
+["classId"] = 5,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 556997977,
+["itemLevel"] = 653.875,
+["classId"] = 5,
+},
+},
+["time"] = 1741742446,
+},
+{
+["date"] = "19:00 25/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Ngp-Stormrage"] = {
 ["total"] = 526852572,
@@ -10319,10 +13747,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.4666666666667,
 ["classId"] = 11,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 510767307,
-["itemLevel"] = 664.8,
-["classId"] = 3,
+["Hordegazem-Zul'jin"] = {
+["total"] = 244204852,
+["itemLevel"] = 660.375,
+["classId"] = 12,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 482806433,
@@ -10339,20 +13767,20 @@ DetailsDataStorage = {
 ["itemLevel"] = 662.9375,
 ["classId"] = 7,
 },
-["Kbyz-Illidan"] = {
-["total"] = 499024619,
-["itemLevel"] = 663.5,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 390612524,
+["itemLevel"] = 663.875,
+["classId"] = 2,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 657562966,
 ["itemLevel"] = 663.0625,
 ["classId"] = 2,
 },
-["Vawtism-Tichondrius"] = {
-["total"] = 652110157,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
+["Minitonka-Korgath"] = {
+["total"] = 623969417,
+["itemLevel"] = 661.875,
+["classId"] = 12,
 },
 ["Kreepyuncle-Illidan"] = {
 ["total"] = 426716806,
@@ -10379,26 +13807,47 @@ DetailsDataStorage = {
 ["itemLevel"] = 659.75,
 ["classId"] = 8,
 },
-["Minitonka-Korgath"] = {
-["total"] = 623969417,
-["itemLevel"] = 661.875,
-["classId"] = 12,
+["Vawtism-Tichondrius"] = {
+["total"] = 652110157,
+["itemLevel"] = 662.0625,
+["classId"] = 7,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 390612524,
-["itemLevel"] = 663.875,
+["Kbyz-Illidan"] = {
+["total"] = 499024619,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 510767307,
+["itemLevel"] = 664.8,
+["classId"] = 3,
+},
+},
+["elapsed"] = 251.3159999999989,
+["servertime"] = 1742943656,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 499198995,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 431151502,
+["itemLevel"] = 663.1875,
 ["classId"] = 2,
 },
-["Hordegazem-Zul'jin"] = {
-["total"] = 244204852,
-["itemLevel"] = 660.375,
-["classId"] = 12,
+["Primomonk-Stormrage"] = {
+["total"] = 567515595,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
 },
 },
+["time"] = 1742943656,
 },
 {
-["date"] = "19:59 03/04/25",
 ["guild"] = "sup breh",
+["time"] = 1743724768,
+["elapsed"] = 286.5859999999957,
 ["DAMAGER"] = {
 ["Deadnightx-Stormrage"] = {
 ["total"] = 598364952,
@@ -10466,7 +13915,6 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["elapsed"] = 286.5859999999957,
 ["servertime"] = 1743724768,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -10480,11 +13928,12 @@ DetailsDataStorage = {
 ["classId"] = 5,
 },
 },
-["time"] = 1743724768,
+["date"] = "19:59 03/04/25",
 },
 {
-["date"] = "20:04 24/04/25",
 ["guild"] = "sup breh",
+["time"] = 1745539467,
+["elapsed"] = 295.5279999999984,
 ["DAMAGER"] = {
 ["Vawterx-Tichondrius"] = {
 ["total"] = 280290845,
@@ -10501,48 +13950,47 @@ DetailsDataStorage = {
 ["itemLevel"] = 665.6875,
 ["classId"] = 6,
 },
-["Dookiepally-Illidan"] = {
-["total"] = 865767020,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
+["Caduzinho"] = {
+["total"] = 843001009,
+["itemLevel"] = 670.75,
+["classId"] = 11,
 },
 ["Dallhunter"] = {
 ["total"] = 790054578,
 ["itemLevel"] = 664.6875,
 ["classId"] = 3,
 },
-["Kbyz-Illidan"] = {
-["total"] = 724873958,
-["itemLevel"] = 670.5625,
-["classId"] = 3,
+["Gorthall-Illidan"] = {
+["total"] = 0,
+["itemLevel"] = 665.5,
+["classId"] = 7,
 },
 ["Prncp-BleedingHollow"] = {
 ["total"] = 326564582,
 ["itemLevel"] = 663.875,
 ["classId"] = 12,
 },
-["Goargrim-Illidan"] = {
-["total"] = 643211606,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
 ["Benduwrr-Thrall"] = {
 ["total"] = 665590121,
 ["itemLevel"] = 670,
 ["classId"] = 9,
 },
-["Gorthall-Illidan"] = {
-["total"] = 0,
-["itemLevel"] = 665.5,
-["classId"] = 7,
+["Goargrim-Illidan"] = {
+["total"] = 643211606,
+["itemLevel"] = 670.375,
+["classId"] = 1,
 },
-["Caduzinho"] = {
-["total"] = 843001009,
-["itemLevel"] = 670.75,
-["classId"] = 11,
+["Kbyz-Illidan"] = {
+["total"] = 724873958,
+["itemLevel"] = 670.5625,
+["classId"] = 3,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 865767020,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
 },
 },
-["elapsed"] = 295.5279999999984,
 ["servertime"] = 1745539466,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -10556,26 +14004,11 @@ DetailsDataStorage = {
 ["classId"] = 2,
 },
 },
-["time"] = 1745539467,
+["date"] = "20:04 24/04/25",
 },
 {
-["time"] = 1746144764,
-["guild"] = "sup breh",
-["elapsed"] = 274.9039999999986,
 ["date"] = "20:12 01/05/25",
-["servertime"] = 1746144761,
-["HEALER"] = {
-["Tempchi-Mal'Ganis"] = {
-["total"] = 398770465,
-["itemLevel"] = 645,
-["classId"] = 10,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 468854351,
-["itemLevel"] = 669.0625,
-["classId"] = 7,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rezaria-Stormrage"] = {
 ["total"] = 342203012,
@@ -10602,10 +14035,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.5,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 791287282,
-["itemLevel"] = 674.375,
-["classId"] = 3,
+["Thebud-Mal'Ganis"] = {
+["total"] = 210954443,
+["itemLevel"] = 665.625,
+["classId"] = 10,
 },
 ["Benduwrr-Thrall"] = {
 ["total"] = 601496714,
@@ -10627,582 +14060,33 @@ DetailsDataStorage = {
 ["itemLevel"] = 671,
 ["classId"] = 3,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 210954443,
-["itemLevel"] = 665.625,
-["classId"] = 10,
-},
-},
-},
-},
-[3013] = {
-{
-["time"] = 1741743641,
-["guild"] = "sup breh",
-["elapsed"] = 319.0709999999999,
-["date"] = "21:40 11/03/25",
-["servertime"] = 1741743639,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 542722183,
-["itemLevel"] = 644.8125,
-["classId"] = 13,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 493024742,
-["itemLevel"] = 653.875,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 370581705,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 687269722,
-["itemLevel"] = 654.6875,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 152127450,
-["itemLevel"] = 649.75,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 574311033,
-["itemLevel"] = 653.9375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Rarelineh-Illidan"] = {
-["total"] = 542358015,
-["itemLevel"] = 646.9375,
-["classId"] = 3,
-},
-["Prinzip-BleedingHollow"] = {
-["total"] = 532060345,
-["itemLevel"] = 652.4375,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 532563748,
-["itemLevel"] = 653.0625,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 398995358,
-["itemLevel"] = 649.5625,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 399938976,
-["itemLevel"] = 648.375,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 557270218,
-["itemLevel"] = 654.4375,
-["classId"] = 11,
-},
-["Nonsocial"] = {
-["total"] = 452511429,
-["itemLevel"] = 650.9375,
-["classId"] = 8,
-},
 ["Kzashot-Sargeras"] = {
-["total"] = 582224351,
-["itemLevel"] = 656.0625,
+["total"] = 791287282,
+["itemLevel"] = 674.375,
 ["classId"] = 3,
 },
-["Kbyz-Illidan"] = {
-["total"] = 432732874,
-["itemLevel"] = 646,
-["classId"] = 3,
 },
-["Caduzinho"] = {
-["total"] = 213490697,
-["itemLevel"] = 646.875,
-["classId"] = 11,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 580774512,
-["itemLevel"] = 652.375,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 495193147,
-["itemLevel"] = 651.5625,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 464132529,
-["itemLevel"] = 647.625,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 486567462,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
-},
-["Minitona-Dalaran"] = {
-["total"] = 497423505,
-["itemLevel"] = 645,
-["classId"] = 4,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 437062506,
-["itemLevel"] = 649,
-["classId"] = 13,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 581726337,
-["itemLevel"] = 650.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 568400947,
-["itemLevel"] = 650.75,
-["classId"] = 5,
-},
-["Goargrim-Illidan"] = {
-["total"] = 84597389,
-["itemLevel"] = 635.9375,
-["classId"] = 1,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 520215060,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 517178780,
-["itemLevel"] = 650.875,
-["classId"] = 7,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 506919759,
-["itemLevel"] = 648.1875,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 157087365,
-["itemLevel"] = 651.3125,
-["classId"] = 2,
-},
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 164131461,
-["itemLevel"] = 644.9375,
-["classId"] = 12,
-},
-},
-},
-{
-["time"] = 1742944433,
-["guild"] = "sup breh",
-["elapsed"] = 213.3369999999995,
-["date"] = "19:13 25/03/25",
-["servertime"] = 1742944432,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 510362161,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 459637352,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 524803683,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Ngp-Stormrage"] = {
-["total"] = 340543345,
-["itemLevel"] = 662.625,
-["classId"] = 8,
-},
-["Caduzinho"] = {
-["total"] = 449111686,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Lorsha"] = {
-["total"] = 403582677,
-["itemLevel"] = 663,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 436755982,
-["itemLevel"] = 663.5,
-["classId"] = 9,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 411706206,
-["itemLevel"] = 660.4375,
-["classId"] = 11,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 419662865,
-["itemLevel"] = 664.8125,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 386638048,
-["itemLevel"] = 655.0625,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 401875160,
-["itemLevel"] = 0,
-["classId"] = 8,
-},
-["Myruul-Stormrage"] = {
-["total"] = 430369627,
-["itemLevel"] = 662.9375,
-["classId"] = 7,
-},
-["Kbyz-Illidan"] = {
-["total"] = 396804159,
-["itemLevel"] = 663.5,
-["classId"] = 3,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 526598379,
-["itemLevel"] = 663.0625,
-["classId"] = 2,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 434362507,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 384802378,
-["itemLevel"] = 663.5625,
-["classId"] = 5,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 467866865,
-["itemLevel"] = 662.8125,
-["classId"] = 5,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 432453960,
-["itemLevel"] = 664.1875,
-["classId"] = 1,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 519734680,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Xitch-Sargeras"] = {
-["total"] = 402037569,
-["itemLevel"] = 660.5625,
-["classId"] = 8,
-},
-["Minitonka-Korgath"] = {
-["total"] = 452588822,
-["itemLevel"] = 661.875,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 186376551,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
-["Hordegazem-Zul'jin"] = {
-["total"] = 199543907,
-["itemLevel"] = 660.375,
-["classId"] = 12,
-},
-},
-},
-{
-["date"] = "20:15 03/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Deadnightx-Stormrage"] = {
-["total"] = 512564752,
-["itemLevel"] = 666.3125,
-["classId"] = 1,
-},
-["Vandium-Zul'jin"] = {
-["total"] = 482850644,
-["itemLevel"] = 664,
-["classId"] = 10,
-},
-["Zaeon-Illidan"] = {
-["total"] = 436291521,
-["itemLevel"] = 664.75,
-["classId"] = 2,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 514002018,
-["itemLevel"] = 665.25,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 421471390,
-["itemLevel"] = 662.4375,
-["classId"] = 8,
-},
-["Kryssix"] = {
-["total"] = 418981450,
-["itemLevel"] = 657.8125,
-["classId"] = 1,
-},
-["Caduzinho"] = {
-["total"] = 470072663,
-["itemLevel"] = 664.5,
-["classId"] = 11,
-},
-["Goargrim-Illidan"] = {
-["total"] = 278500069,
-["itemLevel"] = 663.125,
-["classId"] = 1,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 339486946,
-["itemLevel"] = 655.25,
-["classId"] = 12,
-},
-["Xitch-Sargeras"] = {
-["total"] = 432085331,
-["itemLevel"] = 665,
-["classId"] = 8,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 465865337,
-["itemLevel"] = 664.875,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 162272379,
-["itemLevel"] = 666.875,
-["classId"] = 2,
-},
-["Thebud-Mal'Ganis"] = {
-["total"] = 123052256,
-["itemLevel"] = 653.75,
-["classId"] = 10,
-},
-},
-["elapsed"] = 213.5689999999959,
-["servertime"] = 1743725713,
-["HEALER"] = {
-["Tempestt-Mal'Ganis"] = {
-["total"] = 539081283,
-["itemLevel"] = 664.75,
-["classId"] = 7,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 429247669,
-["itemLevel"] = 665,
-["classId"] = 5,
-},
-},
-["time"] = 1743725714,
-},
-{
-["date"] = "20:14 24/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Goargrim-Illidan"] = {
-["total"] = 438668683,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Runamage-Illidan"] = {
-["total"] = 291609217,
-["itemLevel"] = 664.375,
-["classId"] = 8,
-},
-["Raredk-Illidan"] = {
-["total"] = 399979525,
-["itemLevel"] = 665.6875,
-["classId"] = 6,
-},
-["Dallhunter"] = {
-["total"] = 470933992,
-["itemLevel"] = 664.6875,
-["classId"] = 3,
-},
-["Vawterx-Tichondrius"] = {
-["total"] = 87548240,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 168357745,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 524411178,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 431027682,
-["itemLevel"] = 670,
-["classId"] = 9,
-},
-["Kbyz-Illidan"] = {
-["total"] = 511949447,
-["itemLevel"] = 670.5625,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 540988676,
-["itemLevel"] = 670.75,
-["classId"] = 11,
-},
-},
-["elapsed"] = 210.3699999999953,
-["servertime"] = 1745540061,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 465640103,
-["itemLevel"] = 669.6875,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 356503166,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-},
-["time"] = 1745540061,
-},
-{
-["time"] = 1746145277,
-["guild"] = "sup breh",
-["elapsed"] = 195.255000000001,
-["date"] = "20:21 01/05/25",
-["servertime"] = 1746145274,
+["elapsed"] = 274.9039999999986,
+["servertime"] = 1746144761,
 ["HEALER"] = {
 ["Tempchi-Mal'Ganis"] = {
-["total"] = 392457624,
+["total"] = 398770465,
 ["itemLevel"] = 645,
 ["classId"] = 10,
 },
 ["Spicytuah-Illidan"] = {
-["total"] = 375954449,
+["total"] = 468854351,
 ["itemLevel"] = 669.0625,
 ["classId"] = 7,
 },
 },
-["DAMAGER"] = {
-["Rezaria-Stormrage"] = {
-["total"] = 186589209,
-["itemLevel"] = 657.625,
-["classId"] = 11,
+["time"] = 1746144764,
 },
-["Caduzinho"] = {
-["total"] = 489215193,
-["itemLevel"] = 671.9375,
-["classId"] = 11,
-},
-["Novarin"] = {
-["total"] = 266469593,
-["itemLevel"] = 656.75,
-["classId"] = 9,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 562228499,
-["itemLevel"] = 672.9375,
-["classId"] = 2,
-},
-["Raredk-Illidan"] = {
-["total"] = 419078563,
-["itemLevel"] = 666.5,
-["classId"] = 6,
-},
-["Kzashot-Sargeras"] = {
-["total"] = 554137897,
-["itemLevel"] = 674.375,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 411647605,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 403229254,
-["itemLevel"] = 671.625,
-["classId"] = 9,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 208270671,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 436270257,
-["itemLevel"] = 671.125,
-["classId"] = 6,
-},
-["Kbyz-Illidan"] = {
-["total"] = 514343240,
-["itemLevel"] = 671,
-["classId"] = 3,
-},
-["Thebud-Mal'Ganis"] = {
-["total"] = 140272644,
-["itemLevel"] = 665.625,
-["classId"] = 10,
-},
-},
-},
-},
-[2902] = {
 },
 [3014] = {
 {
-["time"] = 1741745232,
-["guild"] = "sup breh",
-["elapsed"] = 391.2970000000023,
 ["date"] = "22:07 11/03/25",
-["servertime"] = 1741745230,
-["HEALER"] = {
-["Sozaa-Illidan"] = {
-["total"] = 823685387,
-["itemLevel"] = 644.8125,
-["classId"] = 13,
-},
-["Sewenity-Stormrage"] = {
-["total"] = 563307054,
-["itemLevel"] = 653.875,
-["classId"] = 5,
-},
-["Marpally"] = {
-["total"] = 664468982,
-["itemLevel"] = 647.6875,
-["classId"] = 2,
-},
-["Tempestt-Mal'Ganis"] = {
-["total"] = 861520100,
-["itemLevel"] = 654.6875,
-["classId"] = 7,
-},
-["Meterdoomer-Illidan"] = {
-["total"] = 533708139,
-["itemLevel"] = 649.75,
-["classId"] = 5,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 835007659,
-["itemLevel"] = 653.9375,
-["classId"] = 10,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rarelineh-Illidan"] = {
 ["total"] = 639558194,
@@ -11239,19 +14123,19 @@ DetailsDataStorage = {
 ["itemLevel"] = 650.9375,
 ["classId"] = 8,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 827957818,
-["itemLevel"] = 656.0625,
-["classId"] = 3,
+["Spyderlol-Kil'jaeden"] = {
+["total"] = 241665154,
+["itemLevel"] = 645.9375,
+["classId"] = 12,
 },
-["Kbyz-Illidan"] = {
-["total"] = 420150498,
-["itemLevel"] = 646,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 272509308,
+["itemLevel"] = 651.6875,
+["classId"] = 2,
 },
-["Caduzinho"] = {
-["total"] = 572900864,
-["itemLevel"] = 646.875,
+["Cosmicsans-Stormrage"] = {
+["total"] = 669353625,
+["itemLevel"] = 647.5333333333333,
 ["classId"] = 11,
 },
 ["Deadnightx-Stormrage"] = {
@@ -11269,91 +14153,101 @@ DetailsDataStorage = {
 ["itemLevel"] = 647.625,
 ["classId"] = 6,
 },
-["Xitch-Sargeras"] = {
-["total"] = 700133154,
-["itemLevel"] = 651.9375,
-["classId"] = 8,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 703602036,
+["itemLevel"] = 650.875,
+["classId"] = 7,
 },
 ["Minitona-Dalaran"] = {
 ["total"] = 595484938,
 ["itemLevel"] = 645,
 ["classId"] = 4,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 749990990,
-["itemLevel"] = 649,
-["classId"] = 13,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 767272940,
-["itemLevel"] = 650.8125,
-["classId"] = 2,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 883905363,
-["itemLevel"] = 650.9375,
-["classId"] = 5,
+["Wilhurt-Whisperwind"] = {
+["total"] = 613413012,
+["itemLevel"] = 648.0625,
+["classId"] = 6,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 540621521,
 ["itemLevel"] = 636.75,
 ["classId"] = 1,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 613413012,
-["itemLevel"] = 648.0625,
-["classId"] = 6,
+["Bonquisha-Stormrage"] = {
+["total"] = 883905363,
+["itemLevel"] = 650.9375,
+["classId"] = 5,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 703602036,
-["itemLevel"] = 650.875,
-["classId"] = 7,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 669353625,
-["itemLevel"] = 647.5333333333333,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 272509308,
-["itemLevel"] = 651.6875,
+["Dookiepally-Illidan"] = {
+["total"] = 767272940,
+["itemLevel"] = 650.8125,
 ["classId"] = 2,
 },
-["Spyderlol-Kil'jaeden"] = {
-["total"] = 241665154,
-["itemLevel"] = 645.9375,
-["classId"] = 12,
+["Gunzvoker-Illidan"] = {
+["total"] = 749990990,
+["itemLevel"] = 649,
+["classId"] = 13,
+},
+["Xitch-Sargeras"] = {
+["total"] = 700133154,
+["itemLevel"] = 651.9375,
+["classId"] = 8,
+},
+["Caduzinho"] = {
+["total"] = 572900864,
+["itemLevel"] = 646.875,
+["classId"] = 11,
+},
+["Kbyz-Illidan"] = {
+["total"] = 420150498,
+["itemLevel"] = 646,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 827957818,
+["itemLevel"] = 656.0625,
+["classId"] = 3,
 },
 },
-},
-{
-["time"] = 1742945885,
-["guild"] = "sup breh",
-["elapsed"] = 259.0949999999939,
-["date"] = "19:38 25/03/25",
-["servertime"] = 1742945885,
+["elapsed"] = 391.2970000000023,
+["servertime"] = 1741745230,
 ["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 603486171,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 223043397,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
 ["Sozaa-Illidan"] = {
-["total"] = 562314522,
-["itemLevel"] = 655.4375,
+["total"] = 823685387,
+["itemLevel"] = 644.8125,
 ["classId"] = 13,
 },
 ["Primomonk-Stormrage"] = {
-["total"] = 711887122,
-["itemLevel"] = 662.9375,
+["total"] = 835007659,
+["itemLevel"] = 653.9375,
 ["classId"] = 10,
 },
+["Marpally"] = {
+["total"] = 664468982,
+["itemLevel"] = 647.6875,
+["classId"] = 2,
 },
+["Tempestt-Mal'Ganis"] = {
+["total"] = 861520100,
+["itemLevel"] = 654.6875,
+["classId"] = 7,
+},
+["Meterdoomer-Illidan"] = {
+["total"] = 533708139,
+["itemLevel"] = 649.75,
+["classId"] = 5,
+},
+["Sewenity-Stormrage"] = {
+["total"] = 563307054,
+["itemLevel"] = 653.875,
+["classId"] = 5,
+},
+},
+["time"] = 1741745232,
+},
+{
+["date"] = "19:38 25/03/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Prinzip-BleedingHollow"] = {
 ["total"] = 581512135,
@@ -11395,15 +14289,15 @@ DetailsDataStorage = {
 ["itemLevel"] = 661.25,
 ["classId"] = 5,
 },
-["Kbyz-Illidan"] = {
-["total"] = 313225666,
-["itemLevel"] = 663.5,
-["classId"] = 3,
+["Jaedann-Stormrage"] = {
+["total"] = 230609487,
+["itemLevel"] = 663.875,
+["classId"] = 2,
 },
-["Goargrim-Illidan"] = {
-["total"] = 468311729,
-["itemLevel"] = 655.4375,
-["classId"] = 1,
+["Minitonka-Korgath"] = {
+["total"] = 531089501,
+["itemLevel"] = 661.875,
+["classId"] = 12,
 },
 ["Deadnightx-Stormrage"] = {
 ["total"] = 563771789,
@@ -11420,55 +14314,55 @@ DetailsDataStorage = {
 ["itemLevel"] = 663.875,
 ["classId"] = 6,
 },
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 571762849,
-["itemLevel"] = 663.75,
-["classId"] = 7,
+["Xitch-Sargeras"] = {
+["total"] = 551141143,
+["itemLevel"] = 661.125,
+["classId"] = 8,
 },
 ["Dookiepally-Illidan"] = {
 ["total"] = 676778566,
 ["itemLevel"] = 663.0625,
 ["classId"] = 2,
 },
-["Gunzvoker-Illidan"] = {
-["total"] = 626315100,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Caduzinho"] = {
-["total"] = 577170889,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 660137285,
-["itemLevel"] = 662.8125,
-["classId"] = 5,
+["Wilhurt-Whisperwind"] = {
+["total"] = 548663099,
+["itemLevel"] = 661.6875,
+["classId"] = 6,
 },
 ["Kreepyuncle-Illidan"] = {
 ["total"] = 554089555,
 ["itemLevel"] = 663.5625,
 ["classId"] = 5,
 },
-["Wilhurt-Whisperwind"] = {
-["total"] = 548663099,
-["itemLevel"] = 661.6875,
-["classId"] = 6,
+["Bonquisha-Stormrage"] = {
+["total"] = 660137285,
+["itemLevel"] = 662.8125,
+["classId"] = 5,
 },
-["Xitch-Sargeras"] = {
-["total"] = 551141143,
-["itemLevel"] = 661.125,
-["classId"] = 8,
+["Caduzinho"] = {
+["total"] = 577170889,
+["itemLevel"] = 662,
+["classId"] = 11,
 },
-["Minitonka-Korgath"] = {
-["total"] = 531089501,
-["itemLevel"] = 661.875,
-["classId"] = 12,
+["Gunzvoker-Illidan"] = {
+["total"] = 626315100,
+["itemLevel"] = 663.75,
+["classId"] = 13,
 },
-["Jaedann-Stormrage"] = {
-["total"] = 230609487,
-["itemLevel"] = 663.875,
-["classId"] = 2,
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 571762849,
+["itemLevel"] = 663.75,
+["classId"] = 7,
+},
+["Goargrim-Illidan"] = {
+["total"] = 468311729,
+["itemLevel"] = 655.4375,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 313225666,
+["itemLevel"] = 663.5,
+["classId"] = 3,
 },
 ["Kzashot-Sargeras"] = {
 ["total"] = 591946796,
@@ -11476,10 +14370,36 @@ DetailsDataStorage = {
 ["classId"] = 3,
 },
 },
+["elapsed"] = 259.0949999999939,
+["servertime"] = 1742945885,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 603486171,
+["itemLevel"] = 661.0625,
+["classId"] = 11,
+},
+["Marpally"] = {
+["total"] = 223043397,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
+["Sozaa-Illidan"] = {
+["total"] = 562314522,
+["itemLevel"] = 655.4375,
+["classId"] = 13,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 711887122,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["time"] = 1742945885,
 },
 {
-["date"] = "20:51 03/04/25",
 ["guild"] = "sup breh",
+["time"] = 1743727888,
+["elapsed"] = 289.3020000000033,
 ["DAMAGER"] = {
 ["Deadnightx-Stormrage"] = {
 ["total"] = 643753105,
@@ -11547,7 +14467,6 @@ DetailsDataStorage = {
 ["classId"] = 10,
 },
 },
-["elapsed"] = 289.3020000000033,
 ["servertime"] = 1743727887,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -11566,11 +14485,12 @@ DetailsDataStorage = {
 ["classId"] = 11,
 },
 },
-["time"] = 1743727888,
+["date"] = "20:51 03/04/25",
 },
 {
-["date"] = "20:26 24/04/25",
 ["guild"] = "sup breh",
+["time"] = 1745540805,
+["elapsed"] = 242.3729999999996,
 ["DAMAGER"] = {
 ["Goargrim-Illidan"] = {
 ["total"] = 558906008,
@@ -11592,9 +14512,9 @@ DetailsDataStorage = {
 ["itemLevel"] = 664.6875,
 ["classId"] = 3,
 },
-["Vawterx-Tichondrius"] = {
-["total"] = 232168229,
-["itemLevel"] = 662.0625,
+["Caduzinho"] = {
+["total"] = 614490075,
+["itemLevel"] = 670.75,
 ["classId"] = 11,
 },
 ["Prncp-BleedingHollow"] = {
@@ -11617,13 +14537,12 @@ DetailsDataStorage = {
 ["itemLevel"] = 670.5625,
 ["classId"] = 3,
 },
-["Caduzinho"] = {
-["total"] = 614490075,
-["itemLevel"] = 670.75,
+["Vawterx-Tichondrius"] = {
+["total"] = 232168229,
+["itemLevel"] = 662.0625,
 ["classId"] = 11,
 },
 },
-["elapsed"] = 242.3729999999996,
 ["servertime"] = 1745540804,
 ["HEALER"] = {
 ["Temptree-Illidan"] = {
@@ -11637,26 +14556,11 @@ DetailsDataStorage = {
 ["classId"] = 2,
 },
 },
-["time"] = 1745540805,
+["date"] = "20:26 24/04/25",
 },
 {
-["time"] = 1746145816,
-["guild"] = "sup breh",
-["elapsed"] = 243.6990000000005,
 ["date"] = "20:30 01/05/25",
-["servertime"] = 1746145813,
-["HEALER"] = {
-["Tempchi-Mal'Ganis"] = {
-["total"] = 426478346,
-["itemLevel"] = 645,
-["classId"] = 10,
-},
-["Spicytuah-Illidan"] = {
-["total"] = 570660635,
-["itemLevel"] = 669.0625,
-["classId"] = 7,
-},
-},
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rezaria-Stormrage"] = {
 ["total"] = 335252530,
@@ -11683,10 +14587,10 @@ DetailsDataStorage = {
 ["itemLevel"] = 666.5,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 646104298,
-["itemLevel"] = 674.375,
-["classId"] = 3,
+["Thebud-Mal'Ganis"] = {
+["total"] = 242201985,
+["itemLevel"] = 665.625,
+["classId"] = 10,
 },
 ["Goargrim-Illidan"] = {
 ["total"] = 410502802,
@@ -11698,468 +14602,673 @@ DetailsDataStorage = {
 ["itemLevel"] = 671.625,
 ["classId"] = 9,
 },
-["Prncp-BleedingHollow"] = {
-["total"] = 254673572,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
 ["Psilocnn-Mal'Ganis"] = {
 ["total"] = 707243125,
 ["itemLevel"] = 671.125,
 ["classId"] = 6,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 254673572,
+["itemLevel"] = 663.875,
+["classId"] = 12,
 },
 ["Kbyz-Illidan"] = {
 ["total"] = 661682641,
 ["itemLevel"] = 671,
 ["classId"] = 3,
 },
-["Thebud-Mal'Ganis"] = {
-["total"] = 242201985,
-["itemLevel"] = 665.625,
-["classId"] = 10,
-},
-},
-},
-},
-[2917] = {
-},
-[3015] = {
-{
-["time"] = 1742947138,
-["guild"] = "sup breh",
-["elapsed"] = 287.737000000001,
-["date"] = "19:58 25/03/25",
-["servertime"] = 1742947138,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 614146021,
-["itemLevel"] = 661.0625,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 534924443,
-["itemLevel"] = 663.1875,
-["classId"] = 2,
-},
-["Sozaa-Illidan"] = {
-["total"] = 432549551,
-["itemLevel"] = 655.4375,
-["classId"] = 13,
-},
-["Primomonk-Stormrage"] = {
-["total"] = 687452527,
-["itemLevel"] = 662.9375,
-["classId"] = 10,
-},
-},
-["DAMAGER"] = {
-["Prinzip-BleedingHollow"] = {
-["total"] = 695610103,
-["itemLevel"] = 661.625,
-["classId"] = 4,
-},
-["Vawtism-Tichondrius"] = {
-["total"] = 651556549,
-["itemLevel"] = 662.0625,
-["classId"] = 7,
-},
-["Ruunya"] = {
-["total"] = 578630339,
-["itemLevel"] = 662.0625,
-["classId"] = 12,
-},
-["Kida-Illidan"] = {
-["total"] = 512435088,
-["itemLevel"] = 657.8125,
-["classId"] = 9,
-},
-["Lorsha"] = {
-["total"] = 552679825,
-["itemLevel"] = 663.75,
-["classId"] = 11,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 665202976,
-["itemLevel"] = 663.5,
-["classId"] = 9,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 603222887,
-["itemLevel"] = 659.4666666666667,
-["classId"] = 11,
-},
-["Rarelinesp-Illidan"] = {
-["total"] = 522311148,
-["itemLevel"] = 661.25,
-["classId"] = 5,
-},
-["Kbyz-Illidan"] = {
-["total"] = 450668605,
-["itemLevel"] = 663.5,
-["classId"] = 3,
-},
-["Goargrim-Illidan"] = {
-["total"] = 454179889,
-["itemLevel"] = 655.4375,
-["classId"] = 1,
-},
-["Deadnightx-Stormrage"] = {
-["total"] = 519333398,
-["itemLevel"] = 664.1875,
-["classId"] = 1,
-},
-["Dhoei-Sargeras"] = {
-["total"] = 538447103,
-["itemLevel"] = 0,
-["classId"] = 8,
-},
-["Sikonos-Illidan"] = {
-["total"] = 372485830,
-["itemLevel"] = 663.875,
-["classId"] = 6,
-},
-["Cräzypôstman-Zul'jin"] = {
-["total"] = 551512935,
-["itemLevel"] = 663.75,
-["classId"] = 7,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 514676543,
-["itemLevel"] = 663.0625,
-["classId"] = 2,
-},
-["Gunzvoker-Illidan"] = {
-["total"] = 585919918,
-["itemLevel"] = 663.75,
-["classId"] = 13,
-},
-["Caduzinho"] = {
-["total"] = 601703481,
-["itemLevel"] = 662,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 616133150,
-["itemLevel"] = 662.8125,
-["classId"] = 5,
-},
-["Kreepyuncle-Illidan"] = {
-["total"] = 497847834,
-["itemLevel"] = 663.5625,
-["classId"] = 5,
-},
-["Wilhurt-Whisperwind"] = {
-["total"] = 532670044,
-["itemLevel"] = 661.6875,
-["classId"] = 6,
-},
-["Xitch-Sargeras"] = {
-["total"] = 512165381,
-["itemLevel"] = 661.125,
-["classId"] = 8,
-},
-["Minitonka-Korgath"] = {
-["total"] = 528602153,
-["itemLevel"] = 661.875,
-["classId"] = 12,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 274584504,
-["itemLevel"] = 663.875,
-["classId"] = 2,
-},
 ["Kzashot-Sargeras"] = {
-["total"] = 578977082,
-["itemLevel"] = 664.8125,
+["total"] = 646104298,
+["itemLevel"] = 674.375,
 ["classId"] = 3,
 },
 },
-},
-{
-["date"] = "20:25 03/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Deadnightx-Stormrage"] = {
-["total"] = 542629737,
-["itemLevel"] = 666.3125,
-["classId"] = 1,
-},
-["Vandium-Zul'jin"] = {
-["total"] = 527263809,
-["itemLevel"] = 664,
-["classId"] = 10,
-},
-["Zaeon-Illidan"] = {
-["total"] = 470415722,
-["itemLevel"] = 664.75,
-["classId"] = 2,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 556130982,
-["itemLevel"] = 665.2666666666667,
-["classId"] = 2,
-},
-["Rarelinefm-Illidan"] = {
-["total"] = 605662935,
-["itemLevel"] = 662.4375,
-["classId"] = 8,
-},
-["Kryssix"] = {
-["total"] = 413461041,
-["itemLevel"] = 657.8125,
-["classId"] = 1,
-},
-["Caduzinho"] = {
-["total"] = 684058769,
-["itemLevel"] = 664.5,
-["classId"] = 11,
-},
-["Goargrim-Illidan"] = {
-["total"] = 495336559,
-["itemLevel"] = 663.125,
-["classId"] = 1,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 376732866,
-["itemLevel"] = 655.25,
-["classId"] = 12,
-},
-["Xitch-Sargeras"] = {
-["total"] = 461490046,
-["itemLevel"] = 665,
-["classId"] = 8,
-},
-["Cosmicsans-Stormrage"] = {
-["total"] = 507015997,
-["itemLevel"] = 664.875,
-["classId"] = 11,
-},
-["Jaedann-Stormrage"] = {
-["total"] = 172593825,
-["itemLevel"] = 666.875,
-["classId"] = 2,
-},
-["Thebud-Mal'Ganis"] = {
-["total"] = 211406105,
-["itemLevel"] = 653.75,
-["classId"] = 10,
-},
-},
-["elapsed"] = 302.0149999999994,
-["servertime"] = 1743726308,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 766194638,
-["itemLevel"] = 665.125,
-["classId"] = 11,
-},
-["Bonquisha-Stormrage"] = {
-["total"] = 492309528,
-["itemLevel"] = 665,
-["classId"] = 5,
-},
-},
-["time"] = 1743726308,
-},
-{
-["date"] = "20:37 24/04/25",
-["guild"] = "sup breh",
-["DAMAGER"] = {
-["Goargrim-Illidan"] = {
-["total"] = 450136759,
-["itemLevel"] = 670.375,
-["classId"] = 1,
-},
-["Runamage-Illidan"] = {
-["total"] = 420693755,
-["itemLevel"] = 664.375,
-["classId"] = 8,
-},
-["Raredk-Illidan"] = {
-["total"] = 438117555,
-["itemLevel"] = 665.6875,
-["classId"] = 6,
-},
-["Dallhunter"] = {
-["total"] = 392264808,
-["itemLevel"] = 664.6875,
-["classId"] = 3,
-},
-["Vawterx-Tichondrius"] = {
-["total"] = 179236640,
-["itemLevel"] = 662.0625,
-["classId"] = 11,
-},
-["Prncp-BleedingHollow"] = {
-["total"] = 177992087,
-["itemLevel"] = 663.875,
-["classId"] = 12,
-},
-["Dookiepally-Illidan"] = {
-["total"] = 496399505,
-["itemLevel"] = 670.8125,
-["classId"] = 2,
-},
-["Benduwrr-Thrall"] = {
-["total"] = 549145170,
-["itemLevel"] = 670,
-["classId"] = 9,
-},
-["Kbyz-Illidan"] = {
-["total"] = 464019228,
-["itemLevel"] = 670.5625,
-["classId"] = 3,
-},
-["Caduzinho"] = {
-["total"] = 558157916,
-["itemLevel"] = 670.75,
-["classId"] = 11,
-},
-},
-["elapsed"] = 238.1280000000043,
-["servertime"] = 1745541473,
-["HEALER"] = {
-["Temptree-Illidan"] = {
-["total"] = 428248732,
-["itemLevel"] = 670.5,
-["classId"] = 11,
-},
-["Marpally"] = {
-["total"] = 347663830,
-["itemLevel"] = 669.1875,
-["classId"] = 2,
-},
-},
-["time"] = 1745541474,
-},
-{
-["time"] = 1746146332,
-["guild"] = "sup breh",
-["elapsed"] = 214.6139999999978,
-["date"] = "20:38 01/05/25",
-["servertime"] = 1746146329,
+["elapsed"] = 243.6990000000005,
+["servertime"] = 1746145813,
 ["HEALER"] = {
 ["Tempchi-Mal'Ganis"] = {
-["total"] = 331701061,
-["itemLevel"] = 645.8125,
+["total"] = 426478346,
+["itemLevel"] = 645,
 ["classId"] = 10,
 },
 ["Spicytuah-Illidan"] = {
-["total"] = 333487321,
+["total"] = 570660635,
 ["itemLevel"] = 669.0625,
 ["classId"] = 7,
 },
 },
+["time"] = 1746145816,
+},
+},
+[3016] = {
+{
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 915840918,
+["itemLevel"] = 658.0625,
+["classId"] = 4,
+},
+["Caduzinho"] = {
+["total"] = 963840046,
+["itemLevel"] = 659.75,
+["classId"] = 11,
+},
+["Ruunya"] = {
+["total"] = 1082114804,
+["itemLevel"] = 657.5625,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 992621349,
+["itemLevel"] = 657.1875,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 1011301403,
+["itemLevel"] = 661.5,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 980159519,
+["itemLevel"] = 661.875,
+["classId"] = 9,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 947234248,
+["itemLevel"] = 658.3125,
+["classId"] = 11,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 1029912859,
+["itemLevel"] = 658.9375,
+["classId"] = 1,
+},
+["Sikonos-Illidan"] = {
+["total"] = 510462967,
+["itemLevel"] = 659.75,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1064435102,
+["itemLevel"] = 662.25,
+["classId"] = 2,
+},
+["Rarelinesp-Illidan"] = {
+["total"] = 915461381,
+["itemLevel"] = 659.5625,
+["classId"] = 5,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 496410422,
+["itemLevel"] = 661.25,
+["classId"] = 2,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 910573385,
+["itemLevel"] = 661.25,
+["classId"] = 7,
+},
+["Ilenia-Korgath"] = {
+["total"] = 999216247,
+["itemLevel"] = 654.625,
+["classId"] = 12,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 786069054,
+["itemLevel"] = 654.375,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 1122638111,
+["itemLevel"] = 657.75,
+["classId"] = 8,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 625156168,
+["itemLevel"] = 661.125,
+["classId"] = 5,
+},
+["Kbyz-Illidan"] = {
+["total"] = 793763502,
+["itemLevel"] = 660.3125,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 1011772303,
+["itemLevel"] = 663.0625,
+["classId"] = 3,
+},
+},
+["time"] = 1742428077,
+["date"] = "19:47 19/03/25",
+["elapsed"] = 501.6209999999992,
+["servertime"] = 1742428076,
+["HEALER"] = {
+["Bonquisha-Stormrage"] = {
+["total"] = 968121493,
+["itemLevel"] = 659.875,
+["classId"] = 5,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 871273245,
+["itemLevel"] = 656.5625,
+["classId"] = 7,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 1118505726,
+["itemLevel"] = 659.0625,
+["classId"] = 13,
+},
+["Sozah-Illidan"] = {
+["total"] = 672123451,
+["itemLevel"] = 660.4375,
+["classId"] = 5,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1330944050,
+["itemLevel"] = 659.5625,
+["classId"] = 7,
+},
+["Marpally"] = {
+["total"] = 1064806417,
+["itemLevel"] = 658.9375,
+["classId"] = 2,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 1161036646,
+["itemLevel"] = 661.25,
+["classId"] = 10,
+},
+},
+["guild"] = "sup breh",
+},
+{
+["date"] = "20:22 25/03/25",
+["guild"] = "sup breh",
+["DAMAGER"] = {
+["Prinzip-BleedingHollow"] = {
+["total"] = 944747361,
+["itemLevel"] = 661.625,
+["classId"] = 4,
+},
+["Kreepyuncle-Illidan"] = {
+["total"] = 740257802,
+["itemLevel"] = 663.5625,
+["classId"] = 5,
+},
+["Ruunya"] = {
+["total"] = 900092840,
+["itemLevel"] = 662.0625,
+["classId"] = 12,
+},
+["Kida-Illidan"] = {
+["total"] = 821348756,
+["itemLevel"] = 657.8125,
+["classId"] = 9,
+},
+["Lorsha"] = {
+["total"] = 879122281,
+["itemLevel"] = 663.75,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 880995578,
+["itemLevel"] = 663.5,
+["classId"] = 9,
+},
+["Cosmicsans-Stormrage"] = {
+["total"] = 922037961,
+["itemLevel"] = 660.4375,
+["classId"] = 11,
+},
+["Goargrim-Illidan"] = {
+["total"] = 530762693,
+["itemLevel"] = 655.4375,
+["classId"] = 1,
+},
+["Dhoei-Sargeras"] = {
+["total"] = 854900751,
+["itemLevel"] = 0,
+["classId"] = 8,
+},
+["Sikonos-Illidan"] = {
+["total"] = 602475630,
+["itemLevel"] = 663.875,
+["classId"] = 6,
+},
+["Rarelinesp-Illidan"] = {
+["total"] = 763625581,
+["itemLevel"] = 661.6875,
+["classId"] = 5,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 1069928184,
+["itemLevel"] = 663.0625,
+["classId"] = 2,
+},
+["Jaedann-Stormrage"] = {
+["total"] = 406522556,
+["itemLevel"] = 663.875,
+["classId"] = 2,
+},
+["Caduzinho"] = {
+["total"] = 803906796,
+["itemLevel"] = 662,
+["classId"] = 11,
+},
+["Cräzypôstman-Zul'jin"] = {
+["total"] = 849789069,
+["itemLevel"] = 663.75,
+["classId"] = 7,
+},
+["Minitonka-Korgath"] = {
+["total"] = 942236710,
+["itemLevel"] = 661.875,
+["classId"] = 12,
+},
+["Wilhurt-Whisperwind"] = {
+["total"] = 895114299,
+["itemLevel"] = 661.6875,
+["classId"] = 6,
+},
+["Xitch-Sargeras"] = {
+["total"] = 882038545,
+["itemLevel"] = 661.125,
+["classId"] = 8,
+},
+["Deadnightx-Stormrage"] = {
+["total"] = 933517333,
+["itemLevel"] = 664.1875,
+["classId"] = 1,
+},
+["Kbyz-Illidan"] = {
+["total"] = 837262889,
+["itemLevel"] = 663.5,
+["classId"] = 3,
+},
+["Kzashot-Sargeras"] = {
+["total"] = 866491881,
+["itemLevel"] = 664.8125,
+["classId"] = 3,
+},
+},
+["elapsed"] = 435.2030000000013,
+["servertime"] = 1742948546,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 900258878,
+["itemLevel"] = 663.1875,
+["classId"] = 2,
+},
+["Vawtism-Tichondrius"] = {
+["total"] = 825661443,
+["itemLevel"] = 659.1875,
+["classId"] = 7,
+},
+["Gunzvoker-Illidan"] = {
+["total"] = 987246950,
+["itemLevel"] = 663.75,
+["classId"] = 13,
+},
+["Sozaa-Illidan"] = {
+["total"] = 777294373,
+["itemLevel"] = 655.4375,
+["classId"] = 13,
+},
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1130762215,
+["itemLevel"] = 661.25,
+["classId"] = 7,
+},
+["Bonquisha-Stormrage"] = {
+["total"] = 780194389,
+["itemLevel"] = 662.8125,
+["classId"] = 5,
+},
+["Primomonk-Stormrage"] = {
+["total"] = 958617900,
+["itemLevel"] = 662.9375,
+["classId"] = 10,
+},
+},
+["time"] = 1742948547,
+},
+{
+["guild"] = "sup breh",
+["time"] = 1745542546,
+["elapsed"] = 398.9409999999989,
+["DAMAGER"] = {
+["Vawterx-Tichondrius"] = {
+["total"] = 372817213,
+["itemLevel"] = 662.0625,
+["classId"] = 11,
+},
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 850329729,
+["itemLevel"] = 669.6875,
+["classId"] = 6,
+},
+["Dookiepally-Illidan"] = {
+["total"] = 920149634,
+["itemLevel"] = 670.8125,
+["classId"] = 2,
+},
+["Raredk-Illidan"] = {
+["total"] = 748251780,
+["itemLevel"] = 665.6875,
+["classId"] = 6,
+},
+["Goargrim-Illidan"] = {
+["total"] = 720092718,
+["itemLevel"] = 670.375,
+["classId"] = 1,
+},
+["Dallhunter"] = {
+["total"] = 805798300,
+["itemLevel"] = 664.6875,
+["classId"] = 3,
+},
+["Caduzinho"] = {
+["total"] = 955492370,
+["itemLevel"] = 670.75,
+["classId"] = 11,
+},
+["Benduwrr-Thrall"] = {
+["total"] = 719848825,
+["itemLevel"] = 670,
+["classId"] = 9,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 290773864,
+["itemLevel"] = 663.875,
+["classId"] = 12,
+},
+["Slagithor"] = {
+["total"] = 938039256,
+["itemLevel"] = 667.0666666666667,
+["classId"] = 6,
+},
+["Kbyz-Illidan"] = {
+["total"] = 864420594,
+["itemLevel"] = 670.5625,
+["classId"] = 3,
+},
+["Runamage-Illidan"] = {
+["total"] = 642366299,
+["itemLevel"] = 664.375,
+["classId"] = 8,
+},
+},
+["servertime"] = 1745542545,
+["HEALER"] = {
+["Primopriest-Illidan"] = {
+["total"] = 568317658,
+["itemLevel"] = 665.8666666666667,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 1109730874,
+["itemLevel"] = 669.1875,
+["classId"] = 2,
+},
+["Temptree-Illidan"] = {
+["total"] = 1230376913,
+["itemLevel"] = 670.5,
+["classId"] = 11,
+},
+},
+["date"] = "20:55 24/04/25",
+},
+{
+["date"] = "21:03 01/05/25",
+["guild"] = "sup breh",
 ["DAMAGER"] = {
 ["Rezaria-Stormrage"] = {
-["total"] = 290722776,
+["total"] = 170193456,
 ["itemLevel"] = 657.625,
 ["classId"] = 11,
 },
 ["Caduzinho"] = {
-["total"] = 514469255,
+["total"] = 1028648978,
 ["itemLevel"] = 671.9375,
 ["classId"] = 11,
 },
 ["Novarin"] = {
-["total"] = 304156112,
+["total"] = 467670200,
 ["itemLevel"] = 656.75,
 ["classId"] = 9,
 },
 ["Dookiepally-Illidan"] = {
-["total"] = 520492596,
+["total"] = 957662760,
 ["itemLevel"] = 672.9375,
 ["classId"] = 2,
 },
 ["Raredk-Illidan"] = {
-["total"] = 493106373,
-["itemLevel"] = 666.5,
+["total"] = 884094602,
+["itemLevel"] = 665.9333333333333,
 ["classId"] = 6,
 },
-["Kzashot-Sargeras"] = {
-["total"] = 558995111,
-["itemLevel"] = 674.1333333333333,
-["classId"] = 3,
-},
-["Psilocnn-Mal'Ganis"] = {
-["total"] = 520628635,
-["itemLevel"] = 671.125,
-["classId"] = 6,
+["Thebud-Mal'Ganis"] = {
+["total"] = 280249393,
+["itemLevel"] = 665.625,
+["classId"] = 10,
 },
 ["Goargrim-Illidan"] = {
-["total"] = 373638015,
+["total"] = 743932950,
 ["itemLevel"] = 670.375,
 ["classId"] = 1,
 },
 ["Benduwrr-Thrall"] = {
-["total"] = 552223328,
+["total"] = 828946189,
 ["itemLevel"] = 671.625,
 ["classId"] = 9,
 },
+["Psilocnn-Mal'Ganis"] = {
+["total"] = 960269438,
+["itemLevel"] = 671.125,
+["classId"] = 6,
+},
 ["Prncp-BleedingHollow"] = {
-["total"] = 217033632,
+["total"] = 421400368,
 ["itemLevel"] = 663.875,
 ["classId"] = 12,
 },
-["Vändïum-Zul'jin"] = {
-["total"] = 478529478,
-["itemLevel"] = 669.875,
-["classId"] = 6,
-},
 ["Kbyz-Illidan"] = {
-["total"] = 553241769,
+["total"] = 924932295,
 ["itemLevel"] = 671,
 ["classId"] = 3,
 },
+["Kzashot-Sargeras"] = {
+["total"] = 916309979,
+["itemLevel"] = 674,
+["classId"] = 3,
+},
+},
+["elapsed"] = 366.2030000000013,
+["servertime"] = 1746147807,
+["HEALER"] = {
+["Temptree-Illidan"] = {
+["total"] = 1177062154,
+["itemLevel"] = 671.9375,
+["classId"] = 11,
+},
+["Spicytuah-Illidan"] = {
+["total"] = 784307822,
+["itemLevel"] = 669.0625,
+["classId"] = 7,
+},
+},
+["time"] = 1746147810,
+},
+},
+[3135] = {
+{
+["time"] = 1758247646,
+["guild"] = "sup breh",
+["elapsed"] = 447.8119999999981,
+["date"] = "22:07 18/09/25",
+["servertime"] = 1758247645,
+["HEALER"] = {
+["Marpally"] = {
+["total"] = 1584144815,
+["itemLevel"] = 714.5625,
+["classId"] = 2,
+},
+["Bubblybarn-BleedingHollow"] = {
+["total"] = 1207524644,
+["itemLevel"] = 701.8,
+["classId"] = 5,
+},
+},
+["DAMAGER"] = {
+["Bríggs-Stormrage"] = {
+["total"] = 1711055231,
+["itemLevel"] = 716.3125,
+["classId"] = 6,
+},
+["Adversabootr-Mal'Ganis"] = {
+["total"] = 1593313023,
+["itemLevel"] = 706.75,
+["classId"] = 7,
+},
+["Locomagus"] = {
+["total"] = 1639594445,
+["itemLevel"] = 710.5625,
+["classId"] = 8,
+},
+["Temphunt-Mal'Ganis"] = {
+["total"] = 934426525,
+["itemLevel"] = 697.3125,
+["classId"] = 12,
+},
+["Rarelinewr-Illidan"] = {
+["total"] = 763844486,
+["itemLevel"] = 697.9375,
+["classId"] = 1,
+},
+["Prncp-BleedingHollow"] = {
+["total"] = 1499338837,
+["itemLevel"] = 712,
+["classId"] = 12,
+},
+["Caduzinhoo"] = {
+["total"] = 1764735299,
+["itemLevel"] = 714.1875,
+["classId"] = 8,
+},
+["Imissjosh-Kel'Thuzad"] = {
+["total"] = 1815515387,
+["itemLevel"] = 714.1875,
+["classId"] = 8,
+},
+["Kbyz-Illidan"] = {
+["total"] = 1573426762,
+["itemLevel"] = 716.375,
+["classId"] = 3,
+},
 ["Thebud-Mal'Ganis"] = {
-["total"] = 160503283,
-["itemLevel"] = 665.625,
+["total"] = 871083498,
+["itemLevel"] = 712.9375,
 ["classId"] = 10,
 },
 },
 },
+{
+["time"] = 1758854095,
+["guild"] = "sup breh",
+["elapsed"] = 426.5369999999966,
+["date"] = "22:34 25/09/25",
+["servertime"] = 1758854095,
+["HEALER"] = {
+["Shocksaywhat-Stormrage"] = {
+["total"] = 1269354373,
+["itemLevel"] = 713.5625,
+["classId"] = 7,
 },
-[2918] = {
+["Tempestt-Mal'Ganis"] = {
+["total"] = 1679342701,
+["itemLevel"] = 711.9375,
+["classId"] = 7,
 },
-[2921] = {
+["Bendurrp-Thrall"] = {
+["total"] = 1240116733,
+["itemLevel"] = 712.125,
+["classId"] = 5,
+},
+["Marpally"] = {
+["total"] = 1392452579,
+["itemLevel"] = 716.3125,
+["classId"] = 2,
 },
 },
-["saved_encounters"] = {
+["DAMAGER"] = {
+["Spicychopz-Antonidas"] = {
+["total"] = 1836088842,
+["itemLevel"] = 717.4375,
+["classId"] = 8,
 },
-["Data"] = {
+["Kzashot-Sargeras"] = {
+["total"] = 1952707847,
+["itemLevel"] = 718.5,
+["classId"] = 3,
 },
-["raidfinder"] = {
-[3016] = {
+["Etallon"] = {
+["total"] = 1805516730,
+["itemLevel"] = 715.25,
+["classId"] = 5,
 },
-[2919] = {
+["Rarelineh-Illidan"] = {
+["total"] = 1218182537,
+["itemLevel"] = 703.5625,
+["classId"] = 3,
 },
-[3009] = {
+["Caduzinhoo"] = {
+["total"] = 1597782769,
+["itemLevel"] = 717.125,
+["classId"] = 8,
 },
-[2920] = {
+["Offma-Sargeras"] = {
+["total"] = 1712302588,
+["itemLevel"] = 716.0625,
+["classId"] = 7,
 },
-[2898] = {
+["Kida-Illidan"] = {
+["total"] = 1400631879,
+["itemLevel"] = 716.9375,
+["classId"] = 9,
 },
-[2921] = {
+["Kbyz-Illidan"] = {
+["total"] = 1495116951,
+["itemLevel"] = 717.5625,
+["classId"] = 3,
 },
-[3012] = {
+["Prncp-BleedingHollow"] = {
+["total"] = 1505468532,
+["itemLevel"] = 712.375,
+["classId"] = 12,
 },
-[2922] = {
+["Locochicken"] = {
+["total"] = 1902868147,
+["itemLevel"] = 717.125,
+["classId"] = 11,
 },
-[3011] = {
+["Felavin-Stormrage"] = {
+["total"] = 1334376408,
+["itemLevel"] = 713.75,
+["classId"] = 12,
 },
-[3013] = {
+["Jaedann-Stormrage"] = {
+["total"] = 831364133,
+["itemLevel"] = 715.125,
+["classId"] = 2,
 },
-[2902] = {
+["Thebud-Mal'Ganis"] = {
+["total"] = 700504952,
+["itemLevel"] = 715.3125,
+["classId"] = 10,
 },
-[3014] = {
 },
-[2917] = {
 },
-[3015] = {
-},
-[2918] = {
-},
-[3010] = {
 },
 },
 }

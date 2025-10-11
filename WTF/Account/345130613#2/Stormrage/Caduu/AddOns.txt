@@ -19,8 +19,8 @@ BigWigs_LiberationOfUndermine: enabled
 LittleWigs: enabled
 LittleWigs_Shadowlands: enabled
 LittleWigs_BattleForAzeroth: enabled
-BigWigs_KhazAlgar: disabled
-LittleWigs_MistsOfPandaria: disabled
+BigWigs_KhazAlgar: enabled
+LittleWigs_MistsOfPandaria: enabled
 ElvUI_AuraBarsMovers: disabled
 ElvUI_CastBarOverlay: disabled
 ElvUI_CustomTags: disabled
@@ -83,3 +83,5 @@ WeakAuras: disabled
 WeakAurasModelPaths: disabled
 WeakAurasOptions: disabled
 WeakAurasTemplates: disabled
+ElvUI_RatioMinimapAuras: disabled
+BigWigs_ManaforgeOmega: enabled

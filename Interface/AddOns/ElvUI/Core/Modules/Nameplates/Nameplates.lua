@@ -5,25 +5,18 @@ local ElvUF = E.oUF
 
 local _G = _G
 local hooksecurefunc = hooksecurefunc
-local select, strsplit, tonumber = select, strsplit, tonumber
+local strsplit, tonumber = strsplit, tonumber
 local pairs, ipairs, wipe, tinsert = pairs, ipairs, wipe, tinsert
 
 local CreateFrame = CreateFrame
-local GetNumGroupMembers = GetNumGroupMembers
-local GetNumSubgroupMembers = GetNumSubgroupMembers
-local GetPartyAssignment = GetPartyAssignment
 local InCombatLockdown = InCombatLockdown
-local IsInGroup = IsInGroup
 local IsInInstance = IsInInstance
-local IsInRaid = IsInRaid
 local IsResting = IsResting
 local UIParent = UIParent
 local UnitClass = UnitClass
 local UnitClassification = UnitClassification
 local UnitCreatureType = UnitCreatureType
-local UnitExists = UnitExists
 local UnitFactionGroup = UnitFactionGroup
-local UnitGroupRolesAssigned = UnitGroupRolesAssigned
 local UnitGUID = UnitGUID
 local UnitIsBattlePet = UnitIsBattlePet
 local UnitIsDead = UnitIsDead
@@ -40,7 +33,6 @@ local UnitThreatSituation = UnitThreatSituation
 local UnitWidgetSet = UnitWidgetSet
 
 local UnitNameplateShowsWidgetsOnly = UnitNameplateShowsWidgetsOnly
-local ShowBossFrameWhenUninteractable = ShowBossFrameWhenUninteractable
 
 local C_NamePlate_SetNamePlateEnemyClickThrough = C_NamePlate.SetNamePlateEnemyClickThrough
 local C_NamePlate_SetNamePlateEnemySize = C_NamePlate.SetNamePlateEnemySize
@@ -56,10 +48,6 @@ local GetCVar = C_CVar.GetCVar
 do	-- credit: oUF/private.lua
 	local selectionTypes = {[0]=0,[1]=1,[2]=2,[3]=3,[4]=4,[5]=5,[6]=6,[7]=7,[8]=8,[9]=9,[13]=13}
 	-- 10 and 11 are unavailable to players, 12 is inconsistent due to bugs and its reliance on cvars
-
-	function NP:UnitExists(unit)
-		return unit and UnitExists(unit) or E.Retail and ShowBossFrameWhenUninteractable(unit)
-	end
 
 	function NP:UnitSelectionType(unit, considerHostile)
 		if considerHostile and UnitThreatSituation('player', unit) then
@@ -180,7 +168,7 @@ function NP:SetCVars()
 		end
 	end
 
-	if E.Cata then
+	if E.Mists then
 		E:SetCVar('nameplateMaxDistance', db.loadDistance)
 	end
 
@@ -237,6 +225,12 @@ function NP:Style(unit)
 	self.frameName = frameName
 	self.isNamePlate = true
 
+	if frameName == 'ElvNP_Player' then
+		NP.PlayerFrame = self
+	elseif frameName == 'ElvNP_TestFrame' then
+		NP.TestFrame = self
+	end
+
 	if frameName == 'ElvNP_TargetClassPower' then
 		NP:StyleTargetPlate(self, unit)
 	else
@@ -244,6 +238,19 @@ function NP:Style(unit)
 	end
 
 	return self
+end
+
+function NP:Construct_FlashTexture(nameplate, element)
+	local barTexture = element:GetStatusBarTexture()
+
+	local flashTexture = element:CreateTexture(nil, 'OVERLAY')
+	flashTexture:SetTexture(LSM:Fetch('background', 'ElvUI Blank'))
+	flashTexture:Point('BOTTOMLEFT', barTexture, 'BOTTOMLEFT')
+	flashTexture:Point('TOPRIGHT', barTexture, 'TOPRIGHT')
+	flashTexture:Hide()
+
+	element.barTexture = barTexture
+	element.flashTexture = flashTexture
 end
 
 function NP:Construct_RaisedELement(nameplate)
@@ -259,20 +266,20 @@ function NP:Construct_RaisedELement(nameplate)
 end
 
 function NP:Construct_ClassPowerTwo(nameplate)
-	if nameplate ~= _G.ElvNP_Test then
+	if nameplate ~= NP.TestFrame then
 		if E.myclass == 'DEATHKNIGHT' then
 			nameplate.Runes = NP:Construct_Runes(nameplate)
-		elseif E.myclass == 'MONK' then
+		elseif E.myclass == 'MONK' and E.Retail then
 			nameplate.Stagger = NP:Construct_Stagger(nameplate)
 		end
 	end
 end
 
 function NP:Update_ClassPowerTwo(nameplate)
-	if nameplate ~= _G.ElvNP_Test then
+	if nameplate ~= NP.TestFrame then
 		if E.myclass == 'DEATHKNIGHT' then
 			NP:Update_Runes(nameplate)
-		elseif E.myclass == 'MONK' then
+		elseif E.myclass == 'MONK' and E.Retail then
 			NP:Update_Stagger(nameplate)
 		end
 	end
@@ -298,7 +305,7 @@ function NP:UpdateTargetPlate(nameplate)
 end
 
 function NP:ScalePlate(nameplate, scale, targetPlate)
-	local mult = (nameplate == _G.ElvNP_Player or nameplate == _G.ElvNP_Test) and 1 or E.uiscale
+	local mult = (nameplate == NP.PlayerFrame or nameplate == NP.TestFrame) and 1 or E.uiscale
 	if targetPlate and NP.targetPlate then
 		NP.targetPlate:SetScale(mult)
 		NP.targetPlate = nil
@@ -313,14 +320,11 @@ function NP:ScalePlate(nameplate, scale, targetPlate)
 end
 
 function NP:PostUpdateAllElements(event)
-	if self == _G.ElvNP_Test or self.widgetsOnly then return end -- skip test and widget plates
+	if self == NP.TestFrame or self.widgetsOnly then return end -- skip test and widget plates
 
-	if event and (event == 'ForceUpdate' or not NP.StyleFilterEventFunctions[event]) then
+	if event == 'ForceUpdate' then
 		NP:StyleFilterUpdate(self, event)
-		self.StyleFilterBaseAlreadyUpdated = nil -- keep after StyleFilterUpdate
-	end
-
-	if event == 'NAME_PLATE_UNIT_ADDED' and self.isTarget then
+	elseif event == 'NAME_PLATE_UNIT_ADDED' and self.isTarget then
 		NP:SetupTarget(self)
 	end
 end
@@ -377,7 +381,7 @@ function NP:UpdatePlate(nameplate, updateBase)
 	if db.nameOnly or not db.enable then
 		NP:DisablePlate(nameplate, db.enable and db.nameOnly, not db.enable)
 
-		if nameplate == _G.ElvNP_Test then
+		if nameplate == NP.TestFrame then
 			nameplate.Castbar:SetAlpha(0)
 			nameplate.ClassPower:SetAlpha(0)
 		end
@@ -400,7 +404,7 @@ function NP:UpdatePlate(nameplate, updateBase)
 
 		NP:Update_ClassPowerTwo(nameplate)
 
-		if nameplate == _G.ElvNP_Player then
+		if nameplate == NP.PlayerFrame then
 			NP:Update_Fader(nameplate)
 		end
 	elseif db.enable then
@@ -485,14 +489,14 @@ function NP:DisablePlate(nameplate, nameOnly, hideRaised)
 end
 
 function NP:GetClassAnchor()
-	local TCP = _G.ElvNP_TargetClassPower
+	local TCP = NP.TargetClassPower
 	return TCP.realPlate or TCP
 end
 
 function NP:SetupTarget(nameplate, removed)
 	if not (NP.db.units and NP.db.units.TARGET) then return end
 
-	local TCP = _G.ElvNP_TargetClassPower
+	local TCP = NP.TargetClassPower
 	local cp = NP.db.units.TARGET.classpower
 
 	if removed or not nameplate or not cp.enable then
@@ -530,7 +534,7 @@ end
 
 function NP:SetNamePlateSelfClickThrough()
 	C_NamePlate_SetNamePlateSelfClickThrough(NP.db.clickThrough.personal)
-	_G.ElvNP_StaticSecure:EnableMouse(not NP.db.clickThrough.personal)
+	NP.StaticSecure:EnableMouse(not NP.db.clickThrough.personal)
 end
 
 function NP:SetNamePlateFriendlyClickThrough()
@@ -542,9 +546,10 @@ function NP:SetNamePlateEnemyClickThrough()
 end
 
 function NP:Update_StatusBars()
-	for bar in pairs(NP.StatusBars) do
-		local sf = NP:StyleFilterChanges(bar:GetParent())
-		if not sf.HealthTexture then
+	for bar, which in pairs(NP.StatusBars) do
+		local styleFilter = NP:StyleFilterChanges(bar:GetParent())
+		local filter = styleFilter[which]
+		if not (filter and filter.texture) then
 			local texture = LSM:Fetch('statusbar', NP.db.statusbar) or E.media.normTex
 			if bar.SetStatusBarTexture then
 				bar:SetStatusBarTexture(texture)
@@ -553,29 +558,6 @@ function NP:Update_StatusBars()
 			end
 		end
 	end
-end
-
-function NP:GROUP_ROSTER_UPDATE()
-	local isInRaid = IsInRaid()
-	NP.IsInGroup = isInRaid or IsInGroup()
-
-	wipe(NP.GroupRoles)
-
-	if NP.IsInGroup then
-		local group = isInRaid and 'raid' or 'party'
-		for i = 1, (isInRaid and GetNumGroupMembers()) or GetNumSubgroupMembers() do
-			local unit = group..i
-			if UnitExists(unit) then
-				NP.GroupRoles[UnitName(unit)] = not E.allowRoles and (GetPartyAssignment('MAINTANK', unit) and 'TANK' or 'NONE') or UnitGroupRolesAssigned(unit)
-			end
-		end
-	end
-end
-
-function NP:GROUP_LEFT()
-	NP.IsInGroup = IsInRaid() or IsInGroup()
-
-	wipe(NP.GroupRoles)
 end
 
 function NP:EnviromentConditionals()
@@ -608,6 +590,8 @@ function NP:PLAYER_ENTERING_WORLD(event, initLogin, isReload)
 		NP:ConfigureAll(true)
 	end
 
+	wipe(NP.SoundHandlers)
+
 	NP:EnviromentConditionals(event)
 end
 
@@ -616,14 +600,14 @@ function NP:ToggleStaticPlate()
 	local isStatic = NP.db.units.PLAYER.useStaticPosition
 
 	if playerEnabled and isStatic then
-		E:EnableMover(_G.ElvNP_Player.mover.name)
-		_G.ElvNP_Player:Enable()
-		_G.ElvNP_StaticSecure:Show()
+		E:EnableMover(NP.PlayerFrame.mover.name)
+		NP.PlayerFrame:Enable()
+		NP.StaticSecure:Show()
 	else
-		NP:DisablePlate(_G.ElvNP_Player)
-		E:DisableMover(_G.ElvNP_Player.mover.name)
-		_G.ElvNP_Player:Disable()
-		_G.ElvNP_StaticSecure:Hide()
+		NP:DisablePlate(NP.PlayerFrame)
+		E:DisableMover(NP.PlayerFrame.mover.name)
+		NP.PlayerFrame:Disable()
+		NP.StaticSecure:Hide()
 	end
 
 	E:SetCVar('nameplateShowSelf', (isStatic or not playerEnabled) and 0 or 1)
@@ -632,16 +616,15 @@ end
 function NP:ConfigurePlates(init)
 	NP.SkipFading = true
 
-	if _G.ElvNP_Test:IsEnabled() then
-		NP:NamePlateCallBack(_G.ElvNP_Test, 'NAME_PLATE_UNIT_ADDED')
+	if NP.TestFrame:IsEnabled() then
+		NP:NamePlateCallBack(NP.TestFrame, 'NAME_PLATE_UNIT_ADDED')
 	end
 
 	local staticEvent = (NP.db.units.PLAYER.enable and NP.db.units.PLAYER.useStaticPosition) and 'NAME_PLATE_UNIT_ADDED' or 'NAME_PLATE_UNIT_REMOVED'
 	if init then -- since this is a fake plate, we actually need to trigger this always
-		NP:NamePlateCallBack(_G.ElvNP_Player, staticEvent, 'player')
+		NP:NamePlateCallBack(NP.PlayerFrame, staticEvent, 'player')
 
-		_G.ElvNP_Player.StyleFilterBaseAlreadyUpdated = nil
-		_G.ElvNP_Player:UpdateAllElements('ForceUpdate')
+		NP.PlayerFrame:UpdateAllElements('ForceUpdate')
 	else -- however, these only need to happen when changing options
 		for nameplate in pairs(NP.Plates) do
 			if nameplate.frameType == 'PLAYER' then
@@ -652,14 +635,13 @@ function NP:ConfigurePlates(init)
 				nameplate:Size(NP.db.plateSize.enemyWidth, NP.db.plateSize.enemyHeight)
 			end
 
-			if nameplate == _G.ElvNP_Player then
-				NP:NamePlateCallBack(_G.ElvNP_Player, staticEvent, 'player')
+			if nameplate == NP.PlayerFrame then
+				NP:NamePlateCallBack(NP.PlayerFrame, staticEvent, 'player')
 			else
 				nameplate.previousType = nil -- keep over the callback, we still need a full update
 				NP:NamePlateCallBack(nameplate, 'NAME_PLATE_UNIT_ADDED')
 			end
 
-			nameplate.StyleFilterBaseAlreadyUpdated = nil
 			nameplate:UpdateAllElements('ForceUpdate')
 		end
 	end
@@ -678,7 +660,7 @@ function NP:ConfigureAll(init)
 	end
 
 	NP:PLAYER_REGEN_ENABLED()
-	NP:UpdateTargetPlate(_G.ElvNP_TargetClassPower)
+	NP:UpdateTargetPlate(NP.TargetClassPower)
 	NP:Update_StatusBars()
 
 	NP:ConfigurePlates(init) -- keep before toggle static
@@ -705,9 +687,15 @@ function NP:PlateFade(nameplate, timeToFade, startAlpha, endAlpha)
 	end
 end
 
+function NP:GetNPCID(guid)
+	if not guid then return end
+
+	local _, _, _, _, _, npcid = strsplit('-', guid)
+	return tonumber(npcid), guid
+end
+
 function NP:UnitNPCID(unit) -- also used by Bags.lua
-	local guid = UnitGUID(unit)
-	return tonumber(guid and select(6, strsplit('-', guid))), guid
+	return NP:GetNPCID(UnitGUID(unit))
 end
 
 function NP:UpdateNumPlates()
@@ -720,15 +708,15 @@ function NP:UpdatePlateGUID(nameplate, guid)
 end
 
 function NP:UpdatePlateType(nameplate)
-	if nameplate == _G.ElvNP_Test then return end
+	if nameplate == NP.TestFrame then return end
 
 	if nameplate.isMe then
 		nameplate.frameType = 'PLAYER'
 
 		if NP.db.units.PLAYER.enable then
 			NP.PlayerNamePlateAnchor:ClearAllPoints()
-			NP.PlayerNamePlateAnchor:SetParent(NP.db.units.PLAYER.useStaticPosition and _G.ElvNP_Player or nameplate)
-			NP.PlayerNamePlateAnchor:SetAllPoints(NP.db.units.PLAYER.useStaticPosition and _G.ElvNP_Player or nameplate)
+			NP.PlayerNamePlateAnchor:SetParent(NP.db.units.PLAYER.useStaticPosition and NP.PlayerFrame or nameplate)
+			NP.PlayerNamePlateAnchor:SetAllPoints(NP.db.units.PLAYER.useStaticPosition and NP.PlayerFrame or nameplate)
 			NP.PlayerNamePlateAnchor:Show()
 		end
 	elseif nameplate.isPVPSanctuary then
@@ -753,17 +741,13 @@ function NP:UpdatePlateSize(nameplate)
 end
 
 function NP:UpdatePlateBase(nameplate)
-	if nameplate == _G.ElvNP_Test then
+	if nameplate == NP.TestFrame then
 		NP:UpdatePlate(nameplate, true)
-	elseif nameplate == _G.ElvNP_Player then
+	elseif nameplate == NP.PlayerFrame then
 		NP:UpdatePlate(nameplate, true)
-
-		nameplate.StyleFilterBaseAlreadyUpdated = true
 	else
-		local update = nameplate.frameType ~= nameplate.previousType
-		NP:UpdatePlate(nameplate, update)
+		NP:UpdatePlate(nameplate, nameplate.frameType ~= nameplate.previousType)
 
-		nameplate.StyleFilterBaseAlreadyUpdated = update
 		nameplate.previousType = nameplate.frameType
 	end
 end
@@ -773,8 +757,8 @@ function NP:NamePlateCallBack(nameplate, event, unit)
 		if nameplate then
 			nameplate.isDead = UnitIsDead(nameplate.unit)
 
-			local sf = NP:StyleFilterChanges(nameplate)
-			NP:SetupTarget(nameplate, sf.NameOnly or nameplate.isDead)
+			local styleFilter = NP:StyleFilterChanges(nameplate)
+			NP:SetupTarget(nameplate, (styleFilter.general and styleFilter.general.nameOnly) or nameplate.isDead)
 		else -- pass it, even as nil here
 			NP:SetupTarget(nameplate)
 		end
@@ -810,7 +794,6 @@ function NP:NamePlateCallBack(nameplate, event, unit)
 		NP:UpdatePlateBase(nameplate)
 
 		NP:StyleFilterUpdate(nameplate, event) -- keep this after UpdatePlateBase
-		nameplate.StyleFilterBaseAlreadyUpdated = nil -- keep after StyleFilterUpdate
 	elseif event == 'NAME_PLATE_UNIT_ADDED' then
 		if not unit then unit = nameplate.unit end
 
@@ -827,7 +810,7 @@ function NP:NamePlateCallBack(nameplate, event, unit)
 		nameplate.isDead = UnitIsDead(unit)
 		nameplate.isGameObject = UnitIsGameObject(unit)
 		nameplate.isPVPSanctuary = UnitIsPVPSanctuary(unit)
-		nameplate.isBattlePet = E.Retail and UnitIsBattlePet(unit)
+		nameplate.isBattlePet = not E.Classic and UnitIsBattlePet(unit)
 		nameplate.reaction = UnitReaction('player', unit) -- Player Reaction
 		nameplate.repReaction = UnitReaction(unit, 'player') -- Reaction to Player
 		nameplate.faction = UnitFactionGroup(unit)
@@ -882,16 +865,14 @@ function NP:NamePlateCallBack(nameplate, event, unit)
 
 			NP:UpdatePlateBase(nameplate)
 			NP:BossMods_UpdateIcon(nameplate)
-
-			NP:StyleFilterEventWatch(nameplate) -- fire up the watcher
-			NP:StyleFilterSetVariables(nameplate) -- sets: isTarget, isTargetingMe, isFocused
+			NP:StyleFilterEventWatch(nameplate, event, unit) -- fire up the watcher and call an update on ADDED
 		end
 
 		if (NP.db.fadeIn and not NP.SkipFading) and nameplate.frameType ~= 'PLAYER' then
 			NP:PlateFade(nameplate, 1, 0, 1)
 		end
 	elseif event == 'NAME_PLATE_UNIT_REMOVED' then
-		if nameplate ~= _G.ElvNP_Test then
+		if nameplate ~= NP.TestFrame then
 			if nameplate.frameType == 'PLAYER' then
 				NP.PlayerNamePlateAnchor:Hide()
 			end
@@ -910,9 +891,7 @@ function NP:NamePlateCallBack(nameplate, event, unit)
 
 		if not nameplate.widgetsOnly then
 			NP:BossMods_UpdateIcon(nameplate, true)
-
-			NP:StyleFilterEventWatch(nameplate, true) -- shut down the watcher
-			NP:StyleFilterClearVariables(nameplate)
+			NP:StyleFilterEventWatch(nameplate, event, unit) -- shut down the watcher
 		end
 
 		if nameplate.softTargetFrame then
@@ -951,7 +930,7 @@ local optionsTable = {
 	'ShowAll'
 }
 
-if E.Cata then
+if E.Mists then
 	tinsert(optionsTable, 'NameplateMaxDistanceSlider')
 end
 
@@ -1003,7 +982,7 @@ function NP:Initialize()
 	NP.Plates = {}
 	NP.PlateGUID = {}
 	NP.StatusBars = {}
-	NP.GroupRoles = {}
+	NP.SoundHandlers = {}
 	NP.multiplier = 0.35
 	NP.numPlates = 0
 
@@ -1013,51 +992,52 @@ function NP:Initialize()
 		hooksecurefunc(_G.NamePlateDriverFrame, 'SetupClassNameplateBars', NP.SetupClassNameplateBars)
 	end
 
-	ElvUF:Spawn('player', 'ElvNP_Player', '')
+	local playerFrame = ElvUF:Spawn('player', 'ElvNP_Player', '')
+	playerFrame:SetScale(1)
+	playerFrame:ClearAllPoints()
+	playerFrame:Point('TOP', UIParent, 'CENTER', 0, -150)
+	playerFrame:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
+	playerFrame.frameType = 'PLAYER'
 
-	_G.ElvNP_Player:SetScale(1)
-	_G.ElvNP_Player:ClearAllPoints()
-	_G.ElvNP_Player:Point('TOP', UIParent, 'CENTER', 0, -150)
-	_G.ElvNP_Player:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
-	_G.ElvNP_Player.frameType = 'PLAYER'
+	local playerHolder = E:CreateMover(playerFrame, 'ElvNP_PlayerMover', L["Player NamePlate"], nil, nil, nil, 'ALL,SOLO', nil, 'nameplate,playerGroup')
+	NP.PlayerMover = playerHolder.mover
 
-	E:CreateMover(_G.ElvNP_Player, 'ElvNP_PlayerMover', L["Player NamePlate"], nil, nil, nil, 'ALL,SOLO', nil, 'nameplate,playerGroup')
+	local staticSecure = CreateFrame('Button', 'ElvNP_StaticSecure', UIParent, 'SecureUnitButtonTemplate')
+	staticSecure:SetAttribute('unit', 'player')
+	staticSecure:SetAttribute('*type1', 'target')
+	staticSecure:SetAttribute('*type2', 'togglemenu')
+	staticSecure:SetAttribute('toggleForVehicle', true)
+	staticSecure:RegisterForClicks('LeftButtonDown', 'RightButtonDown')
+	staticSecure:SetScript('OnEnter', _G.UnitFrame_OnEnter)
+	staticSecure:SetScript('OnLeave', _G.UnitFrame_OnLeave)
+	staticSecure:ClearAllPoints()
+	staticSecure:Point('TOPLEFT', NP.PlayerMover)
+	staticSecure:Point('BOTTOMRIGHT', NP.PlayerMover)
+	staticSecure:Hide()
+	staticSecure.unit = 'player' -- Needed for OnEnter, OnLeave
+	NP.StaticSecure = staticSecure
 
-	local StaticSecure = CreateFrame('Button', 'ElvNP_StaticSecure', UIParent, 'SecureUnitButtonTemplate')
-	StaticSecure:SetAttribute('unit', 'player')
-	StaticSecure:SetAttribute('*type1', 'target')
-	StaticSecure:SetAttribute('*type2', 'togglemenu')
-	StaticSecure:SetAttribute('toggleForVehicle', true)
-	StaticSecure:RegisterForClicks('LeftButtonDown', 'RightButtonDown')
-	StaticSecure:SetScript('OnEnter', _G.UnitFrame_OnEnter)
-	StaticSecure:SetScript('OnLeave', _G.UnitFrame_OnLeave)
-	StaticSecure:ClearAllPoints()
-	StaticSecure:Point('BOTTOMRIGHT', _G.ElvNP_PlayerMover)
-	StaticSecure:Point('TOPLEFT', _G.ElvNP_PlayerMover)
-	StaticSecure:Hide()
-	StaticSecure.unit = 'player' -- Needed for OnEnter, OnLeave
+	local testFrame = ElvUF:Spawn('player', 'ElvNP_TestFrame')
+	testFrame:SetScale(1)
+	testFrame:ClearAllPoints()
+	testFrame:Point('BOTTOM', UIParent, 'BOTTOM', 0, 250)
+	testFrame:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
+	testFrame:SetMovable(true)
+	testFrame:RegisterForDrag('LeftButton', 'RightButton')
+	testFrame:SetScript('OnDragStart', function() NP.TestFrame:StartMoving() end)
+	testFrame:SetScript('OnDragStop', function() NP.TestFrame:StopMovingOrSizing() end)
+	testFrame.frameType = 'PLAYER'
+	testFrame:Disable()
 
-	ElvUF:Spawn('player', 'ElvNP_Test')
+	NP:DisablePlate(testFrame)
 
-	_G.ElvNP_Test:SetScale(1)
-	_G.ElvNP_Test:ClearAllPoints()
-	_G.ElvNP_Test:Point('BOTTOM', UIParent, 'BOTTOM', 0, 250)
-	_G.ElvNP_Test:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
-	_G.ElvNP_Test:SetMovable(true)
-	_G.ElvNP_Test:RegisterForDrag('LeftButton', 'RightButton')
-	_G.ElvNP_Test:SetScript('OnDragStart', function() _G.ElvNP_Test:StartMoving() end)
-	_G.ElvNP_Test:SetScript('OnDragStop', function() _G.ElvNP_Test:StopMovingOrSizing() end)
-	_G.ElvNP_Test.frameType = 'PLAYER'
-	_G.ElvNP_Test:Disable()
-	NP:DisablePlate(_G.ElvNP_Test)
-
-	ElvUF:Spawn('player', 'ElvNP_TargetClassPower')
-
-	_G.ElvNP_TargetClassPower:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
-	_G.ElvNP_TargetClassPower.frameType = 'TARGET'
-	_G.ElvNP_TargetClassPower:SetAttribute('toggleForVehicle', true)
-	_G.ElvNP_TargetClassPower:ClearAllPoints()
-	_G.ElvNP_TargetClassPower:Point('TOP', E.UIParent, 'BOTTOM', 0, -500)
+	local targetClassPower = ElvUF:Spawn('player', 'ElvNP_TargetClassPower')
+	targetClassPower:Size(NP.db.plateSize.personalWidth, NP.db.plateSize.personalHeight)
+	targetClassPower.frameType = 'TARGET'
+	targetClassPower:SetAttribute('toggleForVehicle', true)
+	targetClassPower:ClearAllPoints()
+	targetClassPower:Point('TOP', E.UIParent, 'BOTTOM', 0, -500)
+	NP.TargetClassPower = targetClassPower
 
 	NP.PlayerNamePlateAnchor = CreateFrame('Frame', 'ElvUIPlayerNamePlateAnchor', E.UIParent)
 	NP.PlayerNamePlateAnchor:EnableMouse(false)
@@ -1073,14 +1053,11 @@ function NP:Initialize()
 	NP:RegisterEvent('PLAYER_UPDATE_RESTING', 'EnviromentConditionals')
 	NP:RegisterEvent('ZONE_CHANGED_NEW_AREA', 'EnviromentConditionals')
 	NP:RegisterEvent('COMBAT_LOG_EVENT_UNFILTERED')
-	NP:RegisterEvent('GROUP_ROSTER_UPDATE')
-	NP:RegisterEvent('GROUP_LEFT')
 	NP:RegisterEvent('PLAYER_LOGOUT')
 
 	NP:BossMods_RegisterCallbacks()
 	NP:StyleFilterInitialize()
 	NP:HideInterfaceOptions()
-	NP:GROUP_ROSTER_UPDATE()
 	NP:SetCVars()
 end
 

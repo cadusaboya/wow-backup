@@ -139,11 +139,11 @@ function S:Blizzard_Communities()
 
 	S:HandleDropDownBox(CommunitiesFrame.CommunitiesListDropdown)
 
-	hooksecurefunc(_G.CommunitiesNotificationSettingsStreamEntryMixin, 'SetFilter', function(s)
-		s.ShowNotificationsButton:Size(20, 20)
-		s.HideNotificationsButton:Size(20, 20)
-		S:HandleCheckBox(s.ShowNotificationsButton)
-		S:HandleCheckBox(s.HideNotificationsButton)
+	hooksecurefunc(_G.CommunitiesNotificationSettingsStreamEntryMixin, 'SetFilter', function(frame)
+		frame.ShowNotificationsButton:Size(20, 20)
+		frame.HideNotificationsButton:Size(20, 20)
+		S:HandleCheckBox(frame.ShowNotificationsButton)
+		S:HandleCheckBox(frame.HideNotificationsButton)
 	end)
 
 	-- Chat Tab
@@ -180,8 +180,8 @@ function S:Blizzard_Communities()
 				requestFrame:StripTextures()
 				requestFrame:SetTemplate('Transparent')
 
-				hooksecurefunc(requestFrame, 'Initialize', function(s)
-					for button in s.SpecsPool:EnumerateActive() do
+				hooksecurefunc(requestFrame, 'Initialize', function(frame)
+					for button in frame.SpecsPool:EnumerateActive() do
 						if button.Checkbox then
 							S:HandleCheckBox(button.Checkbox)
 							button.Checkbox:Size(26)
@@ -216,7 +216,7 @@ function S:Blizzard_Communities()
 
 	local ClubFinderGuildOptionsList = ClubFinderGuildFinderFrame.OptionsList
 	S:HandleDropDownBox(ClubFinderGuildOptionsList.ClubFilterDropdown)
-	ClubFinderGuildOptionsList.ClubSizeDropdown:ClearAllPoints() -- FIX ME 11.0 Is this DropDown trolling us?
+	ClubFinderGuildOptionsList.ClubSizeDropdown:ClearAllPoints()
 	ClubFinderGuildOptionsList.ClubSizeDropdown:Point('LEFT', ClubFinderGuildOptionsList.ClubFilterDropdown, 'RIGHT', 3, 0)
 	S:HandleDropDownBox(ClubFinderGuildOptionsList.ClubSizeDropdown)
 

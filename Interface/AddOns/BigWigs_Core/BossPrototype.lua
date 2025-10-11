@@ -28,23 +28,24 @@ end
 
 local BigWigsAPI = BigWigsAPI
 local L = BigWigsAPI:GetLocale("BigWigs: Common")
-local LibSpec = LibStub("LibSpecialization", true)
+local LibSpec = LibStub("LibSpecialization")
 local loader = BigWigsLoader
 local isClassic, isRetail, isClassicEra, isCata, isMists, season = loader.isClassic, loader.isRetail, loader.isVanilla, loader.isCata, loader.isMists, loader.season
-local C_EncounterJournal_GetSectionInfo = isCata and function(key)
+local C_EncounterJournal_GetSectionInfo = (isCata or isMists) and function(key)
 	return C_EncounterJournal.GetSectionInfo(key) or BigWigsAPI:GetLocale("BigWigs: Encounter Info")[key]
-end or (isRetail or isMists) and C_EncounterJournal.GetSectionInfo or function(key)
+end or isRetail and C_EncounterJournal.GetSectionInfo or function(key)
 	return BigWigsAPI:GetLocale("BigWigs: Encounter Info")[key]
 end
-local UnitIsPlayer, UnitPosition, UnitIsConnected, UnitClass, UnitTokenFromGUID = UnitIsPlayer, UnitPosition, UnitIsConnected, UnitClass, loader.UnitTokenFromGUID
-local GetSpellName, GetSpellTexture, GetTime, IsSpellKnown, IsPlayerSpell = loader.GetSpellName, loader.GetSpellTexture, GetTime, IsSpellKnown, IsPlayerSpell
+local UnitPosition, UnitIsConnected, UnitInPartyIsAI, UnitClass, UnitTokenFromGUID = UnitPosition, UnitIsConnected, UnitInPartyIsAI, UnitClass, loader.UnitTokenFromGUID
+local GetSpellName, GetSpellTexture, GetTime = loader.GetSpellName, loader.GetSpellTexture, GetTime
 local UnitGroupRolesAssigned = UnitGroupRolesAssigned
-local EJ_GetEncounterInfo = isCata and function(key)
+local EJ_GetEncounterInfo = (isCata or isMists) and function(key)
 	return EJ_GetEncounterInfo(key) or BigWigsAPI:GetLocale("BigWigs: Encounters")[key]
-end or (isRetail or isMists) and EJ_GetEncounterInfo or function(key)
+end or isRetail and EJ_GetEncounterInfo or function(key)
 	return BigWigsAPI:GetLocale("BigWigs: Encounters")[key]
 end
 local SendChatMessage, GetInstanceInfo, SimpleTimer, SetRaidTarget = loader.SendChatMessage, loader.GetInstanceInfo, loader.CTimerAfter, loader.SetRaidTarget
+local IsEncounterInProgress = C_InstanceEncounter and C_InstanceEncounter.IsEncounterInProgress or IsEncounterInProgress -- XXX 12.0 compat
 local UnitGUID, UnitHealth, UnitHealthMax = loader.UnitGUID, loader.UnitHealth, loader.UnitHealthMax
 local RegisterAddonMessagePrefix = loader.RegisterAddonMessagePrefix
 local format, find, gsub, band, tremove, twipe = string.format, string.find, string.gsub, bit.band, table.remove, table.wipe
@@ -59,7 +60,7 @@ local bossUtilityFrame = CreateFrame("Frame")
 local petUtilityFrame = CreateFrame("Frame")
 local activeNameplateUtilityFrame, inactiveNameplateUtilityFrame = CreateFrame("Frame"), CreateFrame("Frame")
 local engagedGUIDs, activeNameplates, nameplateWatcher = {}, {}, nil
-local enabledModules, unitTargetScans, scheduledEvents = {}, {}, {}
+local enabledModules, unitTargetScans, scheduledEvents, ieeuEvents = {}, {}, {}, {}
 local allowedEvents = {}
 local difficulty, maxPlayers
 local UpdateDispelStatus, UpdateInterruptStatus = nil, nil
@@ -83,10 +84,8 @@ do -- Update some data that may be called at the top of modules (prior to initia
 			end
 		end
 	end
-	if LibSpec then
-		LibSpec:Register(loader, update)
-		LibSpec:RequestSpecialization()
-	end
+	LibSpec.RegisterGroup({}, update)
+	LibSpec.RequestGroupSpecialization()
 end
 local updateData = function(module)
 	myGUID = UnitGUID("player")
@@ -99,19 +98,17 @@ local updateData = function(module)
 		classColorMessages = true
 	end
 
-	if core.db.profile.englishSayMessages then
+	if loader.db.profile.englishSayMessages then
 		englishSayMessages = true
 	else
 		englishSayMessages = false
 	end
 
-	if LibSpec then
-		local _, role, position = LibSpec:MySpecialization()
-		myRole, myRolePosition = role, position
-	end
-
 	local _, _, diff = GetInstanceInfo()
 	difficulty = diff
+
+	local _, role, position = LibSpec.MySpecialization()
+	myRole, myRolePosition = role, position
 
 	UpdateDispelStatus()
 	UpdateInterruptStatus()
@@ -121,7 +118,7 @@ local updateData = function(module)
 	for unit in module:IterateGroup() do
 		local guid = UnitGUID(unit)
 		myGroupGUIDs[guid] = true
-		if solo and myGUID ~= guid and UnitIsConnected(unit) then
+		if solo and myGUID ~= guid and UnitIsConnected(unit) and (not isRetail or not UnitInPartyIsAI(unit) or module:MobId(guid) ~= 210759) then -- Don't include Brann Bronzebeard
 			solo = false
 		end
 	end
@@ -357,7 +354,7 @@ function boss:GetAllowWin()
 	return self.allowWin and true or false
 end
 
---- Register private auras.
+--- Set private aura spell IDs.
 -- @param spellIDTable the options table
 function boss:SetPrivateAuraSounds(spellIDTable)
 	for i = 1, #spellIDTable do
@@ -370,6 +367,31 @@ function boss:SetPrivateAuraSounds(spellIDTable)
 		end
 	end
 	self.privateAuraSoundOptions = spellIDTable
+end
+
+function boss:RegisterPrivateAuraSounds()
+	if not self.privateAuraSoundOptions or self.privateAuraSounds then return end
+	local soundModule = plugins.Sounds
+	if not soundModule then return end
+
+	self.privateAuraSounds = {}
+	for _, opt in next, self.privateAuraSoundOptions do
+		local key = opt[1]
+		local sound = soundModule:GetSoundFile(self, key, "privateaura")
+		if sound then
+			for i = 1, #opt do
+				local privateAuraSoundID = C_UnitAuras.AddPrivateAuraAppliedSound({
+					spellID = opt[i],
+					unitToken = "player",
+					soundFileName = sound,
+					outputChannel = "master",
+				})
+				if privateAuraSoundID then
+					self.privateAuraSounds[#self.privateAuraSounds + 1] = privateAuraSoundID
+				end
+			end
+		end
+	end
 end
 
 --- Check if a module option is enabled.
@@ -483,33 +505,15 @@ function boss:Enable(isWipe)
 		if self.SetupOptions then self:SetupOptions() end
 
 		if self:GetEncounterID() then
-			self:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT", "CheckForEncounterEngage")
+			if loader.isBeta then
+				self:RegisterEvent("ENCOUNTER_START", "EncounterStart")
+			else
+				self:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT", "CheckForEncounterEngage")
+			end
 			self:RegisterEvent("ENCOUNTER_END", "EncounterEnd")
 		else
-			if self.privateAuraSoundOptions and not self.privateAuraSounds then -- Some modules don't engage (trash modules) so we register them here
-				self.privateAuraSounds = {}
-				local soundModule = plugins.Sounds
-				if soundModule then
-					local default = soundModule:GetDefaultSound("privateaura")
-					for _, opt in next, self.privateAuraSoundOptions do
-						local key = ("pa_%d"):format(opt[1])
-						local sound = soundModule:GetSoundFile(nil, nil, self.db.profile[key] or default)
-						if sound then
-							for i = 1, #opt do
-								local privateAuraSoundId = C_UnitAuras.AddPrivateAuraAppliedSound({
-									spellID = opt[i],
-									unitToken = "player",
-									soundFileName = sound,
-									outputChannel = "master",
-								})
-								if privateAuraSoundId then
-									self.privateAuraSounds[#self.privateAuraSounds + 1] = privateAuraSoundId
-								end
-							end
-						end
-					end
-				end
-			end
+			-- Some modules don't engage (trash modules) so we register them here
+			self:RegisterPrivateAuraSounds()
 		end
 
 		local _, class = UnitClass("player")
@@ -545,7 +549,9 @@ function boss:Disable(isWipe)
 
 		-- No enabled modules? Unregister the combat log!
 		if #enabledModules == 0 then
-			bossUtilityFrame:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+			if not loader.isBeta then
+				bossUtilityFrame:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+			end
 			petUtilityFrame:UnregisterEvent("UNIT_PET")
 			activeNameplateUtilityFrame:UnregisterEvent("NAME_PLATE_UNIT_ADDED")
 			inactiveNameplateUtilityFrame:UnregisterEvent("NAME_PLATE_UNIT_REMOVED")
@@ -555,12 +561,14 @@ function boss:Disable(isWipe)
 			activeNameplates = {}
 			unitTargetScans = {}
 			scheduledEvents = {}
+			ieeuEvents = {}
 		else
 			for i = #unitTargetScans, 1, -1 do
 				if self == unitTargetScans[i][1] then
 					tremove(unitTargetScans, i)
 				end
 			end
+			ieeuEvents[self] = nil
 		end
 
 		-- Unregister the Unit Events for this module
@@ -609,10 +617,11 @@ function boss:Disable(isWipe)
 		end
 
 		if self.missing then
-			local newBar = "New timer for %q at stage %d with placement %d and value %.2f on %d running ".. loader:GetVersionString() ..", tell the authors."
+			local version, hash, currentDifficulty = BigWigsAPI.GetVersion(), BigWigsAPI.GetVersionHash(), self:Difficulty()
+			local newBar = "New timer for %q at stage %d with placement %d and value %.2f on %d running %d#%s, tell the authors."
 			local newBarError = "New timer for %q at stage %d with placement %d and value %.2f."
 			local difficultyToText = {[14] = "N", [15] = "H", [16] = "M", [17] = "LFR"}
-			local errorHeader = format("BigWigs is missing timers on %q running %s, tell the devs!", difficultyToText[self:Difficulty()] or self:Difficulty(), loader:GetVersionString())
+			local errorHeader = format("BigWigs is missing timers on %q running %d#%s, tell the devs!", difficultyToText[currentDifficulty] or currentDifficulty, version, hash)
 			local errorStrings = {errorHeader}
 			for key, stageTbl in next, self.missing do
 				for stage = 0, 5, 0.5 do
@@ -620,7 +629,7 @@ function boss:Disable(isWipe)
 						local count = #stageTbl[stage]
 						for timeEntry = 2, count do
 							local t = stageTbl[stage][timeEntry] - stageTbl[stage][timeEntry-1]
-							local text = format(newBar, key, stage, timeEntry-1, t, self:Difficulty())
+							local text = format(newBar, key, stage, timeEntry-1, t, currentDifficulty, version, hash)
 							core:Print(text)
 							errorStrings[#errorStrings+1] = format(newBarError, key, stage, timeEntry-1, t)
 						end
@@ -849,6 +858,7 @@ do
 	-- @param func callback function, passed a keyed table (sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, spellId, spellName, extraSpellId, extraSpellName, amount)
 	-- @number ... any number of spell ids
 	function boss:Log(event, func, ...)
+		if loader.isBeta then return end -- XXX Needs updating for 12.0
 		if not event or not func then core:Print(format(missingArgument, self.moduleName)) return end
 		if type(func) ~= "function" and not self[func] then core:Print(format(missingFunction, self.moduleName, func)) return end
 		if not eventMap[self][event] then eventMap[self][event] = {} end
@@ -881,6 +891,7 @@ do
 	-- @param func callback function, passed a keyed table (mobId, destGUID, destName, destFlags, destRaidFlags)
 	-- @number ... any number of mob ids
 	function boss:Death(func, ...)
+		if loader.isBeta then return end -- XXX Needs updating for 12.0
 		if not func then core:Print(format(missingArgument, self.moduleName)) return end
 		if type(func) ~= "function" and not self[func] then core:Print(format(missingFunction, self.moduleName, func)) return end
 		if not eventMap[self].UNIT_DIED then eventMap[self].UNIT_DIED = {} end
@@ -1142,35 +1153,6 @@ do
 		end
 	end
 
-	local bosses = {"boss1", "boss2", "boss3", "boss4", "boss5"}
-	-- Update module engage status from querying boss units.
-	-- Engages modules if boss1-boss5 matches an registered enabled mob,
-	-- disables the module if set as engaged but has no boss match.
-	-- noEngage if set to "NoEngage", the module is prevented from engaging if enabling during a boss fight (after a DC)
-	function boss:CheckForEncounterEngage(noEngage)
-		if not self:IsEngaged() then
-			for i = 1, 5 do
-				local bossUnit = bosses[i]
-				local guid = UnitGUID(bossUnit)
-				if guid and UnitHealth(bossUnit) > 0 then
-					local mobId = self:MobId(guid)
-					if self:IsEnableMob(mobId) then
-						self:Engage(noEngage == "NoEngage" and noEngage)
-						return
-					elseif not self.disableTimer then
-						self.disableTimer = true
-						self:SimpleTimer(function()
-							self.disableTimer = nil
-							if not self:IsEngaged() then
-								self:Disable()
-							end
-						end, 3) -- 3 seconds should be enough time for the IEEU event to enable all the boss frames (fires once per boss frame)
-					end
-				end
-			end
-		end
-	end
-
 	-- Query boss units to update engage status.
 	function boss:CheckBossStatus()
 		local hasBoss = UnitHealth("boss1") > 0 or UnitHealth("boss2") > 0 or UnitHealth("boss3") > 0 or UnitHealth("boss4") > 0 or UnitHealth("boss5") > 0
@@ -1183,6 +1165,91 @@ do
 		else
 			self:Debug(":CheckBossStatus called with no result", "IsEngaged():", self:IsEngaged(), "hasBoss:", hasBoss, self:GetEncounterID(), self.moduleName)
 		end
+	end
+
+	do
+		local bosses = {"boss1", "boss2", "boss3", "boss4", "boss5", "boss6", "boss7", "boss8", "boss9", "boss10"}
+		-- Update module engage status from querying boss units.
+		-- Engages modules if boss1-boss5 matches an registered enabled mob,
+		-- disables the module if set as engaged but has no boss match.
+		-- noEngage if set to "NoEngage", the module is prevented from engaging if enabling during a boss fight (after a DC)
+		function boss:CheckForEncounterEngage(noEngage)
+			if loader.isBeta then return end -- XXX needs updating for 12.0
+			if not self:IsEngaged() then
+				for i = 1, 10 do
+					local bossUnit = bosses[i]
+					local guid = self:UnitGUID(bossUnit)
+					if guid and self:GetHealth(bossUnit) > 0 then
+						local mobId = self:MobId(guid)
+						if self:IsEnableMob(mobId) then
+							self:Engage(noEngage == "NoEngage" and noEngage)
+							return
+						elseif not self.disableTimer then
+							self.disableTimer = true
+							self:SimpleTimer(function()
+								self.disableTimer = nil
+								if not self:IsEngaged() then
+									self:Disable()
+								end
+							end, 3) -- 3 seconds should be enough time for the IEEU event to enable all the boss frames (fires once per boss frame)
+						end
+					end
+				end
+			end
+		end
+
+		function boss:EncounterStart(_, id, name, diff, size, status)
+			if self:IsEncounterID(id) then
+				self:Engage()
+			end
+		end
+
+		function boss:INSTANCE_ENCOUNTER_ENGAGE_UNIT()
+			if self:GetEncounterID() then
+				self:CheckForEncounterEngage()
+			end
+			ieeuEvents[self].dispatching = true
+			for i = 1, 10 do
+				local bossUnit = bosses[i]
+				local bossGUID = self:UnitGUID(bossUnit)
+				if bossGUID then
+					local bossID = self:MobId(bossGUID)
+					if ieeuEvents[self][bossID] then
+						self[ieeuEvents[self][bossID]](self, bossGUID, bossUnit, bossID)
+					end
+				else
+					break
+				end
+			end
+			ieeuEvents[self].dispatching = nil
+		end
+
+		local noBossID = "Module %q tried to register the boss unit event without specifying a boss ID."
+		local noBossFunc = "Module %q tried to register a boss unit event with the function %q which doesn't exist in the module."
+		local curBossEvent = "Module %q tried to register a boss event using ID %q to the function %q but the event is in the middle of dispatching."
+		--- Register a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event for the specified boss ID. If the bossID is found to be a boss unit, the callback will be dispatched.
+		-- @number bossID the ID of a boss to scan the boss units for
+		-- @param func callback function, passed (bossGUID, bossUnit, bossID)
+		function boss:RegisterBossEvent(bossID, func)
+			if type(bossID) ~= "number" then core:Print(format(noBossID, self.moduleName)) return end
+			if type(func) ~= "string" or not self[func] then core:Print(format(noBossFunc, self.moduleName, tostring(func))) return end
+			if not ieeuEvents[self] then ieeuEvents[self] = {} end
+			if ieeuEvents[self][bossID] then
+				ieeuEvents[self][bossID] = func
+			else
+				if ieeuEvents[self].dispatching then
+					core:Error(curBossEvent:format(self.moduleName, bossID, func))
+				end
+				ieeuEvents[self][bossID] = func
+				self:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
+			end
+		end
+	end
+
+	--- Unregister a callback for the INSTANCE_ENCOUNTER_ENGAGE_UNIT event.
+	-- @number bossID the ID of a boss unit to stop listening to
+	function boss:UnregisterBossEvent(bossID)
+		ieeuEvents[self][bossID] = nil
 	end
 end
 
@@ -1241,7 +1308,7 @@ do
 		"raid36target", "raid37target", "raid38target", "raid39target", "raid40target",
 	}
 	local unitTableCount = #unitTable
-	local function findTargetByGUID(id)
+	local function findTargetByGUID(self, id)
 		local isNumber = type(id) == "number"
 		if not isNumber and UnitTokenFromGUID then
 			local unit = UnitTokenFromGUID(id)
@@ -1262,7 +1329,7 @@ do
 		for i = 1, unitTableCount do
 			local unit = unitTable[i]
 			local guid = UnitGUID(unit)
-			if guid and not UnitIsPlayer(unit) then
+			if guid and not self:UnitIsPlayer(unit) then
 				if isNumber then
 					local _, _, _, _, _, mobId = strsplit("-", guid)
 					guid = tonumber(mobId)
@@ -1276,7 +1343,7 @@ do
 	-- in an attempt to find a valid unit id to return.
 	-- @param id GUID or mob/npc id
 	-- @return unit id if found, nil otherwise
-	function boss:GetUnitIdByGUID(id) return findTargetByGUID(id) end
+	function boss:GetUnitIdByGUID(id) return findTargetByGUID(self, id) end
 
 	--- Fetches a unit id by scanning boss units 1 to 5 only.
 	-- @param id Either the GUID or the mob/npc id of the boss unit to find
@@ -1304,7 +1371,7 @@ do
 			local elapsed = unitTargetScans[i][5] + 0.05
 			unitTargetScans[i][5] = elapsed
 
-			local unit = findTargetByGUID(guid)
+			local unit = findTargetByGUID(self, guid)
 			if unit then
 				local unitTarget = unit.."target"
 				local playerGUID = UnitGUID(unitTarget)
@@ -1344,7 +1411,7 @@ do
 	function boss:CheckForEngage()
 		if self:IsEnabled() and not self:IsEngaged() then
 			for mobId in next, self.enableMobs do
-				local unit = findTargetByGUID(mobId)
+				local unit = findTargetByGUID(self, mobId)
 				if unit and UnitAffectingCombat(unit) then
 					self:Debug(":CheckForEngage() scan passed, calling :Engage()", self:GetEncounterID(), self.moduleName, unit, mobId)
 					self:Engage()
@@ -1361,7 +1428,7 @@ do
 	function boss:CheckForWipe()
 		if self:IsEnabled() and self:IsEngaged() and not self.isWinning then
 			for mobId in next, self.enableMobs do
-				local unit = findTargetByGUID(mobId)
+				local unit = findTargetByGUID(self, mobId)
 				if unit and UnitAffectingCombat(unit) then
 					self:Debug(":CheckForWipe() found active bosses, waiting for next scan in 2s", self:GetEncounterID(), self.moduleName, unit, mobId)
 					self:SimpleTimer(function() self:CheckForWipe() end, 2)
@@ -1381,29 +1448,8 @@ do
 
 			self:Debug(":Engage", "noEngage:", noEngage, encounterID, self.moduleName)
 
-			if encounterID and self.privateAuraSoundOptions and not self.privateAuraSounds then
-				self.privateAuraSounds = {}
-				local soundModule = plugins.Sounds
-				if soundModule then
-					local default = soundModule:GetDefaultSound("privateaura")
-					for _, opt in next, self.privateAuraSoundOptions do
-						local key = ("pa_%d"):format(opt[1])
-						local sound = soundModule:GetSoundFile(nil, nil, self.db.profile[key] or default)
-						if sound then
-							for i = 1, #opt do
-								local privateAuraSoundId = C_UnitAuras.AddPrivateAuraAppliedSound({
-									spellID = opt[i],
-									unitToken = "player",
-									soundFileName = sound,
-									outputChannel = "master",
-								})
-								if privateAuraSoundId then
-									self.privateAuraSounds[#self.privateAuraSounds + 1] = privateAuraSoundId
-								end
-							end
-						end
-					end
-				end
+			if encounterID then
+				self:RegisterPrivateAuraSounds()
 			end
 
 			if not noEngage or noEngage ~= "NoEngage" then
@@ -1718,6 +1764,21 @@ function boss:GetSeason()
 	return season
 end
 
+do
+	local PlayerIsTimerunning = PlayerIsTimerunning
+	if PlayerIsTimerunning then
+		--- Check if the player is Timerunning.
+		-- @return boolean
+		function boss:Timerunning()
+			return PlayerIsTimerunning()
+		end
+	else
+		function boss:Timerunning()
+			return false
+		end
+	end
+end
+
 --- Get the mob/npc id from a GUID.
 -- @string guid GUID of a mob/npc
 -- @return mob/npc id
@@ -1779,6 +1840,17 @@ do
 end
 
 do
+	local UnitIsPlayer = loader.UnitIsPlayer
+	--- Returns true if the unit is a player.
+	-- @string unit unit token or name
+	-- @return boolean
+	function boss:UnitIsPlayer(unit)
+		local isPlayer = UnitIsPlayer(unit)
+		return isPlayer
+	end
+end
+
+do
 	local UnitName = loader.UnitName
 	--- Get the full name of a unit.
 	-- @string unit unit token or name
@@ -1811,6 +1883,7 @@ end
 -- @string unit unit token or name
 -- @return guid guid of the unit
 function boss:UnitGUID(unit)
+	if loader.isBeta then return end -- XXX needs updating for 12.0
 	local guid = UnitGUID(unit)
 	if guid then
 		return guid
@@ -1862,6 +1935,7 @@ end
 -- @string unit unit token or name
 -- @return hp health of the unit as a percentage between 0 and 100
 function boss:GetHealth(unit)
+	if loader.isBeta then return end -- XXX needs updating for 12.0
 	local maxHP = UnitHealthMax(unit)
 	if maxHP == 0 then
 		return maxHP
@@ -1872,12 +1946,19 @@ end
 
 do
 	local GetPlayerAuraBySpellID = loader.GetPlayerAuraBySpellID
+	local GetUnitAuraBySpellID = loader.GetUnitAuraBySpellID
 	--- Get the aura info of the player using a spell ID.
 	-- @number spellId the spell ID of the aura
+	-- @string[opt] unit unit token or name, if nil checks the player
 	-- @return table the table full of aura info, or nil if not found
-	function boss:GetPlayerAura(spellId)
-		local tbl = GetPlayerAuraBySpellID(spellId)
-		return tbl
+	function boss:GetPlayerAura(spellId, unit)
+		if unit then
+			local tbl = GetUnitAuraBySpellID(unit, spellId)
+			return tbl
+		else
+			local tbl = GetPlayerAuraBySpellID(spellId)
+			return tbl
+		end
 	end
 end
 
@@ -2052,22 +2133,21 @@ do
 		end
 	end
 
+	local function GossipOptionSort(leftInfo, rightInfo)
+		return leftInfo.orderIndex < rightInfo.orderIndex
+	end
+
 	--- Select a specific NPC gossip option
 	-- @number optionNumber The number of the specific option to be selected
 	-- @bool[opt] skipConfirmDialogBox If the pop up confirmation dialog box should be skipped
-	local GossipOptionSort = _G.GossipOptionSort -- XXX temp, only available on 10.0
 	function boss:SelectGossipOption(optionNumber, skipConfirmDialogBox)
-		if GossipOptionSort then -- XXX 10.0 compat
-			local gossipOptions = GetOptions()
-			if gossipOptions and gossipOptions[1] then
-				table.sort(gossipOptions, GossipOptionSort)
-				local gossipOptionID = gossipOptions[optionNumber] and gossipOptions[optionNumber].gossipOptionID
-				if gossipOptionID then
-					SelectOption(gossipOptionID, "", skipConfirmDialogBox) -- Don't think the text arg is something we will ever need
-				end
+		local gossipOptions = GetOptions()
+		if gossipOptions and gossipOptions[1] then
+			table.sort(gossipOptions, GossipOptionSort)
+			local gossipOptionID = gossipOptions[optionNumber] and gossipOptions[optionNumber].gossipOptionID
+			if gossipOptionID then
+				self:SelectGossipID(gossipOptionID, skipConfirmDialogBox)
 			end
-		else
-			SelectOption(optionNumber, "", skipConfirmDialogBox) -- Don't think the text arg is something we will ever need
 		end
 	end
 
@@ -2086,7 +2166,13 @@ do
 	--- Select a specific NPC gossip entry by ID
 	-- @number id The ID of the specific gossip option to be selected
 	-- @bool[opt] skipConfirmDialogBox If the pop up confirmation dialog box should be skipped
+	local autotalk_notice = L.autotalk_notice
+	local UnitName = loader.UnitName
 	function boss:SelectGossipID(id, skipConfirmDialogBox)
+		local npc = UnitName("npc")
+		if npc then
+			core:Print(format(autotalk_notice, npc))
+		end
 		SelectOption(id, "", skipConfirmDialogBox) -- Don't think the text arg is something we will ever need
 	end
 end
@@ -2136,9 +2222,7 @@ end
 
 --- Ask LibSpecialization to update the role positions of everyone in your group.
 function boss:UpdateRolePositions()
-	if LibSpec then
-		LibSpec:RequestSpecialization()
-	end
+	LibSpec.RequestGroupSpecialization()
 end
 
 --- Check if your talent tree role is MELEE.
@@ -2254,199 +2338,270 @@ petUtilityFrame:SetScript("OnEvent", function()
 end)
 
 do
-	local offDispel, defDispel = {}, {}
-	if isCata then
-		function UpdateDispelStatus()
-			offDispel, defDispel = {}, {}
-			if IsSpellKnown(19801) or IsSpellKnown(30449) or IsSpellKnown(370) or IsSpellKnown(527) or IsSpellKnown(32375) or IsSpellKnown(23922) or IsSpellKnown(19505, true) then
-				-- Tranquilizing Shot (Hunter), Spellsteal (Mage), Purge (Shaman), Dispel Magic (Priest), Mass Dispel (Priest), Shield Slam (Warrior), Devour Magic (Warlock Felhunter)
-				offDispel.magic = true
+	local SpellKnown = loader.IsSpellKnownOrInSpellBook
+	local checkPet = 1 -- Passing 0 or nil to IsSpellKnownOrInSpellBook checks the player, passing 1 checks the pet
+	local IsSpellKnown = loader.IsSpellKnown
+	local IsPlayerSpell = loader.IsPlayerSpell
+	do
+		local offDispel, defDispel = {}, {}
+		if isMists then
+			function UpdateDispelStatus()
+				offDispel, defDispel = {}, {}
+				if SpellKnown(19801) or SpellKnown(30449) or SpellKnown(370) or SpellKnown(528) or SpellKnown(32375) or SpellKnown(58375) or SpellKnown(19505, checkPet) then
+					-- Tranquilizing Shot (Hunter), Spellsteal (Mage), Purge (Shaman), Dispel Magic (Priest), Mass Dispel (Priest), Glyph of Shield Slam (Warrior), Devour Magic (Warlock Felhunter)
+					offDispel.magic = true
+				end
+				if SpellKnown(2908) or SpellKnown(19801) or SpellKnown(5938) then
+					-- Soothe (Druid), Tranquilizing Shot (Hunter), Shiv (Rogue)
+					offDispel.enrage = true
+				end
+				if SpellKnown(88423) or SpellKnown(77130) or SpellKnown(53551) or SpellKnown(527) or SpellKnown(32375) or SpellKnown(89808, checkPet) or SpellKnown(115451) then
+					-- Nature's Cure (Druid), Purify Spirit (Shaman), Sacred Cleansing (Paladin), Purify (Priest), Mass Dispel (Priest), Singe Magic (Warlock Imp), Internal Medicine (Monk)
+					defDispel.magic = true
+				end
+				if SpellKnown(4987) or SpellKnown(527) or SpellKnown(115450) then
+					-- Cleanse (Paladin), Purify (Priest), Detox (Monk)
+					defDispel.disease = true
+				end
+				if SpellKnown(88423) or SpellKnown(2782) or SpellKnown(4987) or SpellKnown(115450) then
+					-- Nature's Cure (Druid), Remove Corruption (Druid), Cleanse (Paladin), Detox (Monk)
+					defDispel.poison = true
+				end
+				if SpellKnown(88423) or SpellKnown(2782) or SpellKnown(475) or SpellKnown(51886) then
+					-- Nature's Cure (Druid), Remove Corruption (Druid), Remove Curse (Mage), Cleanse Spirit (Shaman)
+					defDispel.curse = true
+				end
+				if SpellKnown(1044) or SpellKnown(116841) then
+					-- Hand of Freedom (Paladin), Tiger's Lust (Monk)
+					defDispel.movement = true
+				end
 			end
-			if IsSpellKnown(2908) or IsSpellKnown(19801) or IsSpellKnown(5938) then
-				-- Soothe (Druid), Tranquilizing Shot (Hunter), Shiv (Rogue)
-				offDispel.enrage = true
+		elseif isCata then
+			function UpdateDispelStatus()
+				offDispel, defDispel = {}, {}
+				if IsSpellKnown(19801) or IsSpellKnown(30449) or IsSpellKnown(370) or IsSpellKnown(527) or IsSpellKnown(32375) or IsSpellKnown(23922) or IsSpellKnown(19505, true) then
+					-- Tranquilizing Shot (Hunter), Spellsteal (Mage), Purge (Shaman), Dispel Magic (Priest), Mass Dispel (Priest), Shield Slam (Warrior), Devour Magic (Warlock Felhunter)
+					offDispel.magic = true
+				end
+				if IsSpellKnown(2908) or IsSpellKnown(19801) or IsSpellKnown(5938) then
+					-- Soothe (Druid), Tranquilizing Shot (Hunter), Shiv (Rogue)
+					offDispel.enrage = true
+				end
+				if IsPlayerSpell(88423) or IsPlayerSpell(77130) or IsPlayerSpell(53551) or IsSpellKnown(527) or IsSpellKnown(32375) or IsSpellKnown(89808, true) then
+					-- Nature's Cure (Druid), Improved Cleanse Spirit (Shaman), Sacred Cleansing (Paladin), Dispel Magic (Priest), Mass Dispel (Priest), Singe Magic (Warlock Imp)
+					defDispel.magic = true
+				end
+				if IsSpellKnown(4987) or IsSpellKnown(528) then
+					-- Cleanse (Paladin), Cure Disease (Priest)
+					defDispel.disease = true
+				end
+				if IsSpellKnown(2782) or IsSpellKnown(4987) then
+					-- Remove Corruption (Druid), Cleanse (Paladin)
+					defDispel.poison = true
+				end
+				if IsSpellKnown(2782) or IsSpellKnown(475) or IsSpellKnown(51886) then
+					-- Remove Corruption (Druid), Remove Curse (Mage), Cleanse Spirit (Shaman)
+					defDispel.curse = true
+				end
+				if IsSpellKnown(1044) then
+					-- Hand of Freedom (Paladin)
+					defDispel.movement = true
+				end
 			end
-			if IsPlayerSpell(88423) or IsPlayerSpell(77130) or IsPlayerSpell(53551) or IsSpellKnown(527) or IsSpellKnown(32375) or IsSpellKnown(89808, true) then
-				-- Nature's Cure (Druid), Improved Cleanse Spirit (Shaman), Sacred Cleansing (Paladin), Dispel Magic (Priest), Mass Dispel (Priest), Singe Magic (Warlock Imp)
-				defDispel.magic = true
-			end
-			if IsSpellKnown(4987) or IsSpellKnown(528) then
-				-- Cleanse (Paladin), Cure Disease (Priest)
-				defDispel.disease = true
-			end
-			if IsSpellKnown(2782) or IsSpellKnown(4987) then
-				-- Remove Corruption (Druid), Cleanse (Paladin)
-				defDispel.poison = true
-			end
-			if IsSpellKnown(2782) or IsSpellKnown(475) or IsSpellKnown(51886) then
-				-- Remove Corruption (Druid), Remove Curse (Mage), Cleanse Spirit (Shaman)
-				defDispel.curse = true
-			end
-			if IsSpellKnown(1044) then
-				-- Hand of Freedom (Paladin)
-				defDispel.movement = true
+		else -- Retail
+			function UpdateDispelStatus()
+				offDispel, defDispel = {}, {}
+				if SpellKnown(32375) or SpellKnown(528) or SpellKnown(370) or SpellKnown(378773) or SpellKnown(30449) or SpellKnown(278326) or SpellKnown(19505, checkPet) or SpellKnown(19801) then
+					-- Mass Dispel (Priest), Dispel Magic (Priest), Purge (Shaman), Greater Purge (Shaman), Spellsteal (Mage), Consume Magic (Demon Hunter), Devour Magic (Warlock Felhunter), Tranquilizing Shot (Hunter)
+					offDispel.magic = true
+				end
+				if SpellKnown(2908) or SpellKnown(19801) or SpellKnown(5938) or SpellKnown(450432) then
+					-- Soothe (Druid), Tranquilizing Shot (Hunter), Shiv (Rogue), Pressure Points (Monk)
+					offDispel.enrage = true
+				end
+				if SpellKnown(527) or SpellKnown(77130) or SpellKnown(115450) or SpellKnown(4987) or SpellKnown(88423) or SpellKnown(360823) or SpellKnown(89808, checkPet) then -- XXX Add DPS priest mass dispel?
+					-- Purify (Heal Priest), Purify Spirit (Heal Shaman), Detox (Heal Monk), Cleanse (Heal Paladin), Nature's Cure (Heal Druid), Naturalize (Heal Evoker), Singe Magic (Warlock Imp)
+					defDispel.magic = true
+				end
+				if SpellKnown(390632) or SpellKnown(213634) or SpellKnown(388874) or SpellKnown(218164) or SpellKnown(393024) or SpellKnown(213644) then
+					-- Improved Purify (Heal Priest), Purify Disease (DPS Priest), Improved Detox (Heal Monk), Detox (Tank/DPS Monk), Improved Cleanse (Heal Paladin), Cleanse Toxins (Tank/DPS Paladin)
+					defDispel.disease = true
+				end
+				if SpellKnown(392378) or SpellKnown(2782) or SpellKnown(388874) or SpellKnown(218164) or SpellKnown(393024) or SpellKnown(213644) or SpellKnown(360823) or SpellKnown(365585) then
+					-- Improved Nature's Cure (Heal Druid), Remove Corruption (Tank/DPS Druid), Improved Detox (Heal Monk), Detox (Tank/DPS Monk), Improved Cleanse (Heal Paladin), Cleanse Toxins (DPS Paladin), Naturalize (Heal Evoker), Expunge (DPS Evoker)
+					defDispel.poison = true
+				end
+				if SpellKnown(392378) or SpellKnown(2782) or SpellKnown(383016) or SpellKnown(51886) or SpellKnown(475) then
+					-- Improved Nature's Cure (Heal Druid), Remove Corruption (Tank/DPS Druid), Improved Purify Spirit (Heal Shaman), Cleanse Spirit (DPS Shaman), Remove Curse (Mage)
+					defDispel.curse = true
+				end
+				if SpellKnown(1044) or SpellKnown(116841) then
+					-- Blessing of Freedom (Paladin), Tiger's Lust (Monk)
+					defDispel.movement = true
+				end
 			end
 		end
-	else
-		function UpdateDispelStatus()
-			offDispel, defDispel = {}, {}
-			if IsSpellKnown(32375) or IsSpellKnown(528) or IsSpellKnown(370) or IsSpellKnown(30449) or IsSpellKnown(278326) or IsSpellKnown(19505, true) or IsSpellKnown(19801) then
-				-- Mass Dispel (Priest), Dispel Magic (Priest), Purge (Shaman), Spellsteal (Mage), Consume Magic (Demon Hunter), Devour Magic (Warlock Felhunter), Tranquilizing Shot (Hunter)
-				offDispel.magic = true
+		--- Check if you can dispel.
+		-- @string dispelType dispel type (magic, enrage, disease, poison, curse, movement)
+		-- @bool[opt] isOffensive true if dispelling a buff from an enemy (magic), nil if dispelling a friendly
+		-- @param[opt] key module option key to check
+		-- @return boolean
+		function boss:Dispeller(dispelType, isOffensive, key)
+			if key then
+				local o = self.db.profile[key]
+				if not o then core:Print(format("Module %s uses %q as a dispel lookup, but it doesn't exist in the module options.", self.name, key)) return end
+				if band(o, C.DISPEL) ~= C.DISPEL then return true end
 			end
-			if IsSpellKnown(2908) or IsSpellKnown(19801) or IsSpellKnown(5938) or IsPlayerSpell(450432) then
-				-- Soothe (Druid), Tranquilizing Shot (Hunter), Shiv (Rogue), Pressure Points (Monk)
-				offDispel.enrage = true
-			end
-			if IsPlayerSpell(527) or IsPlayerSpell(77130) or IsPlayerSpell(115450) or IsPlayerSpell(4987) or IsPlayerSpell(88423) or IsPlayerSpell(360823) or IsSpellKnown(89808, true) then -- XXX Add DPS priest mass dispel?
-				-- Purify (Heal Priest), Purify Spirit (Heal Shaman), Detox (Heal Monk), Cleanse (Heal Paladin), Nature's Cure (Heal Druid), Naturalize (Heal Evoker), Singe Magic (Warlock Imp)
-				defDispel.magic = true
-			end
-			if IsPlayerSpell(390632) or IsSpellKnown(213634) or IsPlayerSpell(388874) or IsSpellKnown(218164) or IsPlayerSpell(393024) or IsSpellKnown(213644) then
-				-- Improved Purify (Heal Priest), Purify Disease (DPS Priest), Improved Detox (Heal Monk), Detox (Tank/DPS Monk), Improved Cleanse (Heal Paladin), Cleanse Toxins (Tank/DPS Paladin)
-				defDispel.disease = true
-			end
-			if IsPlayerSpell(392378) or IsSpellKnown(2782) or IsPlayerSpell(388874) or IsSpellKnown(218164) or IsPlayerSpell(393024) or IsSpellKnown(213644) or IsPlayerSpell(360823) or IsSpellKnown(365585) then
-				-- Improved Nature's Cure (Heal Druid), Remove Corruption (Tank/DPS Druid), Improved Detox (Heal Monk), Detox (Tank/DPS Monk), Improved Cleanse (Heal Paladin), Cleanse Toxins (DPS Paladin), Naturalize (Heal Evoker), Expunge (DPS Evoker)
-				defDispel.poison = true
-			end
-			if IsPlayerSpell(392378) or IsSpellKnown(2782) or IsPlayerSpell(383016) or IsSpellKnown(51886) or IsSpellKnown(475) then
-				-- Improved Nature's Cure (Heal Druid), Remove Corruption (Tank/DPS Druid), Improved Purify Spirit (Heal Shaman), Cleanse Spirit (DPS Shaman), Remove Curse (Mage)
-				defDispel.curse = true
-			end
-			if IsSpellKnown(1044) or IsSpellKnown(116841) then
-				-- Blessing of Freedom (Paladin), Tiger's Lust (Monk)
-				defDispel.movement = true
-			end
+			local dispelTable = isOffensive and offDispel or defDispel
+			return dispelTable[dispelType]
 		end
 	end
-	--- Check if you can dispel.
-	-- @string dispelType dispel type (magic, enrage, disease, poison, curse, movement)
-	-- @bool[opt] isOffensive true if dispelling a buff from an enemy (magic), nil if dispelling a friendly
-	-- @param[opt] key module option key to check
-	-- @return boolean
-	function boss:Dispeller(dispelType, isOffensive, key)
-		if key then
-			local o = self.db.profile[key]
-			if not o then core:Print(format("Module %s uses %q as a dispel lookup, but it doesn't exist in the module options.", self.name, key)) return end
-			if band(o, C.DISPEL) ~= C.DISPEL then return true end
-		end
-		local dispelTable = isOffensive and offDispel or defDispel
-		return dispelTable[dispelType]
-	end
-end
 
-do
-
-	local canInterrupt = false
-	if isCata then
-		local spellList = {
-			78675, -- Solar Beam (Druid-Balance)
-			80964, -- Skull Bash (Druid-Feral-Bear)
-			80965, -- Skull Bash (Druid-Feral-Cat)
-			34490, -- Silencing Shot (Hunter-Marksmanship)
-			57994, -- Wind Shear (Shaman)
-			47528, -- Mind Freeze (Death Knight)
-			96231, -- Rebuke (Paladin)
-			15487, -- Silence (Priest-Shadow)
-			2139, -- Counterspell (Mage)
-			1766, -- Kick (Rogue)
-			6552, -- Pummel (Warrior)
-		}
-		local petSpellList = {
-			19647, -- Spell Lock (Warlock Felhunter)
-			26090, -- Pummel (Hunter Gorilla)
-			50318, -- Serenity Dust (Hunter Moth)
-			50479, -- Nether Shock (Hunter Nether Ray)
-		}
-		function UpdateInterruptStatus()
-			canInterrupt = false
-			for i = 1, #spellList do
-				local spell = spellList[i]
-				if IsSpellKnown(spell) then
-					if spell == 80964 then -- Skull Bash (Druid-Feral-Bear)
-						if myRole == "TANK" then
-							canInterrupt = spell
-						elseif myRolePosition == "RANGED" then
-							return
-						else
-							canInterrupt = 80965 -- Skull Bash (Druid-Feral-Cat)
+	do
+		local canInterrupt = false
+		if isMists then
+			local spellList = {
+				78675, -- Solar Beam (Druid-Balance)
+				106839, -- Skull Bash (Druid)
+				147362, -- Counter Shot (Hunter)
+				57994, -- Wind Shear (Shaman)
+				47528, -- Mind Freeze (Death Knight)
+				96231, -- Rebuke (Paladin)
+				15487, -- Silence (Priest-Shadow)
+				2139, -- Counterspell (Mage)
+				1766, -- Kick (Rogue)
+				6552, -- Pummel (Warrior)
+				116705, -- Spear Hand Strike (Monk)
+			}
+			function UpdateInterruptStatus()
+				if SpellKnown(19647, checkPet) then -- Spell Lock (Warlock Felhunter)
+					canInterrupt = 19647
+					return
+				end
+				canInterrupt = false
+				for i = 1, #spellList do
+					local spell = spellList[i]
+					if SpellKnown(spell) then
+						if spell == 147362 then -- Counter Shot
+							if SpellKnown(34490) then -- Silencing Shot (replaces Counter Shot for Marksmanship)
+								canInterrupt = 34490
+								return
+							end
 						end
-					else
 						canInterrupt = spell
+						return
+					end
+				end
+			end
+		elseif isCata then
+			local spellList = {
+				78675, -- Solar Beam (Druid-Balance)
+				80964, -- Skull Bash (Druid-Feral-Bear)
+				80965, -- Skull Bash (Druid-Feral-Cat)
+				34490, -- Silencing Shot (Hunter-Marksmanship)
+				57994, -- Wind Shear (Shaman)
+				47528, -- Mind Freeze (Death Knight)
+				96231, -- Rebuke (Paladin)
+				15487, -- Silence (Priest-Shadow)
+				2139, -- Counterspell (Mage)
+				1766, -- Kick (Rogue)
+				6552, -- Pummel (Warrior)
+			}
+			local petSpellList = {
+				19647, -- Spell Lock (Warlock Felhunter)
+				26090, -- Pummel (Hunter Gorilla)
+				50318, -- Serenity Dust (Hunter Moth)
+				50479, -- Nether Shock (Hunter Nether Ray)
+			}
+			function UpdateInterruptStatus()
+				canInterrupt = false
+				for i = 1, #spellList do
+					local spell = spellList[i]
+					if IsSpellKnown(spell) then
+						if spell == 80964 then -- Skull Bash (Druid-Feral-Bear)
+							if myRole == "TANK" then
+								canInterrupt = spell
+							elseif myRolePosition == "RANGED" then
+								return
+							else
+								canInterrupt = 80965 -- Skull Bash (Druid-Feral-Cat)
+							end
+						else
+							canInterrupt = spell
+						end
+						return
+					end
+				end
+				for i = 1, #petSpellList do
+					local spell = petSpellList[i]
+					if IsSpellKnown(spell, true) then
+						canInterrupt = spell
+						return
+					end
+				end
+			end
+		else -- Retail
+			local spellList = {
+				78675, -- Solar Beam (Druid-Balance)
+				106839, -- Skull Bash (Druid)
+				116705, -- Spear Hand Strike (Monk)
+				147362, -- Counter Shot (Hunter)
+				187707, -- Muzzle (Hunter-Survival)
+				57994, -- Wind Shear (Shaman)
+				47528, -- Mind Freeze (Death Knight)
+				96231, -- Rebuke (Paladin)
+				15487, -- Silence (Priest)
+				2139, -- Counterspell (Mage)
+				1766, -- Kick (Rogue)
+				6552, -- Pummel (Warrior)
+				183752, -- Disrupt (Demon Hunter)
+				351338, -- Quell (Evoker)
+			}
+			function UpdateInterruptStatus()
+				if SpellKnown(19647, checkPet) then -- Spell Lock (Warlock Felhunter), Enum.SpellBookSpellBank.Pet
+					canInterrupt = 19647
+					return
+				end
+				canInterrupt = false
+				for i = 1, #spellList do
+					local spell = spellList[i]
+					if SpellKnown(spell) then
+						canInterrupt = spell
+						return
+					end
+				end
+			end
+		end
+
+		local GetSpellCooldown = loader.GetSpellCooldown
+		--- Check if you can interrupt.
+		-- @string[opt] guid if not nil, will only return true if the GUID matches your target or focus.
+		-- @return boolean, if the unit can interrupt
+		-- @return boolean, if the interrupt is off cooldown and ready to use
+		function boss:Interrupter(guid)
+			if canInterrupt then
+				local ready = true
+				local start, duration = GetSpellCooldown(canInterrupt)
+				if type(start) == "table" then
+					start, duration = start.startTime, start.duration
+				end
+				if start > 0 then -- On cooldown currently
+					local endTime = start + duration
+					local t = GetTime()
+					if endTime - t > 1 then -- Greater than 1 second remaining on cooldown, not ready
+						ready = false
+					end
+				end
+
+				if guid then
+					if UnitGUID("target") == guid or UnitGUID("focus") == guid then
+						return canInterrupt, ready
 					end
 					return
 				end
-			end
-			for i = 1, #petSpellList do
-				local spell = petSpellList[i]
-				if IsSpellKnown(spell, true) then
-					canInterrupt = spell
-					return
-				end
-			end
-		end
-	else
-		local spellList = {
-			78675, -- Solar Beam (Druid-Balance)
-			106839, -- Skull Bash (Druid)
-			116705, -- Spear Hand Strike (Monk)
-			147362, -- Counter Shot (Hunter)
-			187707, -- Muzzle (Hunter-Survival)
-			57994, -- Wind Shear (Shaman)
-			47528, -- Mind Freeze (Death Knight)
-			96231, -- Rebuke (Paladin)
-			15487, -- Silence (Priest)
-			2139, -- Counterspell (Mage)
-			1766, -- Kick (Rogue)
-			6552, -- Pummel (Warrior)
-			183752, -- Disrupt (Demon Hunter)
-			351338, -- Quell (Evoker)
-		}
-		function UpdateInterruptStatus()
-			if IsSpellKnown(19647, true) then -- Spell Lock (Warlock Felhunter)
-				canInterrupt = 19647
-				return
-			end
-			canInterrupt = false
-			for i = 1, #spellList do
-				local spell = spellList[i]
-				if IsSpellKnown(spell) then
-					canInterrupt = spell
-					return
-				end
-			end
-		end
-	end
 
-	local GetSpellCooldown = loader.GetSpellCooldown
-	--- Check if you can interrupt.
-	-- @string[opt] guid if not nil, will only return true if the GUID matches your target or focus.
-	-- @return boolean, if the unit can interrupt
-	-- @return boolean, if the interrupt is off cooldown and ready to use
-	function boss:Interrupter(guid)
-		if canInterrupt then
-			local ready = true
-			local start, duration = GetSpellCooldown(canInterrupt)
-			if type(start) == "table" then
-				start, duration = start.startTime, start.duration
+				return canInterrupt, ready
 			end
-			if start > 0 then -- On cooldown currently
-				local endTime = start + duration
-				local t = GetTime()
-				if endTime - t > 1 then -- Greater than 1 second remaining on cooldown, not ready
-					ready = false
-				end
-			end
-
-			if guid then
-				if UnitGUID("target") == guid or UnitGUID("focus") == guid then
-					return canInterrupt, ready
-				end
-				return
-			end
-
-			return canInterrupt, ready
 		end
 	end
 end
@@ -2519,6 +2674,50 @@ do
 	-- @return boolean
 	function boss:CheckOption(key, flag)
 		return checkFlag(self, key, C[flag])
+	end
+	--- Check if the player passes the role restrictions for this option key.
+	-- @param key the option key
+	-- @return boolean
+	function boss:CanPassRoleRestrictions(key)
+		if key == false then
+			return true -- Allow optionless abilities
+		elseif type(key) == "nil" then
+			core:Print(format(nilKeyError, self.moduleName))
+			return
+		elseif type(self.db) ~= "table" then
+			local msg = format(noDBError, self.moduleName)
+			core:Print(msg)
+			error(msg)
+			return
+		elseif type(self.db.profile[key]) ~= "number" then
+			if not self.toggleDefaults[key] then
+				core:Print(format(noDefaultError, self.moduleName, key))
+				return
+			end
+			--if debug then
+			--	core:Print(format(notNumberError, self.moduleName, key, type(self.db.profile[key])))
+			--	return
+			--end
+			self.db.profile[key] = self.toggleDefaults[key]
+		else
+			local fullKey = self.db.profile[key]
+			if band(fullKey, C.TANK) == C.TANK and not self:Tank() then
+				return
+			elseif band(fullKey, C.HEALER) == C.HEALER and not self:Healer() then
+				return
+			elseif band(fullKey, C.TANK_HEALER) == C.TANK_HEALER and not self:Tank() and not self:Healer() then
+				return
+			else
+				return true
+			end
+		end
+	end
+	--- Check if an option key has a specific flag set.
+	-- @param key the option key
+	-- @string flag the option flag to check
+	-- @return boolean
+	function boss:CheckFlag(key, flag)
+		return band(self.db.profile[key], flag) == flag
 	end
 end
 
@@ -2711,9 +2910,11 @@ end
 -- @bool[opt] disableEmphasize if true then this message can never emphasize regardless of user settings
 -- @number[opt] customDisplayTime overwrite the user display time (the time the message stays on screen) with a defined one
 function boss:Message(key, color, text, icon, disableEmphasize, customDisplayTime)
-	if checkFlag(self, key, C.MESSAGE) then
-		local isEmphasized = not disableEmphasize and band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE
-		self:SendMessage("BigWigs_Message", self, key, type(text) == "string" and text or spells[text or key], color, icon ~= false and icons[icon or key], isEmphasized, customDisplayTime)
+	if self:CanPassRoleRestrictions(key) then
+		local isEmphasized = not disableEmphasize and self:CheckFlag(key, C.EMPHASIZE)
+		if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+			self:SendMessage("BigWigs_Message", self, key, type(text) == "string" and text or spells[text or key], color, icon ~= false and icons[icon or key], isEmphasized, customDisplayTime)
+		end
 	end
 end
 
@@ -2723,11 +2924,13 @@ end
 -- @param[opt] text the message text (if nil, key is used)
 -- @param[opt] icon the message icon (spell id or texture name)
 function boss:PersonalMessage(key, localeString, text, icon)
-	if checkFlag(self, key, C.MESSAGE) then
-		local str = localeString and L[localeString] or L.you
-		local msg = localeString == false and text or format(str, type(text) == "string" and text or spells[text or key])
-		local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE or band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE
-		self:SendMessage("BigWigs_Message", self, key, msg, "blue", icon ~= false and icons[icon or key], isEmphasized)
+	if self:CanPassRoleRestrictions(key) then
+		local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) or self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
+		if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+			local str = localeString and L[localeString] or L.you
+			local msg = localeString == false and text or format(str, type(text) == "string" and text or spells[text or key])
+			self:SendMessage("BigWigs_Message", self, key, msg, "blue", icon ~= false and icons[icon or key], isEmphasized)
+		end
 	end
 end
 
@@ -2756,15 +2959,19 @@ end
 -- @param[opt] text the message text (if nil, key is used)
 -- @param[opt] icon the message icon (spell id or texture name)
 function boss:StackMessage(key, color, player, stack, noEmphUntil, text, icon)
-	if checkFlag(self, key, C.MESSAGE) then
+	if self:CanPassRoleRestrictions(key) then
 		local textType = type(text)
 		local amount = stack or 1
 		if player == myName then
-			local isEmphasized = (band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE or band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE) and amount >= noEmphUntil
-			self:SendMessage("BigWigs_Message", self, key, format(L.stackyou, amount, textType == "string" and text or spells[text or key]), "blue", icon ~= false and icons[icon or key], isEmphasized)
-		elseif not checkFlag(self, key, C.ME_ONLY) then
-			local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE and amount >= noEmphUntil
-			self:SendMessage("BigWigs_Message", self, key, format(L.stack, amount, textType == "string" and text or spells[text or key], self:ColorName(player)), color, icon ~= false and icons[icon or key], isEmphasized)
+			local isEmphasized = (self:CheckFlag(key, C.EMPHASIZE) or self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)) and amount >= noEmphUntil
+			if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+				self:SendMessage("BigWigs_Message", self, key, format(L.stackyou, amount, textType == "string" and text or spells[text or key]), "blue", icon ~= false and icons[icon or key], isEmphasized)
+			end
+		elseif not self:CheckFlag(key, C.ME_ONLY) then
+			local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) and amount >= noEmphUntil
+			if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+				self:SendMessage("BigWigs_Message", self, key, format(L.stack, amount, textType == "string" and text or spells[text or key], self:ColorName(player)), color, icon ~= false and icons[icon or key], isEmphasized)
+			end
 		end
 	end
 end
@@ -2911,14 +3118,16 @@ do
 			local texture = icon ~= false and icons[icon or key]
 			local previousAmount = playerTable.prevPlayersInTable or 0
 			if playersInTable-previousAmount == 1 and playerTable[playersInTable] == myName then
-				local meEmphasized = band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE
+				local meEmphasized = self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
 				if not meEmphasized then -- We already did a ME_ONLY_EMPHASIZE print in :TargetsMessage
-					local emphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE
+					local emphasized = self:CheckFlag(key, C.EMPHASIZE)
 					local marker = playerTable[myName]
-					if marker then
-						self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, emphasized)
-					else
-						self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, emphasized)
+					if self:CheckFlag(key, C.MESSAGE) or emphasized then
+						if marker then
+							self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, emphasized)
+						else
+							self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, emphasized)
+						end
 					end
 				end
 			else
@@ -2941,8 +3150,10 @@ do
 				end
 				local list = self:TableToString(tbl, #tbl)
 				-- Don't Emphasize if it's on other people when both EMPHASIZE and ME_ONLY_EMPHASIZE are enabled.
-				local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE and band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) ~= C.ME_ONLY_EMPHASIZE
-				self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, list), color, texture, isEmphasized)
+				local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) and not self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
+				if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+					self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, list), color, texture, isEmphasized)
+				end
 			end
 			playerTable.prevPlayersInTable = playersInTable
 		end
@@ -2957,39 +3168,43 @@ do
 	-- @param[opt] icon the message icon (spell id or texture name, key is used if nil)
 	-- @number[opt] customTime how long to wait to reach the max players in the table. If the max is not reached, it will print after this value (0.3s is used if nil)
 	function boss:TargetsMessage(key, color, playerTable, playerCount, text, icon, customTime)
-		local playersInTable = #playerTable
-		if band(self.db.profile[key], C.ME_ONLY) == C.ME_ONLY then -- We allow ME_ONLY even if MESSAGE off
-			if playerTable[playersInTable] == myName and checkFlag(self, key, C.ME_ONLY) then -- Use checkFlag for the role check
-				local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE or band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE
-				local textType = type(text)
-				local msg = textType == "string" and text or spells[text or key]
-				local texture = icon ~= false and icons[icon or key]
-				local marker = playerTable[myName]
-				if marker then
-					self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, isEmphasized)
-				else
-					self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, isEmphasized)
+		if self:CanPassRoleRestrictions(key) then
+			local playersInTable = #playerTable
+			if self:CheckFlag(key, C.ME_ONLY) then
+				if playerTable[playersInTable] == myName then
+					local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) or self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
+					if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+						local textType = type(text)
+						local msg = textType == "string" and text or spells[text or key]
+						local texture = icon ~= false and icons[icon or key]
+						local marker = playerTable[myName]
+						if marker then
+							self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, isEmphasized)
+						else
+							self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, isEmphasized)
+						end
+					end
 				end
-			end
-		elseif checkFlag(self, key, C.MESSAGE) then
-			if playerTable[playersInTable] == myName and band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE then
-				local textType = type(text)
-				local msg = textType == "string" and text or spells[text or key]
-				local texture = icon ~= false and icons[icon or key]
-				local marker = playerTable[myName]
-				if marker then
-					self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, true)
-				else
-					self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, true)
+			else
+				if playerTable[playersInTable] == myName and self:CheckFlag(key, C.ME_ONLY_EMPHASIZE) then
+					local textType = type(text)
+					local msg = textType == "string" and text or spells[text or key]
+					local texture = icon ~= false and icons[icon or key]
+					local marker = playerTable[myName]
+					if marker then
+						self:SendMessage("BigWigs_Message", self, key, format(L.you_icon, msg, marker), "blue", texture, true)
+					else
+						self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, true)
+					end
 				end
-			end
-			local playersAddedSinceLastPrint = playersInTable - (playerTable.prevPlayersInTable or 0)
-			if playersAddedSinceLastPrint == playerCount then
-				printTargets(self, key, playerTable, color, text, icon)
-			elseif playersAddedSinceLastPrint == 1 then
-				SimpleTimer(customTime or 0.3, function()
+				local playersAddedSinceLastPrint = playersInTable - (playerTable.prevPlayersInTable or 0)
+				if playersAddedSinceLastPrint == playerCount then
 					printTargets(self, key, playerTable, color, text, icon)
-				end)
+				elseif playersAddedSinceLastPrint == 1 then
+					SimpleTimer(customTime or 0.3, function()
+						printTargets(self, key, playerTable, color, text, icon)
+					end)
+				end
 			end
 		end
 	end
@@ -3002,23 +3217,27 @@ end
 -- @param[opt] text the message text (if nil, key is used)
 -- @param[opt] icon the message icon (spell id or texture name, key is used if nil)
 function boss:TargetMessage(key, color, player, text, icon)
-	local textType = type(text)
-	local msg = textType == "string" and text or spells[text or key]
-	local texture = icon ~= false and icons[icon or key]
-	if not player then
-		if checkFlag(self, key, C.MESSAGE) then
-			local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE
-			self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, "???"), color, texture, isEmphasized)
+	if self:CanPassRoleRestrictions(key) then
+		local textType = type(text)
+		local msg = textType == "string" and text or spells[text or key]
+		local texture = icon ~= false and icons[icon or key]
+		if not player then
+			local isEmphasized = self:CheckFlag(key, C.EMPHASIZE)
+			if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+				self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, "???"), color, texture, isEmphasized)
+			end
+		elseif player == myName then
+			local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) or self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
+			if self:CheckFlag(key, C.MESSAGE) or isEmphasized then
+				self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, isEmphasized)
+			end
+		else
+			-- Don't Emphasize if it's on other people when both EMPHASIZE and ME_ONLY_EMPHASIZE are enabled.
+			local isEmphasized = self:CheckFlag(key, C.EMPHASIZE) and not self:CheckFlag(key, C.ME_ONLY_EMPHASIZE)
+			if not self:CheckFlag(key, C.ME_ONLY) and (self:CheckFlag(key, C.MESSAGE) or isEmphasized) then
+				self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, self:ColorName(player)), color, texture, isEmphasized)
+			end
 		end
-	elseif player == myName then
-		if checkFlag(self, key, C.MESSAGE) or checkFlag(self, key, C.ME_ONLY) then
-			local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE or band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) == C.ME_ONLY_EMPHASIZE
-			self:SendMessage("BigWigs_Message", self, key, format(L.you, msg), "blue", texture, isEmphasized)
-		end
-	elseif checkFlag(self, key, C.MESSAGE) and not checkFlag(self, key, C.ME_ONLY) then
-		-- Don't Emphasize if it's on other people when both EMPHASIZE and ME_ONLY_EMPHASIZE are enabled.
-		local isEmphasized = band(self.db.profile[key], C.EMPHASIZE) == C.EMPHASIZE and band(self.db.profile[key], C.ME_ONLY_EMPHASIZE) ~= C.ME_ONLY_EMPHASIZE
-		self:SendMessage("BigWigs_Message", self, key, format(L.other, msg, self:ColorName(player)), color, texture, isEmphasized)
 	end
 end
 
@@ -3671,11 +3890,12 @@ do
 	--- Send an addon sync to other players.
 	-- @param msg the sync message/prefix
 	-- @param[opt] extra other optional value you want to send
+	-- @bool[opt] noResend if true, no re-send will be attempted if the message fails to send
 	-- @usage self:Sync("abilityPrefix", data)
 	-- @usage self:Sync("ability")
-	function boss:Sync(msg, extra)
+	function boss:Sync(msg, extra, noResend)
+		if loader.isBeta then return end -- XXX 12.0 Needs fixing (not allowed in raids/dungeons atm)
 		if msg then
-			self:SendMessage("BigWigs_BossComm", msg, extra, myName)
 			if IsInGroup() then
 				if extra then
 					msg = "B^".. msg .."^".. extra
@@ -3683,10 +3903,20 @@ do
 					msg = "B^".. msg
 				end
 				local result = SendAddonMessage("BigWigs", msg, IsInGroup(2) and "INSTANCE_CHAT" or "RAID")
-				if type(result) == "number" and result ~= 0 then
-					local errorMsg = format("Failed to send boss comm %q. Error code: %d", msg, result)
-					core:Error(errorMsg)
+				if type(result) == "number" and result > 0 then
+					if result == 3 or result == 8 or result == 9 then
+						if not noResend then
+							self:SimpleTimer(function() if self:IsEnabled() then self:Sync(msg, extra) end end, 1)
+							return
+						end
+					else
+						local errorMsg = format("Failed to send boss comm %q. Error code: %d", msg, result)
+						core:Error(errorMsg)
+					end
 				end
+				self:SendMessage("BigWigs_BossComm", msg, extra, myName)
+			else
+				self:SendMessage("BigWigs_BossComm", msg, extra, myName)
 			end
 		end
 	end

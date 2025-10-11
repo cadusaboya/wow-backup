@@ -37,6 +37,7 @@ addon.responses = {
 
 -- Option table defaults
 addon.defaults = {
+	---@class RCLootCouncilGlobalDB
 	global = {
 		logMaxEntries = 4000,
 		log = {}, -- debug log
@@ -44,6 +45,7 @@ addon.defaults = {
 		errors = {},
 		cache = {},
 	},
+	---@class RCLootCouncilDB
 	profile = {
 		skipCombatLockdown = true,
 
@@ -163,6 +165,8 @@ addon.defaults = {
 
 		-- ML - Buttons and responses - Timeout/Moreinfo/chat
 		numMoreInfoButtons = 1,
+		moreInfoRaids = {}, -- Specific raids to show in more info, none = all raids
+		registeredInstances = {}, -- Instances that are registered for more info
 		timeout = 60,
 		acceptWhispers = true,
 
@@ -258,6 +262,7 @@ addon.defaults = {
 			[152908] = true, [152909] = true, [152910] = true, -- Sigil of the Dark Titan (Another Antorus shortcut item)
 			[162461] = true, -- Sanguicell (BfA crafting)
 			[213089] = true, -- Antique Bronze Bullion (DF S4 Weapon/Trinket currency)
+			[245510] = true, [246727] = true, -- Loombeast Silk + Ethereal Essence Silver (TWW S3 Transmog currency)
 		},
 
 		moreInfoClampToScreen = false,

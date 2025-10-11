@@ -18,6 +18,10 @@ function VersionFrame:GUILD_ROSTER_UPDATE()
 	end
 end
 
+function CTA:VersionYell()
+	CT:SendAddonMessage("NORMAL", "CTA_VERSION", AddOnVersion, "YELL")
+end
+
 function VersionFrame:GROUP_ROSTER_UPDATE()
 	local Home = GetNumGroupMembers(LE_PARTY_CATEGORY_HOME)
 	local Instance = GetNumGroupMembers(LE_PARTY_CATEGORY_INSTANCE)
@@ -35,6 +39,8 @@ function VersionFrame:GROUP_ROSTER_UPDATE()
 		CT:SendAddonMessage("NORMAL", "CTA_VERSION", AddOnVersion, IsInRaid(LE_PARTY_CATEGORY_HOME) and "RAID" or IsInGroup(LE_PARTY_CATEGORY_HOME) and "PARTY")
 		self.SentGroup = true
 	end
+	
+	CTA:UpdateGroupVisibility()
 end
 
 function VersionFrame:CHAT_MSG_ADDON(prefix, message, channel, sender)

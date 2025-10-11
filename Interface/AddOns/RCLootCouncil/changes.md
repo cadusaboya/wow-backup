@@ -1,7 +1,5 @@
-Updated for patch 11.1.5.
-
 ## Bugfixes
 
-- *Fixed issue with trade timers being reset.*
-- *Fixed issue with non-cached council members causing errors.*
+- *Changing realms, name, or class should now properly be reflected.*
+- *Final fix for various issues of late.*
 

@@ -1,4 +1,5 @@
-local L = BigWigsAPI:NewLocale("BigWigs: Common", "koKR")
+local _, addonTbl = ...
+local L = addonTbl.API:NewLocale("BigWigs: Common", "koKR")
 if not L then return end
 
 -- Prototype.lua common words
@@ -13,8 +14,10 @@ L.buff_other = "%s 버프: %s"
 L.magic_buff_boss = "보스 마법 버프: %s" -- Magic buff on BOSS: SPELL_NAME
 L.magic_buff_other = "%s 마법 버프: %s" -- Magic buff on NPC_NAME: SPELL_NAME
 L.on = "%s: %s"
-L.stack = "%3$s: %1$d중첩 %2$s"
-L.stackyou = "당신: %d중첩 %s"
+L.stack = "%3$s: %1$d중첩 %2$s" -- "5x SPELL_NAME on PLAYER_OR_NPC" showing how many stacks of a buff/debuff are on a player or NPC
+L.stackyou = "당신: %d중첩 %s" -- "5x SPELL_NAME on YOU" showing how many stacks of a buff/debuff are on you
+L.stackboss = "보스: %d중첩 %s" -- "5x SPELL_NAME on BOSS" showing how many stacks of a buff/debuff are on the boss
+L.stack_gained = "%d중첩 추가" -- "Gained 5x" for situations where we show how many stacks of a buff were gained since last time a message showed
 L.cast = "<시전: %s>"
 L.casting = "%s 시전 중"
 L.soon = "곧 %s"
@@ -43,10 +46,11 @@ L.dead = "사망" -- When a player is dead
 L.general = "일반" -- General settings, i.e. things that apply to normal, heroic and mythic mode.
 L.health = "생명력" -- The health of an NPC
 L.health_percent = "%d%% 생명력" -- "10% Health" The health percentage of an NPC
+L.energy = "기력"
+L.energy_percent = "%d%% 기력" -- "80% Energy" The energy percentage of an NPC
 L.door_open = "문 열림" -- When a door is open, usually after a speech from an NPC
 L.gate_open = "문 열림" -- When a gate is open, usually after a speech from an NPC
 L.threat = "위협 수준"
-L.energy = "기력"
 
 L.remaining = "%d 남음" -- 5 remaining
 L.duration = "%s %s초 남음" -- Spell for 10 seconds
@@ -69,7 +73,7 @@ L.next_ability = "다음 능력" -- We don't know what ability will be next, we 
 L.boss_landing = "%s 착륙 중" -- "NPC_NAME is landing" Used when a flying NPC/dragon/boss is landing
 L.landing = "착륙" -- Used when a flying NPC/dragon/boss is landing
 L.flying_available = "비행 가능"
-L.bosses_too_close = "보스가 너무 가깝움" -- When 2 or more bosses are too close to each other, buffing each other with a shield, extra damage, etc.
+L.bosses_too_close = "보스가 너무 가까움" -- When 2 or more bosses are too close to each other, buffing each other with a shield, extra damage, etc.
 L.keep_moving = "계속 이동" -- An ability that forces you to keep moving or you will take damage
 L.stand_still = "정지" -- An ability that forces you to stand still or you will take damage
 L.safe_to_stop = "정지 가능" -- When an ability that forces you to keep moving fades from you, allowing you to stop moving
@@ -135,6 +139,7 @@ L.marker_npc_desc = "%s|1을;를; %s|1으로;로; 징표 설정합니다. (부�
 L.marker_npc_aura_desc = "'%s' 영향을 받은 NPC를 %s|1으로;로; 표시합니다. (부공대장 이상 권한 필요)" -- Mark NPCs affected by 'SPELL_NAME' with SKULL_ICON
 L.disabled = "비활성화"
 L.none = "없음"
+L.markers = "징표" -- Plural of marker
 
 -- Ability where two players have to move close to each other
 L.link = "연결"
@@ -190,6 +195,7 @@ L.arcane = "비전"
 L.autotalk = "NPC 자동 상호작용"
 L.autotalk_boss_desc = "보스 전투 시작 NPC 대화를 자동 선택합니다."
 L.autotalk_generic_desc = "던전 다음 단계 진행에 필요한 NPC 대화를 자동 선택합니다."
+L.autotalk_notice = "NPC %s와 자동으로 상호 작용합니다."
 
 -- Common ability name replacements
 L.absorb = "흡수" -- Used for shield-like abilities that absorb damage or healing
@@ -263,6 +269,7 @@ L.soaks = "맞아주기" -- Plural of L.soak
 L.spike = "가시" -- Short for any ability with the name "spike" in it e.g. "Glacial Spike" or "Fel Spike" or "Volatile Spike"
 L.spikes = "가시" -- Plural of L.spike
 L.spread = "산개" -- An ability that forces you to spread out away from other players, or you might damage them
+L.tank_bomb = "탱커 폭탄" -- Similar to L.bomb but only applies to tanks
 L.tank_combo = "탱커 연계기" -- Used for tank swap mechanics where the boss casts a sequence of tank buster attacks
 L.tank_debuff = "탱커 디버프" -- Used for debuffs that only apply to tanks, usually an indicator that you need to taunt
 L.tank_frontal = "탱커 정면기" -- Similar to L.frontal_cone but only applies to tanks

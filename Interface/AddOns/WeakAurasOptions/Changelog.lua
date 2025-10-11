@@ -10,27 +10,46 @@ local AddonName = ...
 ---@class OptionsPrivate
 local OptionsPrivate = select(2, ...)
 OptionsPrivate.changelog = {
-  versionString = '5.19.9',
-  dateString = '2025-04-25',
-  fullChangeLogUrl = 'https://github.com/WeakAuras/WeakAuras2/compare/5.19.8...5.19.9',
+  versionString = '5.20.5',
+  dateString = '2025-10-09',
+  fullChangeLogUrl = 'https://github.com/WeakAuras/WeakAuras2/compare/5.20.4...5.20.5',
   highlightText = [==[
-Bump .toc files]==],  commitText = [==[InfusOnWoW (4):
+]==],  commitText = [==[InfusOnWoW (13):
 
-- Bump .toc files
-- Icon: If OmniCC or ElvUI are installed hide blizzard cooldown numbers
-- Currency trigger: Add type checking to guard against unexpected data
+- Update Discord List
+- BT2: Make the spell id tooltip in the options clickable
+- Conditions: Tweak handling of custom function
+- Totem trigger: Add spellId check and use slot information from event
+- Boss Mod Count Conditions: Use same cron syntax as for the trigger
+- Conditions: Properly escape string checks to support [].
+- Update Atlas File List from wago.tools
+- Update Discord List
+- CLEU: Replace combobox with one entry with a disabled checkbox
+- Fix inserting links into the display text boxes
+- Fix regression for textured Ticks
+- Revert "Revert "Fix KR/TW/CN large number formatting for >= 100.000.000""
 - Update Discord List
 
-Stanzilla (2):
+Stanzilla (5):
 
+- chore: update retail toc for 11.2.5
+- Update WeakAurasModelPaths from wago.tools
+- Update WeakAurasModelPaths from wago.tools
 - Update WeakAurasModelPaths from wago.tools
 - Update WeakAurasModelPaths from wago.tools
 
-mrbuds (3):
+Veldt (1):
 
-- Unit Characteristics trigger: add creature type & family (Retail only)
-- Textute Atlas Picker: use C_Texture.GetAtlasElements on Retail
-- TSUHelper: hide __changed from pairs()
+- Add Bleak Arrows to reset_ranged_swing_spells
+
+dependabot[bot] (1):
+
+- Bump leafo/gh-actions-lua from 11 to 12
+
+mrbuds (2):
+
+- Function for checking if we are on a Hardcore server doesn't exists on Retail
+- Scary warning on import on Hardcore server
 
 ]==]
 }

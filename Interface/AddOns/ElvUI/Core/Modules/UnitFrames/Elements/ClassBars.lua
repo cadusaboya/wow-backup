@@ -11,10 +11,12 @@ local unpack = unpack
 
 local CreateFrame = CreateFrame
 local MAX_COMBO_POINTS = MAX_COMBO_POINTS
+local SPEC_MONK_MISTWEAVER = SPEC_MONK_MISTWEAVER or 2
 
-local AltManaTypes = { Rage = 1 }
-local ClassPowerTypes = { 'ClassPower', 'AdditionalPower', 'Runes', 'Stagger', 'Totems', 'AlternativePower', 'EclipseBar' }
+UF.ClassPowerTypes = { 'ClassPower', 'AdditionalPower', 'Runes', 'Stagger', 'Totems', 'AlternativePower', 'EclipseBar' }
+UF.ClassPowerColors = { COMBO_POINTS = 'comboPoints', ESSENCE = 'EVOKER', CHI = 'MONK' }
 
+local AltManaTypes = { Rage = 1, Energy = 3 }
 if E.Retail then
 	AltManaTypes.LunarPower = 8
 	AltManaTypes.Maelstrom = 11
@@ -27,15 +29,25 @@ function UF:GetClassPower_Construct(frame)
 
 	if E.myclass == 'DRUID' then
 		frame.AdditionalPower = UF:Construct_AdditionalPowerBar(frame)
+
+		if E.Mists then
+			frame.EclipseBar = UF:Construct_DruidEclipseBar(frame)
+		end
 	elseif E.myclass == 'MONK' then
-		frame.Stagger = UF:Construct_Stagger(frame)
+		frame.Stagger = UF:Construct_Stagger(frame) -- Retail: Classbar, Mists: AdditionalPower
+
+		if E.Mists then
+			frame.AdditionalPower = UF:Construct_AdditionalPowerBar(frame)
+		end
 	elseif E.myclass == 'DEATHKNIGHT' then
 		frame.Runes = UF:Construct_DeathKnightResourceBar(frame)
 		frame.ClassBar = 'Runes'
-	elseif E.Retail and (E.myclass == 'SHAMAN' or E.myclass == 'PRIEST') then
-		frame.AdditionalPower = UF:Construct_AdditionalPowerBar(frame)
-	elseif E.myclass == 'SHAMAN' then
+	elseif not E.Retail and E.myclass == 'SHAMAN' then
 		frame.Totems = UF:Construct_Totems(frame)
+	end
+
+	if E.Classic and E.myclass ~= 'WARRIOR' then
+		frame.EnergyManaRegen = UF:Construct_EnergyManaRegen(frame)
 	end
 end
 
@@ -59,23 +71,34 @@ function UF:ClassPower_SetBarColor(bar, r, g, b, custom_backdrop)
 	end
 end
 
+function UF:ClassPower_GetColor(colors, powerType)
+	local all, power = colors.classResources, colors.power
+	local mine = all and all[E.myclass]
+
+	return all, powerType ~= 'MANA' and (all[UF.ClassPowerColors[powerType]] or (mine and mine[powerType]) or mine), power[powerType] or power.MANA
+end
+
+function UF:ClassPower_BarColor(bar, index, colors, powers, isRunes)
+	return (isRunes and colors.DEATHKNIGHT[bar.runeType or 0]) or (index and powers and powers[index]) or powers
+end
+
 function UF:ClassPower_UpdateColor(powerType, rune)
-	local custom_backdrop = UF.db.colors.customclasspowerbackdrop and UF.db.colors.classpower_backdrop
 	local isRunes = powerType == 'RUNES'
-
-	local colors = UF.db.colors.classResources
-	local fallback = UF.db.colors.power[powerType]
-
+	local custom_backdrop = UF.db.colors.customclasspowerbackdrop and UF.db.colors.classpower_backdrop
+	local colors, powers, fallback = UF:ClassPower_GetColor(UF.db.colors, powerType)
 	if isRunes and UF.db.colors.chargingRunes then
 		UF:Runes_UpdateCharged(self, rune, custom_backdrop)
 	elseif isRunes and rune then
-		local color = colors.DEATHKNIGHT[rune.runeType or 0]
+		local color = UF:ClassPower_BarColor(isRunes, rune)
 		UF:ClassPower_SetBarColor(rune, color.r, color.g, color.b, custom_backdrop)
 	else
-		local classColor = (isRunes and colors.DEATHKNIGHT) or (powerType == 'COMBO_POINTS' and colors.comboPoints) or (powerType == 'ESSENCE' and colors.EVOKER) or (powerType == 'CHI' and colors.MONK) or (powerType == 'Totems' and colors.SHAMAN)
-		for i, bar in ipairs(self) do
-			local color = (isRunes and classColor[bar.runeType or 0]) or (classColor and classColor[i]) or colors[E.myclass] or fallback
-			UF:ClassPower_SetBarColor(bar, color.r, color.g, color.b, custom_backdrop)
+		for index, bar in ipairs(self) do
+			local color = UF:ClassPower_BarColor(bar, index, colors, powers, isRunes)
+			if not color or not color.r then
+				UF:ClassPower_SetBarColor(bar, fallback.r, fallback.g, fallback.b, custom_backdrop)
+			else
+				UF:ClassPower_SetBarColor(bar, color.r, color.g, color.b, custom_backdrop)
+			end
 		end
 	end
 end
@@ -88,6 +111,7 @@ function UF:Configure_ClassBar(frame)
 	if not bars then return end
 
 	bars.Holder = frame.ClassBarHolder
+	bars.AdditionalHolder = frame.AdditionalPower and frame.ClassAdditionalHolder
 	bars.origParent = frame
 
 	local MAX_CLASS_BAR = frame.MAX_CLASS_BAR
@@ -115,7 +139,7 @@ function UF:Configure_ClassBar(frame)
 	end
 
 	if frame.USE_MINI_CLASSBAR and not frame.CLASSBAR_DETACHED then
-		if MAX_CLASS_BAR == 1 or frame.ClassBar == 'AdditionalPower' or frame.ClassBar == 'EclipseBar' or frame.ClassBar == 'Stagger' or frame.ClassBar == 'AlternativePower' then
+		if MAX_CLASS_BAR == 1 or frame.ClassBar == 'EclipseBar' or frame.ClassBar == 'Stagger' or frame.ClassBar == 'AlternativePower' then
 			CLASSBAR_WIDTH = CLASSBAR_WIDTH * 2 / 3
 		else
 			CLASSBAR_WIDTH = CLASSBAR_WIDTH * (MAX_CLASS_BAR - 1) / MAX_CLASS_BAR
@@ -210,8 +234,36 @@ function UF:Configure_ClassBar(frame)
 
 		bars.Arrow:ClearAllPoints()
 		bars.Arrow:Point('CENTER', lunarTex, isVertical and 'TOP' or 'RIGHT', 0, isVertical and -4 or 0)
-	elseif frame.ClassBar == 'AdditionalPower' or frame.ClassBar == 'Stagger' or frame.ClassBar == 'AlternativePower' then
+	elseif frame.ClassBar == 'Stagger' or frame.ClassBar == 'AlternativePower' then
 		bars:SetOrientation(isVertical and 'VERTICAL' or 'HORIZONTAL')
+	end
+
+	if bars.AdditionalHolder then
+		bars.AdditionalHolder:Size(db.classAdditional.width, db.classAdditional.height)
+
+		if not bars.AdditionalHolder.mover then
+			E:CreateMover(bars.AdditionalHolder, 'AdditionalPowerMover', L["Additional Class Power"], nil, nil, nil, 'ALL,SOLO', nil, 'unitframe,individualUnits,player,classbar')
+		else
+			E:EnableMover(bars.AdditionalHolder.mover.name)
+		end
+
+		if frame.Stagger then
+			frame.Stagger:ClearAllPoints()
+			frame.Stagger:Point('BOTTOMLEFT', bars.AdditionalHolder, 'BOTTOMLEFT', UF.BORDER + UF.SPACING, UF.BORDER + UF.SPACING)
+			frame.Stagger:Size(db.classAdditional.width - SPACING, db.classAdditional.height - SPACING)
+			frame.Stagger:SetFrameLevel(db.classAdditional.frameLevel)
+			frame.Stagger:SetFrameStrata(db.classAdditional.frameStrata)
+			frame.Stagger:SetOrientation(db.classAdditional.orientation)
+		end
+
+		if frame.AdditionalPower then
+			frame.AdditionalPower:ClearAllPoints()
+			frame.AdditionalPower:Point('BOTTOMLEFT', bars.AdditionalHolder, 'BOTTOMLEFT', UF.BORDER + UF.SPACING, UF.BORDER + UF.SPACING)
+			frame.AdditionalPower:Size(db.classAdditional.width - SPACING, db.classAdditional.height - SPACING)
+			frame.AdditionalPower:SetFrameLevel(db.classAdditional.frameLevel)
+			frame.AdditionalPower:SetFrameStrata(db.classAdditional.frameStrata)
+			frame.AdditionalPower:SetOrientation(db.classAdditional.orientation)
+		end
 	end
 
 	if frame.USE_MINI_CLASSBAR and not frame.CLASSBAR_DETACHED then
@@ -238,15 +290,15 @@ function UF:Configure_ClassBar(frame)
 		bars:SetFrameStrata(db.classbar.strataAndLevel.useCustomStrata and db.classbar.strataAndLevel.frameStrata or 'LOW')
 		bars:SetFrameLevel(db.classbar.strataAndLevel.useCustomLevel and db.classbar.strataAndLevel.frameLevel or frame.Health:GetFrameLevel() + 10) --Health uses 10, Power uses (Health + 5) when attached
 	else
+		bars:OffsetFrameLevel(10, frame.Health) --Health uses 10, Power uses (Health + 5) when attached
+		bars:SetFrameStrata('LOW')
 		bars:ClearAllPoints()
+
 		if frame.ORIENTATION == 'RIGHT' then
 			bars:Point('BOTTOMRIGHT', frame.Health.backdrop, 'TOPRIGHT', -UF.BORDER, UF.SPACING*3)
 		else
 			bars:Point('BOTTOMLEFT', frame.Health.backdrop, 'TOPLEFT', UF.BORDER, UF.SPACING*3)
 		end
-
-		bars:SetFrameStrata('LOW')
-		bars:OffsetFrameLevel(10, frame.Health) --Health uses 10, Power uses (Health + 5) when attached
 
 		if bars.Holder and bars.Holder.mover then
 			E:DisableMover(bars.Holder.mover.name)
@@ -261,7 +313,7 @@ function UF:Configure_ClassBar(frame)
 		bars:SetParent(frame)
 	end
 
-	for _, powerType in pairs(ClassPowerTypes) do
+	for _, powerType in pairs(UF.ClassPowerTypes) do
 		if frame[powerType] then
 			if frame.USE_CLASSBAR then
 				if powerType == 'AdditionalPower' then
@@ -310,7 +362,7 @@ function UF:ToggleResourceBar()
 	if self.text then self.text:SetAlpha(frame.CLASSBAR_SHOWN and 1 or 0) end
 
 	frame.CLASSBAR_HEIGHT = frame.USE_CLASSBAR and ((db.classbar and db.classbar.height) or (frame.AlternativePower and db.power.height)) or 0
-	frame.CLASSBAR_YOFFSET = (not frame.USE_CLASSBAR or not frame.CLASSBAR_SHOWN or frame.CLASSBAR_DETACHED) and 0 or (frame.USE_MINI_CLASSBAR and ((UF.SPACING+(frame.CLASSBAR_HEIGHT*0.5))) or (frame.CLASSBAR_HEIGHT - (UF.BORDER-UF.SPACING)))
+	frame.CLASSBAR_YOFFSET = ((not frame.USE_CLASSBAR or not frame.CLASSBAR_SHOWN or frame.CLASSBAR_DETACHED)) and 0 or (frame.USE_MINI_CLASSBAR and ((UF.SPACING+(frame.CLASSBAR_HEIGHT*0.5))) or (frame.CLASSBAR_HEIGHT - (UF.BORDER-UF.SPACING)))
 
 	UF:Configure_CustomTexts(frame)
 	UF:Configure_HealthBar(frame)
@@ -330,13 +382,16 @@ function UF:Construct_ClassBar(frame)
 	bars:CreateBackdrop(nil, nil, nil, nil, true)
 	bars:Hide()
 
+	bars.RaisedElementParent = UF:CreateRaisedElement(bars)
+
+	local frameName = frame:GetName()
 	local maxBars = max(UF.classMaxResourceBar[E.myclass] or 0, MAX_COMBO_POINTS)
 	for i = 1, maxBars do
-		local bar = CreateFrame('StatusBar', frame:GetName()..'ClassIconButton'..i, bars)
+		local bar = CreateFrame('StatusBar', frameName..'ClassIconButton'..i, bars)
 		bar:SetStatusBarTexture(E.media.blankTex) --Dummy really, this needs to be set so we can change the color
 		bar:GetStatusBarTexture():SetHorizTile(false)
 
-		UF.statusbars[bar] = true
+		UF.statusbars[bar] = 'classpower'
 		UF.classbars[bar] = true
 
 		bar:CreateBackdrop(nil, nil, nil, nil, true)
@@ -422,7 +477,7 @@ end
 function UF:Runes_GetColor(rune, colors, classPower)
 	local value = rune:GetValue()
 
-	if E.Cata then
+	if E.Mists then
 		local _, maxDuration = rune:GetMinMaxValues()
 		local duration = value == maxDuration and 1 or ((value * maxDuration) / 255) + .35
 
@@ -486,7 +541,7 @@ function UF:Construct_DeathKnightResourceBar(frame)
 		rune:SetStatusBarTexture(E.media.blankTex)
 		rune:GetStatusBarTexture():SetHorizTile(false)
 
-		UF.statusbars[rune] = true
+		UF.statusbars[rune] = 'runes'
 		UF.classbars[rune] = true
 
 		rune:CreateBackdrop(nil, nil, nil, nil, true)
@@ -523,10 +578,10 @@ function UF:Construct_AdditionalPowerBar(frame)
 	additionalPower:CreateBackdrop(nil, nil, nil, nil, true)
 	additionalPower:SetStatusBarTexture(E.media.blankTex)
 
-	UF.statusbars[additionalPower] = true
+	UF.statusbars[additionalPower] = 'additionalpower'
 	UF.classbars[additionalPower] = true
 
-	additionalPower.RaisedElementParent = UF:CreateRaisedElement(additionalPower, true)
+	additionalPower.RaisedElementParent = UF:CreateRaisedElement(additionalPower)
 	additionalPower.text = UF:CreateRaisedText(additionalPower.RaisedElementParent)
 	additionalPower.displayPairs = {[E.myclass] = {}} -- display power types
 
@@ -557,19 +612,51 @@ function UF:PostUpdateAdditionalPower(CUR, MAX, event)
 	local frame = self.origParent or self:GetParent()
 	local db = frame.db
 
-	if frame.USE_CLASSBAR and event ~= 'ElementDisable' and (CUR ~= MAX or not db.classbar.autoHide) then
-		self:Show()
-	else
-		self:Hide()
-	end
+	self:SetShown((frame.USE_CLASSBAR and event ~= 'ElementDisable') and (CUR ~= MAX or not db.classAdditional.autoHide) and (not E.Mists or E.myclass ~= 'MONK' or E.myspec == SPEC_MONK_MISTWEAVER))
 end
 
-function UF:PostVisibilityAdditionalPower(enabled)
-	local frame = self.origParent or self:GetParent()
+function UF:PostVisibilityAdditionalPower()
+	-- this used to do something but now the bar is split off
+end
 
-	frame.ClassBar = (enabled and 'AdditionalPower') or 'ClassPower'
+-----------------------------------------------------------
+-- Energy Mana Regen Ticks
+-----------------------------------------------------------
+function UF:Construct_EnergyManaRegen(frame)
+	local element = CreateFrame('StatusBar', nil, frame.Power)
+	element:SetStatusBarTexture(E.media.blankTex)
+	element:OffsetFrameLevel(10, frame.Power)
+	element:SetMinMaxValues(0, 2)
+	element:SetAllPoints()
 
-	UF:PostVisibility_ClassBars(frame)
+	local barTexture = element:GetStatusBarTexture()
+	barTexture:SetAlpha(0)
+
+	element.RaisedElementParent = UF:CreateRaisedElement(element)
+
+	element.Spark = element:CreateTexture(nil, 'OVERLAY')
+	element.Spark:SetTexture(E.media.blankTex)
+	element.Spark:SetVertexColor(0.9, 0.9, 0.9, 0.6)
+	element.Spark:SetBlendMode('ADD')
+	element.Spark:Point('RIGHT', barTexture)
+	element.Spark:Point('BOTTOM')
+	element.Spark:Point('TOP')
+	element.Spark:Width(2)
+
+	return element
+end
+
+function UF:Configure_EnergyManaRegen(frame)
+	if frame.db.power.EnergyManaRegen then
+		if not frame:IsElementEnabled('EnergyManaRegen') then
+			frame:EnableElement('EnergyManaRegen')
+		end
+
+		frame.EnergyManaRegen:SetFrameStrata(frame.Power:GetFrameStrata())
+		frame.EnergyManaRegen:OffsetFrameLevel(10, frame.Power)
+	elseif frame:IsElementEnabled('EnergyManaRegen') then
+		frame:DisableElement('EnergyManaRegen')
+	end
 end
 
 -----------------------------------------------------------
@@ -582,15 +669,13 @@ function UF:Construct_DruidEclipseBar(frame)
 	eclipseBar.LunarBar = CreateFrame('StatusBar', 'LunarBar', eclipseBar)
 	eclipseBar.LunarBar:Point('LEFT', eclipseBar)
 	eclipseBar.LunarBar:SetStatusBarTexture(E.media.blankTex)
-	UF.statusbars[eclipseBar.LunarBar] = true
+	UF.statusbars[eclipseBar.LunarBar] = 'eclipsebar'
 
 	eclipseBar.SolarBar = CreateFrame('StatusBar', 'SolarBar', eclipseBar)
 	eclipseBar.SolarBar:SetStatusBarTexture(E.media.blankTex)
-	UF.statusbars[eclipseBar.SolarBar] = true
+	UF.statusbars[eclipseBar.SolarBar] = 'solarbar'
 
-	eclipseBar.RaisedElementParent = CreateFrame('Frame', nil, eclipseBar)
-	eclipseBar.RaisedElementParent:OffsetFrameLevel(100, eclipseBar)
-	eclipseBar.RaisedElementParent:SetAllPoints()
+	eclipseBar.RaisedElementParent = UF:CreateRaisedElement(eclipseBar)
 
 	eclipseBar.Arrow = eclipseBar.LunarBar:CreateTexture(nil, 'OVERLAY')
 	eclipseBar.Arrow:SetTexture(E.Media.Textures.ArrowUp)
@@ -610,22 +695,17 @@ function UF:EclipsePostDirectionChange(direction)
 	local vertical = frame.CLASSBAR_DETACHED and frame.db.classbar.verticalOrientation
 	local r, g, b = unpack(ElvUF.colors.ClassBars.DRUID[direction == 'sun' and 1 or 2])
 
+	self.Arrow:SetShown(direction == 'sun' or direction == 'moon')
 	self.Arrow:SetRotation(direction == 'sun' and (vertical and 0 or -1.57) or (vertical and 3.14 or 1.57))
 	self.Arrow:SetVertexColor(r, g, b)
-
-	if direction == 'sun' or direction == 'moon' then
-		self.Arrow:Show()
-	else
-		self.Arrow:Hide()
-	end
 end
 
-function UF:EclipsePostUpdateVisibility(enabled, stateChanged)
+function UF:EclipsePostUpdateVisibility(enabled)
 	local frame = self.origParent or self:GetParent()
 
-	frame.ClassBar = enabled and 'EclipseBar' or 'AdditionalPower'
+	frame.ClassBar = (enabled and 'EclipseBar') or 'ClassPower'
 
-	UF:PostVisibility_ClassBars(frame, stateChanged)
+	UF:PostVisibility_ClassBars(frame)
 end
 
 -----------------------------------------------------------
@@ -637,7 +717,7 @@ function UF:Construct_Stagger(frame)
 	stagger.PostUpdate = UF.PostUpdateStagger
 	stagger.PostVisibility = UF.PostUpdateVisibilityStagger
 
-	UF.statusbars[stagger] = true
+	UF.statusbars[stagger] = 'stagger'
 	UF.classbars[stagger] = true
 
 	stagger:SetScript('OnShow', UF.ToggleResourceBar)
@@ -650,14 +730,19 @@ function UF:PostUpdateStagger(stagger)
 	local frame = self.origParent or self:GetParent()
 	local db = frame.db
 
-	if not frame.USE_CLASSBAR or (stagger == 0 and db.classbar.autoHide) then
-		self:Hide()
+	if E.Retail then
+		local autohide = stagger == 0 and db.classbar.autoHide
+		self:SetShown(frame.USE_CLASSBAR and not autohide)
 	else
-		self:Show()
+		local autohide = stagger == 0 and db.classAdditional.autoHide
+		local altPower = E.db.unitframe.altManaPowers[E.myclass]
+		self:SetShown(altPower and altPower.Stagger and not autohide)
 	end
 end
 
 function UF:PostUpdateVisibilityStagger(_, _, isShown, stateChanged)
+	if not E.Retail then return end
+
 	self.ClassBar = (isShown and 'Stagger') or 'ClassPower'
 
 	if stateChanged then
@@ -670,7 +755,7 @@ end
 -----------------------------------------------------------
 
 function UF:Totems_PostUpdateColor()
-	UF.ClassPower_UpdateColor(self, 'Totems')
+	UF.ClassPower_UpdateColor(self, 'TOTEMS')
 end
 
 function UF:Construct_Totems(frame)
@@ -682,7 +767,7 @@ function UF:Construct_Totems(frame)
 		totem:CreateBackdrop(nil, nil, nil, UF.thinBorders, true)
 		totem.backdrop:SetParent(totems)
 
-		UF.statusbars[totem] = true
+		UF.statusbars[totem] = 'totems'
 		UF.classbars[totem] = true
 
 		totem:EnableMouse(true)

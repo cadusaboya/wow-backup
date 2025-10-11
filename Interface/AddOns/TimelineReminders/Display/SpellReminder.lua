@@ -10,13 +10,15 @@ function LRP:CreateSpellReminder(callback)
     spellReminder.tex = spellReminder:CreateTexture(nil, "BACKGROUND")
     spellReminder.tex:SetAllPoints(spellReminder)
     spellReminder.tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    spellReminder.tex:SetSnapToPixelGrid(false)
+    spellReminder.tex:SetTexelSnappingBias(0)
 
-    local spellNameText = spellReminder:CreateFontString(nil, "OVERLAY")
-    local cooldownText = spellReminder:CreateFontString(nil, "OVERLAY")
+    local spellNameText = spellReminder:CreateFontString()
+    local cooldownText = spellReminder:CreateFontString()
 
     cooldownText:SetPoint("CENTER", spellReminder, "CENTER", 0, -2)
 
-    LRP:AddBorder(spellReminder)
+    LRP.LiquidUI:AddBorder(spellReminder)
 
     function spellReminder:UpdateTextVisibility()
         spellNameText:SetShown(not LiquidRemindersSaved.settings.reminderTypes.SPELL.showIconsOnly)
@@ -83,6 +85,10 @@ function LRP:CreateSpellReminder(callback)
 
     function spellReminder:GetExpirationTime()
         return expirationTime
+    end
+
+    function spellReminder:IsEmpty()
+        return false -- Spell reminders cannot be empty
     end
 
     return spellReminder

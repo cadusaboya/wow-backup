@@ -13,6 +13,7 @@ mod:SetRespawnTime(30)
 --
 
 local darknessComesCount = 1
+local nextBurningShadows = 0
 
 --------------------------------------------------------------------------------
 -- Initialization
@@ -20,7 +21,7 @@ local darknessComesCount = 1
 
 function mod:GetOptions()
 	return {
-		{451026, "CASTBAR"}, -- Darkness Comes
+		{451026, "CASTBAR", "CASTBAR_COUNTDOWN"}, -- Darkness Comes
 		{426735, "DISPEL"}, -- Burning Shadows
 		{428086, "OFF"}, -- Shadow Bolt
 		-- Normal / Heroic
@@ -55,9 +56,10 @@ end
 function mod:OnEngage()
 	darknessComesCount = 1
 	if self:Mythic() then
-		self:CDBar(453212, 7.2) -- Obsidian Beam
-		self:CDBar(426735, 21.2) -- Burning Shadows
-		self:CDBar(453140, 23.4) -- Collapsing Night
+		nextBurningShadows = GetTime() + 24.0
+		self:CDBar(453212, 9.5) -- Obsidian Beam
+		self:CDBar(426735, 24.0) -- Burning Shadows
+		self:CDBar(453140, 25.7) -- Collapsing Night
 	elseif self:Story() then
 		-- Obsidian Blast and Collapsing Darkness are not cast in Follower difficulty
 		self:CDBar(426735, 11.4) -- Burning Shadows
@@ -66,6 +68,11 @@ function mod:OnEngage()
 		self:CDBar(426735, 11.4) -- Burning Shadows
 		self:CDBar(445996, 12.9) -- Collapsing Darkness
 	end
+	local dawnbreakerTrashModule = BigWigs:GetBossModule("The Dawnbreaker Trash", true)
+	if dawnbreakerTrashModule then
+		-- if the boss is pulled we no longer care about the Plant Arathi Bomb bar
+		dawnbreakerTrashModule:StopBar(CL.explosion) -- Plant Arathi Bomb
+	end
 end
 
 --------------------------------------------------------------------------------
@@ -73,14 +80,14 @@ end
 --
 
 function mod:DarknessComes(args)
-	local percent
-	if darknessComesCount == 1 then
+	if darknessComesCount == 1 then -- 1st cast
 		darknessComesCount = darknessComesCount + 1
-		percent = 50
+		self:Message(args.spellId, "cyan", CL.percent:format(50, args.spellName))
 		if self:Mythic() then
-			self:CDBar(453140, 23.8) -- Collapsing Night
-			self:CDBar(426735, 29.2) -- Burning Shadows
-			self:CDBar(453212, 30.9) -- Obsidian Beam
+			nextBurningShadows = GetTime() + 31.7
+			self:CDBar(453140, 23.7) -- Collapsing Night
+			self:CDBar(426735, 31.7) -- Burning Shadows
+			self:CDBar(453212, 32.9) -- Obsidian Beam
 		elseif self:Story() then
 			self:CDBar(426735, 26.3) -- Burning Shadows
 		else -- Normal, Heroic
@@ -88,8 +95,8 @@ function mod:DarknessComes(args)
 			self:CDBar(426735, 26.3) -- Burning Shadows
 			self:CDBar(445996, 27.5) -- Collapsing Darkness
 		end
-	else
-		percent = 1
+	else -- 2nd and final cast
+		self:Message(args.spellId, "cyan", CL.percent:format(1, args.spellName))
 		self:StopBar(426735) -- Burning Shadows
 		if self:Mythic() then
 			self:StopBar(453212) -- Obsidian Beam
@@ -99,13 +106,13 @@ function mod:DarknessComes(args)
 			self:StopBar(445996) -- Collapsing Darkness
 		end
 	end
-	self:Message(args.spellId, "cyan", CL.percent:format(percent, args.spellName))
 	self:CastBar(args.spellId, 15)
 	self:PlaySound(args.spellId, "warning")
 end
 
 function mod:BurningShadows()
-	self:CDBar(426735, 15.7)
+	nextBurningShadows = GetTime() + 16.2
+	self:CDBar(426735, 16.2)
 end
 
 function mod:BurningShadowsApplied(args)
@@ -142,13 +149,25 @@ end
 
 function mod:ObsidianBeam(args)
 	self:Message(args.spellId, "purple")
-	self:CDBar(args.spellId, 24.3)
+	-- 13.3 to Burning Shadows
+	local t = GetTime()
+	if nextBurningShadows - t < 13.3 then
+		nextBurningShadows = t + 13.3
+		self:CDBar(426735, {13.3, 16.2}) -- Burning Shadows
+	end
+	self:CDBar(args.spellId, 25.3)
 	self:PlaySound(args.spellId, "alarm")
 end
 
 function mod:CollapsingNight(args)
 	self:Message(args.spellId, "orange")
-	self:CDBar(args.spellId, 24.8)
+	-- 8.05 to Burning Shadows
+	local t = GetTime()
+	if nextBurningShadows - t < 8.05 then
+		nextBurningShadows = t + 8.05
+		self:CDBar(426735, {8.05, 16.2}) -- Burning Shadows
+	end
+	self:CDBar(args.spellId, 25.3)
 	self:PlaySound(args.spellId, "long")
 end
 

@@ -11,7 +11,8 @@ local eventToShorthand = {
     UNIT_DIED = "UD",
     UNIT_SPELLCAST_START = "USS",
     UNIT_SPELLCAST_SUCCEEDED = "USC",
-    CHAT_MSG_MONSTER_YELL = "CMMY"
+    CHAT_MSG_MONSTER_YELL = "CMMY",
+    CHAT_MSG_RAID_BOSS_EMOTE = "CMRBE"
 }
 
 local function ExportTrigger(trigger)

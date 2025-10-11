@@ -1,43 +1,34 @@
 local _, LRP = ...
 
--- Tooltip
-CreateFrame("GameTooltip", "LRTooltip", UIParent, "GameTooltipTemplate")
+local INFO_TOOLTIP = [[Timeline
+|cff29ff62Right click drag|r to move
+|cff29ff62Scroll|r to zoom
+|cff29ff62Double click|r to create a new reminder
 
-LRP.Tooltip = _G["LRTooltip"]
-LRP.Tooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
-
-LRP.Tooltip:AddFontStrings(
-	LRP.Tooltip:CreateFontString("$parentTextLeft1", nil, "GameTooltipText"),
-	LRP.Tooltip:CreateFontString("$parentTextRight1", nil, "GameTooltipText")
-)
-
-if LRP.isRetail then
-    LRP.Tooltip.TextLeft1:SetFontObject(LRFont13)
-    LRP.Tooltip.TextRight1:SetFontObject(LRFont13)
-end
+Reminders
+|cff29ff62Left click|r to edit
+|cff29ff62Middle mouse click|r to quick-delete
+|cff29ff62Left click drag|r to move
+|cff29ff62Alt + left click drag|r to duplicate]]
 
 -- Main window
 local windowDefaultWidth = 1200
-local windowMinWidth = 800
 
 function LRP:InitializeInterface()
     LRP.window = LRP:CreateWindow("Main", true, true, true)
+
+    LRP.window:RaiseOnClick()
     LRP.window:SetFrameStrata("HIGH")
-    LRP.window:SetResizeBounds(windowMinWidth, 0) -- Height is set based on timeine data
     LRP.window:SetPoint("CENTER")
     LRP.window:Hide()
 
-    LRP.window:SetScript("OnHide", function() LRP:StopSimulation() end)
+    LRP.window:SetScript("OnHide", LRP.handlers.OnWindowClosed)
 
     -- If there's no saved position/size settings for the main window yet, apply some default values
-    local windowSettings = LiquidRemindersSaved.settings.frames["Main"]
-    local windowWidth = windowSettings and windowSettings.width
+    local success = LRP.window:RestoreSize()
 
-    -- If this is the first time the addon loads, and the user has never resized the window yet, apply some default width
-    if not windowWidth then
-        windowWidth = windowDefaultWidth
-
-        LRP.window:SetWidth(windowWidth)
+    if not success then
+        LRP.window:SetWidth(windowDefaultWidth)
     end
 
     -- Discord button
@@ -49,6 +40,8 @@ function LRP:InitializeInterface()
 
     discordButton.tex = discordButton:CreateTexture(nil, "BACKGROUND")
     discordButton.tex:SetTexture("Interface\\AddOns\\TimelineReminders\\Media\\Textures\\Discord.tga")
+    discordButton.tex:SetSnapToPixelGrid(false)
+    discordButton.tex:SetTexelSnappingBias(0)
     discordButton.tex:SetAllPoints()
 
     local discordEditBox = LRP:CreateEditBox(
@@ -100,7 +93,7 @@ function LRP:InitializeInterface()
         end
     )
 
-    LRP:AddTooltip(discordButton, "Join the Discord to receive updates about new features")
+    LRP.LiquidUI:AddTooltip(discordButton, "Join the Discord to receive updates about new features")
     
     -- Settings button
     LRP.window:AddButton(
@@ -121,98 +114,21 @@ function LRP:InitializeInterface()
         end
     )
 
+    -- Information icon
+    local infoButton = LRP:CreateInfoButton(
+        LRP.window.moverFrame,
+        INFO_TOOLTIP
+    )
+
+    infoButton:SetPoint("RIGHT", LRP.window.buttons[3], "LEFT", -2, 0)
+
     -- Timeline
     LRP:InitializeTimeline()
-    
-    local timeline = LRP.timeline
-
-    timeline:SetParent(LRP.window)
-    timeline:SetPoint("TOPLEFT", LRP.window, "TOPLEFT", 16, -140)
-    timeline:SetPoint("TOPRIGHT", LRP.window, "TOPRIGHT", -16, -140)
 
     -- Reminder config
     LRP:InitializeConfig()
+    LRP:InitializeTemplates()
     LRP:InitializeSingleExport()
     LRP:InitializeImportExport()
     LRP:InitializeSettings()
-
-    -- Take care of window frame levels
-    -- i.e. when a window is clicked, it should be "raised" above the other windows
-    local windows = {}
-    local windowRaiseFrame = CreateFrame("Frame", nil, LRP.window)
-    
-    table.insert(windows, LRP.importExportWindow)
-    table.insert(windows, LRP.reminderConfig)
-    table.insert(windows, LRP.confirmWindow)
-    table.insert(windows, LRP.profileWindow)
-
-    local function RaiseWindow(window)
-        local index = tIndexOf(windows, window)
-
-        table.remove(windows, index)
-        table.insert(windows, window)
-
-        for order, w in ipairs(windows) do
-            w:SetFrameLevel(order * 100)
-        end
-    end
-
-    -- When a window is opened, it should appear above other windows that were already opened
-    for _, window in ipairs(windows) do
-        window:SetScript("OnShow", RaiseWindow)
-    end
-
-    -- When a window is clicked, raise it above the other windows
-    windowRaiseFrame:RegisterEvent("GLOBAL_MOUSE_DOWN")
-    windowRaiseFrame:SetScript(
-        "OnEvent",
-        function()
-            local frame = GetMouseFoci()[1]
-            
-            for _ = 1, 5 do
-                if not frame then return end
-                if frame:IsForbidden() then return end
-
-                if tContains(windows, frame) then
-                    RaiseWindow(frame)
-
-                    return
-                else
-                    frame = frame.GetParent and frame:GetParent()
-                end
-            end
-        end
-    )
-
-    windowRaiseFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
-    LRP.window:SetScript(
-        "OnEvent",
-        function()
-            LRP.window:SetPropagateKeyboardInput(true)
-        end
-    )
-
-    -- When escape is pressed, close the most top level window
-    LRP.window:SetScript(
-        "OnKeyDown",
-        function(_, key)
-            if InCombatLockdown() then return end
-
-            if key == "ESCAPE" then
-                LRP.window:SetPropagateKeyboardInput(false)
-
-                for _, window in ipairs_reverse(windows) do
-                    if window:IsShown() then
-                        window:Hide()
-
-                        return
-                    end
-                end
-
-                LRP.window:Hide()
-            else
-                LRP.window:SetPropagateKeyboardInput(true)
-            end
-        end
-    )
 end

@@ -1,0 +1,49 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+    <!-- Raid -->
+    <Script file="TWW/Raids/ManaforgeOmega/PlexusSentinel.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/Loomithar.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/SoulbinderNaazindhri.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/ForgeweaverAraz.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/TheSoulHunters.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/Fractillus.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/NexusKingSalhadaar.lua"/>
+    <Script file="TWW/Raids/ManaforgeOmega/Dimensius.lua"/>
+
+    <!-- Dungeons -->
+    <Script file="TWW/Dungeons/Season-15/AraKara/Anubzekt.lua"/>
+    <Script file="TWW/Dungeons/Season-15/AraKara/Avanoxx.lua"/>
+    <Script file="TWW/Dungeons/Season-15/AraKara/KikatalTheHarvester.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/Dawnbreaker/SpeakerShadowcrown.lua"/>
+    <Script file="TWW/Dungeons/Season-15/Dawnbreaker/Anubikkaj.lua"/>
+    <Script file="TWW/Dungeons/Season-15/Dawnbreaker/Rashanan.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/PrioryOfTheSacredFlame/BaronBraunpyke.lua"/>
+    <Script file="TWW/Dungeons/Season-15/PrioryOfTheSacredFlame/CaptainDailcry.lua"/>
+    <Script file="TWW/Dungeons/Season-15/PrioryOfTheSacredFlame/PrioressMurrpray.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/OperationFloodgate/BigMOMMA.lua"/>
+    <Script file="TWW/Dungeons/Season-15/OperationFloodgate/DemolitionDuo.lua"/>
+    <Script file="TWW/Dungeons/Season-15/OperationFloodgate/GeezleGigazap.lua"/>
+    <Script file="TWW/Dungeons/Season-15/OperationFloodgate/Swampface.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/EcoDomeAldani/Azhiccar.lua"/>
+    <Script file="TWW/Dungeons/Season-15/EcoDomeAldani/TaahbatAndAwazj.lua"/>
+    <Script file="TWW/Dungeons/Season-15/EcoDomeAldani/SoulScribe.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/HallsOfAtonement/Halkias.lua"/>
+    <Script file="TWW/Dungeons/Season-15/HallsOfAtonement/Echelon.lua"/>
+    <Script file="TWW/Dungeons/Season-15/HallsOfAtonement/HighAdjudicatorAleez.lua"/>
+    <Script file="TWW/Dungeons/Season-15/HallsOfAtonement/LordChamberlain.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/TazaveshStreets/Zophex.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshStreets/Menagerie.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshStreets/MailroomMayhem.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshStreets/MyzasOasis.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshStreets/Soazmi.lua"/>
+
+    <Script file="TWW/Dungeons/Season-15/TazaveshGambit/Hylbrande.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshGambit/TimecapnHooktail.lua"/>
+    <Script file="TWW/Dungeons/Season-15/TazaveshGambit/Soleah.lua"/>
+</Ui>

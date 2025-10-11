@@ -9,9 +9,9 @@ local ElvUF = E.oUF
 local _G = _G
 local setmetatable = setmetatable
 local hooksecurefunc = hooksecurefunc
-local type, ipairs, pairs, unpack = type, ipairs, pairs, unpack
+local type, ipairs, pairs, unpack, strmatch = type, ipairs, pairs, unpack, strmatch
 local wipe, max, next, tinsert, date, time = wipe, max, next, tinsert, date, time
-local strfind, strlen, tonumber, tostring = strfind, strlen, tonumber, tostring
+local strlen, tonumber, tostring = strlen, tonumber, tostring
 
 local CopyTable = CopyTable
 local CreateFrame = CreateFrame
@@ -19,10 +19,14 @@ local GetBattlefieldArenaFaction = GetBattlefieldArenaFaction
 local GetGameTime = GetGameTime
 local GetInstanceInfo = GetInstanceInfo
 local GetNumGroupMembers = GetNumGroupMembers
+local GetNumSubgroupMembers = GetNumSubgroupMembers
+local GetPartyAssignment = GetPartyAssignment
 local GetServerTime = GetServerTime
-local GetSpecializationInfoForSpecID = GetSpecializationInfoForSpecID
+local GetSpecializationInfoByID = GetSpecializationInfoByID
+local GetSpecializationInfoForSpecID = C_SpecializationInfo.GetSpecializationInfoForSpecID or GetSpecializationInfoForSpecID
 local HideUIPanel = HideUIPanel
 local InCombatLockdown = InCombatLockdown
+local IsInGroup = IsInGroup
 local IsInRaid = IsInRaid
 local IsLevelAtEffectiveMaxLevel = IsLevelAtEffectiveMaxLevel
 local IsRestrictedAccount = IsRestrictedAccount
@@ -33,26 +37,27 @@ local IsXPUserDisabled = IsXPUserDisabled
 local RequestBattlefieldScoreData = RequestBattlefieldScoreData
 local UIParent = UIParent
 local UIParentLoadAddOn = UIParentLoadAddOn
+local UnitExists = UnitExists
 local UnitFactionGroup = UnitFactionGroup
 local UnitGroupRolesAssigned = UnitGroupRolesAssigned
+local UnitGUID = UnitGUID
+local UnitThreatSituation = UnitThreatSituation
 local UnitHasVehicleUI = UnitHasVehicleUI
-local UnitInParty = UnitInParty
-local UnitInRaid = UnitInRaid
 local UnitIsMercenary = UnitIsMercenary
 local UnitIsPlayer = UnitIsPlayer
-local UnitIsUnit = UnitIsUnit
+local UnitIsVisible = UnitIsVisible
 local UnitSex = UnitSex
 
+local WorldFrame = WorldFrame
 local GetWatchedFactionInfo = GetWatchedFactionInfo
-local GetWatchedFactionData = C_Reputation and C_Reputation.GetWatchedFactionData
+local GetWatchedFactionData = C_Reputation.GetWatchedFactionData
 
 local GetColorDataForItemQuality = ColorManager and ColorManager.GetColorDataForItemQuality
-local GetAuraDataByIndex = C_UnitAuras and C_UnitAuras.GetAuraDataByIndex
-local UnpackAuraData = AuraUtil and AuraUtil.UnpackAuraData
-local UnitAura = UnitAura
+local GetAuraDataByIndex = C_UnitAuras.GetAuraDataByIndex
+local UnpackAuraData = AuraUtil.UnpackAuraData
 
-local GetSpecialization = (E.Classic or E.Cata) and LCS.GetSpecialization or GetSpecialization
-local GetSpecializationInfo = (E.Classic or E.Cata) and LCS.GetSpecializationInfo or GetSpecializationInfo
+local GetSpecialization = (LCS and LCS.GetSpecialization) or C_SpecializationInfo.GetSpecialization or GetSpecialization
+local GetSpecializationInfo = (LCS and LCS.GetSpecializationInfo) or C_SpecializationInfo.GetSpecializationInfo or GetSpecializationInfo
 
 local IsAddOnLoaded = C_AddOns.IsAddOnLoaded
 local StoreEnabled = C_StorePublic.IsEnabled
@@ -60,11 +65,13 @@ local GetClassInfo = C_CreatureInfo.GetClassInfo
 local C_TooltipInfo_GetUnit = C_TooltipInfo and C_TooltipInfo.GetUnit
 local C_TooltipInfo_GetHyperlink = C_TooltipInfo and C_TooltipInfo.GetHyperlink
 local C_TooltipInfo_GetInventoryItem = C_TooltipInfo and C_TooltipInfo.GetInventoryItem
-local C_MountJournal_GetMountIDs = C_MountJournal and C_MountJournal.GetMountIDs
-local C_MountJournal_GetMountInfoByID = C_MountJournal and C_MountJournal.GetMountInfoByID
-local C_MountJournal_GetMountInfoExtraByID = C_MountJournal and C_MountJournal.GetMountInfoExtraByID
+local C_MountJournal_GetMountIDs = C_MountJournal.GetMountIDs
+local C_MountJournal_GetMountInfoByID = C_MountJournal.GetMountInfoByID
+local C_MountJournal_GetMountInfoExtraByID = C_MountJournal.GetMountInfoExtraByID
 local C_PetBattles_IsInBattle = C_PetBattles and C_PetBattles.IsInBattle
-local C_PvP_IsRatedBattleground = C_PvP and C_PvP.IsRatedBattleground
+local C_PvP_IsRatedBattleground = C_PvP.IsRatedBattleground
+local C_Spell_GetSpellCharges = C_Spell.GetSpellCharges
+local C_Spell_GetSpellInfo = C_Spell.GetSpellInfo
 
 local ERR_NOT_IN_COMBAT = ERR_NOT_IN_COMBAT
 local FACTION_ALLIANCE = FACTION_ALLIANCE
@@ -82,9 +89,23 @@ local DispelTypes = E.Libs.Dispel:GetMyDispelTypes()
 
 E.MountIDs = {}
 E.MountText = {}
+E.GroupRoles = {}
+E.GroupUnitsByRole = {
+	TANK = {},
+	HEALER = {},
+	DAMAGER = {},
+	NONE = {}
+}
 
 E.SpecInfoBySpecClass = {} -- ['Protection Warrior'] = specInfo (table)
 E.SpecInfoBySpecID = {} -- [250] = specInfo (table)
+
+E.ThreatPets = {
+	[61146] = true,		-- Monk's Black Ox Statue
+	[103822] = true,	-- Druid's Force of Nature Treants
+	[95072] = true,		-- Shaman's Earth Elemental
+	[61056] = true,		-- Primal Earth Elemental
+}
 
 E.SpecByClass = {
 	DEATHKNIGHT	= { 250, 251, 252 },
@@ -172,6 +193,20 @@ E.SpecName = { -- english locale
 	[72]	= 'Fury',
 	[73]	= 'Protection',
 }
+
+-- the secure header is different on retail because of evokers
+-- if both are registered on non-retail, it will fire on down and up
+function E:RegisterClicks(frame)
+	if E.Retail then
+		frame:RegisterForClicks('AnyDown', 'AnyUp')
+	else
+		frame:RegisterForClicks('AnyUp')
+	end
+end
+
+function E:GetCurrencyIDFromLink(link)
+	return link and tonumber(strmatch(link, 'currency:(%d+)'))
+end
 
 function E:GetDateTime(localTime, unix)
 	if not localTime then -- try to properly handle realm time
@@ -269,19 +304,101 @@ end
 
 do -- other non-english locales require this
 	E.UnlocalizedClasses = {}
-	for k, v in pairs(_G.LOCALIZED_CLASS_NAMES_MALE) do E.UnlocalizedClasses[v] = k end
-	for k, v in pairs(_G.LOCALIZED_CLASS_NAMES_FEMALE) do E.UnlocalizedClasses[v] = k end
+
+	local classMale = _G.LOCALIZED_CLASS_NAMES_MALE
+	local classFemale = _G.LOCALIZED_CLASS_NAMES_FEMALE
+
+	for k, v in pairs(classMale) do E.UnlocalizedClasses[v] = k end
+	for k, v in pairs(classFemale) do E.UnlocalizedClasses[v] = k end
 
 	function E:UnlocalizedClassName(className)
 		return E.UnlocalizedClasses[className]
 	end
 
 	function E:LocalizedClassName(className, unit)
-		local gender = (not unit and E.mygender) or UnitSex(unit)
-		if gender == 3 then
-			return _G.LOCALIZED_CLASS_NAMES_FEMALE[className]
-		else
-			return _G.LOCALIZED_CLASS_NAMES_MALE[className]
+		local gender = (type(unit) == 'number' and unit) or (not unit and E.mygender) or UnitSex(unit)
+		return (gender == 3 and classFemale[className]) or classMale[className]
+	end
+end
+
+function E:GetUnitSpecInfo(unit)
+	if not UnitIsPlayer(unit) then return end
+
+	E.ScanTooltip:SetOwner(WorldFrame, 'ANCHOR_NONE')
+	E.ScanTooltip:SetUnit(unit)
+
+	local _, specLine = TT:GetLevelLine(E.ScanTooltip, 1, true)
+
+	local specText = specLine and specLine.leftText
+	if specText then
+		return E.SpecInfoBySpecClass[specText]
+	end
+end
+
+function E:PopulateSpecInfo()
+	wipe(E.SpecInfoBySpecID)
+	wipe(E.SpecInfoBySpecClass)
+
+	for classFile, specID in next, E.SpecByClass do
+		local info = E.ClassInfoByFile[classFile]
+		if info then -- exclude evoker on mists
+			local classMale, classFemale = E:LocalizedClassName(classFile, 2), E:LocalizedClassName(classFile, 3)
+			for index, id in next, specID do
+				local data = {
+					id = id,
+					index = index,
+					classFile = classFile,
+					className = info.className,
+					classMale = classMale,
+					classFemale = classFemale,
+					englishName = E.SpecName[id]
+				}
+
+				E.SpecInfoBySpecID[id] = data
+
+				for x = 3, 1, -1 do
+					local _, name, desc, icon, role = GetSpecializationInfoForSpecID(id, x)
+					if name then
+						if x == 1 then -- SpecInfoBySpecID
+							data.name = name
+							data.desc = desc
+							data.icon = icon
+							data.role = role
+
+							local specClass = name..' '..info.className
+							E.SpecInfoBySpecClass[specClass] = data
+						else
+							local copy = E:CopyTable({}, data)
+							copy.name = name
+							copy.desc = desc
+							copy.icon = icon
+							copy.role = role
+
+							local localized = (x == 3 and classFemale) or classMale
+							copy.className = localized
+
+							if localized then
+								local specClassLocalized = name..' '..localized
+								E.SpecInfoBySpecClass[specClassLocalized] = copy
+							end
+						end
+					end
+				end
+
+				-- fallback for mop
+				local _, name, desc, icon, role = GetSpecializationInfoByID(id)
+				if name then
+					local specClass = name..' '..info.className
+					if not E.SpecInfoBySpecClass[specClass] then
+						data.name = name
+						data.desc = desc
+						data.icon = icon
+						data.role = role
+
+						E.SpecInfoBySpecClass[specClass] = data
+					end
+				end
+			end
 		end
 	end
 end
@@ -347,20 +464,19 @@ do -- backwards compatibility for GetMouseFocus
 	end
 end
 
-do	-- backwards compatibility for C_Spell
-	local GetSpellInfo = GetSpellInfo
-	local C_Spell_GetSpellInfo = not GetSpellInfo and C_Spell.GetSpellInfo
+do
 	function E:GetSpellInfo(spellID)
-		if not spellID then return end
+		local info = spellID and C_Spell_GetSpellInfo(spellID)
+		if not info then return end
 
-		if C_Spell_GetSpellInfo then
-			local info = C_Spell_GetSpellInfo(spellID)
-			if info then
-				return info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID, info.originalIconID
-			end
-		else
-			return GetSpellInfo(spellID)
-		end
+		return info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID, info.originalIconID
+	end
+
+	function E:GetSpellCharges(spellID)
+		local info = spellID and C_Spell_GetSpellCharges(spellID)
+		if not info then return end
+
+		return info.currentCharges, info.maxCharges, info.cooldownStartTime, info.cooldownDuration, info.chargeModRate
 	end
 
 	local GetSpellCooldown = GetSpellCooldown
@@ -374,21 +490,6 @@ do	-- backwards compatibility for C_Spell
 			local info = C_Spell_GetSpellCooldown(spellID)
 			if info then
 				return info.startTime, info.duration, info.isEnabled, info.modRate
-			end
-		end
-	end
-
-	local GetSpellCharges = GetSpellCharges
-	local C_Spell_GetSpellCharges = C_Spell.GetSpellCharges
-	function E:GetSpellCharges(spellID)
-		if not spellID then return end
-
-		if GetSpellCharges then
-			return GetSpellCharges(spellID)
-		else
-			local info = C_Spell_GetSpellCharges(spellID)
-			if info then
-				return info.currentCharges, info.maxCharges, info.cooldownStartTime, info.cooldownDuration, info.chargeModRate
 			end
 		end
 	end
@@ -418,11 +519,7 @@ end
 
 do
 	function E:GetAuraData(unitToken, index, filter)
-		if E.Retail then
-			return UnpackAuraData(GetAuraDataByIndex(unitToken, index, filter))
-		else
-			return UnitAura(unitToken, index, filter)
-		end
+		return UnpackAuraData(GetAuraDataByIndex(unitToken, index, filter))
 	end
 
 	local function FindAura(key, value, unit, index, filter, ...)
@@ -560,6 +657,10 @@ do
 			color.colorStr = E:RGBToHex(r, g, b, 'ff')
 		end
 
+		if classTag == E.myclass then
+			E.myClassColor = E:ClassColor(E.myclass, true)
+		end
+
 		local db = E.db.general.classColors[classTag]
 		if db then
 			db.r, db.g, db.b = r, g, b
@@ -579,6 +680,10 @@ do
 			if color and (color.r ~= r or color.g ~= g or color.b ~= b) then
 				color.r, color.g, color.b = r, g, b
 				color.colorStr = E:RGBToHex(r, g, b, 'ff')
+
+				if classTag == E.myclass then
+					E.myClassColor = E:ClassColor(E.myclass, true)
+				end
 
 				changed = true
 			end
@@ -662,11 +767,6 @@ do
 end
 
 function E:Dump(object, inspect)
-	if not E:IsAddOnEnabled('Blizzard_DebugTools') then
-		E:Print('Blizzard_DebugTools is disabled.')
-		return
-	end
-
 	local debugTools = IsAddOnLoaded('Blizzard_DebugTools')
 	if not debugTools then UIParentLoadAddOn('Blizzard_DebugTools') end
 
@@ -729,7 +829,7 @@ function E:RegisterPetBattleHideFrames(object, originalParent, originalStrata)
 	object = _G[object] or object
 
 	--If already doing pokemon
-	if E.Retail and C_PetBattles_IsInBattle() then
+	if (E.Retail or E.Mists) and C_PetBattles_IsInBattle() then
 		object:SetParent(E.HiddenFrame)
 	end
 
@@ -781,7 +881,7 @@ function E:RegisterObjectForVehicleLock(object, originalParent)
 	end
 
 	--Check if we are already in a vehicles
-	if (E.Retail or E.Cata) and UnitHasVehicleUI('player') then
+	if (E.Retail or E.Mists) and UnitHasVehicleUI('player') then
 		object:SetParent(E.HiddenFrame)
 	end
 
@@ -915,34 +1015,12 @@ do
 	end
 end
 
-function E:XPIsUserDisabled()
-	return E.Retail and IsXPUserDisabled()
-end
-
 function E:XPIsTrialMax()
-	return E.Retail and (IsRestrictedAccount() or IsTrialAccount() or IsVeteranTrialAccount()) and (E.myLevel == 20)
+	return (IsRestrictedAccount() or IsTrialAccount() or IsVeteranTrialAccount()) and (E.myLevel == 20)
 end
 
 function E:XPIsLevelMax()
-	return IsLevelAtEffectiveMaxLevel(E.mylevel) or E:XPIsUserDisabled() or E:XPIsTrialMax()
-end
-
-function E:GetGroupUnit(unit)
-	if UnitIsUnit(unit, 'player') then return end
-	if strfind(unit, 'party') or strfind(unit, 'raid') then
-		return unit
-	end
-
-	-- returns the unit as raid# or party# when grouped
-	if UnitInParty(unit) or UnitInRaid(unit) then
-		local isInRaid = IsInRaid()
-		for i = 1, GetNumGroupMembers() do
-			local groupUnit = (isInRaid and 'raid' or 'party')..i
-			if UnitIsUnit(unit, groupUnit) then
-				return groupUnit
-			end
-		end
-	end
+	return IsLevelAtEffectiveMaxLevel(E.mylevel) or IsXPUserDisabled() or E:XPIsTrialMax()
 end
 
 function E:GetUnitBattlefieldFaction(unit)
@@ -981,7 +1059,9 @@ local gameMenuLastButtons = {
 
 function E:PositionGameMenuButton()
 	if E.Retail then
-		GameMenuFrame.Header.Text:SetTextColor(unpack(E.media.rgbvaluecolor))
+		if E.private.skins.blizzard.enable and E.private.skins.blizzard.misc then
+			GameMenuFrame.Header.Text:SetTextColor(unpack(E.media.rgbvaluecolor))
+		end
 
 		local anchorIndex = (StoreEnabled and StoreEnabled() and 2) or 1
 		for button in GameMenuFrame.buttonPool:EnumerateActive() do
@@ -1061,38 +1141,22 @@ end
 function E:CompatibleTooltip(tt) -- knock off compatibility
 	if tt.GetTooltipData then return end -- real support exists
 
-	local info = { name = tt:GetName(), lines = {} }
-	info.leftTextName = info.name .. 'TextLeft'
-	info.rightTextName = info.name .. 'TextRight'
+	local info = { lines = {}, name = tt:GetName() }
 
 	tt.GetTooltipData = function()
 		wipe(info.lines)
 
 		for i = 1, tt:NumLines() do
-			local left = _G[info.leftTextName..i]
+			local left = info.name and _G[info.name..'TextLeft'..i]
 			local leftText = left and left:GetText() or nil
 
-			local right = _G[info.rightTextName..i]
+			local right = info.name and _G[info.name..'TextRight'..i]
 			local rightText = right and right:GetText() or nil
 
 			tinsert(info.lines, i, { lineIndex = i, leftText = leftText, rightText = rightText })
 		end
 
 		return info
-	end
-end
-
-function E:GetUnitSpecInfo(unit)
-	if not UnitIsPlayer(unit) then return end
-
-	E.ScanTooltip:SetOwner(UIParent, 'ANCHOR_NONE')
-	E.ScanTooltip:SetUnit(unit)
-	E.ScanTooltip:Show()
-
-	local _, specLine = TT:GetLevelLine(E.ScanTooltip, 1, true)
-	local specText = specLine and specLine.leftText
-	if specText then
-		return E.SpecInfoBySpecClass[specText]
 	end
 end
 
@@ -1111,11 +1175,11 @@ function E:GetClassCoords(classFile, crop, get)
 	end
 end
 
-function E:CropRatio(frame, coords, mult)
-	local left, right, top, bottom = unpack(coords or E.TexCoords)
+function E:CropRatio(width, height, mult)
 	if not mult then mult = 0.5 end
 
-	local width, height = frame:GetSize()
+	local left, right, top, bottom = unpack(E.TexCoords)
+
 	local ratio = width / height
 	if ratio > 1 then
 		local trimAmount = (1 - (1 / ratio)) * mult
@@ -1134,9 +1198,8 @@ function E:ScanTooltip_UnitInfo(unit)
 	if C_TooltipInfo_GetUnit then
 		return C_TooltipInfo_GetUnit(unit)
 	else
-		E.ScanTooltip:SetOwner(UIParent, 'ANCHOR_NONE')
+		E.ScanTooltip:SetOwner(WorldFrame, 'ANCHOR_NONE')
 		E.ScanTooltip:SetUnit(unit)
-		E.ScanTooltip:Show()
 
 		return E.ScanTooltip:GetTooltipData()
 	end
@@ -1146,9 +1209,8 @@ function E:ScanTooltip_InventoryInfo(unit, slot)
 	if C_TooltipInfo_GetInventoryItem then
 		return C_TooltipInfo_GetInventoryItem(unit, slot)
 	else
-		E.ScanTooltip:SetOwner(UIParent, 'ANCHOR_NONE')
+		E.ScanTooltip:SetOwner(WorldFrame, 'ANCHOR_NONE')
 		E.ScanTooltip:SetInventoryItem(unit, slot)
-		E.ScanTooltip:Show()
 
 		return E.ScanTooltip:GetTooltipData()
 	end
@@ -1158,9 +1220,8 @@ function E:ScanTooltip_HyperlinkInfo(link)
 	if C_TooltipInfo_GetHyperlink then
 		return C_TooltipInfo_GetHyperlink(link)
 	else
-		E.ScanTooltip:SetOwner(UIParent, 'ANCHOR_NONE')
+		E.ScanTooltip:SetOwner(WorldFrame, 'ANCHOR_NONE')
 		E.ScanTooltip:SetHyperlink(link)
-		E.ScanTooltip:Show()
 
 		return E.ScanTooltip:GetTooltipData()
 	end
@@ -1202,76 +1263,75 @@ do -- complicated backwards compatible menu
 	end
 end
 
+function E:UnitTankedByGroup(unit)
+	for _, unitToken in next, E.GroupUnitsByRole.TANK do
+		if E:GetThreatSituation(unit, unitToken) == 3 then
+			return unitToken
+		end
+	end
+end
+
+function E:GetThreatSituation(unit, feedbackUnit)
+	if not unit or not E:UnitExists(unit) then return end
+
+	if feedbackUnit and feedbackUnit ~= unit and E:UnitExists(feedbackUnit) then
+		return UnitThreatSituation(feedbackUnit, unit)
+	else
+		return UnitThreatSituation(unit)
+	end
+end
+
+function E:GROUP_ROSTER_UPDATE()
+	local isInRaid = IsInRaid()
+	E.IsInGroup = isInRaid or IsInGroup()
+
+	wipe(E.GroupRoles)
+
+	for _, units in next, E.GroupUnitsByRole do
+		wipe(units)
+	end
+
+	if E.IsInGroup then
+		local group = isInRaid and 'raid' or 'party'
+		for i = 1, (isInRaid and GetNumGroupMembers()) or GetNumSubgroupMembers() do
+			local unit = group..i
+			local guid = UnitGUID(unit)
+			local role = guid and (not E.allowRoles and (GetPartyAssignment('MAINTANK', unit) and 'TANK' or 'NONE') or UnitGroupRolesAssigned(unit))
+			if role then
+				E.GroupRoles[guid] = role
+				E.GroupUnitsByRole[role][guid] = unit
+			end
+		end
+	end
+end
+
+function E:GROUP_LEFT()
+	E.IsInGroup = IsInRaid() or IsInGroup()
+
+	wipe(E.GroupRoles)
+end
+
+function E:UnitExists(unit) -- oUF way
+	return unit and (UnitExists(unit) or UnitIsVisible(unit))
+end
+
 function E:LoadAPI()
+	E:RegisterEvent('GROUP_LEFT')
+	E:RegisterEvent('GROUP_ROSTER_UPDATE')
 	E:RegisterEvent('PLAYER_LEVEL_UP')
 	E:RegisterEvent('PLAYER_ENTERING_WORLD')
 	E:RegisterEvent('PLAYER_REGEN_ENABLED')
 	E:RegisterEvent('PLAYER_REGEN_DISABLED')
 	E:RegisterEvent('UI_SCALE_CHANGED', 'PixelScaleChanged')
 
+	E:GROUP_ROSTER_UPDATE()
 	E:SetupGameMenu()
 
-	if E.Retail then
-		for _, mountID in next, C_MountJournal_GetMountIDs() do
-			local _, _, sourceText = C_MountJournal_GetMountInfoExtraByID(mountID)
-			local _, spellID = C_MountJournal_GetMountInfoByID(mountID)
-			E.MountIDs[spellID] = mountID
-			E.MountText[mountID] = sourceText
-		end
+	if E.Retail or E.Mists then
+		E:PopulateSpecInfo()
+	end
 
-		do -- fill the spec info tables
-			local MALE = _G.LOCALIZED_CLASS_NAMES_MALE
-			local FEMALE = _G.LOCALIZED_CLASS_NAMES_FEMALE
-
-			for classFile, specData in next, E.SpecByClass do
-				local male, female = MALE[classFile], FEMALE[classFile]
-				local info = E.ClassInfoByFile[classFile]
-
-				for index, id in next, specData do
-					local data = {
-						id = id,
-						index = index,
-						classFile = classFile,
-						className = info.className,
-						englishName = E.SpecName[id]
-					}
-
-					E.SpecInfoBySpecID[id] = data
-
-					for x = 3, 1, -1 do
-						local _, name, desc, icon, role = GetSpecializationInfoForSpecID(id, x)
-
-						if x == 1 then -- SpecInfoBySpecID
-							data.name = name
-							data.desc = desc
-							data.icon = icon
-							data.role = role
-
-							E.SpecInfoBySpecClass[name..' '..info.className] = data
-						else
-							local copy = E:CopyTable({}, data)
-							copy.name = name
-							copy.desc = desc
-							copy.icon = icon
-							copy.role = role
-
-							local localized = (x == 3 and female) or male
-							copy.className = localized
-
-							if localized then
-								E.SpecInfoBySpecClass[name..' '..localized] = copy
-							end
-						end
-					end
-				end
-			end
-		end
-
-		E:RegisterEvent('NEUTRAL_FACTION_SELECT_RESULT')
-		E:RegisterEvent('PET_BATTLE_CLOSE', 'AddNonPetBattleFrames')
-		E:RegisterEvent('PET_BATTLE_OPENING_START', 'RemoveNonPetBattleFrames')
-		E:RegisterEvent('PLAYER_SPECIALIZATION_CHANGED', 'CheckRole')
-	else
+	if not E.Retail then
 		E:CompatibleTooltip(E.ScanTooltip)
 		E:CompatibleTooltip(E.ConfigTooltip)
 		E:CompatibleTooltip(E.SpellBookTooltip)
@@ -1282,7 +1342,18 @@ function E:LoadAPI()
 	E.ScanTooltip.GetHyperlinkInfo = E.ScanTooltip_HyperlinkInfo
 	E.ScanTooltip.GetInventoryInfo = E.ScanTooltip_InventoryInfo
 
-	if E.Retail or E.Cata then
+	if E.Retail or E.Mists then
+		for _, mountID in next, C_MountJournal_GetMountIDs() do
+			local _, _, sourceText = C_MountJournal_GetMountInfoExtraByID(mountID)
+			local _, spellID = C_MountJournal_GetMountInfoByID(mountID)
+			E.MountIDs[spellID] = mountID
+			E.MountText[mountID] = sourceText
+		end
+
+		E:RegisterEvent('NEUTRAL_FACTION_SELECT_RESULT')
+		E:RegisterEvent('PLAYER_SPECIALIZATION_CHANGED', 'CheckRole')
+		E:RegisterEvent('PET_BATTLE_CLOSE', 'AddNonPetBattleFrames')
+		E:RegisterEvent('PET_BATTLE_OPENING_START', 'RemoveNonPetBattleFrames')
 		E:RegisterEvent('UNIT_ENTERED_VEHICLE', 'EnterVehicleHideFrames')
 		E:RegisterEvent('UNIT_EXITED_VEHICLE', 'ExitVehicleShowFrames')
 	else

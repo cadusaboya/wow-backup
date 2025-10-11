@@ -2,15 +2,13 @@
 -- Module Declaration
 --
 
-local plugin = BigWigs:NewPlugin("Colors", {
+local plugin, L = BigWigs:NewPlugin("Colors", {
 	"db",
 	"SetColorOptions",
 	"GetColorTable",
 	"GetColor",
 })
 if not plugin then return end
-
-local L = BigWigsAPI:GetLocale("BigWigs")
 
 --------------------------------------------------------------------------------
 -- Options
@@ -103,7 +101,7 @@ local colorOptions = {
 	get = get,
 	set = set,
 	inline = true,
-	order = 3,
+	order = 4,
 	args = {
 		messages = {
 			type = "group",
@@ -203,7 +201,7 @@ local colorOptions = {
 		reset = {
 			type = "execute",
 			name = L.reset,
-			desc = L.resetDesc,
+			desc = L.resetColorsDesc,
 			func = reset,
 			order = 3,
 			width = "full",
@@ -250,7 +248,7 @@ plugin.pluginOptions.args.reset.width = nil --"half"
 plugin.pluginOptions.args.resetAll = {
 	type = "execute",
 	name = L.resetAll,
-	desc = L.resetAllDesc,
+	desc = L.resetAllColorsDesc,
 	func = resetAll,
 	order = 17,
 }

@@ -3,6 +3,16 @@ local _, LRP = ...
 local LibSerialize = LibStub("LibSerialize")
 local LibDeflate = LibStub("LibDeflate")
 
+local INFO_TOOLTIP = [[Use this interface to import someone else's reminders into your timeline, or export your reminders for others to use.
+        
+Reminders can be imported/exported using either an MRT note format, or an encoded string format. They each have their advantages/disadvantages.
+
+|cff2aaef5MRT|r
+The main advantage of exporting your reminders to an MRT format, is that you can paste them in MRT and have them instantly ready for use by your group. The downside is that not all reminder settings are supported. Things like text color, and custom duration per reminder are lost. The user's default settings are used instead.
+
+|cff2aaef5String|r
+Reminders exported to string format contain all reminder settings. On import, you are able to choose which settings are kept. When importing reminders you already have, they are updated (not duplicated).]]
+
 -- Single export window
 local singleExportWindow
 local singleExportString, singleExportStringMRT
@@ -13,6 +23,7 @@ local importExportWindow, buttonFrame, importFrame, exportFrame
 local exportString, exportStringMRT
 local importEditBox, exportEditBox
 local warningFrame, warningTimer
+local confirmWindow
 
 -- Import settings
 local importCheckButtons = {}
@@ -25,7 +36,8 @@ local eventToShorthand = {
     UNIT_DIED = "UD",
     UNIT_SPELLCAST_START = "USS",
     UNIT_SPELLCAST_SUCCEEDED = "USC",
-    CHAT_MSG_MONSTER_YELL = "CMMY"
+    CHAT_MSG_MONSTER_YELL = "CMMY",
+    CHAT_MSG_RAID_BOSS_EMOTE = "CMRBE"
 }
 
 -- MRT export functions
@@ -131,7 +143,8 @@ local function PrepareReminderForImport(reminderData, existingReminder)
 
     -- If this reminder already exists, use its current settings
     -- If not, use default reminder settings
-    local defaultReminder = existingReminder or LiquidRemindersSaved.settings.defaultReminder
+    local _, template = LRP:GetMatchingTemplate(reminderData)
+    local defaultReminder = existingReminder or template or LiquidRemindersSaved.settings.defaultReminder
 
     if not importOptions.duration then
         reminderData.trigger.duration = defaultReminder.trigger.duration
@@ -172,7 +185,6 @@ local function ImportRemindersFromMRT()
 
     local timelineInfo = LRP:GetCurrentTimelineInfo()
     local currentEncounterID = timelineInfo.encounterID
-    local difficulty = timelineInfo.difficulty
 
     local relevantReminderCount = 0
     local irrelevantReminderCount = 0
@@ -199,9 +211,8 @@ local function ImportRemindersFromMRT()
         confirmText = string.format("Are you sure you want to import %d |4reminder:reminders;?|n|n%d |4reminder was:reminders were; ignored because they are intended for a different encounter.", relevantReminderCount, irrelevantReminderCount)
     end
 
-    LRP:ShowConfirmWindow(
-        LRP.importExportWindow,
-        confirmText,
+    confirmWindow:SetText(confirmText)
+    confirmWindow:SetOnConfirm(
         function()
             for encounterID, encounterReminders in pairs(reminders) do
                 if encounterID == "ALL" or encounterID == currentEncounterID then
@@ -210,17 +221,19 @@ local function ImportRemindersFromMRT()
 
                         LRP:ApplyDefaultSettingsToReminder(reminderData)
 
-                        LRP:CreateReminder(id, reminderData, currentEncounterID, difficulty)
+                        LRP:CreateReminder(id, reminderData, false)
                     end
                 end
             end
 
-            LRP:BuildReminderLines()
-
             importEditBox:SetText("")
             LRP.importExportWindow:Hide()
+
+            LRP.handlers.OnImportReminders()
         end
     )
+
+    confirmWindow:Pop(LRP.importExportWindow)
 end
 
 local function ImportRemindersFromString()
@@ -298,9 +311,8 @@ local function ImportRemindersFromString()
         confirmText = string.format("%s|n|n|cFFFF0000Warning: the reminder(s) you are importing are intended for a different difficulty.|r", confirmText)
     end
 
-    LRP:ShowConfirmWindow(
-        LRP.importExportWindow,
-        confirmText,
+    confirmWindow:SetText(confirmText)
+    confirmWindow:SetOnConfirm(
         function()
             for id, reminderData in pairs(data.r) do
                 if LRP:VerifyReminderIntegrity(reminderData) then
@@ -308,16 +320,18 @@ local function ImportRemindersFromString()
 
                     PrepareReminderForImport(reminderData, existingReminder)
 
-                    LRP:CreateReminder(id, reminderData, currentEncounterID, difficulty)
+                    LRP:CreateReminder(id, reminderData, false)
                 end
             end
 
-            LRP:BuildReminderLines()
-
             importEditBox:SetText("")
             LRP.importExportWindow:Hide()
+
+            LRP.handlers.OnImportReminders()
         end
     )
+
+    confirmWindow:Pop(LRP.importExportWindow)
 end
 
 local function ImportReminders()
@@ -545,8 +559,8 @@ local function AddImportOptionCheckButton(title, key, tooltip)
 
     checkButton:SetChecked(LiquidRemindersSaved.settings.importOptions[key])
 
-    LRP:AddTooltip(checkButton, tooltip)
-    LRP:AddTooltip(checkButton.title, tooltip)
+    LRP.LiquidUI:AddTooltip(checkButton, tooltip)
+    LRP.LiquidUI:AddTooltip(checkButton.title, tooltip)
 
     table.insert(importCheckButtons, checkButton)
 end
@@ -620,14 +634,16 @@ local function InitializeImportFrame()
     warningFrame.tex = warningFrame:CreateTexture(nil, "BACKGROUND")
     warningFrame.tex:SetAllPoints()
     warningFrame.tex:SetColorTexture(0, 0, 0, 0.8)
+    warningFrame.tex:SetSnapToPixelGrid(false)
+    warningFrame.tex:SetTexelSnappingBias(0)
 
-    warningFrame.text = warningFrame:CreateFontString(nil, "OVERLAY")
-    warningFrame.text:SetFontObject(LRFont13)
+    warningFrame.text = warningFrame:CreateFontString()
+    warningFrame.text:SetFontObject(LiquidFont13)
     warningFrame.text:SetPoint("CENTER")
 
-    local borderColor = LRP.gs.visual.borderColor
+    local borderColor = LRP.LiquidUI.settings.BORDER_COLOR
 
-    LRP:AddBorder(warningFrame)
+    LRP.LiquidUI:AddBorder(warningFrame)
     warningFrame:SetBorderColor(borderColor.r, borderColor.g, borderColor.b)
 
     -- Import options
@@ -709,36 +725,19 @@ function LRP:InitializeImportExport()
     importExportWindow:SetSize(400, 400)
     importExportWindow:SetParent(LRP.window)
     importExportWindow:SetFrameStrata("DIALOG")
-    importExportWindow:SetFrameLevel(100)
+    importExportWindow:RaiseOnClick()
     importExportWindow:SetResizeBounds(300, 300)
     importExportWindow:Hide()
 
     LRP.importExportWindow = importExportWindow
 
     -- Information icon
-    local infoButton = CreateFrame("Button", nil, importExportWindow.moverFrame)
-
-    infoButton:SetSize(20, 20)
-    infoButton:SetPoint("RIGHT", importExportWindow.buttons[1], "LEFT", -2, 0)
-    infoButton:SetHighlightTexture("Interface\\AddOns\\TimelineReminders\\Media\\Textures\\Help-i-highlight.tga", "ADD")
-    infoButton:SetMouseMotionEnabled(true)
-
-    infoButton.tex = infoButton:CreateTexture()
-    infoButton.tex:SetAllPoints(infoButton)
-    infoButton.tex:SetTexture("Interface\\AddOns\\TimelineReminders\\Media\\Textures\\Help-i.tga")
-
-    LRP:AddTooltip(
-        infoButton,
-[[Use this interface to import someone else's reminders into your timeline, or export your reminders for others to use.
-        
-Reminders can be imported/exported using either an MRT note format, or an encoded string format. They each have their advantages/disadvantages.
-
-|cff2aaef5MRT|r
-The main advantage of exporting your reminders to an MRT format, is that you can paste them in MRT and have them instantly ready for use by your group. The downside is that not all reminder settings are supported. Things like text color, and custom duration per reminder are lost. The user's default settings are used instead.
-
-|cff2aaef5String|r
-Reminders exported to string format contain all reminder settings. On import, you are able to choose which settings are kept. When importing reminders you already have, they are updated (not duplicated).]]
+    local infoButton = LRP:CreateInfoButton(
+        importExportWindow.moverFrame,
+        INFO_TOOLTIP
     )
+
+    infoButton:SetPoint("RIGHT", importExportWindow.buttons[1], "LEFT", -2, 0)
 
     -- Button frame
     buttonFrame = CreateFrame("Frame", nil, importExportWindow)
@@ -761,9 +760,9 @@ Reminders exported to string format contain all reminder settings. On import, yo
     importButton:SetPoint("TOPLEFT", buttonFrame, "TOPLEFT", 4, -4)
     importButton:SetPoint("BOTTOMRIGHT", buttonFrame, "BOTTOM", -2, 0)
 
-    importButton:SetNormalFontObject(LRFont16)
-    importButton:SetHighlightFontObject(LRFont16)
-    importButton:SetDisabledFontObject(LRFont16)
+    importButton:SetNormalFontObject(LiquidFont16)
+    importButton:SetHighlightFontObject(LiquidFont16)
+    importButton:SetDisabledFontObject(LiquidFont16)
 
     -- Export button
     local exportButton = LRP:CreateButton(
@@ -778,9 +777,12 @@ Reminders exported to string format contain all reminder settings. On import, yo
     exportButton:SetPoint("TOPRIGHT", buttonFrame, "TOPRIGHT", -4, -4)
     exportButton:SetPoint("BOTTOMLEFT", buttonFrame, "BOTTOM", 2, 0)
 
-    exportButton:SetNormalFontObject(LRFont16)
-    exportButton:SetHighlightFontObject(LRFont16)
-    exportButton:SetDisabledFontObject(LRFont16)
+    exportButton:SetNormalFontObject(LiquidFont16)
+    exportButton:SetHighlightFontObject(LiquidFont16)
+    exportButton:SetDisabledFontObject(LiquidFont16)
+
+    -- Confirm window
+    confirmWindow = LRP:CreateConfirmWindow()
 
     InitializeImportFrame()
     InitializeExportFrame()

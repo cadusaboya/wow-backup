@@ -1,10 +1,10 @@
-lightweight tag 5308cea4393e6699524d398b086de127e761eb5f patch-11.1.5-01
+lightweight tag a0ea176f951651f6b9c33acb93a61833c1dcec89 12.0.0-02
 Author:	Dave Hendler <sollaires@gmail.com>
-Date:	Thu Apr 10 11:05:24 2025 -0700
+Date:	Wed Oct 8 14:49:46 2025 -0500
 
-commit 5308cea4393e6699524d398b086de127e761eb5f
+commit a0ea176f951651f6b9c33acb93a61833c1dcec89
 Author: Dave Hendler <sollaires@gmail.com>
-Date:   Thu Apr 10 11:05:24 2025 -0700
+Date:   Wed Oct 8 14:49:46 2025 -0500
 
-    Bump version and compatibility for 11.1.5
+    Add Starlight Matrix to currency export
 

@@ -1,16 +1,13 @@
 local _, LUP = ...
 
--- Tooltip
-CreateFrame("GameTooltip", "LRTooltip", UIParent, "GameTooltipTemplate")
-
-LUP.Tooltip = _G["LRTooltip"]
-LUP.Tooltip.TextLeft1:SetFontObject(AUFont13)
+local L = AuraUpdater.L
 
 -- Main window
-local windowWidth = 640
-local windowHeight = 400
+local MIN_WINDOW_WIDTH = 600
+local MIN_WINDOW_HEIGHT = 400
 
 local updateButton, auraCheckButton, otherCheckButton
+local updateList, auraCheckGrid, otherCheckGrid
 
 local function ResizeHeaderButtons(_, buttonFrameWidth)
     local combinedButtonWidth = buttonFrameWidth - 16
@@ -19,17 +16,72 @@ local function ResizeHeaderButtons(_, buttonFrameWidth)
     auraCheckButton:SetWidth(combinedButtonWidth / 3)
 end
 
+-- Called when the installed version of an aura supplied by AuraUpdater changes for the player
+function LUP:OnPlayerAuraUpdate()
+    updateList:Rebuild()
+end
+
+-- Called when we receive a new nickname for a unit
+function LUP:OnNicknameUpdate(unit, nickname)
+    auraCheckGrid:UpdateDisplayNameForUnit(unit, nickname)
+    otherCheckGrid:UpdateDisplayNameForUnit(unit, nickname)
+end
+
+-- Called whenever the versions table for a group member changes (including our own)
+function LUP:OnVersionsTableUpdate(unit, versionsTable)
+    auraCheckGrid:UpdateVersionsTableForUnit(unit, versionsTable)
+    otherCheckGrid:UpdateVersionsTableForUnit(unit, versionsTable)
+end
+
+-- When the MRT hash changes for the player, we want to fully rebuild the other check grid
+-- The reason for this, is that the MRT cell for every row is compared to ours
+function LUP:OnMRTHashUpdate()
+    otherCheckGrid:UpdateVersionsTableForUnit("player", LUP:GetPlayerVersionsTable())
+
+    otherCheckGrid:FullRebuild()
+end
+
+-- Called when we receive a highest addon/weakaura version than those we had previously seen
+-- We want to fully rebuild the checker grids, since this change has to be reflected in every row
+function LUP:OnHighestSeenVersionsUpdate()
+    updateList:Rebuild()
+
+    auraCheckGrid:FullRebuild()
+    otherCheckGrid:FullRebuild()
+end
+
+-- Updates the minimum resize bounds for the AuraUpdater window, based on the min width of the check grids
+-- This is called whenever the titles for a check grid header change
+function LUP:UpdateWindowResizeBounds()
+    local auraCheckGridWidth = auraCheckGrid and auraCheckGrid:GetMinimumWidth() or 0
+    local otherCheckGridWidth = otherCheckGrid and otherCheckGrid:GetMinimumWidth() or 0
+
+    local minWidth = math.max(MIN_WINDOW_WIDTH, auraCheckGridWidth, otherCheckGridWidth)
+    local minHeight = MIN_WINDOW_HEIGHT
+
+    LUP.window:SetResizeBounds(minWidth, minHeight)
+
+    -- If the size of the window is currently smaller than the minimum size, increase it
+    local currentWidth, currentHeight = LUP.window:GetSize()
+
+    LUP.window:SetSize(
+        math.max(currentWidth, minWidth),
+        math.max(currentHeight, minHeight)
+    )
+end
+
 function LUP:InitializeInterface()
     -- Window
-    LUP.window = LUP:CreateWindow("Main", true, true, true)
+    LUP.window = LUP:CreateWindow(nil, true, true, true)
+
+    LUP.window:RaiseOnClick()
     LUP.window:SetFrameStrata("HIGH")
-    LUP.window:SetResizeBounds(windowWidth, windowHeight)
     LUP.window:SetPoint("CENTER")
     LUP.window:Hide()
 
     LUP.window:AddButton(
         "Interface\\Addons\\AuraUpdater\\Media\\Textures\\Cogwheel.tga",
-        "Settings",
+        L["Settings"],
         function()
             LUP.settingsWindow:SetShown(not LUP.settingsWindow:IsShown())
         end
@@ -54,11 +106,13 @@ function LUP:InitializeInterface()
     updateButton.highlight = updateButton:CreateTexture(nil, "HIGHLIGHT")
     updateButton.highlight:SetColorTexture(1, 1, 1, 0.05)
     updateButton.highlight:SetAllPoints()
+    updateButton.highlight:SetSnapToPixelGrid(false)
+    updateButton.highlight:SetTexelSnappingBias(0)
 
     updateButton.text = updateButton:CreateFontString(nil, "OVERLAY")
-    updateButton.text:SetFontObject(AUFont17)
+    updateButton.text:SetFontObject(LiquidFont17)
     updateButton.text:SetPoint("CENTER", updateButton, "CENTER")
-    updateButton.text:SetText(string.format("|cff%sUpdate|r", LUP.gs.visual.colorStrings.white))
+    updateButton.text:SetText(string.format("|cff%s%s|r", LUP.gs.visual.colorStrings.white, L["Update"]))
 
     updateButton:SetScript(
         "OnMouseDown",
@@ -69,8 +123,8 @@ function LUP:InitializeInterface()
         end
     )
 
-    local borderColor = LUP.gs.visual.borderColor
-    LUP:AddBorder(updateButton)
+    local borderColor = LUP.LiquidUI.settings.BORDER_COLOR
+    LUP.LiquidUI:AddBorder(updateButton)
     updateButton:SetBorderColor(borderColor.r, borderColor.g, borderColor.b)
 
     -- Aura check button
@@ -83,11 +137,13 @@ function LUP:InitializeInterface()
     auraCheckButton.highlight = auraCheckButton:CreateTexture(nil, "HIGHLIGHT")
     auraCheckButton.highlight:SetColorTexture(1, 1, 1, 0.05)
     auraCheckButton.highlight:SetAllPoints()
+    auraCheckButton.highlight:SetSnapToPixelGrid(false)
+    auraCheckButton.highlight:SetTexelSnappingBias(0)
 
     auraCheckButton.text = auraCheckButton:CreateFontString(nil, "OVERLAY")
-    auraCheckButton.text:SetFontObject(AUFont17)
+    auraCheckButton.text:SetFontObject(LiquidFont17)
     auraCheckButton.text:SetPoint("CENTER", auraCheckButton, "CENTER")
-    auraCheckButton.text:SetText(string.format("|cff%sAura check|r", LUP.gs.visual.colorStrings.white))
+    auraCheckButton.text:SetText(string.format("|cff%s%s|r", LUP.gs.visual.colorStrings.white, L["Aura check"]))
 
     auraCheckButton:SetScript(
         "OnMouseDown",
@@ -98,7 +154,7 @@ function LUP:InitializeInterface()
         end
     )
 
-    LUP:AddBorder(auraCheckButton)
+    LUP.LiquidUI:AddBorder(auraCheckButton)
     auraCheckButton:SetBorderColor(borderColor.r, borderColor.g, borderColor.b)
 
     -- Other check button
@@ -111,11 +167,13 @@ function LUP:InitializeInterface()
     otherCheckButton.highlight = otherCheckButton:CreateTexture(nil, "HIGHLIGHT")
     otherCheckButton.highlight:SetColorTexture(1, 1, 1, 0.05)
     otherCheckButton.highlight:SetAllPoints()
+    otherCheckButton.highlight:SetSnapToPixelGrid(false)
+    otherCheckButton.highlight:SetTexelSnappingBias(0)
 
     otherCheckButton.text = otherCheckButton:CreateFontString(nil, "OVERLAY")
-    otherCheckButton.text:SetFontObject(AUFont17)
+    otherCheckButton.text:SetFontObject(LiquidFont17)
     otherCheckButton.text:SetPoint("CENTER", otherCheckButton, "CENTER")
-    otherCheckButton.text:SetText(string.format("|cff%sOther check|r", LUP.gs.visual.colorStrings.white))
+    otherCheckButton.text:SetText(string.format("|cff%s%s|r", LUP.gs.visual.colorStrings.white, L["Other check"]))
 
     otherCheckButton:SetScript(
         "OnMouseDown",
@@ -126,7 +184,7 @@ function LUP:InitializeInterface()
         end
     )
 
-    LUP:AddBorder(otherCheckButton)
+    LUP.LiquidUI:AddBorder(otherCheckButton)
     otherCheckButton:SetBorderColor(borderColor.r, borderColor.g, borderColor.b)
 
     -- Sub windows
@@ -145,12 +203,9 @@ function LUP:InitializeInterface()
     LUP.auraCheckWindow:Hide()
     LUP.otherCheckWindow:Hide()
 
-    LUP.window:SetSize(windowWidth, windowHeight)
+    LUP:InitializeSettingsWindow()
 
-    LUP:InitializePopupWindow()
-    LUP:InitializeSettings()
-
-    -- When escape is pressed, cclose the main window
+    -- When escape is pressed, close the main window
     LUP.window:SetScript(
         "OnKeyDown",
         function(_, key)
@@ -165,4 +220,24 @@ function LUP:InitializeInterface()
             end
         end
     )
+
+    -- Update list
+    updateList = LUP:CreateUpdateList(LUP.updateWindow)
+
+    updateList:SetPoint("TOPLEFT", LUP.updateWindow, "TOPLEFT", 4, -4)
+    updateList:SetPoint("BOTTOMRIGHT", LUP.updateWindow, "BOTTOMRIGHT", -1, 4)
+
+    -- Aura check grid
+    auraCheckGrid = LUP:CreateAuraCheckGrid(LUP.auraCheckWindow)
+
+    auraCheckGrid:SetPoint("TOPLEFT", LUP.auraCheckWindow, "TOPLEFT", 4, -4)
+    auraCheckGrid:SetPoint("BOTTOMRIGHT", LUP.auraCheckWindow, "BOTTOMRIGHT", -1, 4)
+
+    -- Other check grid
+    otherCheckGrid = LUP:CreateOtherCheckGrid(LUP.otherCheckWindow)
+
+    otherCheckGrid:SetPoint("TOPLEFT", LUP.otherCheckWindow, "TOPLEFT", 4, -4)
+    otherCheckGrid:SetPoint("BOTTOMRIGHT", LUP.otherCheckWindow, "BOTTOMRIGHT", -1, 4)
+
+    LUP:UpdateWindowResizeBounds()
 end

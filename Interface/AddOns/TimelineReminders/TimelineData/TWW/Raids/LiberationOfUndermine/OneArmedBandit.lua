@@ -293,54 +293,16 @@ if LRP.timelineData[1][2] then
     }
 
     local mythic = {
-        phases = {
-            {
-                event = "SPELL_AURA_REMOVED",
-                value = 461060, -- Spin To Win!
-                count = 1,
-                name = "Rotation 2",
-                shortName = "R2"
-            },
-            {
-                event = "SPELL_AURA_REMOVED",
-                value = 461060, -- Spin To Win!
-                count = 2,
-                name = "Rotation 3",
-                shortName = "R3"
-            },
-            {
-                event = "SPELL_AURA_REMOVED",
-                value = 461060, -- Spin To Win!
-                count = 3,
-                name = "Rotation 4",
-                shortName = "R4"
-            },
-            {
-                event = "SPELL_AURA_REMOVED",
-                value = 461060, -- Spin To Win!
-                count = 4,
-                name = "Rotation 5",
-                shortName = "R5"
-            },
-            {
-                event = "SPELL_AURA_REMOVED",
-                value = 461060, -- Spin To Win!
-                count = 5,
-                name = "Rotation 6",
-                shortName = "R6"
-            },
-            {
-                event = "SPELL_CAST_SUCCESS",
-                value = 465765, -- Maintenance Cycle
-                count = 1,
-                name = "Phase 2",
-                shortName = "P2"
-            },
-        },
+        phases = {},
+        events = {}
+    }
+
+    local mythicBase = {
+        phases = {},
 
         -- Rotation from first Spin To Win! buff dropping to the second one dropping
         interval = 52.3, -- Time between Spin To Win! applying
-        rotation = {
+        oldRotation = {
             -- Spin To Win!
             {
                 event = "SPELL_CAST_START",
@@ -409,6 +371,80 @@ if LRP.timelineData[1][2] then
                 entries = {
                     {60 * 1 +  2.5, 2.5},
                     {60 * 1 + 23.2, 2.5},
+                }
+            },
+        },
+
+        -- Rotation from first Spin To Win! buff applying, to the next Spin To Win!
+        rotation = {
+            -- Spin To Win!
+            {
+                event = "SPELL_CAST_START",
+                value = 461060,
+                show = false,
+                entries = {
+                    {60 * 1 +  7.3, 2},
+                }
+            },
+            {
+                event = "SPELL_CAST_SUCCESS",
+                value = 461060,
+                show = false,
+                entries = {
+                    {60 * 1 +  9.3, 2},
+                }
+            },
+            {
+                event = "SPELL_AURA_APPLIED",
+                value = 461060,
+                color = {71/255, 204/255, 171/255},
+                show = true,
+                entries = {
+                    {60 * 1 +  9.3, 30},
+                }
+            },
+            {
+                event = "SPELL_AURA_REMOVED",
+                value = 461060,
+                show = false,
+                entries = {
+                    {60 * 1 + 39.3},
+                }
+            },
+
+            -- Pay-Line
+            {
+                event = "SPELL_CAST_START",
+                value = 460181,
+                color = {212/255, 148/255, 30/255},
+                show = true,
+                entries = {
+                    {60 * 1 + 18.3, 1},
+                    {60 * 1 + 43.9, 1},
+                }
+            },
+
+            -- Foul Exhaust
+            {
+                event = "SPELL_CAST_START",
+                value = 469993,
+                color = {88/255, 29/255, 224/255},
+                show = true,
+                entries = {
+                    {60 * 1 + 29.2, 2},
+                    {60 * 1 + 48.8, 2},
+                }
+            },
+
+            -- The Big Hit
+            {
+                event = "SPELL_CAST_START",
+                value = 460472,
+                color = {124/255, 119/255, 125/255},
+                show = true,
+                entries = {
+                    {60 * 1 + 23.2, 2.5},
+                    {60 * 1 + 54.8, 2.5},
                 }
             },
         },
@@ -617,9 +653,7 @@ if LRP.timelineData[1][2] then
                 }
             },
         },
-
-        -- Should only include the very first rotation (until the first Spin To Win! drops)
-        -- And the P3 events
+        
         events = {
             -- Spin To Win!
             {
@@ -665,6 +699,7 @@ if LRP.timelineData[1][2] then
                 entries = {
                     {60 * 0 +  4.0, 1},
                     {60 * 0 + 30.8, 1},
+                    {60 * 0 + 51.6, 1},
                 }
             },
 
@@ -677,6 +712,7 @@ if LRP.timelineData[1][2] then
                 entries = {
                     {60 * 0 +  8.9, 2},
                     {60 * 0 + 43.0, 2},
+                    {60 * 0 + 56.5, 2},
                 }
             },
 
@@ -689,78 +725,134 @@ if LRP.timelineData[1][2] then
                 entries = {
                     {60 * 0 + 18.6, 2.5},
                     {60 * 0 + 36.9, 2.5},
+                    {60 * 1 +  2.5, 2.5},
                 }
             },
         }
     }
 
-    -- Add p1 cycles
-    for i = 1, 5 do
-        local rotation = CopyTable(mythic.rotation)
-        local offset = (i - 1) * mythic.interval
+    function mythic:Rebuild(options)
+        local setCount = options.setCount
+        local interval = 52.3 -- Time between Spin To Win! applying
 
-        -- Add offset to all entries
-        for _, eventInfo in ipairs(rotation) do
-            for _, entry in ipairs(eventInfo.entries) do
-                entry[1] = entry[1] + offset
+        local newTimelineData = CopyTable(mythicBase)
+
+        -- Add P1 "phase" changes
+        for i = 1, setCount do
+            table.insert(
+                newTimelineData.phases,
+                {
+                    event = "SPELL_AURA_REMOVED",
+                    value = 461060, -- Spin To Win!
+                    count = i,
+                    name = string.format("Rotation %d", i + 1),
+                    shortName = string.format("R%d", i + 1),
+                }
+            )
+        end
+
+        -- Add phase 2 change
+        table.insert(
+            newTimelineData.phases,
+            {
+                event = "SPELL_CAST_SUCCESS",
+                value = 465765, -- Maintenance Cycle
+                count = 1,
+                name = "Phase 2",
+                shortName = "P2"
+            }
+        )
+
+        -- Add p1 cycles
+        for i = 1, setCount - 1 do
+            local rotation = CopyTable(newTimelineData.rotation)
+            local offset = (i - 1) * interval
+
+            -- Add offset to all entries
+            for _, eventInfo in ipairs(rotation) do
+                for _, entry in ipairs(eventInfo.entries) do
+                    entry[1] = entry[1] + offset
+                end
+            end
+
+            -- Add events to rotation table
+            for j, eventInfo in ipairs(rotation) do
+                tAppendAll(
+                    newTimelineData.events[j].entries,
+                    eventInfo.entries
+                )
             end
         end
 
-        -- Add events to rotation table
-        for j, eventInfo in ipairs(rotation) do
-            tAppendAll(
-                mythic.events[j].entries,
-                eventInfo.entries
-            )
+        -- Find p3 start time from log
+        local logPhaseStart -- Phase 3 start in the log we used
+
+        for _, eventInfo in ipairs(newTimelineData.p3) do
+            if eventInfo.event == "SPELL_CAST_SUCCESS" and eventInfo.value == 465765 then -- Maintenance Cycle
+                logPhaseStart = eventInfo.entries[1][1]
+            end
         end
+
+        -- Find when p3 should start (1 second before next Spin To Win! would start)
+        local phaseThreeStart = 15 + setCount * interval - 1
+
+        -- Subtract p3 start time from all p3 entries
+        -- Add the desired phase start
+        for _, eventInfo in ipairs(newTimelineData.p3) do
+            for _, entry in ipairs(eventInfo.entries) do
+                entry[1] = entry[1] - logPhaseStart
+                entry[1] = entry[1] + phaseThreeStart
+            end
+        end
+        
+        -- Add P3 entries to events table
+        for i, eventInfo in ipairs(newTimelineData.p3) do
+            if newTimelineData.events[i] then
+                tAppendAll(
+                    newTimelineData.events[i].entries,
+                    eventInfo.entries
+                )
+            else
+                table.insert(
+                    newTimelineData.events,
+                    eventInfo
+                )
+            end
+        end
+
+        MergeTable(mythic, newTimelineData)
     end
 
-    -- Find p3 start time from log
-    local logPhaseStart -- Phase 3 start in the log we used
+    -- Options frame
+    do
+        mythic.defaultOptions = {
+            setCount = 5
+        }
 
-    for _, eventInfo in ipairs(mythic.p3) do
-        if eventInfo.event == "SPELL_CAST_SUCCESS" and eventInfo.value == 465765 then -- Maintenance Cycle
-            logPhaseStart = eventInfo.entries[1][1]
-        end
-    end
+        local optionsFrame = CreateFrame("Frame")
 
-    -- Find when p3 should start (1 second before 6th Spin To Win! ends)
-    local phaseThreeStart
+        optionsFrame:SetSize(204, 52)
+        optionsFrame:Hide()
 
-    for _, eventInfo in ipairs(mythic.events) do
-        if eventInfo.event == "SPELL_AURA_APPLIED" and eventInfo.value == 461060 then -- Spin To Win!
-            eventInfo.entries[6][2] = eventInfo.entries[6][2] - 1
-        end
+        -- Set count
+        local setCountSlider = LRP:CreateSlider(
+            optionsFrame,
+            "Spin To Win! count",
+            1,
+            6,
+            function(value)
+                if not LRP.UpdateProfileOption then return end
 
-        if eventInfo.event == "SPELL_AURA_REMOVED" and eventInfo.value == 461060 then -- Spin To Win!
-            eventInfo.entries[6][1] = eventInfo.entries[6][1] - 1
+                LRP:UpdateProfileOption("setCount", value)
+            end,
+            mythic.defaultOptions.setCount
+        )
 
-            phaseThreeStart = eventInfo.entries[6][1]
-        end
-    end
+        setCountSlider:SetWidth(116)
+        setCountSlider:SetPoint("TOP", optionsFrame, "TOP", 0, -16)
 
-    -- Subtract p3 start time from all p3 entries
-    -- Add the desired phase start
-    for _, eventInfo in ipairs(mythic.p3) do
-        for _, entry in ipairs(eventInfo.entries) do
-            entry[1] = entry[1] - logPhaseStart
-            entry[1] = entry[1] + phaseThreeStart
-        end
-    end
-    
-    -- Add P3 entries to events table
-    for i, eventInfo in ipairs(mythic.p3) do
-        if mythic.events[i] then
-            tAppendAll(
-                mythic.events[i].entries,
-                eventInfo.entries
-            )
-        else
-            table.insert(
-                mythic.events,
-                eventInfo
-            )
-        end
+        mythic.optionsFrame = optionsFrame
+        mythic.optionsFrame.setCount = setCountSlider
     end
 
     LRP.timelineData[instanceType][instance].encounters[encounter][1] = heroic

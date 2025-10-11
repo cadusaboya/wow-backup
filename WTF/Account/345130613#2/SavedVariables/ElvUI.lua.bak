@@ -2,6 +2,7 @@
 ElvDB = {
 ["profileKeys"] = {
 ["Caduzinho - Area 52"] = "Caduzinho - Area 52",
+["Caduzinhoo - Area 52"] = "Caduzinho - Area 52",
 },
 ["DisabledAddOns"] = {
 },
@@ -13,6 +14,7 @@ ElvDB = {
 ["class"] = {
 ["Area 52"] = {
 ["Caduzinho"] = "DRUID",
+["Caduzinhoo"] = "MAGE",
 },
 },
 ["profiles"] = {
@@ -52,13 +54,13 @@ ElvDB = {
 ["TopCenterContainerMover"] = "TOP,UIParent,TOP,0,-43",
 ["ElvUIBagMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,30",
 ["ElvUF_FocusMover"] = "BOTTOM,UIParent,BOTTOM,264,115",
-["ElvUF_TargetCastbarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-309,258",
-["PrivateAurasMover"] = "TOPRIGHT,ElvUI_MinimapHolder,BOTTOMLEFT,-10,-5",
+["ElvAB_6"] = "BOTTOM,UIParent,BOTTOM,270,4",
+["PowerBarContainerMover"] = "TOP,UIParent,TOP,0,-93",
 ["PrivateRaidWarningMover"] = "TOP,UIParent,TOP,0,-256",
-["ArenaHeaderMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-49,213",
+["ElvUF_TargetCastbarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-309,258",
 ["ElvUF_TargetTargetMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-438,222",
 ["EventToastMover"] = "TOP,UIParent,TOP,25,-315",
-["PowerBarContainerMover"] = "TOP,UIParent,TOP,0,-93",
+["DurabilityFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,141,-4",
 ["ElvUF_PetCastbarMover"] = "TOPLEFT,ElvUF_Pet,BOTTOMLEFT,0,-1",
 ["VehicleSeatMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,4,-4",
 ["BossBannerMover"] = "TOP,ElvUIParent,TOP,0,-126",
@@ -87,8 +89,8 @@ ElvDB = {
 ["VOICECHAT"] = "TOPLEFT,UIParent,TOPLEFT,146,-4",
 ["ElvUIBankMover"] = "BOTTOMLEFT,LeftChatPanel,BOTTOMLEFT,0,26",
 ["HonorBarMover"] = "TOP,UIParent,TOP,-170,0",
-["ElvAB_6"] = "BOTTOM,UIParent,BOTTOM,270,4",
-["DurabilityFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,141,-4",
+["ArenaHeaderMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-49,213",
+["PrivateAurasMover"] = "TOPRIGHT,ElvUI_MinimapHolder,BOTTOMLEFT,-10,-5",
 ["ElvUF_TankMover"] = "TOPLEFT,UIParent,TOPLEFT,4,-185",
 ["BossHeaderMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-395,-292",
 ["ElvUF_PetMover"] = "BOTTOM,UIParent,BOTTOM,-229,157",
@@ -166,20 +168,6 @@ ElvDB = {
 ["tank"] = {
 ["enable"] = false,
 },
-["pettarget"] = {
-["healPrediction"] = {
-["enable"] = false,
-},
-},
-["raid3"] = {
-["enable"] = false,
-},
-["focustarget"] = {
-["enable"] = true,
-["healPrediction"] = {
-["enable"] = false,
-},
-},
 ["targettarget"] = {
 ["debuffs"] = {
 ["enable"] = false,
@@ -204,6 +192,31 @@ ElvDB = {
 ["xOffset"] = 2,
 ["yOffset"] = 0,
 },
+},
+["raid3"] = {
+["enable"] = false,
+},
+["focustarget"] = {
+["enable"] = true,
+["healPrediction"] = {
+["enable"] = false,
+},
+},
+["pet"] = {
+["infoPanel"] = {
+["height"] = 14,
+},
+["debuffs"] = {
+["enable"] = true,
+},
+["disableTargetGlow"] = false,
+["castbar"] = {
+["iconSize"] = 32,
+},
+["healPrediction"] = {
+["enable"] = false,
+},
+["width"] = 270,
 },
 ["boss"] = {
 ["debuffs"] = {
@@ -370,13 +383,13 @@ ElvDB = {
 ["frameLevel"] = 1,
 },
 ["spacing"] = 5,
-["sortDirection"] = "asc",
-["height"] = 14,
 ["altPowerColor"] = {
 ["b"] = 0.8,
 ["g"] = 0.4,
 ["r"] = 0.2,
 },
+["sortDirection"] = "asc",
+["height"] = 14,
 ["fill"] = "fill",
 },
 ["aurabar"] = {
@@ -471,21 +484,10 @@ ElvDB = {
 ["raid2"] = {
 ["enable"] = false,
 },
-["pet"] = {
-["infoPanel"] = {
-["height"] = 14,
-},
-["debuffs"] = {
-["enable"] = true,
-},
-["disableTargetGlow"] = false,
-["castbar"] = {
-["iconSize"] = 32,
-},
+["pettarget"] = {
 ["healPrediction"] = {
 ["enable"] = false,
 },
-["width"] = 270,
 },
 },
 },
@@ -633,6 +635,48 @@ nil,
 ["bagSize"] = 42,
 },
 },
+["Default"] = {
+["convertPages"] = true,
+["dbConverted"] = 13.9,
+["actionbar"] = {
+["bar6"] = {
+["enabled"] = true,
+["buttonsPerRow"] = 6,
+["buttons"] = 6,
+},
+["microbar"] = {
+["buttons"] = 11,
+},
+["bar5"] = {
+["enabled"] = false,
+["buttonsPerRow"] = 12,
+["buttons"] = 12,
+},
+},
+["chat"] = {
+["panelSnapRightID"] = 4,
+["panelSnapLeftID"] = 1,
+},
+},
+["MAGE"] = {
+["convertPages"] = true,
+["dbConverted"] = 13.9,
+["actionbar"] = {
+["bar6"] = {
+["enabled"] = true,
+["buttonsPerRow"] = 6,
+["buttons"] = 6,
+},
+["microbar"] = {
+["buttons"] = 11,
+},
+["bar5"] = {
+["enabled"] = false,
+["buttonsPerRow"] = 12,
+["buttons"] = 12,
+},
+},
+},
 ["Caduzinho - Area 52"] = {
 ["databars"] = {
 ["threat"] = {
@@ -641,9 +685,6 @@ nil,
 ["height"] = 24,
 },
 ["honor"] = {
-["enable"] = false,
-},
-["experience"] = {
 ["enable"] = false,
 },
 ["azerite"] = {
@@ -658,118 +699,49 @@ nil,
 },
 ["autoTrackReputation"] = true,
 ["valuecolor"] = {
-["b"] = 0.03921568766236305,
-["g"] = 0.4862745404243469,
-["r"] = 1,
+["b"] = 0.9215686917304993,
+["g"] = 0.7803922295570374,
+["r"] = 0.2470588386058807,
 },
 ["tagUpdateRate"] = 0.33,
 ["minimap"] = {
 ["size"] = 140,
 },
 ["objectiveFrameHeight"] = 400,
-["talkingHeadFrameScale"] = 1,
 ["bonusObjectivePosition"] = "AUTO",
+["talkingHeadFrameScale"] = 1,
 },
 ["bags"] = {
 ["itemLevelCustomColorEnable"] = true,
 ["scrapIcon"] = true,
 ["bankWidth"] = 474,
-["bagSize"] = 42,
 ["bankSize"] = 42,
 ["split"] = {
-["bagSpacing"] = 7,
 ["bag4"] = true,
 ["bag2"] = true,
 ["bag3"] = true,
 ["player"] = true,
 ["bag1"] = true,
+["bagSpacing"] = 7,
 },
+["bagSize"] = 42,
 ["bagWidth"] = 474,
 },
-["chat"] = {
-["tabSelectorColor"] = {
-["b"] = 0.03921568766236305,
-["g"] = 0.4862745404243469,
-["r"] = 1,
+["auras"] = {
+["debuffs"] = {
+["size"] = 25,
 },
-["panelWidth"] = 429,
-["panelHeight"] = 182,
-["panelBackdrop"] = "LEFT",
-["panelSnapLeftID"] = 1,
-["panelSnapRightID"] = 4,
-["copyChatLines"] = true,
+["buffs"] = {
+["size"] = 25,
 },
-["dbConverted"] = 13.9,
+},
+["dbConverted"] = 14.02,
 ["layoutSet"] = "dpsCaster",
-["movers"] = {
-["TopCenterContainerMover"] = "TOP,UIParent,TOP,0,-43",
-["ThreatBarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-4,4",
-["MinimapMover"] = "TOPRIGHT,ElvUIParent,TOPRIGHT,-3,-3",
-["PetAB"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,236",
-["ElvUF_FocusCastbarMover"] = "BOTTOM,UIParent,BOTTOM,265,94",
-["LeftChatMover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,5,5",
-["GMMover"] = "TOPLEFT,UIParent,TOPLEFT,4,-102",
-["ElvUF_Raid3Mover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,267",
-["BuffsMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-177,-4",
-["ElvUF_PartyMover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,4,269",
-["BagsMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,34",
-["BossButton"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,484,395",
-["LootFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,250,-104",
-["ZoneAbility"] = "BOTTOM,UIParent,BOTTOM,249,393",
-["SocialMenuMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,4,-187",
-["ElvUF_PetMover"] = "BOTTOM,UIParent,BOTTOM,-229,157",
-["ElvUF_PlayerMover"] = "BOTTOM,UIParent,BOTTOM,-270,289",
-["PrivateRaidWarningMover"] = "TOP,UIParent,TOP,0,-256",
-["ArenaHeaderMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-49,213",
-["DurabilityFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,141,-4",
-["ElvUF_FocusMover"] = "BOTTOM,UIParent,BOTTOM,264,115",
-["ElvUF_TargetCastbarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-412,258",
-["ElvUF_TargetMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-412,289",
-["EventToastMover"] = "TOP,UIParent,TOP,25,-315",
-["PowerBarContainerMover"] = "TOP,UIParent,TOP,0,-93",
-["ElvUF_PetCastbarMover"] = "TOPLEFT,ElvUF_Pet,BOTTOMLEFT,0,-1",
-["VehicleSeatMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,4,-4",
-["BossBannerMover"] = "TOP,ElvUIParent,TOP,0,-126",
-["ExperienceBarMover"] = "TOP,UIParent,TOP,118,0",
-["ElvUF_TargetTargetMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-438,222",
-["ElvUIBankMover"] = "BOTTOMLEFT,LeftChatPanel,BOTTOMLEFT,0,26",
-["VOICECHAT"] = "TOPLEFT,UIParent,TOPLEFT,146,-4",
-["LossControlMover"] = "TOP,UIParent,TOP,0,-499",
-["TorghastChoiceToggle"] = "BOTTOM,UIParent,BOTTOM,0,398",
-["MirrorTimer1Mover"] = "TOP,ElvUIParent,TOP,-1,-96",
-["ElvUF_Raid1Mover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,265",
-["ElvAB_1"] = "BOTTOM,UIParent,BOTTOM,0,4",
-["ElvAB_2"] = "TOPRIGHT,UIParent,TOPRIGHT,-4,-443",
-["BelowMinimapContainerMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-4,-201",
-["TotemTrackerMover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,207",
-["ElvAB_4"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,231",
-["ElvAB_3"] = "BOTTOM,UIParent,BOTTOM,-265,4",
-["AltPowerBarMover"] = "TOP,UIParent,TOP,0,-66",
-["ElvUF_Raid2Mover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,4,269",
-["ElvAB_5"] = "BOTTOM,UIParent,BOTTOM,-28,87",
-["VehicleLeaveButton"] = "BOTTOM,UIParent,BOTTOM,0,143",
-["ReputationBarMover"] = "TOP,UIParent,TOP,-170,0",
-["AddonCompartmentMover"] = "RIGHT,ElvUI_MinimapHolder,RIGHT,-6,10",
-["ObjectiveFrameMover"] = "TOPRIGHT,ElvUIParent,TOPRIGHT,-163,-325",
-["BNETMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-43,-348",
-["ShiftAB"] = "BOTTOM,UIParent,BOTTOM,-88,57",
-["QueueStatusMover"] = "BOTTOMRIGHT,ElvUI_MinimapHolder,BOTTOMRIGHT,-6,25",
-["HonorBarMover"] = "TOP,UIParent,TOP,-170,0",
-["ElvAB_6"] = "BOTTOM,UIParent,BOTTOM,270,4",
-["PrivateAurasMover"] = "TOPRIGHT,ElvUI_MinimapHolder,BOTTOMLEFT,-10,-5",
-["ElvUF_TankMover"] = "TOPLEFT,UIParent,TOPLEFT,4,-185",
-["BossHeaderMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-395,-292",
-["ElvUIBagMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,30",
-["ElvUF_PlayerCastbarMover"] = "BOTTOM,UIParent,BOTTOM,0,195",
-["RightChatMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,4",
-["AlertFrameMover"] = "TOP,ElvUIParent,TOP,0,-21",
-["DebuffsMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-177,-116",
-["ElvUF_AssistMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,5,-248",
-},
+["layoutSetting"] = "dpsCaster",
 ["convertPages"] = true,
 ["tooltip"] = {
-["targetInfo"] = false,
 ["role"] = false,
+["targetInfo"] = false,
 },
 ["unitframe"] = {
 ["units"] = {
@@ -780,34 +752,183 @@ nil,
 ["enable"] = false,
 },
 ["focus"] = {
-["castbar"] = {
-["width"] = 270,
-},
 ["healPrediction"] = {
 ["enable"] = false,
 },
-["width"] = 270,
-},
-["assist"] = {
+["debuffs"] = {
 ["enable"] = false,
+},
+["power"] = {
+["enable"] = false,
+},
+["width"] = 140,
+["height"] = 30,
+["castbar"] = {
+["height"] = 29,
+["width"] = 140,
+},
+},
+["target"] = {
+["debuffs"] = {
+["growthX"] = "RIGHT",
+["enable"] = false,
+["priority"] = "Blacklist,Personal,nonPersonal",
+["anchorPoint"] = "TOPLEFT",
+["maxDuration"] = 0,
+},
+["CombatIcon"] = {
+["anchorPoint"] = "LEFT",
+},
+["healPrediction"] = {
+["enable"] = false,
+["absorbStyle"] = "NORMAL",
+},
+["disableMouseoverGlow"] = true,
+["stagger"] = {
+["enable"] = true,
+["width"] = 10,
+},
+["name"] = {
+["position"] = "RIGHT",
+["text_format"] = "[name]",
+},
+["height"] = 42,
+["buffs"] = {
+["growthX"] = "RIGHT",
+["enable"] = false,
+["priority"] = "Blacklist,Whitelist,blockNoDuration,Personal,nonPersonal",
+["anchorPoint"] = "TOPLEFT",
+},
+["pvp"] = {
+["xOffset"] = 0,
+["yOffset"] = 0,
+["text_format"] = "||cFFB04F4F[pvptimer][mouseover]||r",
+["position"] = "BOTTOM",
+},
+["aurabar"] = {
+["enable"] = false,
+},
+["RestIcon"] = {
+["enable"] = true,
+["yOffset"] = 6,
+["anchorPoint"] = "TOPLEFT",
+["hideAtMaxLevel"] = false,
+["size"] = 22,
+["xOffset"] = -3,
+["color"] = {
+["a"] = 1,
+["b"] = 1,
+["g"] = 1,
+["r"] = 1,
+},
+["defaultColor"] = true,
+["texture"] = "DEFAULT",
+},
+["power"] = {
+["text_format"] = "[classpowercolor][classpower:current:shortvalue][powercolor][  >power:current:shortvalue]",
+["attachTextTo"] = "InfoPanel",
+["EnergyManaRegen"] = false,
+["position"] = "RIGHT",
+["height"] = 22,
+["onlyHealer"] = true,
+["xOffset"] = -2,
+},
+["width"] = 240,
+["castbar"] = {
+["icon"] = false,
+["insideInfoPanel"] = false,
+["height"] = 30,
+["width"] = 240,
+["latency"] = true,
+},
+["health"] = {
+["attachTextTo"] = "InfoPanel",
+["position"] = "LEFT",
+["xOffset"] = 10,
+["text_format"] = "[health:percent]",
+},
+["orientation"] = "LEFT",
+["classbar"] = {
+["detachFromFrame"] = false,
+["verticalOrientation"] = false,
+["enable"] = true,
+["parent"] = "FRAME",
+["altPowerColor"] = {
+["r"] = 0.2,
+["g"] = 0.4,
+["b"] = 0.8,
+},
+["detachedWidth"] = 250,
+["altPowerTextFormat"] = "[altpower:current]",
+["sortDirection"] = "asc",
+["smoothbars"] = false,
+["strataAndLevel"] = {
+["frameStrata"] = "LOW",
+["useCustomLevel"] = false,
+["frameLevel"] = 1,
+["useCustomStrata"] = false,
+},
+["spacing"] = 5,
+["orientation"] = "HORIZONTAL",
+["autoHide"] = false,
+["height"] = 14,
+["fill"] = "fill",
+},
+["partyIndicator"] = {
+["anchorPoint"] = "TOPRIGHT",
+["enable"] = true,
+["scale"] = 1,
+["xOffset"] = -5,
+["yOffset"] = 10,
+},
+["lowmana"] = 30,
 },
 ["raid2"] = {
 ["enable"] = false,
 },
 ["focustarget"] = {
-["enable"] = true,
+["power"] = {
+["enable"] = false,
+},
 ["healPrediction"] = {
 ["enable"] = false,
+},
+["width"] = 140,
+["height"] = 20,
+},
+["targettarget"] = {
+["debuffs"] = {
+["enable"] = false,
+},
+["enable"] = false,
+["threatStyle"] = "GLOW",
+["power"] = {
+["enable"] = false,
+["hideonnpc"] = true,
+},
+["disableMouseoverGlow"] = true,
+["width"] = 240,
+["infoPanel"] = {
+["enable"] = true,
+},
+["name"] = {
+["text_format"] = "[name]",
+},
+["height"] = 18,
+["raidicon"] = {
+["attachTo"] = "LEFT",
+["xOffset"] = 2,
+["yOffset"] = 0,
 },
 },
 ["pet"] = {
 ["debuffs"] = {
 ["enable"] = true,
 },
+["disableTargetGlow"] = false,
 ["healPrediction"] = {
 ["enable"] = false,
 },
-["disableTargetGlow"] = false,
 ["width"] = 270,
 ["infoPanel"] = {
 ["height"] = 14,
@@ -816,18 +937,13 @@ nil,
 ["iconSize"] = 32,
 },
 },
-["pettarget"] = {
-["healPrediction"] = {
-["enable"] = false,
-},
-},
 ["player"] = {
 ["debuffs"] = {
-["enable"] = false,
 ["attachTo"] = "BUFFS",
+["enable"] = false,
 },
-["classbar"] = {
-["height"] = 14,
+["CombatIcon"] = {
+["anchorPoint"] = "RIGHT",
 },
 ["healPrediction"] = {
 ["enable"] = false,
@@ -860,8 +976,8 @@ nil,
 ["xOffset"] = 10,
 ["text_format"] = "[health:percent]",
 },
-["CombatIcon"] = {
-["anchorPoint"] = "RIGHT",
+["classbar"] = {
+["height"] = 14,
 },
 },
 ["raid1"] = {
@@ -880,6 +996,7 @@ nil,
 ["attachTextTo"] = "Frame",
 ["xOffset"] = 2,
 },
+["enable"] = false,
 ["rdebuffs"] = {
 ["xOffset"] = 30,
 ["yOffset"] = 25,
@@ -901,139 +1018,39 @@ nil,
 ["position"] = "LEFT",
 ["text_format"] = "",
 },
+},
+["assist"] = {
 ["enable"] = false,
 },
-["target"] = {
-["debuffs"] = {
-["growthX"] = "RIGHT",
-["enable"] = false,
-["anchorPoint"] = "TOPLEFT",
-["priority"] = "Blacklist,Personal,nonPersonal",
-["maxDuration"] = 0,
-},
-["CombatIcon"] = {
-["anchorPoint"] = "LEFT",
-},
+["pettarget"] = {
 ["healPrediction"] = {
 ["enable"] = false,
-["absorbStyle"] = "NORMAL",
 },
-["disableMouseoverGlow"] = true,
-["stagger"] = {
-["enable"] = true,
-["width"] = 10,
 },
-["name"] = {
-["position"] = "RIGHT",
-["text_format"] = "[name]",
-},
-["height"] = 42,
-["buffs"] = {
-["growthX"] = "RIGHT",
+["party"] = {
+["height"] = 74,
 ["enable"] = false,
-["anchorPoint"] = "TOPLEFT",
-["priority"] = "Blacklist,Whitelist,blockNoDuration,Personal,nonPersonal",
-},
-["pvp"] = {
-["xOffset"] = 0,
-["yOffset"] = 0,
-["text_format"] = "||cFFB04F4F[pvptimer][mouseover]||r",
-["position"] = "BOTTOM",
-},
-["aurabar"] = {
-["enable"] = false,
-},
-["RestIcon"] = {
-["enable"] = true,
-["yOffset"] = 6,
-["anchorPoint"] = "TOPLEFT",
-["hideAtMaxLevel"] = false,
-["size"] = 22,
-["xOffset"] = -3,
-["color"] = {
-["a"] = 1,
-["b"] = 1,
-["g"] = 1,
-["r"] = 1,
-},
-["defaultColor"] = true,
-["texture"] = "DEFAULT",
-},
-["castbar"] = {
-["icon"] = false,
-["insideInfoPanel"] = false,
-["height"] = 30,
-["width"] = 240,
-["latency"] = true,
-},
-["width"] = 240,
 ["power"] = {
-["text_format"] = "[classpowercolor][classpower:current:shortvalue][powercolor][  >power:current:shortvalue]",
-["attachTextTo"] = "InfoPanel",
-["EnergyManaRegen"] = false,
-["position"] = "RIGHT",
-["height"] = 22,
-["onlyHealer"] = true,
-["xOffset"] = -2,
+["height"] = 13,
 },
-["health"] = {
-["attachTextTo"] = "InfoPanel",
-["position"] = "LEFT",
-["xOffset"] = 10,
-["text_format"] = "[health:percent]",
-},
-["orientation"] = "LEFT",
-["classbar"] = {
-["detachFromFrame"] = false,
-["verticalOrientation"] = false,
-["enable"] = true,
-["parent"] = "FRAME",
-["sortDirection"] = "asc",
-["altPowerColor"] = {
-["r"] = 0.2,
-["g"] = 0.4,
-["b"] = 0.8,
-},
-["altPowerTextFormat"] = "[altpower:current]",
-["detachedWidth"] = 250,
-["smoothbars"] = false,
-["strataAndLevel"] = {
-["frameStrata"] = "LOW",
-["useCustomLevel"] = false,
-["frameLevel"] = 1,
-["useCustomStrata"] = false,
-},
-["spacing"] = 5,
-["orientation"] = "HORIZONTAL",
-["autoHide"] = false,
-["height"] = 14,
-["fill"] = "fill",
-},
-["partyIndicator"] = {
-["anchorPoint"] = "TOPRIGHT",
-["enable"] = true,
-["scale"] = 1,
-["xOffset"] = -5,
-["yOffset"] = 10,
-},
-["lowmana"] = 30,
+["width"] = 231,
 },
 ["boss"] = {
-["debuffs"] = {
-["sizeOverride"] = 27,
-["yOffset"] = 0,
-["spacing"] = 2,
-["maxDuration"] = 300,
-["xOffset"] = -2,
-},
 ["health"] = {
 ["text_format"] = "[health:percent]",
+},
+["debuffs"] = {
+["xOffset"] = -2,
+["yOffset"] = 0,
+["sizeOverride"] = 27,
+["spacing"] = 2,
+["maxDuration"] = 300,
 },
 ["spacing"] = 15,
 ["castbar"] = {
 ["icon"] = false,
-["width"] = 150,
 ["height"] = 10,
+["width"] = 150,
 ["customColor"] = {
 ["color"] = {
 ["a"] = 1,
@@ -1056,46 +1073,13 @@ nil,
 },
 ["height"] = 35,
 ["buffs"] = {
-["sizeOverride"] = 27,
 ["xOffset"] = 2,
 ["yOffset"] = 0,
-["anchorPoint"] = "RIGHT",
+["sizeOverride"] = 27,
 ["spacing"] = 2,
+["anchorPoint"] = "RIGHT",
 ["maxDuration"] = 300,
 },
-},
-["targettarget"] = {
-["debuffs"] = {
-["enable"] = false,
-},
-["enable"] = false,
-["threatStyle"] = "GLOW",
-["power"] = {
-["enable"] = false,
-["hideonnpc"] = true,
-},
-["disableMouseoverGlow"] = true,
-["width"] = 240,
-["infoPanel"] = {
-["enable"] = true,
-},
-["name"] = {
-["text_format"] = "[name]",
-},
-["height"] = 18,
-["raidicon"] = {
-["attachTo"] = "LEFT",
-["xOffset"] = 2,
-["yOffset"] = 0,
-},
-},
-["party"] = {
-["height"] = 74,
-["enable"] = false,
-["power"] = {
-["height"] = 13,
-},
-["width"] = 231,
 },
 },
 ["colors"] = {
@@ -1237,22 +1221,92 @@ nil,
 },
 },
 },
-["layoutSetting"] = "dpsCaster",
+["movers"] = {
+["MinimapMover"] = "TOPRIGHT,ElvUIParent,TOPRIGHT,-3,-3",
+["TopCenterContainerMover"] = "TOP,UIParent,TOP,0,-43",
+["ThreatBarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-4,4",
+["ElvUF_FocusCastbarMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-188,331",
+["PetAB"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-4,237",
+["ElvUF_FocusTargetMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-188,312",
+["LeftChatMover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,5,5",
+["GMMover"] = "TOPLEFT,UIParent,TOPLEFT,4,-102",
+["ElvUF_Raid3Mover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,267",
+["ElvUF_PartyMover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,4,269",
+["BuffsMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-177,-4",
+["BagsMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,34",
+["BossButton"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,484,395",
+["LootFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,250,-104",
+["ZoneAbility"] = "BOTTOM,UIParent,BOTTOM,249,393",
+["SocialMenuMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,4,-187",
+["ElvUF_PlayerMover"] = "BOTTOM,UIParent,BOTTOM,-270,289",
+["ElvUF_PetMover"] = "BOTTOM,UIParent,BOTTOM,-229,157",
+["ArenaHeaderMover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,301",
+["PrivateRaidWarningMover"] = "TOP,UIParent,TOP,0,-256",
+["ElvAB_6"] = "BOTTOM,ElvUIParent,BOTTOM,271,4",
+["ElvUF_FocusMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-328,331",
+["PrivateAurasMover"] = "TOPRIGHT,ElvUI_MinimapHolder,BOTTOMLEFT,-10,-5",
+["ElvUIBankMover"] = "BOTTOMLEFT,LeftChatPanel,BOTTOMLEFT,0,26",
+["EventToastMover"] = "TOP,UIParent,TOP,25,-315",
+["PowerBarContainerMover"] = "TOP,UIParent,TOP,0,-93",
+["ElvUF_PetCastbarMover"] = "TOPLEFT,ElvUF_Pet,BOTTOMLEFT,0,-1",
+["VehicleSeatMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,4,-4",
+["BossBannerMover"] = "TOP,ElvUIParent,TOP,0,-126",
+["ExperienceBarMover"] = "TOP,UIParent,TOP,0,0",
+["VOICECHAT"] = "TOPLEFT,UIParent,TOPLEFT,146,-4",
+["ElvUF_TargetMover"] = "BOTTOM,ElvUIParent,BOTTOM,271,289",
+["TotemTrackerMover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,207",
+["LossControlMover"] = "TOP,UIParent,TOP,0,-499",
+["TorghastChoiceToggle"] = "BOTTOM,UIParent,BOTTOM,0,398",
+["MirrorTimer1Mover"] = "TOP,ElvUIParent,TOP,-1,-96",
+["ElvUF_Raid1Mover"] = "BOTTOMLEFT,UIParent,BOTTOMLEFT,4,265",
+["ElvAB_1"] = "BOTTOM,UIParent,BOTTOM,0,4",
+["ElvAB_2"] = "TOPRIGHT,UIParent,TOPRIGHT,-4,-443",
+["BelowMinimapContainerMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-4,-201",
+["ElvUF_TargetTargetMover"] = "BOTTOMRIGHT,ElvUIParent,BOTTOMRIGHT,-438,222",
+["ElvAB_4"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,231",
+["ElvAB_3"] = "BOTTOM,UIParent,BOTTOM,-265,4",
+["AltPowerBarMover"] = "TOP,UIParent,TOP,0,-66",
+["ElvUF_Raid2Mover"] = "BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,4,269",
+["ElvAB_5"] = "BOTTOM,UIParent,BOTTOM,-28,87",
+["VehicleLeaveButton"] = "BOTTOM,UIParent,BOTTOM,0,143",
+["ReputationBarMover"] = "TOP,UIParent,TOP,-170,0",
+["AddonCompartmentMover"] = "RIGHT,ElvUI_MinimapHolder,RIGHT,-6,10",
+["ObjectiveFrameMover"] = "TOPRIGHT,ElvUIParent,TOPRIGHT,-163,-325",
+["BNETMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-43,-348",
+["ShiftAB"] = "BOTTOM,UIParent,BOTTOM,-88,57",
+["QueueStatusMover"] = "BOTTOMRIGHT,ElvUI_MinimapHolder,BOTTOMRIGHT,-6,25",
+["HonorBarMover"] = "TOP,UIParent,TOP,-170,0",
+["ElvUF_TargetCastbarMover"] = "BOTTOM,ElvUIParent,BOTTOM,271,260",
+["DurabilityFrameMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,141,-4",
+["ElvUF_TankMover"] = "TOPLEFT,UIParent,TOPLEFT,4,-185",
+["BossHeaderMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-395,-292",
+["ElvUIBagMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,30",
+["ElvUF_PlayerCastbarMover"] = "BOTTOM,UIParent,BOTTOM,0,195",
+["RightChatMover"] = "BOTTOMRIGHT,UIParent,BOTTOMRIGHT,-4,4",
+["AlertFrameMover"] = "TOP,ElvUIParent,TOP,0,-21",
+["DebuffsMover"] = "TOPRIGHT,UIParent,TOPRIGHT,-177,-116",
+["ElvUF_AssistMover"] = "TOPLEFT,ElvUIParent,TOPLEFT,5,-248",
+},
 ["cooldown"] = {
 ["enable"] = false,
 },
-["auras"] = {
-["debuffs"] = {
-["size"] = 25,
+["chat"] = {
+["tabSelectorColor"] = {
+["b"] = 0.9215686917304993,
+["g"] = 0.7803922295570374,
+["r"] = 0.2470588386058807,
 },
-["buffs"] = {
-["size"] = 25,
+["panelWidth"] = 429,
+["panelHeight"] = 182,
+["panelBackdrop"] = "LEFT",
+["panelSnapLeftID"] = 1,
+["panelSnapRightID"] = 4,
+["copyChatLines"] = true,
 },
 },
-},
-["Default"] = {
+["Caduzinhoo - Area 52"] = {
 ["convertPages"] = true,
-["dbConverted"] = 13.87,
+["dbConverted"] = 13.9,
 ["actionbar"] = {
 ["bar6"] = {
 ["enabled"] = true,
@@ -1268,15 +1322,12 @@ nil,
 ["buttons"] = 12,
 },
 },
-["chat"] = {
-["panelSnapLeftID"] = 1,
-["panelSnapRightID"] = 4,
-},
 },
 },
 ["gold"] = {
 ["Area 52"] = {
-["Caduzinho"] = 92031086,
+["Caduzinho"] = 565743933,
+["Caduzinhoo"] = 1159283344,
 },
 },
 ["namespaces"] = {
@@ -1295,6 +1346,7 @@ nil,
 ["faction"] = {
 ["Area 52"] = {
 ["Caduzinho"] = "Horde",
+["Caduzinhoo"] = "Horde",
 },
 },
 ["global"] = {
@@ -1311,31 +1363,47 @@ nil,
 nil,
 true,
 },
-[7] = {
+nil,
+nil,
+nil,
+nil,
+{
 nil,
 nil,
 nil,
 true,
 },
-[15] = {
+nil,
+nil,
+nil,
+nil,
+nil,
+nil,
+nil,
+nil,
+nil,
+{
 nil,
 nil,
 nil,
 true,
 },
-[20] = {
+nil,
+nil,
+nil,
+{
 nil,
 nil,
 nil,
 true,
 },
-[24] = {
+{
 nil,
 nil,
 nil,
 true,
 },
-[25] = {
+[23] = {
 nil,
 nil,
 nil,
@@ -1347,31 +1415,43 @@ nil,
 nil,
 true,
 },
-[35] = {
+[28] = {
 nil,
 nil,
 nil,
 true,
 },
-[42] = {
+[30] = {
 nil,
 nil,
 nil,
 true,
 },
-[47] = {
+[57] = {
 nil,
 nil,
 nil,
 true,
 },
-[51] = {
+[38] = {
 nil,
 nil,
 nil,
 true,
 },
 [54] = {
+nil,
+nil,
+nil,
+true,
+},
+[50] = {
+nil,
+nil,
+nil,
+true,
+},
+[45] = {
 nil,
 nil,
 nil,
@@ -1386,14 +1466,31 @@ true,
 ElvPrivateDB = {
 ["profileKeys"] = {
 ["Caduzinho - Area 52"] = "Caduzinho - Area 52",
+["Caduzinhoo - Area 52"] = "Caduzinhoo - Area 52",
 },
 ["profiles"] = {
 ["Caduzinho - Area 52"] = {
+["unitframe"] = {
+["disabledBlizzardFrames"] = {
+["party"] = false,
+["raid"] = false,
+},
+},
 ["general"] = {
 ["replaceBlizzFonts"] = false,
 },
+["nameplates"] = {
+["enable"] = false,
+},
 ["bags"] = {
 ["bagBar"] = true,
+["enable"] = false,
+},
+["theme"] = "class",
+["install_complete"] = 13.87,
+},
+["Caduzinhoo - Area 52"] = {
+["bags"] = {
 ["enable"] = false,
 },
 ["unitframe"] = {
@@ -1405,8 +1502,7 @@ ElvPrivateDB = {
 ["nameplates"] = {
 ["enable"] = false,
 },
-["theme"] = "class",
-["install_complete"] = 13.87,
+["install_complete"] = 13.9,
 },
 },
 }

@@ -1,8 +1,9 @@
 # LittleWigs
 
-## [v11.1.43](https://github.com/BigWigsMods/LittleWigs/tree/v11.1.43) (2025-05-09)
-[Full Changelog](https://github.com/BigWigsMods/LittleWigs/compare/v11.1.42...v11.1.43) [Previous Releases](https://github.com/BigWigsMods/LittleWigs/releases)
+## [v11.2.37](https://github.com/BigWigsMods/LittleWigs/tree/v11.2.37) (2025-10-09)
+[Full Changelog](https://github.com/BigWigsMods/LittleWigs/compare/v11.2.36...v11.2.37) [Previous Releases](https://github.com/BigWigsMods/LittleWigs/releases)
 
-- MoP: Add Mists toc (#1339)  
-- Delves/SidestreetSluice/Geargrave: Cleanup  
-- Delves/SidestreetSluice/Geargrave: Fix enablement in The Spiral Weave  
+- Legion/VaultOfTheWardens/Ashgolm: Fix invalid journal ID error  
+- Legion/EyeOfAzshara/Trash: Filter RP casts, sound updates  
+- Legion/HallsOfValor/Trash: Throttle Charged Pulse  
+- Legion/HallsOfValor/God-KingSkovald: Delay Odyn enablement on win, fixes #1433  

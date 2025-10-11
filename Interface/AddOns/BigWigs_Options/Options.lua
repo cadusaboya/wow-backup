@@ -3,9 +3,11 @@ local BigWigs = BigWigs
 local options = {}
 
 local C = BigWigs.C
+local loader = BigWigsLoader
+local API = BigWigsAPI
 
-local L = BigWigsAPI:GetLocale("BigWigs")
-local CL = BigWigsAPI:GetLocale("BigWigs: Common")
+local L = API:GetLocale("BigWigs")
+local CL = API:GetLocale("BigWigs: Common")
 
 local ldbi = LibStub("LibDBIcon-1.0")
 local acr = LibStub("AceConfigRegistry-3.0")
@@ -14,8 +16,6 @@ local AceGUI = LibStub("AceGUI-3.0")
 local adbo = LibStub("AceDBOptions-3.0")
 local lds = LibStub("LibDualSpec-1.0", true)
 
-local loader = BigWigsLoader
-local API = BigWigsAPI
 options.SendMessage = loader.SendMessage
 local UnitName = loader.UnitName
 
@@ -41,18 +41,19 @@ end
 
 local colorModule
 local soundModule
-local configFrame, isPluginOpen
+local configFrame
 
 local showToggleOptions, getAdvancedToggleOption = nil, nil
-local toggleOptionsStatusTable = {}
+local toggleOptionsStatusTable, lastOptionsTab = {}, nil
 
-local C_EncounterJournal_GetSectionInfo = (loader.isClassic and not loader.isMists) and function(key)
-	local info = loader.isCata and C_EncounterJournal.GetSectionInfo(key)
+local C_EncounterJournal_GetSectionInfo = loader.isClassic and function(key)
+	local info = (loader.isCata or loader.isMists) and C_EncounterJournal.GetSectionInfo(key)
 	if info then
 		-- Cataclysm only has section info for Cataclysm content, return it if found
+		-- Mists has all dungeon content, but is missing pre-Cata raids
 		return info
 	end
-	info = BigWigsAPI:GetLocale("BigWigs: Encounter Info")[key]
+	info = API:GetLocale("BigWigs: Encounter Info")[key]
 	if info then
 		-- Options uses a few more fields, so copy the entry and include them
 		local tbl = {}
@@ -65,21 +66,19 @@ local C_EncounterJournal_GetSectionInfo = (loader.isClassic and not loader.isMis
 	end
 end or C_EncounterJournal.GetSectionInfo
 
-local getOptions
-local acOptions = {
+local aceConfigTableMainBigWigsTab = {
 	type = "group",
 	name = "BigWigs",
 	get = function(info)
-		return BigWigs.db.profile[info[#info]]
+		return loader.db.profile[info[#info]]
 	end,
 	set = function(info, value)
 		local key = info[#info]
-		BigWigs.db.profile[key] = value
-		options:SendMessage("BigWigs_CoreOptionToggled", key, value)
+		loader.db.profile[key] = value
 	end,
 	args = {
 		general = {
-			order = 20,
+			order = 0,
 			type = "group",
 			name = "BigWigs",
 			args = {
@@ -251,7 +250,45 @@ local acOptions = {
 	},
 }
 
+local ConstructMainBigWigsTab
 do
+	local ConstructToolsTab
+	do
+		local aceConfigTableToolsTab = {
+			type = "group",
+			name = L.tools,
+			get = function(info)
+				return loader.db.profile[info[#info]]
+			end,
+			set = function(info, value)
+				local key = info[#info]
+				loader.db.profile[key] = value
+			end,
+			args = {
+				tools = {
+					order = 1,
+					type = "group",
+					name = L.tools,
+					args = {
+						toolsDesc = {
+							type = "description",
+							name = L.toolsDesc,
+							fontSize = "large",
+							order = 0,
+							width = "full",
+						},
+					},
+				},
+			},
+		}
+		function ConstructToolsTab()
+			for key, optionsTable in next, API.GetToolOptions() do
+				aceConfigTableToolsTab.args.tools.args[key] = optionsTable
+			end
+			return aceConfigTableToolsTab
+		end
+	end
+
 	local addonName, addonTable = ...
 	local f = CreateFrame("Frame")
 	f:RegisterEvent("ADDON_LOADED")
@@ -259,27 +296,27 @@ do
 		if addon ~= addonName then return end
 		f:UnregisterEvent("ADDON_LOADED")
 
-		acOptions.args.general.args.profileOptions = {
+		aceConfigTableMainBigWigsTab.args.general.args.profileOptions = {
 			type = "group",
 			childGroups = "tab",
 			order = 100,
 			args = {
-				profile = adbo:GetOptionsTable(BigWigs.db),
+				profile = adbo:GetOptionsTable(loader.db),
 				export = addonTable.sharingOptions.exportSection,
 				import = addonTable.sharingOptions.importSection,
 			},
 		}
-		acOptions.args.general.args.profileOptions.name = "|TInterface\\AddOns\\BigWigs\\Media\\Icons\\Menus\\Profile:20|t " .. acOptions.args.general.args.profileOptions.args.profile.name
-		acOptions.args.general.args.profileOptions.args.profile.order = 1
+		aceConfigTableMainBigWigsTab.args.general.args.profileOptions.name = "|TInterface\\AddOns\\BigWigs\\Media\\Icons\\Menus\\Profile:20|t " .. aceConfigTableMainBigWigsTab.args.general.args.profileOptions.args.profile.name
+		aceConfigTableMainBigWigsTab.args.general.args.profileOptions.args.profile.order = 1
 
 		if lds then
-			lds:EnhanceOptions(acOptions.args.general.args.profileOptions.args.profile, BigWigs.db)
+			lds:EnhanceOptions(aceConfigTableMainBigWigsTab.args.general.args.profileOptions.args.profile, loader.db)
 		end
 
-		acr:RegisterOptionsTable("BigWigs", getOptions, true)
+		acr:RegisterOptionsTable("BigWigs", ConstructMainBigWigsTab, true)
+		acr:RegisterOptionsTable("BigWigsTools", ConstructToolsTab, true)
 		acd:SetDefaultSize("BigWigs", 858, 660)
-
-		acr.RegisterCallback(options, "ConfigTableChange")
+		acd:SetDefaultSize("BigWigsTools", 858, 660)
 
 		colorModule = BigWigs:GetPlugin("Colors")
 		soundModule = BigWigs:GetPlugin("Sounds")
@@ -474,7 +511,7 @@ local function advancedToggles(dbKey, module, check)
 
 	local isPrivateAura = hasOptionFlag(dbKey, module, "PRIVATE")
 
-	if bit.band(dbv, C.MESSAGE) == C.MESSAGE then
+	if dbKey ~= "altpower" and dbKey ~= "infobox" then
 		-- Emphasize
 		if not isPrivateAura or hasOptionFlag(dbKey, module, "ME_ONLY_EMPHASIZE") then
 			advOpts[#advOpts+1] = getSlaveToggle(L.EMPHASIZE, L.EMPHASIZE_desc, dbKey, module, C.EMPHASIZE, check, 0.3, module:GetMenuIcon("EMPHASIZE"))
@@ -490,7 +527,7 @@ local function advancedToggles(dbKey, module, check)
 		--
 
 		-- Cast Bars & Cast Countdowns
-		if bit.band(dbv, C.CASTBAR) == C.CASTBAR and hasOptionFlag(dbKey, module, "CASTBAR") then
+		if hasOptionFlag(dbKey, module, "CASTBAR") then
 			advOpts[#advOpts+1] = getSlaveToggle(L.CASTBAR, L.CASTBAR_desc, dbKey, module, C.CASTBAR, check, 0.3, module:GetMenuIcon("CASTBAR"))
 			advOpts[#advOpts+1] = getSlaveToggle(L.CASTBAR_COUNTDOWN, L.CASTBAR_COUNTDOWN_desc, dbKey, module, C.CASTBAR_COUNTDOWN, check, 0.5, module:GetMenuIcon("CASTBAR_COUNTDOWN"))
 		end
@@ -508,7 +545,7 @@ local function advancedToggles(dbKey, module, check)
 		--
 	end
 
-	if bit.band(dbv, C.NAMEPLATE) == C.NAMEPLATE and hasOptionFlag(dbKey, module, "NAMEPLATE") then
+	if hasOptionFlag(dbKey, module, "NAMEPLATE") then
 		advOpts[#advOpts+1] = getSlaveToggle(L.NAMEPLATE, L.NAMEPLATE_desc, dbKey, module, C.NAMEPLATE, check, 0.3, module:GetMenuIcon("NAMEPLATE"))
 	end
 
@@ -519,7 +556,7 @@ local function advancedToggles(dbKey, module, check)
 	end
 	--
 
-	if bit.band(dbv, C.MESSAGE) == C.MESSAGE then
+	if dbKey ~= "altpower" and dbKey ~= "infobox" then
 		if API:HasVoicePack() then
 			advOpts[#advOpts+1] = getSlaveToggle(L.VOICE, L.VOICE_desc, dbKey, module, C.VOICE, check, 0.3, module:GetMenuIcon("VOICE"))
 		end
@@ -1003,16 +1040,19 @@ local function privateAuraDropdownValueChanged(widget, _, value)
 	if value == default then
 		value = nil
 	end
-	module.db.profile[key] = value
+
+	local sDB = soundModule.db.profile["privateaura"]
+	if not sDB[module.name] then
+		sDB[module.name] = {}
+	end
+	sDB[module.name][key] = value
 end
 
 local populatePrivateAuraOptions
 local function privateAuraResetOnClick(widget)
+	local sDB = soundModule.db.profile["privateaura"]
 	for module, paOptions in next, widget:GetUserData("privateAuraSoundOptions") do
-		for _, option in next, paOptions do
-			local key = ("pa_%d"):format(option[1])
-			module.db.profile[key] = nil
-		end
+		sDB[module.name] = nil
 	end
 	populatePrivateAuraOptions(widget:GetUserData("scrollFrame"))
 end
@@ -1033,6 +1073,7 @@ function populatePrivateAuraOptions(widget)
 	local privateAuraSoundOptions = widget:GetUserData("privateAuraSoundOptions")
 	local soundList = LibStub("LibSharedMedia-3.0"):List("sound")
 	local defaultSound = soundModule:GetDefaultSound("privateaura")
+	local sDB = soundModule.db.profile["privateaura"]
 	-- preserve module order
 	for _, module in ipairs(widget:GetUserData("moduleList")) do
 		local paOptions = privateAuraSoundOptions[module]
@@ -1045,7 +1086,7 @@ function populatePrivateAuraOptions(widget)
 			scrollFrame:AddChild(header)
 			for _, option in ipairs(paOptions) do
 				local spellId = option[1]
-				local key = ("pa_%d"):format(spellId)
+				local key = spellId
 				local id = option.tooltip or spellId
 
 				local name = loader.GetSpellName(id)
@@ -1072,7 +1113,7 @@ function populatePrivateAuraOptions(widget)
 				dropdown:SetUserData("default", defaultSound)
 				dropdown:SetUserData("module", module)
 				dropdown:SetCallback("OnValueChanged", privateAuraDropdownValueChanged)
-				local value = module.db.profile[key] or defaultSound
+				local value = sDB[module.name] and sDB[module.name][key] or defaultSound
 				for i, v in next, soundList do
 					if v == value then
 						dropdown:SetValue(i)
@@ -1123,6 +1164,34 @@ local function statsFirstLabelOnEnter(self)
 	bwTooltip:SetOwner(self.frame, "ANCHOR_TOP")
 	bwTooltip:AddLine(L.first_desc, 1, 1, 1)
 	bwTooltip:Show()
+end
+
+local function toggleOptionsTabSelected(widget, callback, tab)
+	widget:PauseLayout()
+	widget:ReleaseChildren()
+
+	local module = widget:GetUserData("module")
+	local scrollFrame = widget:GetUserData("scrollFrame")
+	local dropdown = widget:GetUserData("dropdown")
+	local tabOptions = widget:GetUserData("tabOptions")
+	for i, option in next, tabOptions[tab] do
+		local o = option
+		if type(o) == "table" then o = option[1] end
+		if module.optionHeaders and module.optionHeaders[o] then
+			local header = AceGUI:Create("Heading")
+			header:SetText(module.optionHeaders[o])
+			header:SetFullWidth(true)
+			widget:AddChild(header)
+		end
+		widget:AddChildren(getDefaultToggleOption(scrollFrame, dropdown, module, option))
+	end
+
+	-- Store last active tab
+	lastOptionsTab = tab
+
+	widget:ResumeLayout()
+	scrollFrame:PerformLayout()
+	widget:PerformLayout()
 end
 
 local function populateToggleOptions(widget, module)
@@ -1193,9 +1262,10 @@ local function populateToggleOptions(widget, module)
 
 			-- Headers
 			local displayOrder = {
-				"story", "timewalk", "LFR", "normal", "heroic", "mythic",
+				"story", "timewalk", "LFR", "LFR_timerun", "normal", "normal_timerun", "heroic", "heroic_timerun", "mythic", "mythic_timerun",
 				"N10", "N25", "H10", "H25",
 				"SOD", "level1", "level2", "level3", "hardcore",
+				"solotier8", "solotier11",
 			}
 			for diff, tbl in next, sDB do -- Unknown Stats
 				local found = false
@@ -1228,7 +1298,7 @@ local function populateToggleOptions(widget, module)
 					if not value then
 						fastestVictoryLabel:SetText("-")
 					elseif value and bestDate then
-						fastestVictoryLabel:SetFormattedText("%s (%s)", value, bestDate)
+						fastestVictoryLabel:SetText(("%s (%s)"):format(value, bestDate))
 					elseif value then
 						fastestVictoryLabel:SetText(value)
 					end
@@ -1293,16 +1363,71 @@ local function populateToggleOptions(widget, module)
 	end
 
 	if module.SetupOptions then module:SetupOptions() end
-	for i, option in next, module.toggleOptions do
-		local o = option
-		if type(o) == "table" then o = option[1] end
-		if module.optionHeaders and module.optionHeaders[o] then
-			local header = AceGUI:Create("Heading")
-			header:SetText(module.optionHeaders[o])
-			header:SetFullWidth(true)
-			scrollFrame:AddChild(header)
+
+	local tabs = {}
+	if module.optionHeaders then
+		for _, optionHeader in next, module.optionHeaders do
+			if type(optionHeader) == "table" and optionHeader.tabName then
+				table.insert(tabs, optionHeader)
+			end
 		end
-		scrollFrame:AddChildren(getDefaultToggleOption(scrollFrame, widget, module, option))
+	end
+
+	if #tabs > 0 then -- tabs!
+		local generalTabExists = nil
+		local tabbedOptions = {}
+		local tabInfo, tabOptions  = {}, {}
+		for _, tab in next, tabs do
+			local text = tab.tabName
+			if text == "general" or text == CL.general then
+				generalTabExists = text
+			end
+			local tabData = tab[1]
+			table.insert(tabInfo, { text = text, value = text })
+			tabOptions[text] = tabData
+			for _, option in next, tabData do
+				tabbedOptions[option] = true
+			end
+		end
+
+		for _, option in next, module.toggleOptions do
+			local o = option
+			if type(o) == "table" then o = option[1] end
+			if not tabbedOptions[o] then -- Any options that are not assigned will go to the general tab
+				if not generalTabExists then
+					local value = "general"
+					table.insert(tabInfo, 1, { text = CL.general, value = value })
+					generalTabExists = value
+				end
+				tabOptions[generalTabExists] = tabOptions[generalTabExists] or {}
+				table.insert(tabOptions[generalTabExists], option)
+			end
+		end
+
+		local tabsWidget = AceGUI:Create("TabGroup")
+		tabsWidget:SetLayout("Flow")
+		tabsWidget:SetTabs(tabInfo)
+		tabsWidget:SetFullWidth(true)
+		tabsWidget:SetCallback("OnGroupSelected", toggleOptionsTabSelected)
+		tabsWidget:SetUserData("module", module)
+		tabsWidget:SetUserData("scrollFrame", scrollFrame)
+		tabsWidget:SetUserData("dropdown", widget)
+		tabsWidget:SetUserData("tabOptions", tabOptions)
+		tabsWidget:SelectTab(lastOptionsTab and lastOptionsTab or tabInfo[1].value)
+
+		scrollFrame:AddChild(tabsWidget)
+	else -- no tabs
+		for i, option in next, module.toggleOptions do
+			local o = option
+			if type(o) == "table" then o = option[1] end
+			if module.optionHeaders and module.optionHeaders[o] then
+				local header = AceGUI:Create("Heading")
+				header:SetText(module.optionHeaders[o])
+				header:SetFullWidth(true)
+				scrollFrame:AddChild(header)
+			end
+			scrollFrame:AddChildren(getDefaultToggleOption(scrollFrame, widget, module, option))
+		end
 	end
 
 	local list = AceGUI:Create("Button")
@@ -1322,6 +1447,7 @@ function showToggleOptions(widget, event, group, noScrollReset)
 	if not noScrollReset then
 		toggleOptionsStatusTable.restore_offset = nil
 		toggleOptionsStatusTable.restore_scrollvalue = nil
+		lastOptionsTab = nil
 	end
 	toggleOptionsStatusTable.offset = toggleOptionsStatusTable.restore_offset
 	toggleOptionsStatusTable.scrollvalue = toggleOptionsStatusTable.restore_scrollvalue
@@ -1437,20 +1563,21 @@ do
 			"Cataclysm",
 			"MistsOfPandaria",
 		}
-	--elseif loader.isBeta then
-	--	expansionHeader = {
-	--		"Classic",
-	--		"BurningCrusade",
-	--		"WrathOfTheLichKing",
-	--		"Cataclysm",
-	--		"MistsOfPandaria",
-	--		"WarlordsOfDraenor",
-	--		"Legion",
-	--		"BattleForAzeroth",
-	--		"Shadowlands",
-	--		"Dragonflight",
-	--		"TheWarWithin",
-	--	}
+	elseif loader.isBeta then
+		expansionHeader = {
+			"Classic",
+			"BurningCrusade",
+			"WrathOfTheLichKing",
+			"Cataclysm",
+			"MistsOfPandaria",
+			"WarlordsOfDraenor",
+			"Legion",
+			"BattleForAzeroth",
+			"Shadowlands",
+			"Dragonflight",
+			"TheWarWithin",
+			"Midnight",
+		}
 	else
 		expansionHeader = {
 			"Classic",
@@ -1554,6 +1681,7 @@ do
 		end
 	end
 
+	local currentlyOpenContainer
 	local function onTabGroupSelected(widget, event, value)
 		visibleSpellDescriptionWidgets = {}
 		widget:ReleaseChildren()
@@ -1568,12 +1696,26 @@ do
 			container:SetFullWidth(true)
 
 			-- Have to use :Open instead of just :FeedGroup because some widget types (range, color) call :Open to refresh on change
-			isPluginOpen = container
+			currentlyOpenContainer = container
 			acd:Open("BigWigs", container)
 
 			widget:AddChild(container)
+		elseif value == "tools" then
+			configFrame:SetTitle("BigWigs")
+			configFrame:SetStatusText(" "..loader:GetReleaseString())
+			-- Embed the AceConfig options in our AceGUI frame
+			local container = AceGUI:Create("SimpleGroup")
+			container.type = "BigWigsOptions" -- We want ACD to create a ScrollFrame, so we change the type to bypass it's group control check
+			container:SetFullHeight(true)
+			container:SetFullWidth(true)
+
+			-- Have to use :Open instead of just :FeedGroup because some widget types (range, color) call :Open to refresh on change
+			currentlyOpenContainer = container
+			acd:Open("BigWigsTools", container)
+
+			widget:AddChild(container)
 		else
-			isPluginOpen = nil
+			currentlyOpenContainer = nil
 			local treeTbl = {}
 			local addonNameToHeader = {}
 			local defaultHeader
@@ -1667,13 +1809,9 @@ do
 					end
 
 					-- add zones to options
-					local zoneAddon = loader.zoneTbl[id]
-					if type(zoneAddon) == "table" then
-						for j = 1, #zoneAddon do
-							addModuleToOptions(zoneAddon[j], treeTbl, addonNameToHeader, name or id, zoneName)
-						end
-					else
-						addModuleToOptions(zoneAddon, treeTbl, addonNameToHeader, name or id, zoneName)
+					addModuleToOptions(loader.zoneTbl[id], treeTbl, addonNameToHeader, name or id, zoneName)
+					if loader.currentExpansion.currentSeason[id] then
+						addModuleToOptions(loader.currentExpansion.currentSeason[id], treeTbl, addonNameToHeader, name or id, zoneName)
 					end
 				end
 			end
@@ -1691,11 +1829,7 @@ do
 			if remappedZones[id] then
 				id = remappedZones[id]
 			end
-			local zoneAddon = loader.zoneTbl[id]
-			if type(zoneAddon) == "table" then
-				-- on Retail default to Current Season, on Classic default to the expansion addon
-				zoneAddon = loader.isRetail and zoneAddon[#zoneAddon] or zoneAddon[1]
-			end
+			local zoneAddon = loader.currentExpansion.currentSeason[id] or loader.zoneTbl[id]
 			local parent = zoneAddon and addonNameToHeader[zoneAddon]
 			if instanceType == "none" then
 				local mapId = GetBestMapForUnit("player")
@@ -1717,6 +1851,13 @@ do
 		end
 	end
 
+	function options:ConfigTableChange(_, appName)
+		if (appName == "BigWigs" or appName == "BigWigsTools") and currentlyOpenContainer then
+			acd:Open(appName, currentlyOpenContainer)
+		end
+	end
+	acr.RegisterCallback(options, "ConfigTableChange")
+
 	function options:OpenConfig()
 		spellDescriptionUpdater:RegisterEvent("SPELL_TEXT_UPDATE")
 
@@ -1730,12 +1871,12 @@ do
 		bw:SetLayout("Flow")
 		bw:SetCallback("OnClose", function(widget)
 			visibleSpellDescriptionWidgets = {}
+			statusTable = {}
+			currentlyOpenContainer = nil
+			configFrame = nil
 			spellDescriptionUpdater:UnregisterEvent("SPELL_TEXT_UPDATE")
 			widget:ReleaseChildren()
 			AceGUI:Release(widget)
-			statusTable = {}
-			isPluginOpen = nil
-			configFrame = nil
 			options:SendMessage("BigWigs_CloseGUI")
 		end)
 
@@ -1745,6 +1886,7 @@ do
 		tabs:SetFullHeight(true)
 		tabs:SetTabs({
 			{ text = L.options, value = "options" },
+			{ text = L.tools, value = "tools" },
 			{ text = L.raidBosses, value = "bigwigs" },
 			{ text = L.dungeonBosses, value = "littlewigs" },
 		})
@@ -1763,7 +1905,7 @@ do
 		if not registered[pluginName] then
 			if type(pluginOptions) == "table" then
 				registered[pluginName] = true
-				acOptions.args.general.args[pluginName] = pluginOptions
+				aceConfigTableMainBigWigsTab.args.general.args[pluginName] = pluginOptions
 			elseif type(subPanelOptions) == "table" then
 				registered[pluginName] = true
 				local key = subPanelOptions.key
@@ -1771,23 +1913,23 @@ do
 				if type(opts) == "function" then
 					subPanelRegistry[key] = opts
 				else
-					acOptions.args[key] = opts
+					aceConfigTableMainBigWigsTab.args[key] = opts
 				end
 			end
 		end
 	end
 
-	function getOptions()
-		for key, opts in next, subPanelRegistry do
-			acOptions.args[key] = opts()
+	function ConstructMainBigWigsTab()
+		for key, optionsTableFunction in next, subPanelRegistry do
+			local optionsTable = securecallfunction(optionsTableFunction)
+			if type(optionsTable) == "table" and xpcall(acr.ValidateOptionsTable, geterrorhandler(), acr, optionsTable, optionsTable.name) then
+				aceConfigTableMainBigWigsTab.args[key] = optionsTable
+			end
 		end
-		return acOptions
-	end
-end
-
-function options:ConfigTableChange(_, appName)
-	if appName == "BigWigs" and isPluginOpen then
-		acd:Open("BigWigs", isPluginOpen)
+		for key, optionsTable in next, API.GetPluginOptions() do
+			aceConfigTableMainBigWigsTab.args[key] = optionsTable
+		end
+		return aceConfigTableMainBigWigsTab
 	end
 end
 
@@ -1836,20 +1978,20 @@ do
 
 	local _, addonTable = ...
 	-- DO NOT USE THIS DIRECTLY. This code may not be loaded
-	-- Use BigWigsAPI:ImportProfileString(addonName, profileString)
-	function options:SaveImportStringDataFromAddOn(addonName, profileString, optionalCustomProfileName, optionalCallbackFunction)
+	-- Use BigWigsAPI.RegisterProfile(addonName, profileString, optionalCustomProfileName, optionalCallbackFunction)
+	function options.SaveImportStringDataFromAddOn(addonName, profileString, optionalCustomProfileName, optionalCallbackFunction)
 		if type(addonName) ~= "string" or #addonName < 3 then error("Invalid addon name for profile import.") end
 		if type(profileString) ~= "string" or #profileString < 3 then error("Invalid profile string for profile import.") end
 		if optionalCustomProfileName and (type(optionalCustomProfileName) ~= "string" or #optionalCustomProfileName < 3) then error("Invalid custom profile name for the string you want to import.") end
 		if optionalCallbackFunction and type(optionalCallbackFunction) ~= "function" then error("Invalid custom callback function for the string you want to import.") end
 		-- All AceConfigDialog code, go there for original
 		popup:Show()
-		local profileName = BigWigs.db:GetCurrentProfile()
+		local profileName = loader.db:GetCurrentProfile()
 		if not optionalCustomProfileName or profileName == optionalCustomProfileName then
 			optionalCustomProfileName = nil
 			textFrame:SetText(L.confirm_import_addon:format(addonName, profileName))
 		else
-			local profiles = BigWigs.db:GetProfiles()
+			local profiles = loader.db:GetProfiles()
 			local found = false
 			for i = 1, #profiles do
 				local name = profiles[i]
@@ -1875,7 +2017,7 @@ do
 			acceptButton:SetScript("OnClick", nil)
 			cancelButton:SetScript("OnClick", nil)
 			if optionalCustomProfileName then
-				BigWigs.db:SetProfile(optionalCustomProfileName)
+				loader.db:SetProfile(optionalCustomProfileName)
 			end
 			addonTable.SaveImportStringDataFromAddOn(profileString)
 			if optionalCallbackFunction then
@@ -1890,6 +2032,12 @@ do
 				optionalCallbackFunction(false)
 			end
 		end)
+	end
+	-- DO NOT USE THIS DIRECTLY. This code may not be loaded
+	-- Use BigWigsAPI.RequestProfile(addonName)
+	function options.RequestProfile(addonName)
+		if type(addonName) ~= "string" or #addonName < 3 then error("Invalid addon name for profile request.") end
+		return addonTable.GetExportString(true)
 	end
 end
 

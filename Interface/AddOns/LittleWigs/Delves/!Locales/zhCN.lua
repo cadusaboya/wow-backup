@@ -1,7 +1,24 @@
+-- Archival Assault
+
+local L = BigWigs:NewBossLocale("Captain Nil'hitan", "zhCN")
+if L then
+	L.captain_nilhitan = "尼尔西坦船长"
+end
+
+L = BigWigs:NewBossLocale("Portalmaster Halsan", "zhCN")
+if L then
+	L.portalmaster_halsan = "传送门主管哈尔桑"
+end
+
+L = BigWigs:NewBossLocale("Voidrider Challnax", "zhCN")
+if L then
+	L.voidripper = "虚空撕裂者"
+	L.voidrider_challnax= "虚空骑手查尔纳克斯"
+end
+
 -- Demolition Dome
 
-local L = BigWigs:NewBossLocale("The Underpin", "zhCN")
-if not L then return end
+L = BigWigs:NewBossLocale("The Underpin", "zhCN")
 if L then
 	L.the_underpin = "幽坑太保（难度8）"
 	L.crony = "亲信"
@@ -32,6 +49,11 @@ end
 
 -- Excavation Site 9
 
+L = BigWigs:NewBossLocale("Beste Glatisant", "zhCN")
+if L then
+	L.beste_glatisant = "绝凶邪兽"
+end
+
 L = BigWigs:NewBossLocale("Craggle Fritzbrains", "zhCN")
 if L then
 	L.craggle_fritzbrains = "克拉格·弗里茨布兰"
@@ -61,6 +83,11 @@ if L then
 end
 
 -- Kriegval's Rest
+
+L = BigWigs:NewBossLocale("Faceless One Kriegval's Rest", "zhCN")
+if L then
+	L.faceless_one = "无面者"
+end
 
 L = BigWigs:NewBossLocale("Tomb-Raider Drywhisker", "zhCN")
 if L then
@@ -211,6 +238,13 @@ if L then
 	L.waxface = "蜡面"
 end
 
+-- Voidrazor Sanctuary
+
+L = BigWigs:NewBossLocale("Nexus-Princess Ky'veza (Tier 11)", "zhCN")
+if L then
+	L.nexus_princess_kyveza = "节点女亲王凯威扎"
+end
+
 -- Zekvir's Lair
 
 L = BigWigs:NewBossLocale("Zekvir", "zhCN")
@@ -227,9 +261,22 @@ end
 
 -- Trash
 
+L = BigWigs:NewBossLocale("Ethereal Trash", "zhCN")
+if L then
+	L.ethereal_trash = "虚灵部队"
+
+	L.shadeye_observer = "影目眼魔"
+	L.shadowguard_phasecutter = "影卫相位斩裂者"
+	L.shadowguard_arcanotech = "影卫奥法技师"
+	L.shadowguard_soulbreaker = "影卫碎魂者"
+	L.shadowguard_steelsoul = "影卫钢魂守卫"
+	L.siphoned_drake = "被吸干的幼龙"
+	L.steelsoul_arcanoward = "钢魂奥能守卫"
+end
+
 L = BigWigs:NewBossLocale("Fungarian Delve Trash", "zhCN")
 if L then
-	L.fungarian_trash = "真菌人小怪"
+	L.fungarian_trash = "真菌人部队"
 
 	L.sporbit = "孢点"
 	L.fungal_speartender = "真菌护矛者"
@@ -243,7 +290,7 @@ end
 
 L = BigWigs:NewBossLocale("Goblin Delve Trash", "zhCN")
 if L then
-	L.goblin_trash = "地精小怪"
+	L.goblin_trash = "地精部队"
 
 	L.bopper_bot = "新潮机器人"
 	L.aerial_support_bot = "空中支援机器人"
@@ -253,11 +300,12 @@ if L then
 	L.punchy_thug = "重拳恶党"
 	L.flinging_flicker = "迅捷的闪动者"
 	L.bomb_bot = "炸弹机器人"
+	L.rad_rat = "小棒鼠"
 end
 
 L = BigWigs:NewBossLocale("Kobold Delve Trash", "zhCN")
 if L then
-	L.kobold_trash = "狗头人小怪"
+	L.kobold_trash = "狗头人部队"
 
 	L.kobold_taskfinder = "狗头人领职者"
 	L.spitfire_charger = "喷火冲锋者"
@@ -266,7 +314,7 @@ end
 
 L = BigWigs:NewBossLocale("Kobyss Delve Trash", "zhCN")
 if L then
-	L.kobyss_trash = "蜃鱼人小怪"
+	L.kobyss_trash = "蜃鱼人部队"
 
 	L.kobyss_necromancer = "蜃鱼人通灵师"
 	L.kobyss_spearfisher = "蜃鱼人矛渔夫"
@@ -277,9 +325,28 @@ if L then
 	L.kobyss_trickster = "蜃鱼人欺诈者"
 end
 
+L = BigWigs:NewBossLocale("Ky'veza Rares", "zhCN")
+if L then
+	L.rares = "凯威扎精英（稀有）"
+
+	L.treasure_wraith = "宝藏怨灵"
+	L.invasive_phasecrawler = "入侵的相位爬行者"
+	L.drude = "德鲁德"
+	L.great_devourer = "大吞噬者"
+	L.mercenary_acquisitionist = "佣兵收购专家"
+	L.pactsworn_fraycaller = "誓约唤厄者"
+	L.pactsworn_dustblade = "誓约沙尘剑士"
+	L.pactsworn_sandreaver = "誓约掠沙者"
+	L.pactsworn_arcanist = "誓约奥术师"
+	L.pactsworn_wildcaller = "誓约唤荒者"
+	L.nexus_princess_kyveza = "节点女亲王凯威扎（随机出现）"
+	L.zekvir = "泽克维尔"
+	L.the_underpin = "幽坑太保"
+end
+
 L = BigWigs:NewBossLocale("Nerubian Delve Trash", "zhCN")
 if L then
-	L.nerubian_trash = "蛛魔小怪"
+	L.nerubian_trash = "蛛魔部队"
 
 	L.nerubian_lord = "蛛魔领主"
 	L.nerubian_darkcaster = "蛛魔暗法师"
@@ -291,7 +358,7 @@ end
 
 L = BigWigs:NewBossLocale("Nightfall Delve Trash", "zhCN")
 if L then
-	L.nightfall_trash = "玄夜会小怪"
+	L.nightfall_trash = "玄夜会部队"
 
 	L.dark_bombardier = "黑暗投弹手"
 	L.nightfall_inquisitor = "夜幕审判者"
@@ -303,7 +370,7 @@ end
 
 L = BigWigs:NewBossLocale("Old God Delve Trash", "zhCN")
 if L then
-	L.old_god_trash = "古神小怪"
+	L.old_god_trash = "古神部队"
 
 	L.dark_walker = "黑暗行者"
 	L.hideous_amalgamation = "丑恶聚合体"
@@ -318,22 +385,4 @@ if L then
 	L.deepwalker_guardian = "深渊行者护卫"
 	L.crazed_abomination = "疯乱憎恶"
 	L.web_marauder = "掠网者"
-end
-
-L = BigWigs:NewBossLocale("Underpin Rares", "zhCN")
-if L then
-	L.rares = "幽坑稀有"
-
-	L.treasure_wraith = "宝藏怨灵"
-	L.treasure_crab = "宝藏螃蟹"
-	L.hovering_menace = "悬浮灾厄"
-	L.malfunctioning_pummeler = "出故障的打击者"
-	L.underpins_adoring_fan = "幽坑太保的铁杆粉丝"
-	L.underpins_well_connected_friend = "幽坑太保的亲密好友"
-	L.underpins_explosive_ally = "幽坑太保的劲爆盟友"
-	L.underpins_bodyguards_intern = "幽坑太保的见习保镖"
-	L.aggressively_lost_hobgoblin = "凶狠的走失大地精"
-	L.the_underpin = "幽坑太保（随机出现）"
-
-	L.underpin_retreat_trigger = "总有人在我绝对合法的过户土地上瞎闹！"
 end

@@ -3,7 +3,6 @@ local CTA = AddOn.CTA
 local L = CTA.L
 
 local format = format
-local floor = floor
 local next = next
 local GetTime = GetTime
 local InCombatLockdown = InCombatLockdown
@@ -26,30 +25,7 @@ CTA.InstanceData = {}
 CTA.RecycledHeaders = {}
 CTA.History = {}
 
-local Rename = {
-	[744] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Burning Crusade) --> Timewalking
-	[995] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Wrath of the Lich King) --> Timewalking
-	[1146] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Cataclysm) --> Timewalking
-	[1453] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Mists of Pandaria) --> Timewalking
-	[1971] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Warlords of Draenor) --> Timewalking
-	[2274] = PLAYER_DIFFICULTY_TIMEWALKER, -- Random Timewalking Dungeon (Legion) --> Timewalking
-	[1670] = LFG_TYPE_RANDOM_DUNGEON, -- Random Dungeon (Battle for Azeroth) --> Random Dungeon
-	[1671] = LFG_TYPE_HEROIC_DUNGEON, -- Random Heroic (Battle for Azeroth) --> Heroic Dungeon
-}
-
-function CTA:FormatDuration(seconds)
-	local m = floor(seconds / 60)
-	local s = seconds % 60
-
-	if (m > 0) then
-		return format("%dm %ds", m, s)
-	else
-		return format("%ds", s)
-	end
-end
-
--- probably rename, AddBonusHistory isn't great
-function CTA:AddBonusHistory(header, role, state)
+function CTA:HandleBonusStateChange(header, role, state)
 	local Now = time()
 	local Role = role .. "StartTime"
 	local Active = role .. "Active"
@@ -87,7 +63,7 @@ function CTA:AddBonusHistory(header, role, state)
 	end
 end
 
-function CTA:AddInstanceData(id, name, lfgtype, modified)
+function CTA:AddInstanceData(id, name, lfgtype, minlevel, maxlevel, modified)
 	if self.InstanceData[id] then
 		return
 	end
@@ -99,19 +75,19 @@ function CTA:AddInstanceData(id, name, lfgtype, modified)
 		Header = table.remove(Recycle)
 
 		if Header then
-			--Header:Show()
-			table.insert(self.ActiveQueueBars, Header)
 			self:debug('"AddInstanceData" recycled a header')
 			return Header
 		end
 	else
-		Header = self:AddQueueBar(name)
+		Header = self:CreateHeaderFrame(name)
 	end
 
 	Header.ID = id
 	Header.Name = name
-	Header.SubType = lfgtype
+	Header.Type = lfgtype
 	Header.Modified = modified
+	Header.MinLevel = minlevel
+	Header.MaxLevel = maxlevel
 	Header.TankActive = false
 	Header.HealActive = false
 	Header.DPSActive = false
@@ -130,29 +106,38 @@ function CTA:ScanForInstances()
 		return
 	end
 
+	for id, header in pairs(self.InstanceData) do
+		if not header.IsTest then
+			self.InstanceData[id] = nil
+		end
+	end
+
 	self:debug("Scanning for dungeons at level", Level)
 
 	-- Find dungeons
 	for i = 1, GetNumRandomDungeons() do
-		local ID, Name, SubType, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, Timewalking = GetLFGRandomDungeonInfo(i)
+		local ID, Name, SubType, _, _, _, _, Min, Max, _, _, _, _, _, _, _, _, _, Timewalking = GetLFGRandomDungeonInfo(i)
 		local ForAll, ForPlayer = IsLFGDungeonJoinable(ID)
 
 		if ForPlayer and (not InstanceData[ID]) then
-			self:AddInstanceData(ID, (Rename[ID] or Name), LFG_SUBTYPEID_DUNGEON)
+			self:AddInstanceData(ID, (self.Rename[ID] or Name), LFG_SUBTYPEID_DUNGEON, Min, Max)
 		end
 	end
 
 	-- Find raids
-	for i = 1, GetNumRFDungeons() do
-		local ID, Name, SubType, _, _, _, Min, Max, _, _, _, _, _, _, _, _, _, _, _, MapName, _, _, MapID = GetRFDungeonInfo(i)
+	if (self.Build > 90000) then
+		for i = 1, GetNumRFDungeons() do
 
-		if (Level >= Min) and (Level <= Max) and (not InstanceData[ID]) then
-			if GetModifiedInfo then
-				local Info = GetModifiedInfo(MapID)
+			local ID, Name, SubType, Type, _, _, Min, Max, _, _, _, _, _, _, _, _, _, _, _, _, _, _, MapID = GetRFDungeonInfo(i)
 
-				self:AddInstanceData(ID, Name, SubType, Info)
-			else
-				self:AddInstanceData(ID, Name, SubType)
+			if (Level >= Min) and (Level <= Max) and (not InstanceData[ID]) then
+				if GetModifiedInfo then
+					local Info = GetModifiedInfo(MapID)
+
+					self:AddInstanceData(ID, Name, SubType, Min, Max, Info)
+				else
+					self:AddInstanceData(ID, Name, SubType, Min, Max)
+				end
 			end
 		end
 	end
@@ -161,32 +146,21 @@ function CTA:ScanForInstances()
 end
 
 function CTA:PLAYER_LEVEL_UP()
-	local Data = self.InstanceData
 	local Recycle = self.RecycledHeaders
-	local Active = self.ActiveQueueBars
 
-	wipe(self.InstanceData)
-
-	for i = 1, #Active do
-		local Header = table.remove(Active, 1)
-
-		Header:Hide()
-
-		Data[Header.ID] = Header
-
-		table.insert(Recycle, Header)
+	for id, Header in pairs(self.InstanceData) do
+		if not Header.IsTest then
+			Header.Visible = false
+			Header:Hide()
+			table.insert(Recycle, Header)
+			self.InstanceData[id] = nil
+		end
 	end
 
 	C_Timer.After(2, function()
 		self:ScanForInstances()
 		self:LFG_UPDATE_RANDOM_INFO()
 	end)
-end
-
--- /run __CTA_PLAYER_LEVEL_UP()
-__CTA_PLAYER_LEVEL_UP = function()
-	CTA:debug("Mimicking level up event...")
-	CTA:PLAYER_LEVEL_UP()
 end
 
 function CTA:OnUpdate(ela)
@@ -211,20 +185,18 @@ function CTA:PLAYER_REGEN_DISABLED()
 end
 
 function CTA:LFG_UPDATE_RANDOM_INFO()
-	local AnnounceStart = self.Settings.AnnounceStart
-	local AnnounceEnd = self.Settings.AnnounceEnd
-	local PlaySound = self.Settings.PlaySound
+	local Settings = self.Settings
+	local AnnounceStart = Settings.AnnounceStart
+	local AnnounceEnd = Settings.AnnounceEnd
+	local PlaySound = Settings.PlaySound
 
 	for ID, Header in next, self.InstanceData do
-		local NumShortages = 0
 		local TankBonus, HealerBonus, DPSBonus = false, false, false
 
 		for j = 1, LFG_ROLE_NUM_SHORTAGE_TYPES do
-			local Eligible, ForTank, ForHealer, ForDPS, ItemCount = GetLFGRoleShortageRewards(ID, j)
+			local _, ForTank, ForHealer, ForDPS, ItemCount = GetLFGRoleShortageRewards(ID, j)
 
-			if (ItemCount and ItemCount > 0) then
-				NumShortages = NumShortages + 1
-
+			if ItemCount and ItemCount > 0 then
 				if ForTank then TankBonus = true end
 				if ForHealer then HealerBonus = true end
 				if ForDPS then DPSBonus = true end
@@ -232,122 +204,139 @@ function CTA:LFG_UPDATE_RANDOM_INFO()
 		end
 
 		if TankBonus then
-			Header.RoleButtons[1]:Show()
-
-			if (not Header.TankActive) then
-				if AnnounceStart then
-					self:print(format(L["[%s] — Tank Bonus Available"], Header.Name))
+			if Settings.ShowTank then
+				Header.RoleButtons[1]:Show()
+				if not Header.TankActive then
+					if AnnounceStart then self:print(format(L["[%s] — Tank Bonus Available"], Header.Name)) end
+					if PlaySound then self:PlaySound() end
+					self:HandleBonusStateChange(Header, "Tank", "start")
+					Header.TankActive = true
 				end
-
-				if PlaySound then
-					self:PlaySound()
-				end
-
-				self:AddBonusHistory(Header, "Tank", "start")
-
-				Header.TankActive = true
+			else
+				Header.RoleButtons[1]:Hide()
 			end
-		else
+		elseif Header.TankActive then
 			Header.RoleButtons[1]:Hide()
-
-			if Header.TankActive then
-				if AnnounceEnd then
-					self:print(format(L["[%s] — Tank Bonus Ended"], Header.Name))
-				end
-
-				self:AddBonusHistory(Header, "Tank", "end")
-
-				Header.TankActive = false
+			if AnnounceEnd and Settings.ShowTank then
+				self:print(format(L["[%s] — Tank Bonus Ended"], Header.Name))
 			end
+			self:HandleBonusStateChange(Header, "Tank", "end")
+			Header.TankActive = false
 		end
 
 		if HealerBonus then
-			Header.RoleButtons[2]:Show()
-
-			if (not Header.HealActive) then
-				if AnnounceStart then
-					self:print(format(L["[%s] — Heal Bonus Available"], Header.Name))
+			if Settings.ShowHealer then
+				Header.RoleButtons[2]:Show()
+				if not Header.HealActive then
+					if AnnounceStart then self:print(format(L["[%s] — Heal Bonus Available"], Header.Name)) end
+					if PlaySound then self:PlaySound() end
+					self:HandleBonusStateChange(Header, "Heal", "start")
+					Header.HealActive = true
 				end
-
-				if PlaySound then
-					self:PlaySound()
-				end
-
-				self:AddBonusHistory(Header, "Heal", "start")
-
-				Header.HealActive = true
+			else
+				Header.RoleButtons[2]:Hide()
 			end
-		else
+		elseif Header.HealActive then
 			Header.RoleButtons[2]:Hide()
-
-			if Header.HealActive then
-				if AnnounceEnd then
-					self:print(format(L["[%s] — Heal Bonus Ended"], Header.Name))
-				end
-
-				self:AddBonusHistory(Header, "Heal", "end")
-
-				Header.HealActive = false
+			if AnnounceEnd and Settings.ShowHealer then
+				self:print(format(L["[%s] — Heal Bonus Ended"], Header.Name))
 			end
+			self:HandleBonusStateChange(Header, "Heal", "end")
+			Header.HealActive = false
 		end
 
 		if DPSBonus then
-			Header.RoleButtons[3]:Show()
-
-			if (not Header.DPSActive) then
-				if AnnounceStart then
-					self:print(format(L["[%s] — DPS Bonus Available"], Header.Name))
+			if Settings.ShowDamage then
+				Header.RoleButtons[3]:Show()
+				if not Header.DPSActive then
+					if AnnounceStart then self:print(format(L["[%s] — DPS Bonus Available"], Header.Name)) end
+					if PlaySound then self:PlaySound() end
+					self:HandleBonusStateChange(Header, "DPS", "start")
+					Header.DPSActive = true
 				end
-
-				if PlaySound then
-					self:PlaySound()
-				end
-
-				self:AddBonusHistory(Header, "DPS", "start")
-
-				Header.DPSActive = true
+			else
+				Header.RoleButtons[3]:Hide()
 			end
-		else
+		elseif Header.DPSActive then
 			Header.RoleButtons[3]:Hide()
-
-			if Header.DPSActive then
-				if AnnounceEnd then
-					self:print(format(L["[%s] — DPS Bonus Ended"], Header.Name))
-				end
-
-				self:AddBonusHistory(Header, "DPS", "end")
-
-				Header.DPSActive = false
+			if AnnounceEnd and Settings.ShowDamage then
+				self:print(format(L["[%s] — DPS Bonus Ended"], Header.Name))
 			end
+			self:HandleBonusStateChange(Header, "DPS", "end")
+			Header.DPSActive = false
 		end
 
-		if (NumShortages > 0) then
-			Header:Show()
-		else
-			Header:Hide()
-		end
+		local ShowHeader = (TankBonus and Settings.ShowTank) or (HealerBonus and Settings.ShowHealer) or (DPSBonus and Settings.ShowDamage)
+
+		self:SetHeaderVisible(Header, ShowHeader and not CallToArmsFilters[Header.ID])
 	end
 
 	self:SortQueueHeaders()
+	self:UpdateBrokerText()
 
-	if (not self:GetScript("OnUpdate") and (not InCombatLockdown())) then
+	if not self:GetScript("OnUpdate") and not InCombatLockdown() then
 		self:SetScript("OnUpdate", self.OnUpdate)
 	end
+end
+
+function CTA:LFG_UPDATE()
+	self:UpdateQueueIndicators()
 end
 
 function CTA:PLAYER_ENTERING_WORLD()
 	if (not self.Init) then
 		if (not CallToArmsDB) then
-			CallToArmsDB = {}
+			CallToArmsDB = {minimap = {minimapPos = 171}}
+		end
+
+		if not CallToArmsDB.minimap then
+			CallToArmsDB.minimap = {minimapPos = 171}
+		end
+
+		if (not CallToArmsFilters) then
+			CallToArmsFilters = {}
 		end
 
 		self.Settings = setmetatable(CallToArmsDB, {__index = self.DefaultSettings})
 
+		-- Fix backwards filtering
+		if CallToArmsDB.IgnoreTank ~= nil and CallToArmsDB.ShowTank == nil then
+			CallToArmsDB.ShowTank = not CallToArmsDB.IgnoreTank
+			CTA.Settings.ShowTank = CallToArmsDB.ShowTank
+			CallToArmsDB.IgnoreTank = nil
+		end
+
+		if CallToArmsDB.IgnoreHeal ~= nil and CallToArmsDB.ShowHealer == nil then
+			CallToArmsDB.ShowHealer = not CallToArmsDB.IgnoreHeal
+			CTA.Settings.ShowHealer = CallToArmsDB.ShowHealer
+			CallToArmsDB.IgnoreHeal = nil
+		end
+
+		if CallToArmsDB.IgnoreDamage ~= nil and CallToArmsDB.ShowDamage == nil then
+			CallToArmsDB.ShowDamage = not CallToArmsDB.IgnoreDamage
+			CTA.Settings.ShowDamage = CallToArmsDB.ShowDamage
+			CallToArmsDB.IgnoreDamage = nil
+		end
+
 		self:CreateWidget()
+		self:CreateTooltip()
+		self:RegisterBrokerObject()
+
+		if not self.Settings.MinimapButton then
+			CTA:HideMinimapButton()
+		end
+
+		C_Timer.After(5, function()
+			if (self.Build < 90000) then
+				self:VersionYell()
+			end
+
+			self:ScanForInstances()
+			self:LFG_UPDATE_RANDOM_INFO()
+			self:RefreshDungeonLines()
+		end)
+
 		self.Init = true
-
-		C_Timer.After(5, function() self:ScanForInstances() end)
-
 		self.Ela = 0
 		self:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	end

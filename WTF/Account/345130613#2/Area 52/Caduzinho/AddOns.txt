@@ -107,3 +107,5 @@ LittleWigs_Dragonflight: enabled
 LittleWigs_Legion: enabled
 LittleWigs_WrathOfTheLichKing: enabled
 TimelineReminders: enabled
+ElvUI_RatioMinimapAuras: disabled
+BigWigs_ManaforgeOmega: enabled

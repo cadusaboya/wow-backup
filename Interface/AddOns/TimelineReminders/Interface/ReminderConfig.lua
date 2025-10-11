@@ -1,6 +1,10 @@
+---@diagnostic disable: undefined-global
 local _, LRP = ...
 
 local SharedMedia = LibStub("LibSharedMedia-3.0")
+
+-- Compatibility
+local GetNumSpecializationsForClassID = GetNumSpecializationsForClassID or C_SpecializationInfo.GetNumSpecializationsForClassID
 
 local buttonSize = 24
 local spacing = 8
@@ -137,33 +141,13 @@ local function GetVoiceDropdownInfoTable()
     return ttsVoiceDropdownInfoTable
 end
 
--- For the currently set timelineData, find the phase that a reminder is relative to
--- This is used when loading in a reminder to know which phase to select from the dropdown
-local function GetPhaseFromReminder(_reminderData)
-    local timelineData = LRP:GetCurrentTimelineInfo().timelineData
-    local relativeTo = _reminderData.trigger.relativeTo
-    
-    if not relativeTo then
-        return 0 -- Relative to pull
-    end
-
-    local event = relativeTo.event
-    local value = relativeTo.value
-    local count = relativeTo.count
-
-    for phaseCount, phaseInfo in ipairs(timelineData.phases) do
-        if phaseInfo.event == event and phaseInfo.value == value and phaseInfo.count == count then
-            return phaseCount
-        end
-    end
-
-    -- If we are here, no phase was matched, even though the reminder is relative to an event (not to pull)
-end
-
 -- Creates (or updates) a reminder from the provided id/data
-function LRP:CreateReminder(_reminderID, _reminderData)
+function LRP:CreateReminder(_reminderID, _reminderData, shouldPosition)
+    if shouldPosition == nil then shouldPosition = true end
+
     local timelineInfo = LRP:GetCurrentTimelineInfo()
     local reminderTable = timelineInfo.reminders
+    local isUpdate = reminderTable[_reminderID] -- Whether this is an update to an existing reminder
 
     -- Add export data
     local triggerText, rest = LRP:ExportReminderToMRT(_reminderData)
@@ -178,7 +162,11 @@ function LRP:CreateReminder(_reminderID, _reminderData)
     -- Save reminder
     reminderTable[_reminderID] = CopyTable(_reminderData)
 
-    LRP:SetExportStale()
+    if isUpdate then
+        LRP.handlers.OnUpdateReminder(_reminderID)
+    else
+        LRP.handlers.OnAddReminder(_reminderID, shouldPosition)
+    end
 end
 
 function LRP:DeleteReminder(_reminderID)
@@ -186,8 +174,7 @@ function LRP:DeleteReminder(_reminderID)
 
     reminders[_reminderID] = nil
     
-    LRP:SetExportStale()
-    LRP:BuildReminderLines()
+    LRP.handlers.OnDeleteReminder(_reminderID)
 
     -- Only close the reminder config window if we deleted the reminder that is opened
     if reminderID == _reminderID then
@@ -195,37 +182,12 @@ function LRP:DeleteReminder(_reminderID)
     end
 end
 
--- Sets the config to match an existing reminder
--- If no reminder matching this encounterID/difficulty/reminderID combination exists, loads in default settings
-function LRP:LoadReminder(id)
-    LRP:CloseSingleExport()
-
+-- Loads reminder data into the config
+-- This does not change the reminder ID that is loaded
+-- If isTemplate is set, do not override relativeTo/time values
+function LRP:LoadReminder(_reminderData, isTemplate)
     local timelineInfo = LRP:GetCurrentTimelineInfo()
     local timelineData = timelineInfo.timelineData
-    local reminders = timelineInfo.reminders
-
-    reminderID = id
-	local newReminder = reminders[id]
-
-	if not newReminder then
-        if LiquidRemindersSaved.settings.defaultReminder then
-            newReminder = CopyTable(LiquidRemindersSaved.settings.defaultReminder)
-        else
-		    newReminder = CopyTable(emptyReminder)
-        end
-
-        -- By default new reminders are set to target the player's current class
-        local class = UnitClassBase("player")
-
-        newReminder.load.type = "CLASS_SPEC"
-        newReminder.load.class = class
-        newReminder.load.spec = class -- We set spec equal to class to indicate that it's class-wide
-
-        -- Glow should always be disabled by default (regardless of default settings)
-        -- And glow names should also be empty
-        newReminder.glow.enabled = false
-        newReminder.glow.names = {}
-	end
 
     -- Populate the phase dropdown
 	local infoTable = {
@@ -279,6 +241,10 @@ function LRP:LoadReminder(id)
                 [8] = {
                     text = "CHAT_MSG_MONSTER_YELL",
                     value = "CHAT_MSG_MONSTER_YELL"
+                },
+                [9] = {
+                    text = "CHAT_MSG_RAID_BOSS_EMOTE",
+                    value = "CHAT_MSG_RAID_BOSS_EMOTE"
                 }
             }
         }
@@ -287,90 +253,94 @@ function LRP:LoadReminder(id)
 	relativeToDropdown:SetInfoTable(infoTable)
 
     -- Load
-    local targetType = newReminder.load.type
+    local targetType = _reminderData.load.type
 
     if targetType == "ALL" then
         targetDropdown:SetValue({1})
     elseif targetType == "NAME" then
         targetDropdown:SetValue({2})
     elseif targetType == "CLASS_SPEC" then
-        local class = newReminder.load.class
-        local spec = newReminder.load.spec
+        local class = _reminderData.load.class
+        local spec = _reminderData.load.spec
 
         targetDropdown:SetValue({3, classSortOrder[class], spec == class and 1 or spec + 1})
     elseif targetType == "ROLE" then
-        local role = newReminder.load.role
+        local role = _reminderData.load.role
 
         targetDropdown:SetValue({4, role == "TANK" and 1 or role == "HEALER" and 2 or 3})
     elseif targetType == "POSITION" then
-        local position = newReminder.load.position
+        local position = _reminderData.load.position
 
         targetDropdown:SetValue({5, position == "MELEE" and 1 or 2})
     elseif targetType == "GROUP" then
-        local group = newReminder.load.group
+        local group = _reminderData.load.group
 
         targetDropdown:SetValue({6, group})
     end
 
-    targetNameEditBox:SetText(newReminder.load.name or "")
+    targetNameEditBox:SetText(_reminderData.load.name or "")
 
     -- Trigger
-    local phaseFromTrigger = GetPhaseFromReminder(newReminder)
+    if not isTemplate then
+        local phaseFromTrigger = LRP:GetPhaseFromReminder(_reminderData)
 
-    if phaseFromTrigger then
-        relativeToDropdown:SetValue({phaseFromTrigger + 1})
-    else
-        local eventIndices = {
-            SPELL_CAST_START = 1,
-            SPELL_CAST_SUCCESS = 2,
-            SPELL_AURA_APPLIED = 3,
-            SPELL_AURA_REMOVED = 4,
-            UNIT_SPELLCAST_START = 5,
-            UNIT_SPELLCAST_SUCCEEDED = 6,
-            UNIT_DIED = 7,
-            CHAT_MSG_MONSTER_YELL = 8
-        }
+        if phaseFromTrigger then
+            relativeToDropdown:SetValue({phaseFromTrigger + 1})
+        else
+            local eventIndices = {
+                SPELL_CAST_START = 1,
+                SPELL_CAST_SUCCESS = 2,
+                SPELL_AURA_APPLIED = 3,
+                SPELL_AURA_REMOVED = 4,
+                UNIT_SPELLCAST_START = 5,
+                UNIT_SPELLCAST_SUCCEEDED = 6,
+                UNIT_DIED = 7,
+                CHAT_MSG_MONSTER_YELL = 8,
+                CHAT_MSG_RAID_BOSS_EMOTE = 9
+            }
 
-        relativeToDropdown:SetValue({#infoTable, eventIndices[newReminder.trigger.relativeTo.event]})
-        relativeToValueEditBox:SetText(newReminder.trigger.relativeTo.value or "")
-        relativeToCountEditBox:SetText(newReminder.trigger.relativeTo.count or "")
+            relativeToDropdown:SetValue({#infoTable, eventIndices[_reminderData.trigger.relativeTo.event]})
+            relativeToValueEditBox:SetText(_reminderData.trigger.relativeTo.value or "")
+            relativeToCountEditBox:SetText(_reminderData.trigger.relativeTo.count or "")
+        end
+        
+        timeEditBox:SetText(_reminderData.trigger.time or "")
     end
-    
-    timeEditBox:SetText(newReminder.trigger.time or "")
-    durationSlider:SetValue(newReminder.trigger.duration)
-    lingerSlider:SetValue(newReminder.trigger.linger)
-    hideOnUseCheckButton:SetChecked(newReminder.trigger.hideOnUse)
+
+    durationSlider:SetValue(_reminderData.trigger.duration)
+    lingerSlider:SetValue(_reminderData.trigger.linger)
+    hideOnUseCheckButton:SetChecked(_reminderData.trigger.hideOnUse)
 
     -- Display
-    local reminderType = newReminder.display.type
+    local reminderType = _reminderData.display.type
 
     if reminderType == "TEXT" then
         reminderTypeDropdown:SetValue({1})
         spellReminderEditBox:SetText(0)
     else -- SPELL reminder
 		reminderTypeDropdown:SetValue({3})
-		spellReminderEditBox:SetText(newReminder.display.spellID or 0)
+		spellReminderEditBox:SetText(_reminderData.display.spellID or 0)
     end
 
-    textReminderEditBox:SetText(newReminder.display.text or "")
+    textReminderEditBox:SetText(_reminderData.display.text or "")
 
-    local color = newReminder.display.color
+    local color = _reminderData.display.color
     reminderColorPicker:SetColor(color.r, color.g, color.b, 1)
 
     -- TTS
-    ttsCheckButton:SetChecked(newReminder.tts.enabled)
-    ttsTimeSlider:SetValue(newReminder.tts.time)
+    ttsCheckButton:SetChecked(_reminderData.tts.enabled)
+    ttsTimeSlider:SetValue(_reminderData.tts.time)
 
-    reminderData.tts.voice = newReminder.tts.voice -- This is just to make sure the voice preview doesn't play
-    ttsVoiceDropdown:SetValue({newReminder.tts.voice + 1})
+    reminderData.tts.voice = _reminderData.tts.voice -- This is just to make sure the voice preview doesn't play
+    ttsVoiceDropdown:SetValue({_reminderData.tts.voice + 1})
 
-    ttsAliasEditBox:SetText(newReminder.tts.alias or "")
+    ttsAliasEditBox:SetText(_reminderData.tts.alias or "")
 
     -- Sound
-    soundCheckButton:SetChecked(newReminder.sound.enabled)
-    soundTimeSlider:SetValue(newReminder.sound.time)
+    soundCheckButton:SetChecked(_reminderData.sound.enabled)
+    soundTimeSlider:SetValue(_reminderData.sound.time)
 
-    reminderData.sound.file = newReminder.sound.file -- This is just to make sure the sound preview doesn't play
+    reminderData.sound.file = _reminderData.sound.file -- This is just to make sure the sound preview doesn't play
 
     local soundValue = {1} -- Use TR Beep as default value
     local currentSoundPath = reminderData.sound.file
@@ -386,17 +356,17 @@ function LRP:LoadReminder(id)
     soundDropdown:SetValue(soundValue)
 
     -- Countdown
-    countdownCheckButton:SetChecked(newReminder.countdown.enabled)
-    countdownTimeSlider:SetValue(newReminder.countdown.start)
+    countdownCheckButton:SetChecked(_reminderData.countdown.enabled)
+    countdownTimeSlider:SetValue(_reminderData.countdown.start)
 
-    reminderData.countdown.voice = newReminder.countdown.voice -- This is just to make sure the countdown preview doesn't play
+    reminderData.countdown.voice = _reminderData.countdown.voice -- This is just to make sure the countdown preview doesn't play
 
-    local v = newReminder.countdown.voice
+    local v = _reminderData.countdown.voice
     countdownVoiceDropdown:SetValue(v == "Davis" and {1} or v == "Maise" and {2} or v == "Sara" and {3} or {4})
     
     -- Glow
     local glowNames = ""
-    local glowColor = newReminder.glow.color
+    local glowColor = _reminderData.glow.color
     local glowTypeToIndex = {
         PIXEL = 1,
         AUTOCAST = 2,
@@ -404,20 +374,56 @@ function LRP:LoadReminder(id)
         PROC = 4
     }
 
-    glowCheckButton:SetChecked(newReminder.glow.enabled)
+    glowCheckButton:SetChecked(_reminderData.glow.enabled)
 
-    for _, glowName in ipairs(newReminder.glow.names) do
+    for _, glowName in ipairs(_reminderData.glow.names) do
         glowNames = string.format(glowNames == "" and "%s%s" or "%s, %s", glowNames, glowName)
     end
 
     glowNamesEditBox:SetText(glowNames)
-    glowTypeDropdown:SetValue({glowTypeToIndex[newReminder.glow.type]})
+    glowTypeDropdown:SetValue({glowTypeToIndex[_reminderData.glow.type]})
     glowColorPicker:SetColor(glowColor.r, glowColor.g, glowColor.b, 1)
+end
+
+-- Finds a reminder from the currently viewed profile, and loads it into the config
+-- This sets the reminderID for the config, so when it's saved, the reminder that's loaded in is overwritten
+-- If no reminder matching this encounterID/difficulty/reminderID combination exists, create the reminder using default settings
+function LRP:LoadReminderByID(id)
+    LRP:CloseSingleExport()
+
+    local timelineInfo = LRP:GetCurrentTimelineInfo()
+    local reminders = timelineInfo.reminders
+
+    reminderID = id
+	local newReminder = reminders[id]
+
+    -- No reminder using this ID exists, create it (and apply default settings)
+	if not newReminder then
+        if LiquidRemindersSaved.settings.defaultReminder then
+            newReminder = CopyTable(LiquidRemindersSaved.settings.defaultReminder)
+        else
+		    newReminder = CopyTable(emptyReminder)
+        end
+
+        -- By default new reminders are set to target the player's current class
+        local class = UnitClassBase("player")
+
+        newReminder.load.type = "CLASS_SPEC"
+        newReminder.load.class = class
+        newReminder.load.spec = class -- We set spec equal to class to indicate that it's class-wide
+
+        -- Glow should always be disabled by default (regardless of default settings)
+        -- And glow names should also be empty
+        newReminder.glow.enabled = false
+        newReminder.glow.names = {}
+	end
+
+    LRP:LoadReminder(newReminder)
 end
 
 -- Sets the encounterID/phase/time based on where the user clicked the timeline
 function LRP:CreateReminderFromTimeline(phase, combatTime)
-	LRP:LoadReminder(LRP:GenerateUniqueID()) -- Reset config to default settings
+	LRP:LoadReminderByID(LRP:GenerateUniqueID()) -- Reset config to default settings
 
     -- Set phase
 	relativeToDropdown:SetValue({phase + 1})
@@ -426,14 +432,13 @@ function LRP:CreateReminderFromTimeline(phase, combatTime)
 	timeEditBox:SetText(math.max(1, combatTime))
 
 	LRP:CreateReminder(reminderID, reminderData)
-    LRP:BuildReminderLines()
 
     LRP.reminderConfig:Show()
 end
 
 -- Updates the spell portion of the reminder type dropdown (should be called whenever a new spellID is detected)
 local function UpdateSpellDropdown(initialUpdate)
-    if not spellDropdownShouldUpdate then return end
+    if not (initialUpdate or spellDropdownShouldUpdate) then return end
 
     -- Initially update all class tables, subsequent updates only do our own
     for classFile, specTables in pairs(initialUpdate and LiquidRemindersSaved.spellBookData[LRP.flavorNumber] or {[playerClassFile] = LiquidRemindersSaved.spellBookData[LRP.flavorNumber][playerClassFile]}) do
@@ -468,6 +473,8 @@ local function UpdateSpellDropdown(initialUpdate)
             )
         end
     end
+
+	reminderTypeDropdown:GenerateMenu()
 
     spellDropdownShouldUpdate = false
 end
@@ -541,10 +548,11 @@ end
 -- Applies default settings (as set by the user) to a given reminder table
 -- This is used when importing (or reading) reminders from MRT
 function LRP:ApplyDefaultSettingsToReminder(reminder)
-    local defaultReminder = LiquidRemindersSaved.settings.defaultReminder
+    local _, template = LRP:GetMatchingTemplate(reminder)
+    local defaultReminder = template or LiquidRemindersSaved.settings.defaultReminder
 
     if not defaultReminder then return end
-    
+
     -- Trigger
     reminder.trigger.duration = defaultReminder.trigger.duration
     reminder.trigger.hideOnUse = defaultReminder.trigger.hideOnUse
@@ -572,7 +580,7 @@ end
 local spellBookUpdateQueued
 
 local function QueueSpellBookUpdate(initialUpdate)
-    if not spellBookUpdateQueued then
+    if not spellBookUpdateQueued or initialUpdate then
         C_Timer.NewTimer(
             1,
             function()
@@ -603,7 +611,75 @@ local function UpdatePreviewGlow()
     end
 end
 
+function LRP:GetReminderDataFromConfig()
+    return reminderData
+end
+
+local function EnsureDefaultReminderIntegrity()
+    local defaultReminder = LiquidRemindersSaved.settings.defaultReminder
+
+    if defaultReminder == nil then
+        LiquidRemindersSaved.settings.defaultReminder = CopyTable(emptyReminder)
+
+        return
+    end
+
+    -- Load
+    if defaultReminder.load == nil then defaultReminder.load = CopyTable(emptyReminder.load) end
+
+    -- Trigger
+    if defaultReminder.trigger == nil then defaultReminder.trigger = CopyTable(emptyReminder.trigger) end
+
+    if defaultReminder.trigger.duration == nil then defaultReminder.trigger.duration = emptyReminder.trigger.duration end
+    if defaultReminder.trigger.linger == nil then defaultReminder.trigger.linger = emptyReminder.trigger.linger end
+    if defaultReminder.trigger.hideOnUse == nil then defaultReminder.trigger.hideOnUse = emptyReminder.trigger.hideOnUse end
+
+    -- Display
+    if defaultReminder.display == nil then defaultReminder.display = CopyTable(emptyReminder.display) end
+
+    if defaultReminder.display.type == nil then defaultReminder.display.type = emptyReminder.display.type end
+    if defaultReminder.display.text == nil then defaultReminder.display.text = emptyReminder.display.text end
+    if defaultReminder.display.color == nil then defaultReminder.display.color = CopyTable(emptyReminder.display.color) end
+    if defaultReminder.display.color.r == nil then defaultReminder.display.color.r = emptyReminder.display.color.r end
+    if defaultReminder.display.color.g == nil then defaultReminder.display.color.g = emptyReminder.display.color.g end
+    if defaultReminder.display.color.b == nil then defaultReminder.display.color.b = emptyReminder.display.color.b end
+
+    -- TTS
+    if defaultReminder.tts == nil then defaultReminder.tts = CopyTable(emptyReminder.tts) end
+
+    if defaultReminder.tts.enabled == nil then defaultReminder.tts.enabled = emptyReminder.tts.enabled end
+    if defaultReminder.tts.time == nil then defaultReminder.tts.time = emptyReminder.tts.time end
+    if defaultReminder.tts.voice == nil then defaultReminder.tts.voice = emptyReminder.tts.voice end
+
+    -- Sound
+    if defaultReminder.sound == nil then defaultReminder.sound = CopyTable(emptyReminder.sound) end
+
+    if defaultReminder.sound.enabled == nil then defaultReminder.sound.enabled = emptyReminder.sound.enabled end
+    if defaultReminder.sound.time == nil then defaultReminder.sound.time = emptyReminder.sound.time end
+    if defaultReminder.sound.file == nil then defaultReminder.sound.file = emptyReminder.sound.file end
+
+    -- Countdown
+    if defaultReminder.countdown == nil then defaultReminder.countdown = CopyTable(emptyReminder.countdown) end
+
+    if defaultReminder.countdown.enabled == nil then defaultReminder.countdown.enabled = emptyReminder.countdown.enabled end
+    if defaultReminder.countdown.start == nil then defaultReminder.countdown.start = emptyReminder.countdown.start end
+    if defaultReminder.countdown.voice == nil then defaultReminder.countdown.voice = emptyReminder.countdown.voice end
+
+    -- Glow
+    if defaultReminder.glow == nil then defaultReminder.glow = CopyTable(emptyReminder.glow) end
+
+    if defaultReminder.glow.enabled == nil then defaultReminder.glow.enabled = emptyReminder.glow.enabled end
+    if defaultReminder.glow.type == nil then defaultReminder.glow.type = emptyReminder.glow.type end
+    if defaultReminder.glow.names == nil then defaultReminder.glow.names = CopyTable(emptyReminder.glow.names) end
+    if defaultReminder.glow.color == nil then defaultReminder.glow.color = CopyTable(emptyReminder.glow.color) end
+    if defaultReminder.glow.color.r == nil then defaultReminder.glow.color.r = emptyReminder.glow.color.r end
+    if defaultReminder.glow.color.g == nil then defaultReminder.glow.color.g = emptyReminder.glow.color.g end
+    if defaultReminder.glow.color.b == nil then defaultReminder.glow.color.b = emptyReminder.glow.color.b end
+end
+
 function LRP:InitializeConfig()
+    EnsureDefaultReminderIntegrity()
+
     if not LiquidRemindersSaved.spellBookData[LRP.flavorNumber] then
         LiquidRemindersSaved.spellBookData[LRP.flavorNumber] = {}
     end
@@ -618,9 +694,10 @@ function LRP:InitializeConfig()
     LRP.reminderConfig:SetSize(windowWidth, windowHeight)
     LRP.reminderConfig:SetParent(LRP.window)
     LRP.reminderConfig:SetFrameStrata("DIALOG")
+    LRP.reminderConfig:RaiseOnClick()
     LRP.reminderConfig:Hide()
 
-    LRP:AddTooltip(LRP.reminderConfig.buttons[1], "Close without saving") -- First button is the exit button
+    LRP.LiquidUI:AddTooltip(LRP.reminderConfig.buttons[1], "Close without saving") -- First button is the exit button
 
     -- Duration slider
     durationSlider = LRP:CreateSlider(
@@ -635,7 +712,7 @@ function LRP:InitializeConfig()
         end
     )
     
-    LRP:AddTooltip(durationSlider, "Number of seconds in advance that the reminder should appear, prior to the time configured below.")
+    LRP.LiquidUI:AddTooltip(durationSlider, "Number of seconds in advance that the reminder should appear, prior to the time configured below.")
 
     -- Linger slider
     lingerSlider = LRP:CreateSlider(
@@ -652,7 +729,7 @@ function LRP:InitializeConfig()
 
     lingerSlider:SetPoint("LEFT", durationSlider, "RIGHT", spacing, 0)
     
-    LRP:AddTooltip(lingerSlider, "Number of seconds that the reminder should show |cff29ff62after|r the regular duration is over.|n|nThis option is only available for spell reminders that hide on use.")
+    LRP.LiquidUI:AddTooltip(lingerSlider, "Number of seconds that the reminder should show |cff29ff62after|r the regular duration is over.|n|nThis option is only available for spell reminders that hide on use.")
     
     -- Target dropdown/target name edit box
     targetNameEditBox = LRP:CreateEditBox(
@@ -665,12 +742,12 @@ function LRP:InitializeConfig()
                 targetNameEditBox:ShowHighlight(1, 0, 0)
 
                 targetNameEditBox.secondaryTooltipText = "|cffff0000Character name must be provided for this reminder to show."
-                LRP:RefreshTooltip()
+                LRP.LiquidUI:RefreshTooltip()
             else
                 targetNameEditBox:HideHighlight()
 
                 targetNameEditBox.secondaryTooltipText = nil
-                LRP:RefreshTooltip()
+                LRP.LiquidUI:RefreshTooltip()
             end
 
             LRP:DisplaySingleExport(reminderID, reminderData)
@@ -829,7 +906,7 @@ function LRP:InitializeConfig()
     
     targetDropdown:SetPoint("TOPLEFT", LRP.reminderConfig, "TOPLEFT", spacing, -44)
     targetDropdown:SetWidth(140)
-    LRP:AddTooltip(targetDropdown, "The character/class/spec/role that this reminder should show for.")
+    LRP.LiquidUI:AddTooltip(targetDropdown, "The character/class/spec/role that this reminder should show for.")
     
     -- Target name edit box
     targetNameEditBox:SetPoint("LEFT", targetDropdown, "RIGHT", spacing, 0)
@@ -837,7 +914,7 @@ function LRP:InitializeConfig()
     targetNameEditBox:SetShown(reminderData.targetType == "NAME")
     targetNameEditBox:SetMaxLetters(20)
 
-    LRP:AddTooltip(targetNameEditBox, "Character that this reminder should show for. Does |cffff0000not|r support multiple entries.")
+    LRP.LiquidUI:AddTooltip(targetNameEditBox, "Character that this reminder should show for. Does |cffff0000not|r support multiple entries.")
     
     -- Relative to spell ID edit box (SetPoint happens after relativeToDropdown initialization)
     relativeToValueEditBox = LRP:CreateEditBox(
@@ -851,12 +928,12 @@ function LRP:InitializeConfig()
 
             -- Adjust the tooltip based on the value type
             if valueType then
-                LRP:AddTooltip(relativeToValueEditBox, string.format("The %s corresponding to the event that this reminder is relative to.", valueType))
+                LRP.LiquidUI:AddTooltip(relativeToValueEditBox, string.format("The %s corresponding to the event that this reminder is relative to.", valueType))
             end
 
-            -- If the event is not CHAT_MSG_MONSTER_YELL, convert it to a number
+            -- If the event is not CHAT_MSG_MONSTER_YELL/CHAT_MSG_RAID_BOSS_EMOTE, convert it to a number
             -- It should always be a spell ID or npc ID
-            if event ~= "CHAT_MSG_MONSTER_YELL" then
+            if event ~= "CHAT_MSG_MONSTER_YELL" and event ~= "CHAT_MSG_RAID_BOSS_EMOTE" then
                 value = tonumber(value)
 
                 if not value then
@@ -889,7 +966,7 @@ function LRP:InitializeConfig()
                         relativeToValueEditBox:ShowHighlight(1, 0, 0)
 
                         relativeToValueEditBox.secondaryTooltipText = string.format("|cffff0000Valid %s must be provided for this reminder to show.", valueType)
-                        LRP:RefreshTooltip()
+                        LRP.LiquidUI:RefreshTooltip()
                         relativeToCountEditBox:Refresh() -- Count edit box highlight depends on this spell ID, refresh it
 
                         LRP:DisplaySingleExport(reminderID, reminderData)
@@ -907,7 +984,7 @@ function LRP:InitializeConfig()
 
                         relativeToValueEditBox.secondaryTooltipText = nil
 
-                        LRP:RefreshTooltip()
+                        LRP.LiquidUI:RefreshTooltip()
                         relativeToCountEditBox:Refresh() -- Count edit box highlight depends on this spell ID, refresh it
 
                         LRP:DisplaySingleExport(reminderID, reminderData)
@@ -926,7 +1003,7 @@ function LRP:InitializeConfig()
                 valueType
             )
 
-            LRP:RefreshTooltip()
+            LRP.LiquidUI:RefreshTooltip()
             relativeToCountEditBox:Refresh() -- Count edit box highlight depends on this spell ID, refresh it
 
             LRP:DisplaySingleExport(reminderID, reminderData)
@@ -943,7 +1020,7 @@ function LRP:InitializeConfig()
 
             -- Adjust the tooltip based on the value type
             if valueType then
-                LRP:AddTooltip(relativeToCountEditBox, string.format("The count of the event/%s combination that this reminder is relative to.", valueType))
+                LRP.LiquidUI:AddTooltip(relativeToCountEditBox, string.format("The count of the event/%s combination that this reminder is relative to.", valueType))
             end
 
             if reminderData.trigger.relativeTo then
@@ -961,7 +1038,7 @@ function LRP:InitializeConfig()
                     relativeToCountEditBox:HideHighlight()
 
                     relativeToCountEditBox.secondaryTooltipText = nil
-                    LRP:RefreshTooltip()
+                    LRP.LiquidUI:RefreshTooltip()
                     LRP:DisplaySingleExport(reminderID, reminderData)
 
                     return
@@ -999,7 +1076,7 @@ function LRP:InitializeConfig()
                         relativeToCountEditBox:HideHighlight()
 
                         relativeToCountEditBox.secondaryTooltipText = nil
-                        LRP:RefreshTooltip()
+                        LRP.LiquidUI:RefreshTooltip()
                         LRP:DisplaySingleExport(reminderID, reminderData)
 
                         return
@@ -1007,7 +1084,7 @@ function LRP:InitializeConfig()
                         relativeToCountEditBox:ShowHighlight(1, 1, 0)
 
                         relativeToCountEditBox.secondaryTooltipText = string.format("|cffffff00There are only %d occurences of this event/%s combination on the timeline. As such, this reminder cannot be displayed on the timeline.|n|nThe reminder may still appear during the encounter if this number of events occur!|r", entryCount, valueType)
-                        LRP:RefreshTooltip()
+                        LRP.LiquidUI:RefreshTooltip()
                         LRP:DisplaySingleExport(reminderID, reminderData)
 
                         return
@@ -1020,7 +1097,7 @@ function LRP:InitializeConfig()
             relativeToCountEditBox:HideHighlight()
 
             relativeToCountEditBox.secondaryTooltipText = nil
-            LRP:RefreshTooltip()
+            LRP.LiquidUI:RefreshTooltip()
             LRP:DisplaySingleExport(reminderID, reminderData)
         end
     )
@@ -1054,7 +1131,7 @@ function LRP:InitializeConfig()
     timeEditBox:SetMaxLetters(8)
     timeEditBox:SetMinimum(1)
     
-    LRP:AddTooltip(timeEditBox, "Time (in seconds) after the selected phase that the reminder should |cff29ff62finish|r showing.")
+    LRP.LiquidUI:AddTooltip(timeEditBox, "Time (in seconds) after the selected phase that the reminder should |cff29ff62finish|r showing.")
 
     -- Relative to dropdown
     relativeToDropdown = LRP:CreateDropdown(
@@ -1102,6 +1179,10 @@ function LRP:InitializeConfig()
                     [8] = {
                         text = "CHAT_MSG_MONSTER_YELL",
                         value = "CHAT_MSG_MONSTER_YELL"
+                    },
+                    [9] = {
+                        text = "CHAT_MSG_RAID_BOSS_EMOTE",
+                        value = "CHAT_MSG_RAID_BOSS_EMOTE"
                     }
                 }
             }
@@ -1113,13 +1194,13 @@ function LRP:InitializeConfig()
                 end
 
                 reminderData.trigger.relativeTo.event = arg2
-                relativeToValueEditBox:SetText(reminderData.trigger.relativeTo.value or "")
-                relativeToCountEditBox:SetText(reminderData.trigger.relativeTo.count or "")
+                relativeToValueEditBox:SetText(reminderData.trigger.relativeTo.value or 1)
+                relativeToCountEditBox:SetText(reminderData.trigger.relativeTo.count or 1)
 
                 -- Position widgets
                 relativeToValueEditBox:Show()
 
-                if arg2 == "CHAT_MSG_MONSTER_YELL" then
+                if arg2 == "CHAT_MSG_MONSTER_YELL" or arg2 == "CHAT_MSG_RAID_BOSS_EMOTE" then
                     relativeToSpellIcon:Hide()
 
                     timeEditBox:SetPoint("LEFT", relativeToCountEditBox, "RIGHT", spacing, 0)
@@ -1137,7 +1218,7 @@ function LRP:InitializeConfig()
                 if arg2 == "UNIT_DIED" then
                     relativeToValueEditBox.title:SetText(string.format("|cFFFFCC00%s|r", "Npc ID"))
                     relativeToValueEditBox:SetNumeric(true)
-                elseif arg2 == "CHAT_MSG_MONSTER_YELL" then
+                elseif arg2 == "CHAT_MSG_MONSTER_YELL" or arg2 == "CHAT_MSG_RAID_BOSS_EMOTE" then
                     relativeToValueEditBox.title:SetText(string.format("|cFFFFCC00%s|r", "Text"))
                     relativeToValueEditBox:SetNumeric(false)
                 else
@@ -1174,7 +1255,7 @@ function LRP:InitializeConfig()
     
     relativeToDropdown:SetPoint("TOPLEFT", targetDropdown, "BOTTOMLEFT", 0, -30)
     relativeToDropdown:SetWidth(140)
-    LRP:AddTooltip(
+    LRP.LiquidUI:AddTooltip(
         relativeToDropdown,
         "The phase (or event) that the reminder time is relative to." ..
         "|n|ne.g. if phase 2 starts at 1:00, and the time is set to 20, the reminder will finish showing at 1:20." ..
@@ -1202,7 +1283,7 @@ function LRP:InitializeConfig()
 
     reminderColorPicker:SetSize(20, 20)
 
-    LRP:AddTooltip(reminderColorPicker, "Color that the reminder will show up in.")
+    LRP.LiquidUI:AddTooltip(reminderColorPicker, "Color that the reminder will show up in.")
     
     -- Reminder type
     textReminderEditBox = LRP:CreateEditBox(
@@ -1211,23 +1292,12 @@ function LRP:InitializeConfig()
         function(text)
             reminderData.display.text = strtrim(text)
 
-            if text == "" then
-                textReminderEditBox:ShowHighlight(1, 0, 0)
-
-                textReminderEditBox.secondaryTooltipText = "|cffff0000Text must be provided for this reminder to show.|r"
-                LRP:RefreshTooltip()
-            else
-                textReminderEditBox:HideHighlight()
-
-                textReminderEditBox.secondaryTooltipText = nil
-                LRP:RefreshTooltip()
-            end
-
             LRP:DisplaySingleExport(reminderID, reminderData)
+            LRP:UpdateTemplateAddButton()
         end
     )
     
-    spellReminderEditBoxIcon = LRP:CreateSpellIcon()
+    spellReminderEditBoxIcon = LRP:CreateSpellIcon(nil)
     
     spellReminderEditBox = LRP:CreateEditBox(
         LRP.reminderConfig,
@@ -1245,6 +1315,7 @@ function LRP:InitializeConfig()
                                 spellReminderEditBox:SetText(_spellID)
 
                                 LRP:DisplaySingleExport(reminderID, reminderData)
+                                LRP:UpdateTemplateAddButton()
 
                                 return
                             end
@@ -1266,18 +1337,19 @@ function LRP:InitializeConfig()
                     spellReminderEditBox:HideHighlight()
 
                     spellReminderEditBox.secondaryTooltipText = nil
-                    LRP:RefreshTooltip()
+                    LRP.LiquidUI:RefreshTooltip()
                 else
                     spellReminderEditBox:ShowHighlight(1, 0, 0)
 
                     spellReminderEditBox.secondaryTooltipText = "|cffff0000Valid spell ID must be provided for this reminder to show.|r"
-                    LRP:RefreshTooltip()
+                    LRP.LiquidUI:RefreshTooltip()
                 end
             else
                 spellReminderEditBox:SetText(0)
             end
 
             LRP:DisplaySingleExport(reminderID, reminderData)
+            LRP:UpdateTemplateAddButton()
         end
     )
     
@@ -1368,7 +1440,7 @@ function LRP:InitializeConfig()
         LRP.reminderConfig,
         "Type",
         reminderTypeDropdownInfoTable,
-        function(reminderType, _, _, spellID)
+        function(reminderType, class, spec, spellID)
             if reminderType == "TEXT" then
                 reminderData.display.type = "TEXT"
     
@@ -1392,9 +1464,17 @@ function LRP:InitializeConfig()
                     reminderTypeDropdown:SetValue({3})
 
                     LRP:DisplaySingleExport(reminderID, reminderData)
+                    LRP:UpdateTemplateAddButton()
     
                     return
                 end
+
+				-- If the load dropdown is set to a class/spec, change it to whichever class/spec this spell belongs to
+				-- If the load dropdown is set to anything else, leave it 
+				-- This only happens when the user manually selects a spell, since when reminder data is loaded in, it always uses spell ID (not spell dropdown)
+				if reminderData.load.type == "CLASS_SPEC" then
+					targetDropdown:SetValue({3, classSortOrder[class], type(spec) == "number" and spec + 1 or 1})
+				end
     
                 reminderData.display.type = "SPELL"
                 reminderData.display.spellID = spellID
@@ -1412,6 +1492,7 @@ function LRP:InitializeConfig()
             lingerSlider:SetShown(reminderData.display.type == "SPELL" and reminderData.trigger.hideOnUse)
 
             LRP:DisplaySingleExport(reminderID, reminderData)
+            LRP:UpdateTemplateAddButton()
         end
     )
     
@@ -1423,16 +1504,24 @@ function LRP:InitializeConfig()
     textReminderEditBox:SetPoint("LEFT", reminderTypeDropdown, "RIGHT", spacing, 0)
     textReminderEditBox:SetMaxLetters(100)
 
-    LRP:AddTooltip(textReminderEditBox, "The text that is displayed when this reminder shows up during an encounter.")
+    LRP.LiquidUI:AddTooltip(
+        textReminderEditBox,
+        "The text that is displayed when this reminder shows up during an encounter.|n|n" ..
+        "Some text replacements are supported, for example:|n|n" ..
+        "{spell:642} " .. LRP:IconString("common-icon-forwardarrow") .. " " .. LRP:IconString(524354) .. "|n" ..
+        "{spell:145629} " .. LRP:IconString("common-icon-forwardarrow") .. " " .. LRP:IconString(237510) .. "|n" ..
+        "{rt1} " .. LRP:IconString("common-icon-forwardarrow") .. " " .. "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:0|t|n" ..
+        "{diamond} " .. LRP:IconString("common-icon-forwardarrow") .. " " .. "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_3:0|t"
+    )
     
     -- Spell reminder edit box
     spellReminderEditBox:SetPoint("LEFT", reminderTypeDropdown, "RIGHT", spacing, 0)
     spellReminderEditBox:SetSize(110, editBoxHeight)
     spellReminderEditBox:SetMaxLetters(10)
 
-    LRP:AddTooltip(
+    LRP.LiquidUI:AddTooltip(
         spellReminderEditBox,
-        "ID of the spell that this reminder should show.|n|nYou may enter a spell name here, and it will be converted to spell ID. |cff29ff62This only works if the spell is known by your class|r."
+        "ID of the spell that this reminder should show"
     )
     
     -- Spell reminder edit box icon
@@ -1443,7 +1532,7 @@ function LRP:InitializeConfig()
     -- Spell reminder hide-on-use check button
     hideOnUseCheckButton:SetPoint("LEFT", spellReminderEditBoxIcon, "RIGHT", spacing, 0)
     hideOnUseCheckButton:SetChecked(true)
-    LRP:AddTooltip(hideOnUseCheckButton, "Whether the reminder should disappear from your screen when you use the selected spell.")
+    LRP.LiquidUI:AddTooltip(hideOnUseCheckButton, "Whether the reminder should disappear from your screen when you use the selected spell.")
     
     -- TTS check button/time slider
     ttsTimeSlider = LRP:CreateSlider(
@@ -1471,21 +1560,23 @@ function LRP:InitializeConfig()
     )
     
     ttsCheckButton:SetPoint("TOPLEFT", reminderTypeDropdown, "BOTTOMLEFT", 0, -30)
-    LRP:AddTooltip(ttsCheckButton, "Whether text-to-speech should play for this reminder.")
+    LRP.LiquidUI:AddTooltip(ttsCheckButton, "Whether text-to-speech should play for this reminder.")
     
     ttsTimeSlider:SetPoint("LEFT", ttsCheckButton, "RIGHT", 70, 1)
     ttsTimeSlider:SetValue(0)
     ttsTimeSlider:SetShown(reminderData.tts.enabled)
-    LRP:AddTooltip(ttsTimeSlider, "At what time (in seconds) remaining on the reminder the text-to-speech should play.")
+    LRP.LiquidUI:AddTooltip(ttsTimeSlider, "At what time (in seconds) remaining on the reminder the text-to-speech should play.")
 
     -- TTS voice
+    local allowVoicePreview = false -- Do not allow voice preview when creating the dropdown
+
     ttsVoiceDropdown = LRP:CreateDropdown(
         ttsTimeSlider,
         "Voice",
         GetVoiceDropdownInfoTable(),
         function(voiceID)
             -- If the user manually selected a new voice, play a preview
-            if voiceID ~= reminderData.tts.voice then
+            if allowVoicePreview and voiceID ~= reminderData.tts.voice then
                 local text
 
                 if reminderData.display.type == "TEXT" then
@@ -1497,6 +1588,13 @@ function LRP:InitializeConfig()
                 end
 
                 text = text ~= "" and text or "voice preview"
+
+                -- If an alias is available, override the spoken text
+                local alias = reminderData.tts.alias
+
+                if alias and alias ~= "" then
+                    text = alias
+                end
 
                 C_VoiceChat.SpeakText(
                     voiceID,
@@ -1512,6 +1610,8 @@ function LRP:InitializeConfig()
             LRP:DisplaySingleExport(reminderID, reminderData)
         end
     )
+
+    allowVoicePreview = true
 
     ttsVoiceDropdown:SetPoint("LEFT", ttsTimeSlider, "RIGHT", spacing, 0)
     ttsVoiceDropdown:SetWidth(120)
@@ -1540,7 +1640,7 @@ function LRP:InitializeConfig()
     ttsAliasEditBox:SetPoint("RIGHT", LRP.reminderConfig, "RIGHT", -spacing, 0)
     ttsAliasEditBox:SetMaxLetters(50)
     
-    LRP:AddTooltip(ttsAliasEditBox, "Alternative text that the TTS should say.|n|nBy default it says the reminder's spell name or text (depending on the type of reminder).")
+    LRP.LiquidUI:AddTooltip(ttsAliasEditBox, "Alternative text that the TTS should say.|n|nBy default it says the reminder's spell name or text (depending on the type of reminder).")
     
     -- Sound check button/time slider
     soundTimeSlider = LRP:CreateSlider(
@@ -1568,12 +1668,12 @@ function LRP:InitializeConfig()
     )
     
     soundCheckButton:SetPoint("TOPLEFT", ttsCheckButton, "BOTTOMLEFT", 0, -40)
-    LRP:AddTooltip(soundCheckButton, "Whether a sound should play when the reminder shows up.")
+    LRP.LiquidUI:AddTooltip(soundCheckButton, "Whether a sound should play when the reminder shows up.")
 
     soundTimeSlider:SetPoint("LEFT", soundCheckButton, "RIGHT", 70, 1)
     soundTimeSlider:SetValue(0)
     soundTimeSlider:SetShown(reminderData.sound.enabled)
-    LRP:AddTooltip(soundTimeSlider, "At what time (in seconds) remaining on the reminder the sound should play.")
+    LRP.LiquidUI:AddTooltip(soundTimeSlider, "At what time (in seconds) remaining on the reminder the sound should play.")
 
     -- Sound dropdown
     soundDropdownInfoTable = {
@@ -1642,12 +1742,12 @@ function LRP:InitializeConfig()
     )
 
     countdownCheckButton:SetPoint("TOPLEFT", soundCheckButton, "BOTTOMLEFT", 0, -40)
-    LRP:AddTooltip(countdownCheckButton, "Whether an audible countdown should play")
+    LRP.LiquidUI:AddTooltip(countdownCheckButton, "Whether an audible countdown should play")
 
     countdownTimeSlider:SetPoint("LEFT", countdownCheckButton, "RIGHT", 70, 1)
     countdownTimeSlider:SetValue(3)
     countdownTimeSlider:SetShown(reminderData.sound.enabled)
-    LRP:AddTooltip(countdownTimeSlider, "From how many seconds remaining the voice should count down")
+    LRP.LiquidUI:AddTooltip(countdownTimeSlider, "From how many seconds remaining the voice should count down")
 
     -- Countdown voice dropdown
     countdownVoiceDropdown = LRP:CreateDropdown(
@@ -1708,12 +1808,12 @@ function LRP:InitializeConfig()
                 glowNamesEditBox:ShowHighlight(1, 0, 0)
 
                 glowNamesEditBox.secondaryTooltipText = "|cffff0000(Nick)name(s) must be provided for glow(s) to show.|r"
-                LRP:RefreshTooltip()
+                LRP.LiquidUI:RefreshTooltip()
             else
                 glowNamesEditBox:HideHighlight()
 
                 glowNamesEditBox.secondaryTooltipText = nil
-                LRP:RefreshTooltip()
+                LRP.LiquidUI:RefreshTooltip()
             end
 
             LRP:DisplaySingleExport(reminderID, reminderData)
@@ -1736,13 +1836,13 @@ function LRP:InitializeConfig()
     )
     
     glowCheckButton:SetPoint("TOPLEFT", countdownCheckButton, "BOTTOMLEFT", 0, -40)
-    LRP:AddTooltip(glowCheckButton, "Whether this reminder should glow unit frames while showing.")
+    LRP.LiquidUI:AddTooltip(glowCheckButton, "Whether this reminder should glow unit frames while showing.")
     
     glowNamesEditBox:SetSize(192, editBoxHeight)
     glowNamesEditBox:SetPoint("LEFT", glowCheckButton, "RIGHT", 70, 0)
     glowNamesEditBox:SetMaxLetters(100)
     glowNamesEditBox:SetShown(reminderData.glow.enabled)
-    LRP:AddTooltip(
+    LRP.LiquidUI:AddTooltip(
         glowNamesEditBox,
         "Player(s) whose unit frames should glow while the reminder is showing. |cff29ff62Comma separated.|r" ..
         "|n|nCan be either names or nicknames."
@@ -1791,7 +1891,7 @@ function LRP:InitializeConfig()
     glowColorPicker:SetSize(20, 20)
     glowColorPicker:SetPoint("LEFT", glowTypeDropdown, "RIGHT", spacing, 0)
 
-    LRP:AddTooltip(glowColorPicker, "Color that the glow will show up in.")
+    LRP.LiquidUI:AddTooltip(glowColorPicker, "Color that the glow will show up in.")
 
     -- Accept button
     acceptButton = CreateFrame("Button", nil, LRP.reminderConfig)
@@ -1805,12 +1905,11 @@ function LRP:InitializeConfig()
         "OnClick",
         function()
             LRP:CreateReminder(reminderID, reminderData)
-            LRP:BuildReminderLines()
             LRP.reminderConfig:Hide()
         end
     )
 
-    LRP:AddTooltip(acceptButton, "Update this reminder")
+    LRP.LiquidUI:AddTooltip(acceptButton, "Update this reminder")
 
     -- Delete button
     deleteButton = CreateFrame("Button", nil, LRP.reminderConfig)
@@ -1820,42 +1919,43 @@ function LRP:InitializeConfig()
     deleteButton:SetNormalAtlas("common-icon-redx")
     deleteButton:SetHighlightAtlas("common-icon-redx", "ADD")
 
+    local confirmWindowDelete = LRP:CreateConfirmWindow()
+
+    confirmWindowDelete:SetText("Are you sure you want to |cffff0000delete|r this reminder?")
+    confirmWindowDelete:SetOnConfirm(function() LRP:DeleteReminder(reminderID) end)
+
     deleteButton:SetScript(
         "OnClick",
         function()
-            LRP:ShowConfirmWindow(
-                LRP.reminderConfig,
-                "Are you sure you want to |cffff0000delete|r this reminder?",
-                function()
-                    LRP:DeleteReminder(reminderID)
-                end
-            )
+            confirmWindowDelete:Pop(LRP.reminderConfig)
         end
     )
 
-    LRP:AddTooltip(deleteButton, "Delete this reminder")
+    LRP.LiquidUI:AddTooltip(deleteButton, "Delete this reminder")
 
     -- Make default button
+    local confirmWindowMakeDefault = LRP:CreateConfirmWindow()
+
+    confirmWindowMakeDefault:SetText("Are you sure you want to set the current config as the default?")
+    confirmWindowMakeDefault:SetOnConfirm(
+        function()
+            LiquidRemindersSaved.settings.defaultReminder = CopyTable(reminderData)
+
+            LRP.handlers.OnDefaultSettingsUpdate()
+        end
+    )
+
     makeDefaultButton = LRP:CreateButton(
         LRP.reminderConfig,
         "Make default",
         function()
-            LRP:ShowConfirmWindow(
-                LRP.reminderConfig,
-                "Are you sure you want to set the current config as the default?",
-                function()
-                    LiquidRemindersSaved.settings.defaultReminder = CopyTable(reminderData)
-
-                    LRP:ApplyDefaultSettingsToNote()
-                    LRP:BuildReminderLines() -- Tooltips for MRT reminders might change, so rebuild them
-                end
-            )
+            confirmWindowMakeDefault:Pop(LRP.reminderConfig)
         end
     )
 
     makeDefaultButton:SetPoint("BOTTOMLEFT", LRP.reminderConfig, "BOTTOMLEFT", 8, 8)
 
-    LRP:AddTooltip(makeDefaultButton, "Sets the current config as the default. All newly made reminders will start out identical to it.|n|nThese settings are also applied to MRT reminders.")
+    LRP.LiquidUI:AddTooltip(makeDefaultButton, "Sets the current config as the default. All newly made reminders will start out identical to it.|n|nThese settings are also applied to MRT reminders with no matching template.")
 
     -- Test button
     testButton = LRP:CreateButton(
@@ -1891,13 +1991,15 @@ function LRP:InitializeConfig()
     glowPreviewFrame.tex = glowPreviewFrame:CreateTexture(nil, "BACKGROUND")
     glowPreviewFrame.tex:SetAllPoints(glowPreviewFrame)
     glowPreviewFrame.tex:SetColorTexture(0.25, 0.25, 0.25)
+    glowPreviewFrame.tex:SetSnapToPixelGrid(false)
+    glowPreviewFrame.tex:SetTexelSnappingBias(0)
 
-    glowPreviewFrame.text = glowPreviewFrame:CreateFontString(nil, "OVERLAY")
-    glowPreviewFrame.text:SetFontObject(LRFont13)
+    glowPreviewFrame.text = glowPreviewFrame:CreateFontString()
+    glowPreviewFrame.text:SetFontObject(LiquidFont13)
     glowPreviewFrame.text:SetPoint("CENTER", glowPreviewFrame, "CENTER")
     glowPreviewFrame.text:SetText("Glow|npreview")
 
-    LRP:AddBorder(glowPreviewFrame)
+    LRP.LiquidUI:AddBorder(glowPreviewFrame)
 end
 
 local eventFrame = CreateFrame("Frame")

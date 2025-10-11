@@ -1,35 +1,57 @@
-## Interface: 110105
-## Version: 29
+## Interface: 110205
+## Version: 161
 ## Title: Aura Updater
 ## Author: Naemesis
 ## IconTexture: Interface\AddOns\AuraUpdater\Media\Textures\logo_secondary.blp
 ## SavedVariables: LiquidUpdaterSaved
 ## Dependencies: WeakAuras
-## OptionalDeps: ViragDevTool, DBM-Core, Plater, RCLootCouncil, MRT, CustomNames, Liquid, Grid2, ElvUI, Cell, LiquidUpdater, VuhDo
+## LoadSavedVariablesFirst: 1
+## OptionalDeps: ViragDevTool, DBM-Core, Liquid, LiquidUpdater
 ## Category: Liquid
 
 embeds.xml
-AUFont.xml
+Locales/locales.xml
+LiquidUI/LiquidUI.xml
+
+Interface/UpdateList/UpdateList.lua
+Interface/UpdateList/UpdatEelement.lua
+
+Interface/CheckGrid/CheckGrid.lua
+Interface/CheckGrid/CheckGridTitle.lua
+Interface/CheckGrid/CheckGridHeader.lua
+Interface/CheckGrid/CheckGridCell.lua
+Interface/CheckGrid/CheckGridRow.lua
+
+Interface/AuraCheckGrid.lua
+Interface/OtherCheckGrid.lua
+Interface/Notifications.lua
 
 GlobalSettings.lua
-BigWigsDisabler.lua
 AnchorSettings.lua
-Nicknames.lua
 WeakAuras.lua
 WeakAurasImporter.lua
 Utility.lua
 
-Interface/Widgets/Window.lua
-Interface/Widgets/Button.lua
-Interface/Widgets/EditBox.lua
-Interface/Widgets/CheckButton.lua
-Interface/Widgets/PopupWindow.lua
+Nicknames/Nicknames.lua
+Nicknames/Blizzard.lua
+Nicknames/Cell.lua
+Nicknames/CustomNames.lua
+Nicknames/ElvUI.lua
+Nicknames/Grid2.lua
+Nicknames/MRT.lua
+Nicknames/SUF.lua
+Nicknames/VuhDo.lua
+Nicknames/WeakAuras.lua
 
 Interface/Interface.lua
-Interface/AuraImportElement.lua
-Interface/AuraUpdater.lua
-Interface/AuraChecker.lua
-Interface/OtherChecker.lua
-Interface/Settings.lua
 
+Interface/Settings/SettingsWindow.lua
+Interface/Settings/Tabs/General.lua
+# Interface/Settings/Tabs/WeakAuras.lua
+Interface/Settings/Tabs/Notifications.lua
+Interface/Settings/Tabs/Nicknames.lua
+
+Transmission.lua
+Versions.lua
 AuraUpdater.lua
+Core.lua

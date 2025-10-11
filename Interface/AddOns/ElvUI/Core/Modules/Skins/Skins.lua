@@ -3,9 +3,9 @@ local S = E:GetModule('Skins')
 local LibStub = _G.LibStub
 
 local _G = _G
+local unpack, type, gsub, rad, strfind = unpack, type, gsub, rad, strfind
+local tinsert, next, ipairs, pairs = tinsert, next, ipairs, pairs
 local hooksecurefunc = hooksecurefunc
-local tinsert, xpcall, next, ipairs, pairs = tinsert, xpcall, next, ipairs, pairs
-local unpack, assert, type, gsub, rad, strfind = unpack, assert, type, gsub, rad, strfind
 
 local CreateFrame = CreateFrame
 local IsAddOnLoaded = C_AddOns.IsAddOnLoaded
@@ -164,6 +164,42 @@ do
 	end
 end
 
+function S:ClearSetTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetTexture(E.ClearTexture)
+	end
+end
+
+function S:ClearNormalTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetNormalTexture(E.ClearTexture)
+	end
+end
+
+function S:ClearPushedTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetPushedTexture(E.ClearTexture)
+	end
+end
+
+function S:ClearDisabledTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetDisabledTexture(E.ClearTexture)
+	end
+end
+
+function S:ClearHighlightTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetHighlightTexture(E.ClearTexture)
+	end
+end
+
+function S:ClearCheckedTexture(texture)
+	if texture ~= E.ClearTexture then
+		self:SetCheckedTexture(E.ClearTexture)
+	end
+end
+
 function S:HandleButtonHighlight(frame, r, g, b)
 	if frame.SetHighlightTexture then
 		frame:SetHighlightTexture(E.ClearTexture)
@@ -189,8 +225,6 @@ function S:HandleButtonHighlight(frame, r, g, b)
 end
 
 function S:HandleFrame(frame, setBackdrop, template, x1, y1, x2, y2)
-	assert(frame, 'doesn\'t exist!')
-
 	local name = frame and frame.GetName and frame:GetName()
 	local insetFrame = name and _G[name..'Inset'] or frame.Inset
 	local portraitFrame = name and _G[name..'Portrait'] or frame.Portrait or frame.portrait
@@ -225,8 +259,6 @@ function S:HandleFrame(frame, setBackdrop, template, x1, y1, x2, y2)
 end
 
 function S:HandleInsetFrame(frame)
-	assert(frame, 'doesn\'t exist!')
-
 	if frame.InsetBorderTop then frame.InsetBorderTop:Hide() end
 	if frame.InsetBorderTopLeft then frame.InsetBorderTopLeft:Hide() end
 	if frame.InsetBorderTopRight then frame.InsetBorderTopRight:Hide() end
@@ -243,15 +275,13 @@ end
 
 -- All frames that have a Portrait
 function S:HandlePortraitFrame(frame, createBackdrop, noStrip)
-	assert(frame, 'doesn\'t exist!')
-
 	local name = frame and frame.GetName and frame:GetName()
 
 	local insetFrame = name and _G[name..'Inset'] or frame.Inset
 	local portraitFrame = name and _G[name..'Portrait'] or frame.Portrait
 	local portraitFrameOverlay = name and _G[name..'PortraitOverlay'] or frame.PortraitOverlay
 	local artFrameOverlay = name and _G[name..'ArtOverlayFrame'] or frame.ArtOverlayFrame
-	local portraitFrameAlt = frame.portrait  -- blizzard uses the same global name on two frames
+	local portraitFrameAlt = frame.portrait -- blizzard uses the same global name on two frames
 
 	if not noStrip then
 		frame:StripTextures()
@@ -302,14 +332,94 @@ function S:SetDisabledBackdrop()
 	end
 end
 
--- function to handle the recap button script
-function S:UpdateRecapButton()
+do
+	local hookedFrames = {}
+	function S:StaticPopup_OnShow() -- UpdateRecapButton is created OnShow
+		if self.UpdateRecapButton and not hookedFrames[self] then
+			hookedFrames[self] = true
+
+			hooksecurefunc(self, 'UpdateRecapButton', S.StaticPopup_UpdateRecapButton)
+		end
+	end
+end
+
+function S:StaticPopup_UpdateRecapButton()
 	-- when UpdateRecapButton runs and enables the button, it unsets OnEnter
 	-- we need to reset it with ours. blizzard will replace it when the button
 	-- is disabled. so, we don't have to worry about anything else.
-	if self and self.button4 and self.button4:IsEnabled() then
-		self.button4:SetScript('OnEnter', S.SetModifiedBackdrop)
-		self.button4:SetScript('OnLeave', S.SetOriginalBackdrop)
+
+	local button = self.button4
+	if button and button:IsEnabled() then
+		button:SetScript('OnEnter', S.SetModifiedBackdrop)
+		button:SetScript('OnLeave', S.SetOriginalBackdrop)
+	end
+end
+
+function S:StaticPopup_HandleButton(button)
+	S:HandleButton(button)
+
+	button:OffsetFrameLevel(1)
+	button:CreateShadow(5)
+	button.shadow:SetAlpha(0)
+	button.shadow:SetBackdropBorderColor(unpack(E.media.rgbvaluecolor))
+	button.Flash:Hide()
+
+	local anim1, anim2 = button.PulseAnim:GetAnimations()
+	anim1:SetTarget(button.shadow)
+	anim2:SetTarget(button.shadow)
+end
+
+function S:HandleStaticPopup(popup)
+	if not popup then return end
+
+	popup:StripTextures()
+	popup:SetTemplate('Transparent')
+	popup:HookScript('OnShow', S.StaticPopup_OnShow)
+
+	local i = 1
+	local button = E:StaticPopup_GetElement(popup, 'Button'..i)
+	while button do
+		S:StaticPopup_HandleButton(button)
+
+		i = i + 1
+		button = E:StaticPopup_GetElement(popup, 'Button'..i)
+	end
+
+	local closeButton = E:StaticPopup_GetElement(popup, 'CloseButton')
+	if closeButton then
+		S:HandleCloseButton(closeButton)
+	end
+
+	local moneyInputFrame = E:StaticPopup_GetElement(popup, 'MoneyInputFrame')
+	if moneyInputFrame then
+		S:HandleEditBox(moneyInputFrame.gold)
+		S:HandleEditBox(moneyInputFrame.silver)
+		S:HandleEditBox(moneyInputFrame.copper)
+	end
+
+	local editBox = E:StaticPopup_GetElement(popup, 'EditBox')
+	if editBox then
+		S:HandleEditBox(editBox)
+		editBox:OffsetFrameLevel(1)
+	end
+
+	local itemFrame = E:StaticPopup_GetElement(popup, 'ItemFrame')
+	if itemFrame then
+		local itemFrameNameFrame = itemFrame.NameFrame or E:StaticPopup_GetElement(popup, 'ItemFrameNameFrame')
+		if itemFrameNameFrame then
+			itemFrameNameFrame:StripTextures()
+		end
+
+		local item = itemFrame.Item or itemFrame
+		S:HandleItemButton(item, true)
+		S:HandleIconBorder(item.IconBorder, item.backdrop)
+
+		local normalTexture = item:GetNormalTexture()
+		if normalTexture then
+			normalTexture:SetTexture()
+
+			hooksecurefunc(normalTexture, 'SetTexture', S.ClearSetTexture)
+		end
 	end
 end
 
@@ -405,6 +515,16 @@ do -- DropDownMenu library support
 		end
 	end
 
+	local function CreateHandler(key)
+		return function()
+			local lvls = _G[(key == 'Lib' and 'LIB' or key)..'_UIDROPDOWNMENU_MAXLEVELS'] or 1
+			for i = 1, lvls do
+				HandleBackdrop(_G[key..'_DropDownList'..i..'Backdrop'])
+				HandleBackdrop(_G[key..'_DropDownList'..i..'MenuBackdrop'])
+			end
+		end
+	end
+
 	function S:SkinLibDropDownMenu(prefix)
 		if S[prefix..'_UIDropDownMenuSkinned'] then return end
 
@@ -415,15 +535,13 @@ do -- DropDownMenu library support
 
 		S[prefix..'_UIDropDownMenuSkinned'] = true
 
+		local func = CreateHandler(key)
+		local name = key..'_UIDropDownMenu_CreateFrames'
 		local lib = prefix == 'L4' and LibStub.libs['LibUIDropDownMenu-4.0']
-		if (lib and lib.UIDropDownMenu_CreateFrames) or _G[key..'_UIDropDownMenu_CreateFrames'] then
-			hooksecurefunc(lib or _G, (lib and '' or key..'_') .. 'UIDropDownMenu_CreateFrames', function()
-				local lvls = _G[(key == 'Lib' and 'LIB' or key)..'_UIDROPDOWNMENU_MAXLEVELS'] or 1
-				for i = 1, lvls do
-					HandleBackdrop(_G[key..'_DropDownList'..i..'Backdrop'])
-					HandleBackdrop(_G[key..'_DropDownList'..i..'MenuBackdrop'])
-				end
-			end)
+		if lib and lib.UIDropDownMenu_CreateFrames then
+			hooksecurefunc(lib, 'UIDropDownMenu_CreateFrames', func)
+		elseif _G[name] then
+			hooksecurefunc(_G, name, func)
 		end
 	end
 end
@@ -635,7 +753,7 @@ do
 		['Professions-Slot-Frame-Legendary']		= ITEMQUALITY.Legendary
 	}
 
-	local function colorAtlas(border, atlas)
+	local function ColorAtlas(border, atlas)
 		local quality = iconColors[atlas]
 		if not quality then return end
 
@@ -649,7 +767,7 @@ do
 		end
 	end
 
-	local function colorVertex(border, r, g, b, a)
+	local function ColorVertex(border, r, g, b, a)
 		local quality = iconColors[border:GetAtlas()]
 		if quality then return end
 
@@ -661,7 +779,7 @@ do
 		end
 	end
 
-	local function borderHide(border, value)
+	local function BorderHide(border, value)
 		if value == 0 then return end -- hiding blizz border
 
 		local br, bg, bb = unpack(E.media.bordercolor)
@@ -673,15 +791,15 @@ do
 		end
 	end
 
-	local function borderShow(border)
+	local function BorderShow(border)
 		border:Hide(0)
 	end
 
-	local function borderShown(border, show)
+	local function BorderShown(border, show)
 		if show then
 			border:Hide(0)
 		else
-			borderHide(border)
+			BorderHide(border)
 		end
 	end
 
@@ -715,11 +833,11 @@ do
 			border.IconBorderHooked = true
 			border:Hide()
 
-			hooksecurefunc(border, 'SetAtlas', colorAtlas)
-			hooksecurefunc(border, 'SetVertexColor', colorVertex)
-			hooksecurefunc(border, 'SetShown', borderShown)
-			hooksecurefunc(border, 'Show', borderShow)
-			hooksecurefunc(border, 'Hide', borderHide)
+			hooksecurefunc(border, 'SetAtlas', ColorAtlas)
+			hooksecurefunc(border, 'SetVertexColor', ColorVertex)
+			hooksecurefunc(border, 'SetShown', BorderShown)
+			hooksecurefunc(border, 'Show', BorderShow)
+			hooksecurefunc(border, 'Hide', BorderHide)
 		end
 	end
 end
@@ -844,8 +962,6 @@ do
 end
 
 function S:HandleButton(button, strip, isDecline, noStyle, createBackdrop, template, noGlossTex, overrideTex, frameLevel, regionsKill, regionsZero, isFilterButton, filterDirection)
-	assert(button, 'doesn\'t exist!')
-
 	if button.IsSkinned then return end
 
 	if button.SetNormalTexture and not overrideTex then button:SetNormalTexture(E.ClearTexture) end
@@ -949,8 +1065,6 @@ do
 	local thumbButtons = {'ThumbTexture', 'thumbTexture', 'Thumb'}
 
 	function S:HandleScrollBar(frame, thumbY, thumbX, template)
-		assert(frame, 'doesn\'t exist!')
-
 		if frame.backdrop then return end
 
 		local upButton, downButton = GetButton(frame, upButtons), GetButton(frame, downButtons)
@@ -1051,8 +1165,6 @@ do
 	end
 
 	function S:HandleTrimScrollBar(frame, ignoreUpdates)
-		assert(frame, 'doesn\'t exist.')
-
 		frame:StripTextures()
 
 		ReskinScrollBarArrow(frame.Back, 'up')
@@ -1127,44 +1239,55 @@ do --Tab Regions
 	end
 end
 
-function S:HandleRotateButton(btn)
-	if btn.IsSkinned then return end
+function S:HandleRotateButton(frame, width, height, noSize)
+	if frame.IsSkinned then return end
 
-	btn:SetTemplate()
-	btn:Size(btn:GetWidth() - 14, btn:GetHeight() - 14)
+	if not noSize then
+		frame:Size(width or 24, height or 24)
+	end
 
-	local normTex = btn:GetNormalTexture()
-	local pushTex = btn:GetPushedTexture()
-	local highlightTex = btn:GetHighlightTexture()
+	frame:SetTemplate()
 
-	normTex:SetInside()
-	normTex:SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65)
+	local left = strfind(frame:GetDebugName(), 'Left')
+	local rotate = left and 'common-icon-rotateleft' or 'common-icon-rotateright'
 
-	pushTex:SetAllPoints(normTex)
-	pushTex:SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65)
+	local normTex = frame:GetNormalTexture()
+	if normTex then
+		normTex:SetInside()
+		normTex:SetAtlas(rotate)
+		normTex:SetTexCoord(0.05, 1.05, -0.05, 1)
+	end
 
-	highlightTex:SetAllPoints(normTex)
-	highlightTex:SetColorTexture(1, 1, 1, 0.3)
+	local pushTex = frame:GetPushedTexture()
+	if pushTex then
+		pushTex:SetAllPoints(normTex)
+		pushTex:SetAtlas(rotate)
+		pushTex:SetTexCoord(0, 1, -0.1, 0.95)
+	end
 
-	btn.IsSkinned = true
+	local highlightTex = frame:GetHighlightTexture()
+	if highlightTex then
+		highlightTex:SetAllPoints(normTex)
+		highlightTex:SetColorTexture(1, 1, 1, 0.3)
+	end
+
+	frame.IsSkinned = true
 end
 
 do
 	local btns = {MaximizeButton = 'up', MinimizeButton = 'down'}
 
-	local function buttonOnEnter(btn)
+	local function ButtonOnEnter(btn)
 		local r,g,b = unpack(E.media.rgbvaluecolor)
 		btn:GetNormalTexture():SetVertexColor(r,g,b)
 		btn:GetPushedTexture():SetVertexColor(r,g,b)
 	end
-	local function buttonOnLeave(btn)
+	local function ButtonOnLeave(btn)
 		btn:GetNormalTexture():SetVertexColor(1, 1, 1)
 		btn:GetPushedTexture():SetVertexColor(1, 1, 1)
 	end
 
 	function S:HandleMaxMinFrame(frame)
-		assert(frame, 'doesn\'t exist.')
-
 		if frame.IsSkinned then return end
 
 		frame:StripTextures(true)
@@ -1178,8 +1301,8 @@ do
 				button:SetHitRectInsets(1, 1, 1, 1)
 				button:GetHighlightTexture():Kill()
 
-				button:SetScript('OnEnter', buttonOnEnter)
-				button:SetScript('OnLeave', buttonOnLeave)
+				button:SetScript('OnEnter', ButtonOnEnter)
+				button:SetScript('OnLeave', ButtonOnLeave)
 
 				button:SetNormalTexture(E.Media.Textures.ArrowUp)
 				button:GetNormalTexture():SetRotation(S.ArrowRotation[direction])
@@ -1210,24 +1333,39 @@ function S:HandleBlizzardRegions(frame, name, kill, zero)
 end
 
 function S:HandleEditBox(frame, template)
-	assert(frame, 'doesn\'t exist!')
-
 	if frame.backdrop then return end
 
 	frame:CreateBackdrop(template, nil, nil, nil, nil, nil, nil, nil, true)
-	frame.backdrop:SetPoint('TOPLEFT', -2, 0)
-	frame.backdrop:SetPoint('BOTTOMRIGHT')
+
 	S:HandleBlizzardRegions(frame)
 
-	local EditBoxName = frame:GetName()
-	if EditBoxName and (strfind(EditBoxName, 'Silver') or strfind(EditBoxName, 'Copper')) then
-		frame.backdrop:Point('BOTTOMRIGHT', -12, -2)
+	if frame.NineSlice then
+		frame.NineSlice:StripTextures()
+
+		frame.backdrop:SetInside(frame.NineSlice)
+	else
+		local name = frame:GetDebugName()
+		local gold, silver, copper = strfind(name, 'Gold'), strfind(name, 'Silver'), strfind(name, 'Copper')
+		if gold or silver or copper then
+			if E.Retail then
+				frame.backdrop:Point('TOPLEFT', -4, 0)
+				frame.backdrop:Point('BOTTOMRIGHT')
+			elseif frame.label then -- send mail, popups, and others
+				frame.backdrop:Point('TOPLEFT', -4, 2)
+				frame.backdrop:Point('BOTTOMRIGHT', (gold and 20) or 10, -2)
+			else -- auctionhouse sell tab and others
+				frame.backdrop:Point('TOPLEFT', 4, -4)
+				frame.backdrop:Point('BOTTOMRIGHT', -4, 6)
+			end
+		else
+			local popup = strfind(name, 'StaticPopup')
+			frame.backdrop:Point('TOPLEFT', -4, popup and -4 or 0)
+			frame.backdrop:Point('BOTTOMRIGHT', 4, popup and 4 or 0)
+		end
 	end
 end
 
 function S:HandleDropDownBox(frame, width, template, old)
-	assert(frame, 'doesn\'t exist!')
-
 	if not width then
 		width = 155
 	end
@@ -1292,25 +1430,29 @@ function S:HandleStatusBar(frame, color, template)
 	E:RegisterStatusBar(frame)
 end
 
+function S:ForEachCheckboxTextureRegion(checkbox, func)
+	for _, region in next, { checkbox:GetRegions() } do
+		if region:IsObjectType('Texture') then
+			func(checkbox, region)
+		end
+	end
+end
+
 do
 	local check = [[Interface\Buttons\UI-CheckBox-Check]]
 	local disabled = [[Interface\Buttons\UI-CheckBox-Check-Disabled]]
 
-	local function checkNormalTexture(checkbox, texture) if texture ~= E.ClearTexture then checkbox:SetNormalTexture(E.ClearTexture) end end
-	local function checkPushedTexture(checkbox, texture) if texture ~= E.ClearTexture then checkbox:SetPushedTexture(E.ClearTexture) end end
-	local function checkHighlightTexture(checkbox, texture) if texture ~= E.ClearTexture then checkbox:SetHighlightTexture(E.ClearTexture) end end
-	local function checkCheckedTexture(checkbox, texture)
+	local function CheckCheckedTexture(checkbox, texture)
 		if texture == E.Media.Textures.Melli or texture == check then return end
 		checkbox:SetCheckedTexture(S.db.checkBoxSkin and E.Media.Textures.Melli or check)
 	end
-	local function checkOnDisable(checkbox)
+
+	local function CheckOnDisable(checkbox)
 		if not checkbox.SetDisabledTexture then return end
 		checkbox:SetDisabledTexture(checkbox:GetChecked() and (S.db.checkBoxSkin and E.Media.Textures.Melli or disabled) or '')
 	end
 
 	function S:HandleCheckBox(frame, noBackdrop, noReplaceTextures, frameLevel, template)
-		assert(frame, 'doesn\'t exist.')
-
 		if frame.IsSkinned then return end
 
 		frame:StripTextures()
@@ -1355,12 +1497,12 @@ do
 				end
 			end
 
-			frame:HookScript('OnDisable', checkOnDisable)
+			frame:HookScript('OnDisable', CheckOnDisable)
 
-			hooksecurefunc(frame, 'SetNormalTexture', checkNormalTexture)
-			hooksecurefunc(frame, 'SetPushedTexture', checkPushedTexture)
-			hooksecurefunc(frame, 'SetCheckedTexture', checkCheckedTexture)
-			hooksecurefunc(frame, 'SetHighlightTexture', checkHighlightTexture)
+			hooksecurefunc(frame, 'SetCheckedTexture', CheckCheckedTexture)
+			hooksecurefunc(frame, 'SetNormalTexture', S.ClearNormalTexture)
+			hooksecurefunc(frame, 'SetPushedTexture', S.ClearPushedTexture)
+			hooksecurefunc(frame, 'SetHighlightTexture', S.ClearHighlightTexture)
 		end
 
 		frame.IsSkinned = true
@@ -1369,11 +1511,6 @@ end
 
 do
 	local background = [[Interface\Minimap\UI-Minimap-Background]]
-
-	local function buttonNormalTexture(frame, texture) if texture ~= E.ClearTexture then frame:SetNormalTexture(E.ClearTexture) end end
-	local function buttonPushedTexture(frame, texture) if texture ~= E.ClearTexture then frame:SetPushedTexture(E.ClearTexture) end end
-	local function buttonDisabledTexture(frame, texture) if texture ~= E.ClearTexture then frame:SetDisabledTexture(E.ClearTexture) end end
-	local function buttonHighlightTexture(frame, texture) if texture ~= E.ClearTexture then frame:SetHighlightTexture(E.ClearTexture) end end
 
 	function S:HandleRadioButton(Button)
 		if Button.IsSkinned then return end
@@ -1416,10 +1553,10 @@ do
 		Disabled:SetVertexColor(.3, .3, .3)
 		Disabled:AddMaskTexture(OutsideMask)
 
-		hooksecurefunc(Button, 'SetNormalTexture', buttonNormalTexture)
-		hooksecurefunc(Button, 'SetPushedTexture', buttonPushedTexture)
-		hooksecurefunc(Button, 'SetDisabledTexture', buttonDisabledTexture)
-		hooksecurefunc(Button, 'SetHighlightTexture', buttonHighlightTexture)
+		hooksecurefunc(Button, 'SetNormalTexture', S.ClearNormalTexture)
+		hooksecurefunc(Button, 'SetPushedTexture', S.ClearPushedTexture)
+		hooksecurefunc(Button, 'SetDisabledTexture', S.ClearDisabledTexture)
+		hooksecurefunc(Button, 'SetHighlightTexture', S.ClearHighlightTexture)
 
 		Button.IsSkinned = true
 	end
@@ -1576,8 +1713,6 @@ do
 end
 
 function S:HandleSliderFrame(frame, template, frameLevel)
-	assert(frame, 'doesn\'t exist!')
-
 	local orientation = frame:GetOrientation()
 	local SIZE = 12
 
@@ -1615,8 +1750,6 @@ end
 -- ToDO: DF => UpdateME => Credits: NDUI
 local sparkTexture = [[Interface\CastingBar\UI-CastingBar-Spark]]
 function S:HandleStepSlider(frame, minimal)
-	assert(frame, 'doesn\'t exist!')
-
 	frame:StripTextures()
 
 	local slider = frame.Slider
@@ -1911,7 +2044,7 @@ function S:HandleGarrisonPortrait(portrait, updateAtlas)
 end
 
 do
-	local function selectionOffset(frame)
+	local function SelectionOffset(frame)
 		local point, anchor, relativePoint, xOffset = frame:GetPoint()
 		if xOffset <= 0 then
 			local x = frame.BorderBox and 4 or 38 -- adjust values for wrath
@@ -1922,7 +2055,7 @@ do
 		end
 	end
 
-	local function handleButton(button, i, buttonNameTemplate)
+	local function HandleButton(button, i, buttonNameTemplate)
 		local icon, texture = button.Icon or _G[buttonNameTemplate..i..'Icon']
 		if icon then
 			icon:SetTexCoord(unpack(E.TexCoords))
@@ -1940,12 +2073,10 @@ do
 	end
 
 	function S:HandleIconSelectionFrame(frame, numIcons, buttonNameTemplate, nameOverride, dontOffset)
-		assert(frame, 'doesn\'t exist!')
-
 		if frame.IsSkinned then return end
 
 		if not dontOffset then -- place it off to the side of parent with correct offsets
-			frame:HookScript('OnShow', selectionOffset)
+			frame:HookScript('OnShow', SelectionOffset)
 			frame:Height(frame:GetHeight() + 10)
 		end
 
@@ -1997,13 +2128,13 @@ do
 			for i = 1, numIcons do
 				local button = _G[buttonNameTemplate..i]
 				if button then
-					handleButton(button, i, buttonNameTemplate)
+					HandleButton(button, i, buttonNameTemplate)
 				end
 			end
 		else
 			S:HandleTrimScrollBar(frame.IconSelector.ScrollBar)
 
-			frame.IconSelector.ScrollBox:ForEachFrame(handleButton)
+			frame.IconSelector.ScrollBox:ForEachFrame(HandleButton)
 		end
 
 		frame.IsSkinned = true
@@ -2027,7 +2158,7 @@ do -- Handle collapse
 		end
 	end
 
-	local function syncPushTexture(button, _, skip)
+	local function SyncPushTexture(button, _, skip)
 		if skip then return end
 
 		local normal = button:GetNormalTexture():GetTexture()
@@ -2039,8 +2170,8 @@ do -- Handle collapse
 		button.collapsedSkinned = true -- little bit of a safety precaution
 
 		if syncPushed then -- not needed always
-			hooksecurefunc(button, 'SetPushedTexture', syncPushTexture)
-			syncPushTexture(button)
+			hooksecurefunc(button, 'SetPushedTexture', SyncPushTexture)
+			SyncPushTexture(button)
 		elseif not ignorePushed then
 			button:SetPushedTexture(E.ClearTexture)
 		end
@@ -2079,7 +2210,7 @@ function S:SkinStatusBarWidget(widgetFrame)
 end
 
 do
-	local function handleBar(bar)
+	local function HandleBar(bar)
 		if not bar or bar.backdrop then return end
 
 		bar:CreateBackdrop('Transparent')
@@ -2094,8 +2225,8 @@ do
 	end
 
 	function S:SkinDoubleStatusBarWidget(widgetFrame)
-		handleBar(widgetFrame.LeftBar)
-		handleBar(widgetFrame.RightBar)
+		HandleBar(widgetFrame.LeftBar)
+		HandleBar(widgetFrame.RightBar)
 	end
 end
 
@@ -2224,17 +2355,14 @@ function S:AddCallback(name, func, position) -- arg1: name is 'given name'
 	S:RegisterSkin('ElvUI', load or func, nil, nil, position)
 end
 
-local function errorhandler(err)
-	return _G.geterrorhandler()(err)
-end
-
 function S:RegisterSkin(addonName, func, forceLoad, bypass, position)
 	if bypass then
 		S.allowBypass[addonName] = true
 	end
 
 	if forceLoad then
-		xpcall(func, errorhandler)
+		E:CallLoadFunc(func)
+
 		S.addonsToLoad[addonName] = nil
 	elseif addonName == 'ElvUI' then
 		if position then
@@ -2259,7 +2387,7 @@ end
 
 function S:CallLoadedAddon(addonName, object)
 	for _, func in next, object do
-		xpcall(func, errorhandler)
+		E:CallLoadFunc(func)
 	end
 
 	S.addonsToLoad[addonName] = nil
@@ -2275,7 +2403,8 @@ function S:Initialize()
 	S.Initialized = true
 
 	for index, func in next, S.nonAddonsToLoad do
-		xpcall(func, errorhandler)
+		E:CallLoadFunc(func)
+
 		S.nonAddonsToLoad[index] = nil
 	end
 

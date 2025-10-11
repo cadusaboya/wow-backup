@@ -86,12 +86,14 @@ function LRP:CreateReminderAnchor(anchorType)
         reminderAnchor:SetPoint("CENTER", UIParent, "CENTER", 300, 0)
     end
 
-    reminderAnchor.tex = reminderAnchor:CreateTexture(nil, "OVERLAY")
+    reminderAnchor.tex = reminderAnchor:CreateTexture(nil, "BACKGROUND")
     reminderAnchor.tex:SetAllPoints(reminderAnchor)
     reminderAnchor.tex:SetColorTexture(0, 0.5, 0)
+    reminderAnchor.tex:SetSnapToPixelGrid(false)
+    reminderAnchor.tex:SetTexelSnappingBias(0)
 
-    reminderAnchor.text = reminderAnchor:CreateFontString(nil, "OVERLAY")
-    reminderAnchor.text:SetFontObject(LRFont16)
+    reminderAnchor.text = reminderAnchor:CreateFontString()
+    reminderAnchor.text:SetFontObject(LiquidFont16)
     reminderAnchor.text:SetPoint("CENTER", reminderAnchor, "CENTER", 0, -1)
     reminderAnchor.text:SetText(anchorType == "TEXT" and "Text reminder anchor" or "Spell reminder anchor")
     reminderAnchor.text:SetIgnoreParentAlpha(true)
@@ -292,15 +294,21 @@ function LRP:CreateReminderAnchor(anchorType)
         end
 
         local spacing = 1
-    
-        for i, id in ipairs(orderedReminders) do
-            local reminder = reminders[id]
-    
-            reminder:ClearAllPoints()
-            reminder:SetPoint(point, reminderAnchor, relativePoint, 0, growDirection * ((i - 1) * size + i * spacing))
-    
-            reminder:UpdateSize()
-            reminder:UpdateAlignment()
+        local position = 0
+
+        for i = 1, #orderedReminders do
+            local reminderID = orderedReminders[i]
+            local reminder = reminders[reminderID]
+
+            if not reminder:IsEmpty() then
+                position = position + 1
+
+                reminder:ClearAllPoints()
+                reminder:SetPoint(point, reminderAnchor, relativePoint, 0, growDirection * ((position - 1) * size + position * spacing))
+        
+                reminder:UpdateSize()
+                reminder:UpdateAlignment()
+            end
         end
     end
 
@@ -370,11 +378,6 @@ function LRP:CreateReminderAnchor(anchorType)
     
     function reminderAnchor:ShowReminder(id, reminderData, simulationOffset)
         local reminderType = reminderData.display.type
-
-        -- Don't display empty text reminders
-        if reminderType == "TEXT" and reminderData.display.text == "" then
-            return
-        end
 
         -- Don't display invalid spell ID reminders
         if reminderType == "SPELL" and not LRP.GetSpellInfo(reminderData.display.spellID) then
@@ -455,7 +458,7 @@ function LRP:CreateReminderAnchor(anchorType)
 
     -- Frame drag move
     local isMoving = false
-    local uiScale, startOffsets, startCursorX, startCursorY
+    local startOffsets, startCursorX, startCursorY
 
     reminderAnchor:SetScript(
         "OnMouseDown",
@@ -463,11 +466,7 @@ function LRP:CreateReminderAnchor(anchorType)
             if button == "LeftButton" then
                 isMoving = true
 
-                uiScale = UIParent:GetEffectiveScale()
-
-                startCursorX, startCursorY = GetCursorPosition()
-                startCursorX = startCursorX / uiScale
-                startCursorY = startCursorY / uiScale
+                startCursorX, startCursorY = GetScaledCursorPosition()
 
                 local _, _, _, offsetX, offsetY = reminderAnchor:GetPoint(1)
 
@@ -484,7 +483,7 @@ function LRP:CreateReminderAnchor(anchorType)
         function()
             isMoving = false
 
-            LRP:SavePosition(reminderAnchor, anchorName)
+            LRP.LiquidUI:SavePosition(reminderAnchor, anchorName)
         end
     )
 
@@ -492,10 +491,7 @@ function LRP:CreateReminderAnchor(anchorType)
         "OnUpdate",
         function()
             if isMoving then
-                local cursorX, cursorY = GetCursorPosition()
-
-                cursorX = cursorX / uiScale
-                cursorY = cursorY / uiScale
+                local cursorX, cursorY = GetScaledCursorPosition()
 
                 local distanceX = cursorX - startCursorX
                 local distanceY = cursorY - startCursorY
@@ -594,9 +590,9 @@ function LRP:CreateReminderAnchor(anchorType)
 
     decreaseFontSizeButton:SetPoint("LEFT", reminderAnchor, "RIGHT", 2, 0)
     decreaseFontSizeButton:SetIgnoreParentAlpha(true)
-    decreaseFontSizeButton:SetNormalFontObject(LRFont20)
-    decreaseFontSizeButton:SetHighlightFontObject(LRFont20)
-    decreaseFontSizeButton:SetDisabledFontObject(LRFont20)
+    decreaseFontSizeButton:SetNormalFontObject(LiquidFont20)
+    decreaseFontSizeButton:SetHighlightFontObject(LiquidFont20)
+    decreaseFontSizeButton:SetDisabledFontObject(LiquidFont20)
 
     -- Increase font size button
     local increaseFontSizeButton = LRP:CreateButton(
@@ -614,9 +610,9 @@ function LRP:CreateReminderAnchor(anchorType)
 
     increaseFontSizeButton:SetPoint("LEFT", decreaseFontSizeButton, "RIGHT", 2, 0)
     increaseFontSizeButton:SetIgnoreParentAlpha(true)
-    increaseFontSizeButton:SetNormalFontObject(LRFont20)
-    increaseFontSizeButton:SetHighlightFontObject(LRFont20)
-    increaseFontSizeButton:SetDisabledFontObject(LRFont20)
+    increaseFontSizeButton:SetNormalFontObject(LiquidFont20)
+    increaseFontSizeButton:SetHighlightFontObject(LiquidFont20)
+    increaseFontSizeButton:SetDisabledFontObject(LiquidFont20)
 
     -- Grow direction button
     local growDirectionButton = LRP:CreateButton(
@@ -662,10 +658,10 @@ function LRP:CreateReminderAnchor(anchorType)
 
         showAsTextCheckButton:SetSize(20, 20)
         showAsTextCheckButton:SetIgnoreParentAlpha(true)
-        showAsTextCheckButton.title:SetFontObject(LRFont15)
+        showAsTextCheckButton.title:SetFontObject(LiquidFont15)
         showAsTextCheckButton:SetChecked(LiquidRemindersSaved.settings.reminderTypes.SPELL.showAsText)
 
-        LRP:AddTooltip(
+        LRP.LiquidUI:AddTooltip(
             showAsTextCheckButton,
             "When checked, spell reminders show up as text on the text reminder anchor."
         )
@@ -689,10 +685,10 @@ function LRP:CreateReminderAnchor(anchorType)
 
         showIconsOnlyCheckButton:SetSize(20, 20)
         showIconsOnlyCheckButton:SetIgnoreParentAlpha(true)
-        showIconsOnlyCheckButton.title:SetFontObject(LRFont15)
+        showIconsOnlyCheckButton.title:SetFontObject(LiquidFont15)
         showIconsOnlyCheckButton:SetChecked(LiquidRemindersSaved.settings.reminderTypes.SPELL.showIconsOnly)
 
-        LRP:AddTooltip(
+        LRP.LiquidUI:AddTooltip(
             showIconsOnlyCheckButton,
             "When checked, spell names are hidden."
         )
@@ -875,7 +871,7 @@ function LRP:CreateReminderAnchor(anchorType)
 
     -- Restore position
     -- Force using CENTER point only, since it makes snapping to center of screen a little easier
-    LRP:RestorePosition(reminderAnchor, anchorName)
+    LRP.LiquidUI:RestorePosition(reminderAnchor, anchorName)
 
     return reminderAnchor
 end

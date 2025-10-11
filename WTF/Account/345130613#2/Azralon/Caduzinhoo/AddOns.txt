@@ -52,8 +52,8 @@ BigWigs_LiberationOfUndermine: enabled
 LittleWigs: enabled
 LittleWigs_Shadowlands: enabled
 LittleWigs_BattleForAzeroth: enabled
-BigWigs_KhazAlgar: disabled
-LittleWigs_MistsOfPandaria: disabled
+BigWigs_KhazAlgar: enabled
+LittleWigs_MistsOfPandaria: enabled
 ElvUI_AuraBarsMovers: disabled
 ElvUI_CastBarOverlay: disabled
 ElvUI_CustomTags: disabled
@@ -93,3 +93,6 @@ Routes: disabled
 Simulationcraft: disabled
 TimelineReminders: disabled
 TomTom: disabled
+SimpleCombatLogger: enabled
+ElvUI_RatioMinimapAuras: disabled
+BigWigs_ManaforgeOmega: enabled

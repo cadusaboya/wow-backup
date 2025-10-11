@@ -1,9 +1,9 @@
-## Interface: 100105
+## Interface: 110205
 ## Author: Hydra
-## Version: 2.00
+## Version: 2.09
 ## Title: Call to Arms
 ## Notes: Display active Call to Arms bonuses
-## SavedVariables: CallToArmsDB
+## SavedVariables: CallToArmsDB, CallToArmsFilters
 ## IconTexture: Interface\Icons\inv_misc_bag_34
 
 Libraries\LibStub.lua
@@ -12,12 +12,20 @@ Libraries\LibDataBroker-1.1.lua
 Libraries\LibDBIcon-1.0.lua
 Libraries\LibSharedMedia-3.0.lua
 Libraries\ChatThrottleLib.lua
+Libraries\LibMotion.lua
 Elements\Initialize.lua
 Elements\Localization.lua
 Elements\Settings.lua
+Elements\Utils.lua
 Elements\Sound.lua
 Elements\Scan.lua
 Elements\Widget.lua
-Elements\Interface.lua
-Elements\MinimapButton.lua
+Elements\GUI\Core.lua
+Elements\GUI\Widgets.lua
+Elements\GUI\SettingsPage.lua
+Elements\GUI\WidgetPage.lua
+Elements\GUI\DungeonsPage.lua
+Elements\GUI\HistoryPage.lua
+Elements\Broker.lua
 Elements\Version.lua
+Elements\Test.lua

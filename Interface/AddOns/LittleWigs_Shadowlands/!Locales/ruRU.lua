@@ -1,7 +1,6 @@
 -- De Other Side
 
 local L = BigWigs:NewBossLocale("De Other Side Trash", "ruRU")
-if not L then return end
 if L then
 	-- [[ The ring ]] --
 	L.cultist = "Восставший сектант"
@@ -29,18 +28,24 @@ end
 
 -- Halls of Atonement
 
+L = BigWigs:NewBossLocale("High Adjudicator Aleez", "ruRU")
+if L then
+	L.empty_anima_vessel = "Пустой сосуд анимы"
+end
+
 L = BigWigs:NewBossLocale("Halls of Atonement Trash", "ruRU")
 if L then
-	L.houndmaster = "Порочный псарь"
-	L.gargon = "Свирепый гаргон"
-	L.loyalstoneborn = "Верный камнерожденный"
-	L.darkblade = "Порочный темный клинок"
-	L.obliterator = "Порочный уничтожитель"
-	L.collector = "Порочная сборщица"
-	L.shard = "Фрагмент Халкиаса"
-	L.reaver = "Камнерожденный-разоритель"
-	L.slasher = "Камнерожденный-рассекатель"
-	L.sigar = "Инквизитор Зигар"
+	L.depraved_houndmaster = "Порочный псарь"
+	L.vicious_gargon = "Свирепый гаргон"
+	L.loyal_stoneborn = "Верный камнерожденный"
+	L.depraved_darkblade = "Порочный темный клинок"
+	L.depraved_obliterator = "Порочный уничтожитель"
+	L.depraved_collector = "Порочная сборщица"
+	L.stoneborn_slasher = "Камнерожденный-рассекатель"
+	L.shard_of_halkias = "Фрагмент Халкиаса"
+	L.stoneborn_reaver = "Камнерожденный-разоритель"
+	L.stoneborn_eviscerator = "Камнерожденная-потрошительница"
+	L.inquisitor_sigar = "Инквизитор Зигар"
 end
 
 -- Mists of Tirna Scithe
@@ -148,11 +153,6 @@ end
 
 -- Tazavesh, the Veiled Market
 
-L = BigWigs:NewBossLocale("Zo'phex the Sentinel", "ruRU")
-if L then
-	L.zophex_warmup_trigger = "Сдавайте... контрабанду."
-end
-
 L = BigWigs:NewBossLocale("The Grand Menagerie", "ruRU")
 if L then
 	L.achillite_warmup_trigger = "Докучают разъяренные звери? У нас есть решение!"
@@ -167,15 +167,33 @@ end
 
 L = BigWigs:NewBossLocale("Myza's Oasis", "ruRU")
 if L then
-	--L.add_wave_killed = "Add wave killed (%d/%d)"
+	--L.notes = "Notes"
+	--L.notes_desc = "Show a message when the notes are available. Hit the notes with your instrument's ability to gain 'Jazzy'.\n\n|T237554:16|tJazzy\n{348567}"
+end
+
+L = BigWigs:NewBossLocale("So'leah", "ruRU")
+if L then
+	L.group = "ГРУППЕ"
 end
 
 L = BigWigs:NewBossLocale("Tazavesh Trash", "ruRU")
 if L then
+	L.zophex_warmup_trigger = "Сдавайте... контрабанду."
 	L.menagerie_warmup_trigger = "А теперь лот, которого все ждали! Топор, якобы проклятый демонами – Грань Забвения!"
+	--L.menagerie_warmup_trigger2 = "Cartel Xy has a profitable venture. Hopefully this inclines them to aid our own."
+	--L.mailroom_door_trigger = "A friend here may be of help in acquiring Zo's signature."
+	--L.vendor_active_trigger = "Myza's Oasis. The most intoxicating establishment in Tazavesh. Gaining the owner's favor will secure Cartel Au's signature."
 	L.soazmi_warmup_trigger = "Прости нас за вторжение, Со'лея. Кажется, сейчас не самое подходящее время."
 	L.portal_authority = "Служба порталов Тазавеша"
 	--L.custom_on_portal_autotalk_desc = "Instantly open portals back to the entrance when talking to Broker NPCs."
+	--L.mailroom_door_desc = "Show a bar indicating when the door to the mailroom will open."
+	--L.vendor_active = "Vendor active"
+	--L.vendor_active_desc = "Show a bar indicating when the vendor for the Trading Game will be active."
+	--L.vendor_autopurchase = "Auto-purchase trading game item"
+	--L.vendor_autopurchase_desc = "Automatically purchase the initial trading game item from the vendor."
+	--L.vendor_autopurchase_message = "Purchased %s"
+	--L.tradeable_goods = "Tradeable Goods"
+	--L.tradeable_goods_desc = "Show a message indicating when tradeable goods have been picked up."
 	--L.trading_game = "Trading Game"
 	--L.trading_game_desc = "Alerts with the right password during the Trading Game."
 	--L.custom_on_trading_game_autotalk_desc = "Instantly select the right password after the Trading Game has been completed."
@@ -191,29 +209,41 @@ if L then
 		["Бледный цветок"] = 53267,
 		["Багровый нож"] = 53268
 	}
-
+	--L.gatewarden_zomazz = "Gatewarden Zo'mazz"
+	--L.customs_security = "Customs Security"
 	L.interrogation_specialist = "Специалист по допросу"
 	L.portalmancer_zohonn = "Заклинатель порталов Зо'хонн"
-	L.armored_overseer_tracker_zokorss = "Тяжелый смотритель / Следопыт Зо'корсс"
+	L.armored_overseer = "Тяжелый смотритель"
+	L.support_officer = "Офицер поддержки"
 	L.tracker_zokorss = "Следопыт Зо'корсс"
 	L.ancient_core_hound = "Древняя гончая недр"
 	L.enraged_direhorn = "Разъяренный дикорог"
+	L.frenzied_nightclaw = "Разъяренный коготь ночи"
+	--L.cartel_skulker = "Cartel Skulker"
+	--L.cartel_wiseguy = "Cartel Wiseguy"
 	L.cartel_muscle = "Громила из картеля"
 	L.cartel_smuggler = "Контрабандист из картеля"
-	L.support_officer = "Офицер поддержки"
 	L.defective_sorter = "Дефективный сортировщик"
+	--L.overloaded_mailemental = "Overloaded Mailemental"
+	--L.post_worker = "P.O.S.T. Worker"
+	L.smuggled_creature = "Контрабандное существо"
+	--L.bazaar_overseer = "Bazaar Overseer
 	L.market_peacekeeper = "Тазавешский хранитель порядка"
 	L.veteran_sparkcaster = "Опытный заклинатель искр"
 	L.commerce_enforcer = "Охранитель коммерции"
-	L.commerce_enforcer_commander_zofar = "Охранитель коммерции / Командир Зо'фар"
 	L.commander_zofar = "Командир Зо'фар"
 
-	L.tazavesh_soleahs_gambit = "Тазавеш: гамбит Со'леи"
+	--L.hylbrande_warmup_trigger = "See how your wisdom fares against the might of the titans."
+	--L.portal_open = "Portal opens"
+	--L.portal_open_desc = "Show a bar indicating when the portal to the next area will open."
 	L.murkbrine_scalebinder = "Лататель чешуи из племени Соленой Хмари"
+	L.murkbrine_fishmancer = "Рыбомант из племени Соленой Хмари"
 	L.murkbrine_shellcrusher = "Крушитель панцирей из племени Соленой Хмари"
 	L.coastwalker_goliath = "Береговой голиаф"
 	L.stormforged_guardian = "Бурекованый страж"
 	L.burly_deckhand = "Дюжий матрос"
+	L.hourglass_tidesage = "Заклинатель волн с \"Песочных часов\""
+	L.corsair_officer = "Корсар-офицер"
 	L.adorned_starseer = "Нарядный звездочет"
 	L.focused_ritualist = "Настойчивый ритуалист"
 	L.devoted_accomplice = "Усердный подручный"

@@ -18,8 +18,8 @@ L["active_desc"] = "Abwählen, um RCLootCouncil zu deaktivieren. Dies ist nützl
 L["Add Item"] = "Gegenstand hinzufügen"
 L["Add Note"] = "Notiz hinzufügen"
 L["Add ranks"] = "Ränge hinzufügen"
-L["Add Rolls"] = "Würfe hinzufügen"
 L["Add rolls"] = "Würfe hinzufügen"
+L["Add Rolls"] = "Würfe hinzufügen"
 L["add_candidate"] = "Kandidat hinzufügen"
 L["add_ranks_desc"] = "Wähle einen Mindestrang aus, der am Beuterat teilnehmen darf:"
 L["add_ranks_desc2"] = [=[
@@ -218,8 +218,6 @@ L["Customize appearance"] = "Aussehensanpassung"
 L["customize_appearance_desc"] = "Hier kannst Du das Aussehen von RCLootCouncil vollständig anpassen. Verwende die obenstehende Speicherfunktion, um schnell die Optik zu wechseln."
 L["Data Received"] = "Daten erhalten"
 L["Date"] = "Datum"
-L["days and x months"] = "%s and %d Monate."
-L["days, x months, y years"] = "%s, %d Monate und %d Jahre."
 L["Delete Skin"] = "Optik löschen"
 L["delete_skin_desc"] = "Löscht die momentan ausgewählte Nicht-Standard-Optik von der Liste."
 L["Deselect responses to filter them"] = "Wähle Antworten ab, um sie zu filtern."
@@ -237,6 +235,10 @@ L["enable_loot_history_desc"] = "Aktiviert den Verlauf. RCLootCouncil wird nicht
 L["enable_timeout_desc"] = "Anhaken, um eine Zeitbeschränkung im Beutefenster zu aktivieren"
 L["Enter your note:"] = "Gib deine Notiz ein:"
 L["EQdkp-Plus XML output, tailored for Enjin import."] = "EQdkp-Plus-XML-Ausgabe, maßgeschneidert für den Enjin-Import."
+--[[Translation missing --]]
+L["error_no_autoAward_candidates"] = "You've enabled auto awarding of items, but haven't set any candidate(s) to auto award to."
+--[[Translation missing --]]
+L["error_no_autoAwardBoE_candidates"] = "You've enabled auto awarding of BoE items, but haven't set any candidate(s) to auto award to."
 L["error_test_as_non_leader"] = "Du kannst keinen Test initiieren, wenn du dich in einer Gruppe befindest aber nicht der Gruppenleiter bist. "
 L["Everybody is up to date."] = "Jeder ist auf dem neuesten Stand."
 L["Everyone have voted"] = "Jeder hat abgestimmt"
@@ -322,6 +324,8 @@ L["Missing votes from:"] = "Fehlende Stimmen von:"
 L["ML sees voting"] = "Plündermeister sieht die Abstimmung"
 L["ML_ADD_INVALID_ITEM"] = "Ungültiger Gegenstandslink oder Gegenstands-ID: %s"
 L["ML_ADD_ITEM_MAX_ATTEMPTS"] = "Die Gegenstandsinfo für %s konnte nicht geladen werden – wahrscheinlich kein echter Gegenstand."
+--[[Translation missing --]]
+L["ML_REQUEST_VOTES"] = "%s has requested you to vote for item #%d: %s"
 L["ml_sees_voting_desc"] = "Erlaubt es dem Plündermeister zu sehen, wer für wen abstimmt."
 L["module_tVersion_outdated_msg"] = "Testversion des neuesten Moduls %s ist: %s"
 L["module_version_outdated_msg"] = "Die Version des Moduls %s ist veraltet. Neueste Version ist %s. "
@@ -369,6 +373,8 @@ L["Open the Loot History"] = "Beuteverlauf öffnen"
 L["open_the_loot_history_desc"] = "Klicken, um den Beuteverlauf zu öffnen."
 L["Opens the synchronizer"] = "Öffnet den Synchronisierer"
 L["opt_addButton_desc"] = "Füge eine neue Schaltflächengruppe für den ausgewählten Slot hinzu."
+--[[Translation missing --]]
+L["opt_announceAward_WHISPER_WINNER"] = "/w winner"
 L["opt_autoAddBoEs_desc"] = "Automatisch alle BoE (Beim Anlegen gebundenen) Gegenstände zu dieser Sitzung hinzufügen"
 L["opt_autoAddBoEs_name"] = "BoEs automatisch hinzufügen"
 L["opt_autoAddItems_desc"] = "Automatisch alle wählbaren Gegenstände einer Sitzung hinzufügen."
@@ -401,6 +407,11 @@ L["opt_deleteRaid_confirm"] = [=[Möchtest du wirklich alle Einträge aus der au
 ]=]
 L["opt_deleteRaid_desc"] = "Lösche alle Einträge einer bestimmten Instanz."
 L["opt_moreButtons_desc"] = "Füge ein neues Set an Schaltflächen für einen bestimmten Ausrüstungsslot hinzu. Der spezifischste Typ wird verwendet, d. H. das Hinzufügen von Schaltflächen für \"Kopf\" und \"Azerit-Rüstung\" bewirkt, dass Kopf-Rüstungen die Kopfknöpfe anstelle von Azerit-Rüstungen verwenden."
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_desc"] = [=[If any raids are selected, the 'More Info' window will only show awards from those raids. If nothing's selected, all raids will be shown.
+Note: This does not apply to the 'Winners of [item]' section.]=]
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_name"] = "Only specific raids"
 L["opt_printCompletedTrade_Desc"] = "Anhaken, damit jedes Mal eine Nachricht verschickt wird, wenn ein Kandidat einen vergebenen Gegenstand mit dem Gewinner handelt."
 L["opt_printCompletedTrade_Name"] = "Handelsnachrichten"
 --[[Translation missing --]]
@@ -455,6 +466,8 @@ L["Please wait before trying to sync again."] = "Bitte warte, bevor Du versuchst
 L["Print Responses"] = "Antworten ausgeben"
 L["print_response_desc"] = "Gib Deine Antwort im Chatfenster aus"
 L["Protector Token"] = "Beschützer-Marke"
+--[[Translation missing --]]
+L["Rare_Items"] = "Rare items"
 L["Raw lua output. Doesn't work well with date selection."] = "Unbearbeitete Lua-Ausgabe. Funktioniert nicht gut mit Datumsauswahl."
 --[[Translation missing --]]
 L["rcframe_help"] = [=[Double click here to minimize
@@ -526,6 +539,8 @@ L["Something went wrong :'("] = "Irgendwas ist schief gelaufen :'("
 L["Something went wrong during syncing, please try again."] = "Während der Synchronisierung ist ein Fehler aufgetreten. Bitte versuche es erneut."
 L["Sort Items"] = "Gegenstände sortieren"
 L["sort_items_desc"] = "Sortiere Session nach Gegenstandstyp und -stufe."
+--[[Translation missing --]]
+L["Special_Effects_Items"] = "Items /w special effects"
 L["Standard .csv output."] = "Standard"
 L["Standard JSON output."] = "JSON-Array beinhaltet ein JSON-Objekt pro Verlaufseintrag."
 L["Status texts"] = "Statustexte"
@@ -615,6 +630,10 @@ L["Version"] = true
 L["Version Check"] = "Versionsüberprüfung"
 L["version_check_desc"] = "Öffnet das Versionsprüfermodul."
 L["version_outdated_msg"] = "Deine Version %s ist veraltet. Die neue Version ist %s, bitte aktualisiere RCLootCouncil."
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES"] = "Request Votes"
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES_SENT"] = "Vote request sent"
 L["Vote"] = "Stimme"
 L["Voters"] = "Wähler"
 L["Votes"] = "Stimmen"

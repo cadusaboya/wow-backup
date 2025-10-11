@@ -6,13 +6,216 @@ local Aura = E.Filters.Aura
 -- This used to be standalone and is now merged into G.unitframe.aurafilters.Whitelist
 G.unitframe.aurafilters.PlayerBuffs = nil
 
--- These are debuffs that are some form of CC
+G.unitframe.aurafilters.ClassDebuffs = {
+	type = 'Whitelist',
+	desc = L["Only important debuffs which influence your action priority. Recommended to be paired with 'Non Personal' set to 'Block'."],
+	spells = {
+	-- Evoker
+		[409560] 	= List(), -- Temporal Wound (Accumulating)
+		[409722] 	= List(), -- Temporal Wound (Done)
+		[434473] 	= List(), -- Bombardments
+		[357209] 	= List(), -- Fire Breath
+		[361500] 	= List(), -- Living Flame
+		[370452] 	= List(), -- Shattering Star
+		[441172] 	= List(), -- Melt Armor
+		[444017] 	= List(), -- Enkindle
+	-- Death Knight
+		[51714]		= List(), -- Razorice
+		[55078]		= List(), -- Blood Plague
+		[191587]	= List(), -- Virulent Plague
+		[194310] 	= List(), -- Festering Wound
+		[343294] 	= List(), -- Soul Reaper
+		[434765] 	= List(), -- Reaper's Mark
+		[1233351] 	= List(), -- Frostreaper
+	-- Demon Hunter
+		[204598] 	= List(), -- Sigil of Flame
+		[207771] 	= List(), -- Fiery Brand
+		[320338] 	= List(), -- Essence Break
+		[391191] 	= List(), -- Burning Wound
+	-- Druid
+		[155625] 	= List(), -- Moonfire 1
+		[164812] 	= List(), -- Moonfire 2
+		[164815] 	= List(), -- Sunfire
+		[202347] 	= List(), -- Stellar Flare
+		[155722] 	= List(), -- Rake
+		[1079] 		= List(), -- Rip
+		[391889] 	= List(), -- Adaptive Swarm
+		[439531] 	= List(), -- Bloodseeker Vines
+	-- Hunter
+		[257284] 	= List(), -- Hunter's Mark
+		[259491] 	= List(), -- Serpent Sting 1
+		[271788] 	= List(), -- Serpent Sting 2
+		[217200] 	= List(), -- Barbed Shot
+	-- Mage
+		[443740] 	= List(), -- Embedded Frost Splinter
+		[444735] 	= List(), -- Embedded Arcane Splinter
+		[228358] 	= List(), -- Winter's Chill
+		[210824] 	= List(), -- Touch of the Magi
+		[453268] 	= List(), -- Controlled Destruction
+	-- Monk
+		[123725] 	= List(), -- Breath of Fire
+		[228287] 	= List(), -- Mark of the Crane
+		[325153] 	= List(), -- Exploding Keg
+	-- Paladin
+		[343527] 	= List(), -- Execution Sentence
+		[343721] 	= List(), -- Final Reckoning
+		[387174] 	= List(), -- Eye of Tyr
+		[383346] 	= List(), -- Expurgation
+		[431380] 	= List(), -- Dawnlight
+	-- Priest
+		[335467] 	= List(), -- Devouring Plague
+		[214621] 	= List(), -- Mind Blast
+		[34914] 	= List(), -- Vampiric Touch
+		[589] 		= List(), -- Shadow Word: Pain
+		[14914] 	= List(), -- Holy Fire
+	-- Rogue
+		[703] 		= List(), -- Garrote
+		[1943] 		= List(), -- Rupture
+		[196937] 	= List(), -- Ghostly Strike
+		[316220] 	= List(), -- Find Weakness
+		[421976] 	= List(), -- Caustic Splatter
+		[441224] 	= List(), -- Fazed
+		[457129] 	= List(), -- Deathstalker's Mark
+	-- Shaman
+		[188389] 	= List(), -- Flame Shock
+		[197209] 	= List(), -- Lightning Rod
+		[334168] 	= List(), -- Lashing Flames
+	-- Warlock
+		[316099] 	= List(), -- Unstable Affliction
+		[48181] 	= List(), -- Haunt
+		[980] 		= List(), -- Agony
+		[80240] 	= List(), -- Havoc
+		[146739] 	= List(), -- Corruption
+		[157736] 	= List(), -- Immolate
+		[460553] 	= List(), -- Doom
+		[445474] 	= List(), -- Wither
+	-- Warrior
+		[388539] 	= List(), -- Rend
+		[262115] 	= List(), -- Deep Wounds
+	}
+}
+
+G.unitframe.aurafilters.ImportantCC = {
+	type = 'Whitelist',
+	desc = L["Only important CC debuffs like Polymorph, Hex, Stuns. Also includes important cc-like debuffs, for example Mind Soothe and Solar Beam."],
+	spells = {
+	-- Evoker
+		[355689]	= List(3), -- Landslide
+		[372048]	= List(3), -- Oppressing Roar
+		[360806]	= List(4), -- Sleep Walk
+		[372245]	= List(3), -- Terror of the Skies
+	-- Death Knight
+		[108194]	= List(3), -- Asphyxiate [Talent]
+		[221562]	= List(3), -- Asphyxiate
+		[207167]	= List(3), -- Blinding Sleet
+		[91807]		= List(3), -- Shab Rush
+	-- Demon Hunter
+		[179057]	= List(3), -- Chaos Nova
+		[211881]	= List(3), -- Fel Eruption
+		[217832]	= List(5), -- Imprison
+		[207685]	= List(4), -- Sigil of Misery
+	-- Druid
+		[33786]		= List(3), -- Cyclone
+		[339]		= List(3), -- Entangling Roots
+		[2637]		= List(3), -- Hibernate
+		[45334]		= List(3), -- Immobilized
+		[99]		= List(3), -- Incapacitating Roar
+		[236748]	= List(3), -- Intimidating Roar
+		[203123]	= List(3), -- Maim
+		[102359]	= List(3), -- Mass Entanglement
+		[5211]		= List(3), -- Mighty Bash
+		[163505]	= List(3), -- Rake
+		[81261]		= List(3), -- Solar Beam
+		[127797]	= List(3), -- Ursol's Vortex
+	-- Hunter
+		[117405]	= List(3), -- Binding Shot [Start]
+		[117526]	= List(3), -- Binding Shot [Triggered]
+		[3355]		= List(5), -- Freezing Trap
+		[19577]		= List(3), -- Intimidation 1
+		[24394]		= List(3), -- Intimidation 2
+		[1513]		= List(3), -- Scare Beast
+		[162480]	= List(3), -- Steel Trap
+	-- Mage
+		[31661]		= List(3), -- Dragon's Breath
+		[122]		= List(3), -- Frost Nova
+		[157997]	= List(3), -- Ice Nova
+		[118]		= List(5), -- Poly
+		[61305]		= List(5), -- Poly Black Cat
+		[28271]		= List(5), -- Poly Turtle
+		[161354]	= List(5), -- Poly Monkey
+		[161353]	= List(5), -- Poly Polar Bear Cub
+		[126819]	= List(5), -- Poly Porcupine
+		[277787]	= List(5), -- Poly Direhorn
+		[61721]		= List(5), -- Poly Rabbit
+		[28272]		= List(5), -- Poly Pig
+		[277792]	= List(5), -- Poly Bumblebee
+		[391622]	= List(5), -- Poly Duck
+		[460392]	= List(5), -- Poly Mosswool
+		[82691]		= List(3), -- Ring of Frost [Triggered]
+	-- Monk
+		[116706]	= List(3), -- Disable
+		[119381]	= List(3), -- Leg Sweep
+		[115078]	= List(5), -- Paralysis
+		[198909]	= List(3), -- Song of Chi-Ji
+	-- Paladin
+		[105421]	= List(3), -- Blinding Light
+		[853]		= List(3), -- Hammer of Justice
+		[20066]		= List(4), -- Repentance
+		[217824]	= List(3), -- Shield of Virtue
+		[10326]		= List(4), -- Turn Evil
+	-- Priest
+		[200196]	= List(3), -- Holy Word: Chastise 1
+		[200200]	= List(3), -- Holy Word: Chastise 2
+		[205364]	= List(3), -- Mind Control 1
+		[605]		= List(3), -- Mind Control 2
+		[453]		= List(4), -- Mind Soothe
+		[64044]		= List(3), -- Psychic Horror
+		[8122]		= List(3), -- Psychic Scream
+		[9484]		= List(3), -- Shackle Undead
+	-- Rogue
+		[2094]		= List(4), -- Blind
+		[1833]		= List(3), -- Cheap Shot
+		[1776]		= List(3), -- Gouge
+		[408]		= List(3), -- Kidney Shot
+		[427773]	= List(4), -- Mass Blind
+		[6770]		= List(5), -- Sap
+	-- Shaman
+		[64695]		= List(3), -- Earthgrab
+		[51514]		= List(5), -- Hex
+		[210873]	= List(5), -- Hex Compy
+		[211004]	= List(5), -- Hex Spider
+		[211010]	= List(5), -- Hex Snake
+		[211015]	= List(5), -- Hex Cockroach
+		[269352]	= List(5), -- Hex Skeletal Hatchling
+		[277778]	= List(5), -- Hex Zandalari Tendonripper
+		[277784]	= List(5), -- Hex Wicker Mongrel
+		[309328]	= List(5), -- Hex Living Honey
+		[118905]	= List(3), -- Static Charge [Cap Totem]
+		[197214]	= List(3), -- Sundering
+	-- Warlock
+		[710]		= List(3), -- Banish
+		[118699]	= List(3), -- Fear
+		[5484]		= List(3), -- Howl of Terror
+		[6789]		= List(3), -- Mortal Coil
+		[30283]		= List(3), -- Shadowfury
+	-- Warrior
+		[5246]		= List(3), -- Intimidating Shout
+		[132168]	= List(3), -- Shockwave
+		[132169]	= List(3), -- Storm Bolt
+	-- Racials
+		[107079]	= List(3), -- Quaking Palm [Pandaren]
+		[20549]		= List(3), -- War Stomp [Tauren]
+	}
+}
+
 G.unitframe.aurafilters.CCDebuffs = {
 	type = 'Whitelist',
+	desc = L["Debuffs that are some form of CC. This can be stuns, roots, slows, etc."],
 	spells = {
 	-- Evoker
 		[355689]	= List(2), -- Landslide
 		[370898]	= List(1), -- Permeating Chill
+		[408544]	= List(4), -- Seismic Slam (Stun)
 		[360806]	= List(3), -- Sleep Walk
 	-- Death Knight
 		[47476]		= List(2), -- Strangulate
@@ -69,6 +272,10 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[162480]	= List(1), -- Steel Trap
 		[212638]	= List(1), -- Tracker's Net
 		[200108]	= List(1), -- Ranger's Net
+		[356727]	= List(4), -- Spider Venom (Silence)
+		[407032]	= List(4), -- Super Sticky Tar Bomb (Disarm)
+		[407031]	= List(4), -- Super Sticky Tar Bomb #2 (Disarm)
+		[451517]	= List(4), -- Catch Out (Root)
 	-- Mage
 		[61721]		= List(3), -- Rabbit
 		[61305]		= List(3), -- Black Cat
@@ -90,6 +297,11 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[157997]	= List(1), -- Ice Nova
 		[228600]	= List(1), -- Glacial Spike
 		[198121]	= List(1), -- Frostbite
+		[461489]	= List(4), -- New Polymorph Variant #1 (CC)
+		[460392]	= List(4), -- New Polymorph Variant #2 (CC)
+		[391622]	= List(4), -- New Polymorph Variant #3 (CC)
+		[383121]	= List(4), -- Mass Polymorph (CC)
+		[449700]	= List(4), -- Gravity Lapse (Root)
 	-- Monk
 		[119381]	= List(4), -- Leg Sweep
 		[202346]	= List(4), -- Double Barrel
@@ -100,13 +312,15 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[123407]	= List(1), -- Spinning Fire Blossom
 		[116706]	= List(1), -- Disable
 		[232055]	= List(4), -- Fists of Fury
+		[324382]	= List(4), -- Clash (Root)
 	-- Paladin
 		[853]		= List(3), -- Hammer of Justice
 		[20066]		= List(3), -- Repentance
 		[105421]	= List(3), -- Blinding Light
 		[31935]		= List(2), -- Avenger's Shield
 		[217824]	= List(2), -- Shield of Virtue
-		[205290]	= List(3), -- Wake of Ashes
+		[205290]	= List(3), -- Wake of Ashes 1
+		[255941]	= List(4), -- Wake of Ashes 2 (Stun)
 	-- Priest
 		[9484]		= List(3), -- Shackle Undead
 		[200196]	= List(4), -- Holy Word: Chastise
@@ -143,6 +357,7 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[204437]	= List(3), -- Lightning Lasso
 		[157375]	= List(4), -- Gale Force
 		[64695]		= List(1), -- Earthgrab
+		[197214]	= List(4), -- Sundering (CC)
 	-- Warlock
 		[710]		= List(5), -- Banish
 		[6789]		= List(3), -- Mortal Coil
@@ -153,6 +368,7 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[30283]		= List(3), -- Shadowfury
 		[89766]		= List(4), -- Axe Toss
 		[233582]	= List(1), -- Entrenched in Flame
+		[130616]	= List(4), -- Fear Standstill (CC)
 	-- Warrior
 		[5246]		= List(4), -- Intimidating Shout
 		[132169]	= List(4), -- Storm Bolt
@@ -161,15 +377,20 @@ G.unitframe.aurafilters.CCDebuffs = {
 		[199042]	= List(1), -- Thunderstruck
 		[236077]	= List(2), -- Disarm
 		[105771]	= List(2), -- Charge
+		[316593]	= List(4), -- Intimidating Shout Standstill Target (CC)
+		[316595]	= List(4), -- Intimidating Shout Standstill Others (CC)
+		[385954]	= List(4), -- Shield Charge (Stun)
 	-- Racial
 		[20549]		= List(4), -- War Stomp
 		[107079]	= List(4), -- Quaking Palm
+	-- Uncategorized
+		[389831]	= List(4), -- Snowdrift (Stun)
 	},
 }
 
--- These are buffs that can be considered 'protection' buffs
 G.unitframe.aurafilters.TurtleBuffs = {
 	type = 'Whitelist',
+	desc = L["Immunity buffs like Bubble and Ice Block, but also most major defensive class cooldowns."],
 	spells = {
 	-- Evoker
 		[378464]	= List(), -- Nullifying Shroud (PvP)
@@ -304,9 +525,9 @@ G.unitframe.aurafilters.TurtleBuffs = {
 	},
 }
 
--- Buffs that we don't really need to see
 G.unitframe.aurafilters.Blacklist = {
 	type = 'Blacklist',
+	desc = L["Auras you don't want to see on your frames."],
 	spells = {
 		[8326]		= List(), -- Ghost
 		[8733]		= List(), -- Blessing of Blackfathom
@@ -371,9 +592,9 @@ G.unitframe.aurafilters.Blacklist = {
 	},
 }
 
--- A list of important buffs that we always want to see
 G.unitframe.aurafilters.Whitelist = {
 	type = 'Whitelist',
+	desc = L["Auras which should always be displayed."],
 	spells = {
 	-- General
 		[256948]	= List(), -- Spatial Rift
@@ -393,7 +614,7 @@ G.unitframe.aurafilters.Whitelist = {
 		[371807]	= List(), -- Recall
 		[395296]	= List(), -- Ebon Might < self
 		[395152]	= List(), -- Ebon Might < others
-		[390386]	= List(), -- [Evoker] Fury of the Aspects
+		[390386]	= List(), -- Fury of the Aspects
 	-- Death Knight
 		[48707]		= List(), -- Anti-Magic Shell
 		[81256]		= List(), -- Dancing Rune Weapon
@@ -660,9 +881,9 @@ G.unitframe.aurafilters.Whitelist = {
 	},
 }
 
--- Debuffs applied to players by bosses, adds or trash
 G.unitframe.aurafilters.RaidDebuffs = {
 	type = 'Whitelist',
+	desc = L["List of important Dungeon and Raid debuffs. Includes affixes and utility on dead players like pending resurrection and available reincarnation."],
 	spells = {
 	----------------------------------------------------------
 	------------------------- General ------------------------
@@ -671,67 +892,12 @@ G.unitframe.aurafilters.RaidDebuffs = {
 		[160029] = List(), -- Resurrecting (Pending CR)
 		[225080] = List(), -- Reincarnation (Ankh ready)
 		[255234] = List(), -- Totemic Revival
-	-- Affixes
-		[440313] = List(), -- Void Rift
+		[1239997] = List(), -- Oath-Bound
+	-- Affix
+		[440313] = List(), -- Devouring Rift
 	----------------------------------------------------------
 	---------------- The War Within Dungeons -----------------
 	----------------------------------------------------------
-	-- The Stonevault
-		[427329] = List(), -- Void Corruption
-		[435813] = List(), -- Void Empowerment
-		[423572] = List(), -- Void Empowerment
-		[424889] = List(), -- Seismic Reverberation
-		[424795] = List(), -- Refracting Beam
-		[457465] = List(), -- Entropy
-		[425974] = List(), -- Ground Pound
-		[445207] = List(), -- Piercing Wail
-		[428887] = List(), -- Smashed
-		[427382] = List(), -- Concussive Smash
-		[449154] = List(), -- Molten Mortar
-		[427361] = List(), -- Fracture
-		[443494] = List(), -- Crystalline Eruption
-		[424913] = List(), -- Volatile Explosion
-		[443954] = List(), -- Exhaust Vents
-		[426308] = List(), -- Void Infection
-		[429999] = List(), -- Flaming Scrap
-		[429545] = List(), -- Censoring Gear
-		[428819] = List(), -- Exhaust Vents
-	-- City of Threads
-		[434722] = List(), -- Subjugate
-		[439341] = List(), -- Splice
-		[440437] = List(), -- Shadow Shunpo
-		[448561] = List(), -- Shadows of Doubt
-		[440107] = List(), -- Knife Throw
-		[439324] = List(), -- Umbral Weave
-		[442285] = List(), -- Corrupted Coating
-		[440238] = List(), -- Ice Sickles
-		[461842] = List(), -- Oozing Smash
-		[434926] = List(), -- Lingering Influence
-		[440310] = List(), -- Chains of Oppression
-		[439646] = List(), -- Process of Elimination
-		[448562] = List(), -- Doubt
-		[441391] = List(), -- Dark Paranoia
-		[461989] = List(), -- Oozing Smash
-		[441298] = List(), -- Freezing Blood
-		[441286] = List(), -- Dark Paranoia
-		[452151] = List(), -- Rigorous Jab
-		[451239] = List(), -- Brutal Jab
-		[443509] = List(), -- Ravenous Swarm
-		[443437] = List(), -- Shadows of Doubt
-		[451295] = List(), -- Void Rush
-		[443427] = List(), -- Web Bolt
-		[461630] = List(), -- Venomous Spray
-		[445435] = List(), -- Black Blood
-		[443401] = List(), -- Venom Strike
-		[443430] = List(), -- Silk Binding
-		[443438] = List(), -- Doubt
-		[443435] = List(), -- Twist Thoughts
-		[443432] = List(), -- Silk Binding
-		[448047] = List(), -- Web Wrap
-		[451426] = List(), -- Gossamer Barrage
-		[446718] = List(), -- Umbral Weave
-		[450055] = List(), -- Gutburst
-		[450783] = List(), -- Perfume Toss
 	-- The Dawnbreaker
 		[463428] = List(), -- Lingering Erosion
 		[426736] = List(), -- Shadow Shroud
@@ -780,20 +946,6 @@ G.unitframe.aurafilters.RaidDebuffs = {
 		[436322] = List(), -- Poison Bolt
 		[434083] = List(), -- Ambush
 		[433843] = List(), -- Erupting Webs
-	-- The Rookery
-		[429493] = List(), -- Unstable Corruption
-		[424739] = List(), -- Chaotic Corruption
-		[433067] = List(), -- Seeping Corruption
-		[426160] = List(), -- Dark Gravity
-		[1214324] = List(), -- Crashing Thunder
-		[424966] = List(), -- Lingering Void
-		[467907] = List(), -- Festering Void
-		[458082] = List(), -- Stormrider's Charge
-		[472764] = List(), -- Void Extraction
-		[427616] = List(), -- Energized Barrage
-		[430814] = List(), -- Attracting Shadows
-		[430179] = List(), -- Seeping Corruption
-		[1214523] = List(), -- Feasting Void
 	-- Priory of the Sacred Flame
 		[424414] = List(), -- Pierce Armor
 		[423015] = List(), -- Castigator's Shield
@@ -813,60 +965,6 @@ G.unitframe.aurafilters.RaidDebuffs = {
 		[424430] = List(), -- Consecration
 		[453461] = List(), -- Caltrops
 		[427900] = List(), -- Molten Pool
-	-- Cinderbrew Meadery
-		[441397] = List(), -- Bee Venom
-		[431897] = List(), -- Rowdy Yell
-		[442995] = List(), -- Swarming Surprise
-		[437956] = List(), -- Erupting Inferno
-		[441413] = List(), -- Shredding Sting
-		[434773] = List(), -- Mean Mug
-		[438975] = List(), -- Shredding Sting
-		[463220] = List(), -- Volatile Keg
-		[449090] = List(), -- Reckless Delivery
-		[437721] = List(), -- Boiling Flames
-		[441179] = List(), -- Oozing Honey
-		[440087] = List(), -- Oozing Honey
-		[434707] = List(), -- Cinderbrew Toss
-		[445180] = List(), -- Crawling Brawl
-		[442589] = List(), -- Beeswax
-		[435789] = List(), -- Cindering Wounds
-		[440134] = List(), -- Honey Marinade
-		[432182] = List(), -- Throw Cinderbrew
-		[436644] = List(), -- Burning Ricochet
-		[436624] = List(), -- Cash Cannon
-		[436640] = List(), -- Burning Ricochet
-		[439325] = List(), -- Burning Fermentation
-		[432196] = List(), -- Hot Honey
-		[439586] = List(), -- Fluttering Wing
-		[440141] = List(), -- Honey Marinade
-	-- Darkflame Cleft
-		[426943] = List(), -- Rising Gloom
-		[427015] = List(), -- Shadowblast
-		[420696] = List(), -- Throw Darkflame
-		[422648] = List(), -- Darkflame Pickaxe
-		[1218308] = List(), -- Enkindling Inferno
-		[422245] = List(), -- Rock Buster
-		[423693] = List(), -- Luring Candleflame
-		[421638] = List(), -- Wicklighter Barrage
-		[421817] = List(), -- Wicklighter Barrage
-		[424223] = List(), -- Incite Flames
-		[421146] = List(), -- Throw Darkflame
-		[427180] = List(), -- Fear of the Gloom
-		[424322] = List(), -- Explosive Flame
-		[422807] = List(), -- Candlelight
-		[420307] = List(), -- Candlelight
-		[422806] = List(), -- Smothering Shadows
-		[469620] = List(), -- Creeping Shadow
-		[443694] = List(), -- Crude Weapons
-		[425555] = List(), -- Crude Weapons
-		[428019] = List(), -- Flashpoint
-		[423501] = List(), -- Wild Wallop
-		[426277] = List(), -- One-Hand Headlock
-		[423654] = List(), -- Ouch!
-		[421653] = List(), -- Cursed Wax
-		[421067] = List(), -- Molten Wax
-		[426883] = List(), -- Bonk!
-		[440653] = List(), -- Surging Flamethrower
 	-- Operation: Floodgate
 		[462737] = List(), -- Black Blood Wound
 		[1213803] = List(), -- Nailed
@@ -894,74 +992,96 @@ G.unitframe.aurafilters.RaidDebuffs = {
 		[472878] = List(), -- Sludge Claws
 		[473224] = List(), -- Sonic Boom
 	----------------------------------------------------------
-	--------------- The War Within (Season 2) ----------------
+	--------------- The War Within (Season 3) ----------------
 	----------------------------------------------------------
-	-- The MOTHERLODE
-		[263074] = List(), -- Festering Bite
-		[280605] = List(), -- Brain Freeze
-		[257337] = List(), -- Shocking Claw
-		[270882] = List(), -- Blazing Azerite
-		[268797] = List(), -- Transmute: Enemy to Goo
-		[259856] = List(), -- Chemical Burn
-		[269302] = List(), -- Toxic Blades
-		[280604] = List(), -- Iced Spritzer
-		[257371] = List(), -- Tear Gas
-		[257544] = List(), -- Jagged Cut
-		[268846] = List(), -- Echo Blade
-		[262794] = List(), -- Energy Lash
-		[262513] = List(), -- Azerite Heartseeker
-		[260829] = List(), -- Homing Missle (travelling)
-		[260838] = List(), -- Homing Missle (exploded)
-		[263637] = List(), -- Clothesline
-		[262347] = List(), -- Static Pulse
-		[1213141] = List(), -- Heavy Slash
-	-- Theater of Pain
-		[333299] = List(), -- Curse of Desolation 1
-		[333301] = List(), -- Curse of Desolation 2
-		[319539] = List(), -- Soulless
-		[326892] = List(), -- Fixate
-		[321768] = List(), -- On the Hook
-		[323825] = List(), -- Grasping Rift
-		[342675] = List(), -- Bone Spear
-		[323831] = List(), -- Death Grasp
-		[330608] = List(), -- Vile Eruption
-		[330868] = List(), -- Necrotic Bolt Volley
-		[323750] = List(), -- Vile Gas
-		[330700] = List(), -- Decaying Blight
-		[319626] = List(), -- Phantasmal Parasite
-		[324449] = List(), -- Manifest Death
-		[341949] = List(), -- Withering Blight
-		[473576] = List(), -- Well of Darkness (application)
-		[1223804] = List(), -- Well of Darkness (being targeted)
-		[333231] = List(), -- Searing Death
-		[323406] = List(), -- Jagged Gash
-		[330810] = List(), -- Bind Soul
-	-- Operation Mechagon: Workshop
-		[291928] = List(), -- Giga-Zap
-		[292267] = List(), -- Giga-Zap
-		[302274] = List(), -- Fulminating Zap
-		[298669] = List(), -- Taze
-		[295445] = List(), -- Wreck
-		[294929] = List(), -- Blazing Chomp
-		[297257] = List(), -- Electrical Charge
-		[294855] = List(), -- Blossom Blast
-		[291972] = List(), -- Explosive Leap
-		[285443] = List(), -- 'Hidden' Flame Cannon
-		[291974] = List(), -- Obnoxious Monologue
-		[296150] = List(), -- Vent Blast
-		[298602] = List(), -- Smoke Cloud
-		[296560] = List(), -- Clinging Static
-		[297283] = List(), -- Cave In
-		[291914] = List(), -- Cutting Beam
-		[302384] = List(), -- Static Discharge
-		[294195] = List(), -- Arcing Zap
-		[299572] = List(), -- Shrink
-		[300659] = List(), -- Consuming Slime
-		[300650] = List(), -- Suffocating Smog
-		[301712] = List(), -- Pounce
-		[299475] = List(), -- B.O.R.K
-		[293670] = List(), -- Chain Blade
-		[1215411] = List(), -- Puncture
+	-- Eco-Dome Al'dani
+		[1217439] = List(), -- Toxic Regurgitation
+		[1227152] = List(), -- Warp Strike
+		[1219535] = List(), -- Rift Claws
+		[1220390] = List(), -- Warp Strike
+		[1236126] = List(), -- Binding Javelin
+		[1225221] = List(), -- Dread of the Unknown
+		[1217446] = List(), -- Digestive Spittle
+		[1220671] = List(), -- Binding Javelin
+		[1231494] = List(), -- Overgorged Burst
+		[1224865] = List(), -- Fatebound
+		[1231224] = List(), -- Arcane Slash
+		[1221190] = List(), -- Gluttonous Miasma
+		[1221483] = List(), -- Arcing Energy
+		[1222202] = List(), -- Arcane Burn
+	-- Halls of Atonement
+		[335338] = List(), -- Ritual of Woe
+		[326891] = List(), -- Anguish
+		[329321] = List(), -- Jagged Swipe 1
+		[344993] = List(), -- Jagged Swipe 2
+		[319603] = List(), -- Curse of Stone
+		[319611] = List(), -- Turned to Stone
+		[325876] = List(), -- Curse of Obliteration
+		[326632] = List(), -- Stony Veins
+		[323650] = List(), -- Haunting Fixation
+		[326874] = List(), -- Ankle Bites
+		[340446] = List(), -- Mark of Envy
+	-- Tazavesh, the Veiled Market
+		[356943] = List(), -- Lockdown
+		[350804] = List(), -- Collapsing Energy
+		[350885] = List(), -- Hyperlight Jolt
+		[351101] = List(), -- Energy Fragmentation
+		[346828] = List(), -- Sanitizing Field
+		[355641] = List(), -- Scintillate
+		[355451] = List(), -- Undertow
+		[355581] = List(), -- Crackle
+		[346961] = List(), -- Purging Field
+		[351956] = List(), -- High-Value Target
+		[346297] = List(), -- Unstable Explosion
+		[347728] = List(), -- Flock!
+		[356408] = List(), -- Ground Stomp
+		[347744] = List(), -- Quickblade
+		[347481] = List(), -- Shuri
+		[355915] = List(), -- Glyph of Restraint
+		[350101] = List(), -- Chains of Damnation
+		[350134] = List(), -- Infinite Breath
+		[350013] = List(), -- Gluttonous Feast
+		[355465] = List(), -- Boulder Throw
+		[346116] = List(), -- Shearing Swings
+		[356011] = List(), -- Beam Splicer
+		[349627] = List(), -- Gluttony
+	---------------------------------------------------------
+	------------------- Manaforge Omega ---------------------
+	---------------------------------------------------------
+	-- Plexus Sentinel
+		[1219459] = List(), -- Manifest Matrices
+		[1219607] = List(), -- Eradicating Salvo 1
+		[1219531] = List(), -- Eradicating Salvo 2
+		[1218625] = List(), -- Displacement Matrix
+	-- Loom'ithar
+		[1226311] = List(5), -- Infusion Tether
+		[1237212] = List(4), -- Piercing Strand
+		[1226721] = List(6), -- Silken Snare
+		[1247045] = List(), -- Hyper Infusion
+		[1237307] = List(), -- Lair Weaving
+	-- Soulbinder Naazindhri
+		[1227276] = List(), -- Soulfray Annihilation
+		[1226827] = List(), -- Soulrend Orb
+		[1227052] = List(), -- Void Burst
+	-- Forgeweaver Araz
+		[1234324] = List(), -- Photon Blast
+		[1228214] = List(), -- Astral Harvest
+		[1243901] = List(), -- Void Harvest
+	-- The Soul Hunters
+		[1227847] = List(6), -- The Hunt
+		[1241946] = List(6), -- Frailty
+		[1222232] = List(2), -- Devourer's Ire
+	-- Fractillus
+		[1233411] = List(), -- Crystalline Shockwave
+	-- Nexus-King Salhadaar
+		[1227549] = List(), -- Banishment
+		[1226362] = List(), -- Twilight Scar
+		[1228056] = List(), -- Reap
+	-- Dimensius, the All-Devouring
+		[1239270] = List(), -- Voidwarding
+		[1250055] = List(), -- Voidgrasp
+		[1243699] = List(), -- Spatial Fragment
+		[1249425] = List(), -- Mass Destruction
 	---------------------------------------------------------
 	--------------- Liberation of Undermine -----------------
 	---------------------------------------------------------
@@ -1048,42 +1168,11 @@ G.unitframe.aurafilters.RaidDebuffs = {
 -- Buffs applied by bosses, adds or trash
 G.unitframe.aurafilters.RaidBuffsElvUI = {
 	type = 'Whitelist',
+	desc = L["List of important Dungeon and Raid buffs."],
 	spells = {
 	----------------------------------------------------------
 	---------------- The War Within Dungeons -----------------
 	----------------------------------------------------------
-	-- The Stonevault
-		[445541] = List(), -- Activate Ventilation
-		[423228] = List(), -- Crumbling Shell 1
-		[445409] = List(), -- Crumbling Shell 2
-		[428519] = List(), -- Deconstruction 1
-		[428520] = List(), -- Deconstruction 2
-		[462372] = List(), -- Exhaust Vents 1
-		[428820] = List(), -- Exhaust Vents 2
-		[423766] = List(), -- Fracturing Blows
-		[427300] = List(), -- Pillaging
-		[428212] = List(), -- Scrap Song 1
-		[428242] = List(), -- Scrap Song 2
-		[423246] = List(), -- Shattered Shell
-		[448640] = List(), -- Shield Stampede
-		[439577] = List(), -- Silenced Speaker
-		[428532] = List(), -- Unleash the Void
-		[423327] = List(), -- Void Discharge 1
-		[423324] = List(), -- Void Discharge 2
-		[426771] = List(), -- Void Outburst
-		[427315] = List(), -- Void Rift
-	-- City of Threads
-		[450047] = List(), -- Gorged
-		[439518] = List(), -- Twin Fangs
-		[434829] = List(), -- Vociferous Indoctrination
-		[451222] = List(), -- Void Rush
-		[452162] = List(), -- Mending Web
-		[434691] = List(), -- Chains of Oppression
-		[444428] = List(), -- Honored Citizen
-		[436205] = List(), -- Fierce Stomping
-		[445813] = List(), -- Dark Barrage
-		[441395] = List(), -- Dark Pulse
-		[446726] = List(), -- Shadow Shield
 	-- The Dawnbreaker
 		[431493] = List(), -- Darkblade
 		[448888] = List(), -- Erosive Spray
@@ -1112,36 +1201,74 @@ G.unitframe.aurafilters.RaidBuffsElvUI = {
 		[434254] = List(), -- Intensity
 		[438494] = List(), -- Alerting Shrill
 		[434793] = List(), -- Resonant Barrage
-	-- The Rookery
 	-- Priory of the Sacred Flame
-	-- Cinderbrew Meadery
-	-- Darkflame Cleft
+		[427342] = List(), -- Defend (Channel)
+		[427359] = List(), -- Defend
+		[423588] = List(), -- Barrier of Light
+		[464240] = List(), -- Reflective Shield
 	-- Operation: Floodgate
+		[465420] = List(), -- High Ground
+		[471733] = List(), -- Restorative Algae
 	----------------------------------------------------------
-	--------------- The War Within (Season 2) ----------------
+	--------------- The War Within (Season 3) ----------------
 	----------------------------------------------------------
-	-- The MOTHERLODE
-	-- Theater of Pain
-		[331510] = List(), -- Death Wish
-		[333241] = List(), -- Raging Tantrum
-		[326892] = List(), -- Fixate
-		[330545] = List(), -- Commanding Presences
-	-- Operation Mechagon: Workshop
+	-- Eco-Dome Al'dani
+		[1231234] = List(), -- Protected Core
+		[1231608] = List(), -- Alacrity
+		[1231244] = List(), -- Unstable Core
+		[1217247] = List(), -- Feast
+		[1248702] = List(), -- Spirit Protection
+		[1221133] = List(), -- Hungering Rage
+		[1236703] = List(), -- Eternal Weave
+		[1221532] = List(), -- Erratic Ritual
+		[1219457] = List(), -- Incorporeal
+		[1217232] = List(), -- Devour
+		[1220511] = List(), -- Arcane Overload
+		[1223000] = List(), -- Embrace of K'aresh
+		[1248701] = List(), -- Consume Spirit
+	-- Halls of Atonement
+		[326450] = List(), -- Loyal Beasts
+		[1235121] = List(), -- Flee
+	-- Tazavesh, the Veiled Market
+		[355147] = List(), -- Fish Invigoration
+		[351960] = List(), -- Static Cling
+		[351088] = List(), -- Relic Link
+		[346296] = List(), -- Instability
+		[355057] = List(), -- Cry of Mrrggllrrgg
+		[355640] = List(), -- Phalanx Field
+		[355783] = List(), -- Force Multiplied
+		[351086] = List(), -- Power Overwhelming
+		[347840] = List(), -- Feral
+		[355782] = List(), -- Force Multiplier
+		[347992] = List(), -- Rotar Body Armor
+	---------------------------------------------------------
+	------------------- Manaforge Omega ---------------------
+	---------------------------------------------------------
+	-- Plexus Sentinel
+		[1241303] = List(), -- Arcanoshield
+	-- Loom'ithar
+		[1238502] = List(), -- Woven Ward
+	-- Soulbinder Naazindhri
+		[1241100] = List(), -- Mystic Lash
+		[1225616] = List(), -- Soulfire Convergence
+	-- Forgeweaver Araz
+		[1233415] = List(), -- Mana Splinter
+	-- The Soul Hunters
+	-- Fractillus
+	-- Nexus-King Salhadaar
+		[1228284] = List(), -- Royal Ward
+	-- Dimensius, the All-Devouring
+		[1237689] = List(), -- Void Shell
 	---------------------------------------------------------
 	--------------- Liberation of Undermine -----------------
 	---------------------------------------------------------
-	-- Vexie and the Geargrinders
-	-- Cauldron of Carnage
-	-- Rik Reverb
 	-- Stix Bunkjunker
 		[473115] = List(), -- Short Fuse
 		[467117] = List(), -- Overdrive
-	-- Sprocketmonger Lockenstock
 	-- The One-Armed Bandit
 		[472718] = List(), -- Up the Ante
 	-- Mug'Zee, Heads of Security
 		[466385] = List(), -- Moxie
-	-- Chrome King Gallywix
 	---------------------------------------------------------
 	------------------- Nerub'ar Palace ---------------------
 	---------------------------------------------------------
@@ -1219,7 +1346,6 @@ G.unitframe.aurawatch = {
 	},
 	PRIEST = {
 		[194384]	= Aura(194384, nil, 'TOPRIGHT', {1, 1, 0.66}), -- Atonement
-		[214206]	= Aura(214206, nil, 'TOPRIGHT', {1, 1, 0.66}), -- Atonement (PvP)
 		[17]		= Aura(17, nil, 'TOPLEFT', {0.7, 0.7, 0.7}, true), -- Power Word: Shield
 		[41635]		= Aura(41635, nil, 'BOTTOMRIGHT', {0.2, 0.7, 0.2}), -- Prayer of Mending
 		[193065]	= Aura(193065, nil, 'BOTTOMRIGHT', {0.54, 0.21, 0.78}, nil, nil, nil, nil, -20), -- Masochism

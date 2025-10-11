@@ -1,25 +1,71 @@
-VER 3 0000000000000021 "AAP_MACRO" "INV_MISC_QUESTIONMARK"
-#showtooltip
-/click ExtraActionButton1
+VER 3 0000000000000030 "Alter Time" "609811"
+#showtooltip Alter Time
+/stopcasting
+/cast Alter Time
+END
+VER 3 0000000000000034 "Arcane Blast" "135735"
+#showtooltip Arcane Blast
+/cancelaura Ice Block
+/cast Arcane Blast
+END
+VER 3 000000000000002E "Arcane Surge" "4667417"
+#showtooltip Arcane Surge
+/use 13
+/use 14
+/cast Berserking
+/use item:212264
+/cast Arcane Surge
+END
+VER 3 0000000000000031 "Arcane SurgeRaid" "4667417"
+#showtooltip Arcane Surge
+/use 13
+/use 14
+/cast Berserking
+/use item:212265
+/cast Arcane Surge
+END
+VER 3 0000000000000032 "Arcane SurgeTest" "4667417"
+#showtooltip Arcane Surge
+/use 13
+/use 14
+/cast Berserking
+/cast Arcane Surge
 END
 VER 3 0000000000000014 "Barskin" "136097"
 /use 6
 /use Barkskin
 END
+VER 3 000000000000002F "Cancel AlterTime" "135768"
+#showtooltip Alter Time
+/cancelaura Alter Time
+END
 VER 3 0000000000000023 "CDs" "571586"
 #showtooltip Celestial Alignment
 /use 13
+/use 16
 /cast Berserking
 /cast Nature's Vigil
 /cast [@cursor] Celestial Alignment
 END
-VER 3 000000000000000C "CDsPot" "571586"
+VER 3 000000000000002C "CDsPot2" "571586"
+#showtooltip Celestial Alignment
+/use item:212971
+/use item:212264
+/use 13
+/use 16
+/cast Berserking
+/cast Nature's Vigil
+/cast [@cursor] Celestial Alignment
+END
+VER 3 000000000000000C "CDsPot3" "571586"
 #showtooltip Celestial Alignment
 /use item:212971
 /use item:212265
 /use item:212264
 /use item:212263
+/use Tempered Potion
 /use 13
+/use 16
 /cast Berserking
 /cast Nature's Vigil
 /cast [@cursor] Celestial Alignment
@@ -54,18 +100,26 @@ VER 3 0000000000000026 "Grove Guardians" "132129"
 /cast [@mouseover, help][@target, help][@player] Grove Guardians
 END
 VER 3 000000000000000F "Healthstone" "135230"
-#showtooltip Algari Healing Potion
-/use Algari Healing Potion
+#showtooltip Invigorating Healing Potion
+/use Invigorating Healing Potion
 /use Healthstone
+END
+VER 3 0000000000000035 "Ice Block" "135841"
+/stopcasting
+/cast Ice Block
 END
 VER 3 000000000000000A "Innervate" "136048"
 #showtooltip Innervate
-/cast [target=Sozah] [] Innervate
+/cast [target=Marpally] [] Innervate
 /cast [target=mouseover,exists] [] Innervate
 END
 VER 3 000000000000001D "Ironbark" "572025"
 #showtooltip
 /cast [@mouseover, help][@target, help][@player] Ironbark
+END
+VER 3 0000000000000036 "Kick Focus" "135856"
+#showtooltip Counterspell
+/cast [@focus,harm,nodead] [] Counterspell
 END
 VER 3 000000000000001C "Lifebloom" "134206"
 #showtooltip
@@ -115,6 +169,16 @@ VER 3 000000000000000B "Remove Corruptio" "135952"
 #showtooltip Remove Corruption
 /cast [target=mouseover,exists] [] Remove Corruption
 END
+VER 3 0000000000000021 "Set Focus" "132150"
+#showtooltip
+/focus [@mouseover,exists,nodead][@target]
+END
+VER 3 000000000000002D "Shimmer" "135739"
+#showtooltip
+/cancelaura Ice Block
+/cast Shimmer
+/cqs
+END
 VER 3 0000000000000024 "Skull bash" "236946"
 #showtooltip
 /target Zekvir
@@ -133,8 +197,7 @@ VER 3 0000000000000008 "Stellar Flare" "1052602"
 /cast [@mouseover,harm,nodead] [] Stellar Flare
 END
 VER 3 0000000000000012 "Summon: Infernal" "136219"
-#showtooltip
-/cast [@cursor] Summon Infernal
+/tar fallen spirit
 END
 VER 3 0000000000000007 "Sunfire" "236216"
 #showtooltip
@@ -144,9 +207,14 @@ VER 3 0000000000000018 "Swiftmend" "134914"
 #showtooltip
 /cast [@mouseover, help][@target, help][@player] Swiftmend
 END
+VER 3 0000000000000033 "Sword Ping" "132337"
+/ping [@Caduzinhoo] Attack
+END
 VER 3 000000000000000E "Trinks" "132122"
 /use 13
 /use 14
+/use 16
+/use 15
 END
 VER 3 0000000000000015 "Wild Charge" "538771"
 #showtooltip

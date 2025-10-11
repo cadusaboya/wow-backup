@@ -46,6 +46,8 @@ local UnitIsVisible = UnitIsVisible
 local UnitClass = UnitClass
 -- end block
 
+local CLASS_ICON_TCOORDS = CLASS_ICON_TCOORDS
+
 local function Update(self, event)
 	local element = self.Portrait
 	if not element then return end
@@ -71,6 +73,7 @@ local function Update(self, event)
 	--]]
 	if(element.PreUpdate) then element:PreUpdate(unit) end
 
+	local texCoords
 	local isAvailable = element:IsVisible() and UnitIsConnected(unit) and UnitIsVisible(unit)
 	local hasStateChanged = newGUID or (not nameplate or element.state ~= isAvailable)
 	if hasStateChanged then
@@ -95,7 +98,15 @@ local function Update(self, event)
 
 			local _, className = UnitClass(unit)
 			if className then
-				element:SetAtlas('classicon-' .. className)
+				if oUF.isMists and className == 'MONK' then -- currently doesnt work on Mists Classic
+					local coords = CLASS_ICON_TCOORDS[className]
+					if coords then
+						element:SetTexture([[Interface\WorldStateFrame\ICONS-CLASSES]])
+						texCoords = coords
+					end
+				else
+					element:SetAtlas('classicon-' .. className)
+				end
 			end
 		end
 	end
@@ -108,7 +119,7 @@ local function Update(self, event)
 	* hasStateChanged - indicates whether the state has changed since the last update (boolean)
 	--]]
 	if(element.PostUpdate) then
-		return element:PostUpdate(unit, hasStateChanged)
+		return element:PostUpdate(unit, hasStateChanged, texCoords)
 	end
 end
 
@@ -133,17 +144,17 @@ local function Enable(self, unit)
 		element.__owner = self
 		element.ForceUpdate = ForceUpdate
 
-		oUF:RegisterEvent(self, 'UNIT_MODEL_CHANGED', Path)
-		oUF:RegisterEvent(self, 'UNIT_PORTRAIT_UPDATE', Path)
-		oUF:RegisterEvent(self, 'PORTRAITS_UPDATED', Path, true)
-		oUF:RegisterEvent(self, 'UNIT_CONNECTION', Path)
+		self:RegisterEvent('UNIT_MODEL_CHANGED', Path)
+		self:RegisterEvent('UNIT_PORTRAIT_UPDATE', Path)
+		self:RegisterEvent('PORTRAITS_UPDATED', Path, true)
+		self:RegisterEvent('UNIT_CONNECTION', Path)
 
 		-- The quest log uses PARTY_MEMBER_{ENABLE,DISABLE} to handle updating of
 		-- party members overlapping quests. This will probably be enough to handle
 		-- model updating.
 		if unit == 'party' or unit == 'target' then
-			oUF:RegisterEvent(self, 'PARTY_MEMBER_ENABLE', Path)
-			oUF:RegisterEvent(self, 'PARTY_MEMBER_DISABLE', Path)
+			self:RegisterEvent('PARTY_MEMBER_ENABLE', Path)
+			self:RegisterEvent('PARTY_MEMBER_DISABLE', Path)
 		end
 
 		element:Show()
@@ -157,12 +168,12 @@ local function Disable(self)
 	if(element) then
 		element:Hide()
 
-		oUF:UnregisterEvent(self, 'UNIT_MODEL_CHANGED', Path)
-		oUF:UnregisterEvent(self, 'UNIT_PORTRAIT_UPDATE', Path)
-		oUF:UnregisterEvent(self, 'PORTRAITS_UPDATED', Path)
-		oUF:UnregisterEvent(self, 'PARTY_MEMBER_ENABLE', Path)
-		oUF:UnregisterEvent(self, 'PARTY_MEMBER_DISABLE', Path)
-		oUF:UnregisterEvent(self, 'UNIT_CONNECTION', Path)
+		self:UnregisterEvent('UNIT_MODEL_CHANGED', Path)
+		self:UnregisterEvent('UNIT_PORTRAIT_UPDATE', Path)
+		self:UnregisterEvent('PORTRAITS_UPDATED', Path)
+		self:UnregisterEvent('PARTY_MEMBER_ENABLE', Path)
+		self:UnregisterEvent('PARTY_MEMBER_DISABLE', Path)
+		self:UnregisterEvent('UNIT_CONNECTION', Path)
 	end
 end
 

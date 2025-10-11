@@ -19,10 +19,10 @@ local function AddCheckButton(title, tooltip, isChecked, OnValueChanged)
 
     checkButton:SetChecked(isChecked)
     checkButton:SetSize(20, 20)
-    checkButton.title:SetFontObject(LRFont15)
+    checkButton.title:SetFontObject(LiquidFont15)
 
-    LRP:AddTooltip(checkButton, tooltip)
-    LRP:AddTooltip(checkButton.title, tooltip)
+    LRP.LiquidUI:AddTooltip(checkButton, tooltip)
+    LRP.LiquidUI:AddTooltip(checkButton.title, tooltip)
 
     table.insert(checkButtons, checkButton)
 end
@@ -31,7 +31,7 @@ function LRP:InitializeSettings()
     LRP.settingsWindow = LRP:CreateWindow("Settings")
     LRP.settingsWindow:SetParent(LRP.window)
     LRP.settingsWindow:SetPoint("TOPLEFT", LRP.window, "TOPRIGHT", 4, 0)
-    LRP.settingsWindow:SetSize(244, 188)
+    LRP.settingsWindow:SetSize(244, 212)
     LRP.settingsWindow:Hide()
 
     AddCheckButton(
@@ -41,7 +41,7 @@ function LRP:InitializeSettings()
         function(checked)
             LiquidRemindersSaved.settings.timeline.showRelevantRemindersOnly = checked
 
-            LRP:BuildReminderLines()
+            LRP.handlers.OnRelevanceToggle()
         end
     )
 
@@ -52,7 +52,7 @@ function LRP:InitializeSettings()
         function(checked)
             LiquidRemindersSaved.settings.timeline.publicNoteReminders = checked
 
-            LRP:BuildReminderLines()
+            LRP.handlers.OnNoteVisibilityUpdate()
         end
     )
 
@@ -63,7 +63,7 @@ function LRP:InitializeSettings()
         function(checked)
             LiquidRemindersSaved.settings.timeline.personalNoteReminders = checked
 
-            LRP:BuildReminderLines()
+            LRP.handlers.OnNoteVisibilityUpdate()
         end
     )
 
@@ -75,7 +75,7 @@ function LRP:InitializeSettings()
             function(checked)
                 LiquidRemindersSaved.settings.timeline.ignoreNoteInDungeon = checked
     
-                LRP:BuildReminderLines()
+                LRP.handlers.OnNoteVisibilityUpdate()
             end
         )
     end
@@ -87,7 +87,16 @@ function LRP:InitializeSettings()
         function(checked)
             LiquidRemindersSaved.settings.timeline.showDeathLine = checked
 
-            LRP:BuildDeathLine()
+            LRP.handlers.OnToggleDeathLine()
+        end
+    )
+
+    AddCheckButton(
+        "Lock reminders",
+        "Locks reminder icons on the timeline, preventing them from being dragged.",
+        LiquidRemindersSaved.settings.timeline.lockReminderButtons,
+        function(checked)
+            LiquidRemindersSaved.settings.timeline.lockReminderButtons = checked
         end
     )
 
@@ -122,7 +131,7 @@ function LRP:InitializeSettings()
     soundChannelDropdown:SetWidth(100)
     soundChannelDropdown:SetPoint("TOPLEFT", checkButtons[#checkButtons], "BOTTOMLEFT", 0, -24)
 
-    LRP:AddTooltip(soundChannelDropdown, "The channel that sounds and countdowns are played through. You can adjust the channel's volume in game options.")
+    LRP.LiquidUI:AddTooltip(soundChannelDropdown, "The channel that sounds and countdowns are played through. You can adjust the channel's volume in game options.")
 
     -- TTS volume
     local ttsVolumeSlider = LRP:CreateSlider(
@@ -139,5 +148,5 @@ function LRP:InitializeSettings()
     ttsVolumeSlider:SetWidth(120)
     ttsVolumeSlider:SetPoint("LEFT", soundChannelDropdown, "RIGHT", 2 * spacing, 0)
 
-    LRP:AddTooltip(ttsVolumeSlider, "The volume for TTS. This does not apply to countdowns.")
+    LRP.LiquidUI:AddTooltip(ttsVolumeSlider, "The volume for TTS. This does not apply to countdowns.")
 end

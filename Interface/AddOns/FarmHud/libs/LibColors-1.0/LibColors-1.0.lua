@@ -1,5 +1,5 @@
 
-local MAJOR, MINOR = "LibColors-1.0", tonumber((gsub("r134","r",""))) or 9999;
+local MAJOR, MINOR = "LibColors-1.0", tonumber((gsub("r141","r",""))) or 9999;
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 local _G,string,tonumber,rawset,type = _G,string,tonumber,rawset,type
 local hex = "%02x";
@@ -29,10 +29,23 @@ local function hex2num(str,start,stop)
 	return tonumber(string.sub(str,start,stop),16) or 255;
 end
 
+local function wrapText(self,text)
+	return ("|c%s%s|r"):format(self.hex, text)
+end
+
 ---@param colorStr string A hexadecimal color code with a character length of 6 or 8 signs. RRGGBB or AARRGGBB.
 ---@return table
 lib.hexCode2ColorTable = function(colorStr)
-	return {hex2num(colorStr,3,4), hex2num(colorStr,5,6), hex2num(colorStr,7,8), hex2num(colorStr,1,2)};
+	local r,g,b,a = hex2num(colorStr,3,4), hex2num(colorStr,5,6), hex2num(colorStr,7,8), hex2num(colorStr,1,2);
+	if strlen(colorStr)==6 then
+		colorStr = "ff"..colorStr
+	end
+	return {
+		r,g,b,a,
+		r=r,g=g,b=b,a=a,
+		hex=colorStr,
+		wrapText=wrapText
+	};
 end
 
 ---@param gradientFraction number Percentage between all colors
@@ -60,12 +73,12 @@ lib.colorGradient = function(gradientFraction, rgbColor1, rgbColor2, rgbColor3)
 	-- get color code from colorset list and/or convert hex to numeric color table
 	local cType=type(colorA);
 	if cType=="string" then
-		colorA = lib.colorset[string.lower(colorA)] or colorA;
+		colorA = rawget(lib.colorset,string.lower(colorA)) or colorA;
 		colorA = lib.hexCode2ColorTable(colorA)
 	end
 
 	if type(colorB)=="string" then
-		colorB = lib.colorset[string.lower(colorB)] or colorB;
+		colorB = rawget(lib.colorset,string.lower(colorB)) or colorB;
 		colorB = lib.hexCode2ColorTable(colorB)
 	end
 
@@ -88,9 +101,6 @@ end
 
 lib.colorset = setmetatable({},{
 	__index=function(t,k)
-		if k:find("^%x+$") then
-			return k;
-		end
 		return "ffffffff"; -- fallback color
 	end,
 	__call=function(t,a,b)
@@ -121,7 +131,7 @@ lib.colorset = setmetatable({},{
 ---@param str [string|nil] (optional) string that wrapped in color code, the word "table" to get a color table or nil to get the color code like ffd000
 ---@return string|table
 lib.color = function(reqColor, str)
-	local Str,color = tostring(str);
+	local Str,color = tostring(str):trim();
 	assert(type(reqColor)=="string" or type(reqColor)=="table","Usage: lib.color(<string|table>[, <string>])")
 
 	-- empty string don't need color
@@ -133,6 +143,10 @@ lib.color = function(reqColor, str)
 	if type(reqColor)=="table" then
 		color = lib.colorTable2HexCode(reqColor)
 
+	-- reqColor is a color hex code
+	elseif reqColor:find("^%x+$") then
+		color = reqColor;
+
 	-- replace special color keywords
 	elseif reqColor=="playerclass" then
 		reqColor = UnitClass("player")
@@ -142,10 +156,11 @@ lib.color = function(reqColor, str)
 
 	-- get color code from lib.colorset
 	if not color then
-		color = lib.colorset[string.lower(tostring(reqColor))]
+		color = rawget(lib.colorset,string.lower(tostring(reqColor)))
 	end
 
-	if not color:find("^%x+$") then
+	-- last fallback
+	if not (color and color:find("^%x+$")) then
 		color = lib.colorset.white;
 	end
 
@@ -160,7 +175,7 @@ end
 
 ---@param pattern string
 lib.getNames = function(pattern)
-	local names,_ = {}
+	local names,_ = {},nil;
 	for name,_ in pairs(lib.colorset) do
 		if pattern==nil or (pattern~=nil and name:match(pattern)) then
 			tinsert(names,name)
@@ -189,7 +204,7 @@ do --[[ basic set of colors ]]
 	};
 
 	local classColors = {}
-	for n, c in pairs(CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS) do
+	for n, c in pairs(_G["CUSTOM_CLASS_COLORS"] or _G["RAID_CLASS_COLORS"]) do
 		classColors[n] = c;
 	end
 
@@ -214,7 +229,7 @@ do --[[ basic set of colors ]]
 	end
 
 	-- add item quality colors [currently from -1 to 7]
-	for i,v in pairs(_G.ITEM_QUALITY_COLORS) do
+	for i,v in pairs(_G["ITEM_QUALITY_COLORS"]) do
 		tmp["quality"..i] = v;
 		if (_G["ITEM_QUALITY"..i.."_DESC"]) then
 			tmp[_G["ITEM_QUALITY"..i.."_DESC"]:lower()] = v;

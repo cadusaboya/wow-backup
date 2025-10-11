@@ -1,0 +1,18 @@
+
+OmniCDDB = {
+["profileKeys"] = {
+["Caduzinhoo - Area 52"] = "Default",
+},
+["namespaces"] = {
+},
+["cooldowns"] = {
+},
+["version"] = 4,
+["global"] = {
+["disableElvMsg"] = true,
+},
+["profiles"] = {
+["Default"] = {
+},
+},
+}

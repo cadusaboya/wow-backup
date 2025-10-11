@@ -1,5 +1,10 @@
-local L = BigWigsAPI:NewLocale("BigWigs", "esMX")
+local _, addonTbl = ...
+local L = addonTbl.API:NewLocale("BigWigs", "esMX")
 if not L then return end
+
+-- API.lua
+L.showAddonBar = "El addon '|cFF436EEE%s|r' creó la barra '%s'."
+--L.requestAddonProfile = "The addon '|cFF436EEE%s|r' just made a copy of your profile export string."
 
 -- Core.lua
 L.berserk = "Enfurecer"
@@ -9,15 +14,17 @@ L.altpower_desc = "Muestra la ventana de poder alternativo, que indica la cantid
 L.infobox = "Caja de información"
 L.infobox_desc = "Muestra un marco con información relacionada con el encuentro."
 L.stages = "Fases"
-L.stages_desc = "Activa funciones relacionadas con varias etapas/fases del jefe como cambios de etapa, barras de temporizador de duración de etapa, etc."
+L.stages_desc = "Activa las funciones relacionadas con varias etapas/fases del jefe como cambios de etapa, barras de temporizador de duración de etapa, etc."
 L.warmup = "Calentamiento"
 L.warmup_desc = "Tiempo hasta que el combate con el jefe comience."
 L.proximity = "Pantalla de proximidad"
 L.proximity_desc = "Muestra la ventana de proximidad cuando sea apropiado para este encuentro, enumerando los jugadores que están demasiado cerca de ti."
 L.adds = "Esbirros"
-L.adds_desc = "Activa funciones relacionadas con los esbirros que aparecerán durante un encuentro con un jefe."
+L.adds_desc = "Activa las funciones relacionadas con los esbirros que aparecerán durante un encuentro con un jefe."
 L.health = "Salud"
-L.health_desc = "Activa funciones para mostrar varias informaciones de salud durante un encuentro con un jefe."
+L.health_desc = "Activa las funciones para mostrar varias informaciones de salud durante un encuentro con un jefe."
+L.energy = "Energía"
+L.energy_desc = "Activa las funciones para mostrar varias informaciones de energía durante un encuentro con un jefe."
 
 L.already_registered = "|cffff0000ATENCIÓN:|r |cff00ff00%s|r (|cffffff00%s|r) ya existe ese módulo en BigWigs, pero sin embargo está intentando registrarlo de nuevo. Esto normalmente ocurre cuando tienes varias copias de este módulo en tu carpeta de addons posiblemente por una actualización fallida. Es recomendable que borres la carpeta de BigWigs y lo reinstales por completo."
 
@@ -54,8 +61,10 @@ L.removeAddOn = "Por favor elimina '|cFF436EEE%s|r' ya que está siendo reemplaz
 L.alternativeName = "%s (|cFF436EEE%s|r)"
 L.outOfDateContentPopup = "CUIDADO!\nActualizaste |cFF436EEE%s|r pero también necesitas actualizar el addon |cFF436EEEBigWigs|r principal.\nIgnorar esto, significa que no funcionará correctamente."
 L.outOfDateContentRaidWarning = "|cFF436EEE%s|r requiere la versión %d del addon principal de|cFF436EEEBigWigs|r para que funcione correctamente, pero tu estan en la versión %d."
---L.addOnLoadFailedWithReason = "BigWigs failed to load the addon |cFF436EEE%s|r with reason %q. Tell the BigWigs devs!"
---L.addOnLoadFailedUnknownError = "BigWigs encountered an error when loading the addon |cFF436EEE%s|r. Tell the BigWigs devs!"
+L.addOnLoadFailedWithReason = "BigWigs falló al cargar el addon |cFF436EEE%s|r por razones %q. ¡Avisa a los desarrolladores de BigWigs!"
+L.addOnLoadFailedUnknownError = "BigWigs ha encontrado un error al cargar el addon |cFF436EEE%s|r. ¡Avisa a los desarrolladores de BigWigs!"
+--L.newFeatures = "New BigWigs features:"
+--L.parentheses = "%s (%s)"
 
 L.expansionNames = {
 	"Clásico", -- Classic
@@ -69,11 +78,45 @@ L.expansionNames = {
 	"Shadowlands", -- Shadowlands
 	"Dragonflight", -- Dragonflight
 	"The War Within", -- The War Within
+	"Midnight", -- Midnight
 }
 L.littleWigsExtras = {
 	["LittleWigs_Delves"] = "Abismos",
 	["LittleWigs_CurrentSeason"] = "Temporada actual",
 }
+--L.dayNamesShort = {
+--	"SUN", -- Sunday
+--	"MON", -- Monday
+--	"TUE", -- Tuesday
+--	"WED", -- Wednesday
+--	"THU", -- Thursday
+--	"FRI", -- Friday
+--	"SAT", -- Saturday
+--}
+--L.dayNames = {
+--	"Sunday",
+--	"Monday",
+--	"Tuesday",
+--	"Wednesday",
+--	"Thursday",
+--	"Friday",
+--	"Saturday",
+--}
+--L.monthNames = {
+--	"January",
+--	"February",
+--	"March",
+--	"April",
+--	"May",
+--	"June",
+--	"July",
+--	"August",
+--	"September",
+--	"October",
+--	"November",
+--	"December",
+--}
+--L.dateFormat = "%s %d %s %d" -- Date format: "Monday 1 January 2025"
 
 -- Media.lua (These are the names of the sounds in the dropdown list in the "sounds" section)
 L.Beware = "Cuidado (Algalon)"
@@ -82,6 +125,7 @@ L.Destruction = "Destrucción (Kil'jaeden)"
 L.RunAway = "Corre pequeña (El Lobo Feroz)"
 L.spell_on_you = "BigWigs: Habilidad en ti"
 L.spell_under_you = "BigWigs: Habilidad debajo de ti"
+L.simple_no_voice = "Simple (Sin voz)"
 
 -- Options.lua
 L.options = "Opciones"
@@ -227,6 +271,12 @@ L.imported_countdown_position = "Posiciones de los contadores"
 L.imported_countdown_settings = "Opciones de los contadores"
 L.imported_countdown_color = "Color de los contadores"
 L.imported_nameplate_settings = "Opciones de las barras de nombre"
+L.imported_mythicplus_settings = "Configuraciones de Mítico+"
+L.mythicplus_settings_import_desc = "Importar todas las configuraciones de Mítica+"
+L.mythicplus_settings_export_desc = "Exportar todas las configuraciones de Mítica+"
+--L.imported_battleres_settings = "Battle Res Settings"
+--L.battleres_settings_import_desc = "Import all Battle Res settings."
+--L.battleres_settings_export_desc = "Export all Battle Res settings."
 
 -- Statistics
 L.statistics = "Estadísticas"
@@ -241,11 +291,17 @@ L.first_desc = "La primera victoria ante este jefe, formateada como:\n[Número d
 
 -- Difficulty levels for statistics display on bosses
 L.unknown = "Desconocido"
-L.LFR = "Buscardor de Banda"
+L.LFR = "BdB" --"Buscardor de Banda"
 L.normal = "Normal"
 L.heroic = "Heroico"
 L.mythic = "Mítico"
+L.LFR_timerun = "|A:timerunning-glues-icon:14:14|aBdB"
+L.normal_timerun = "|A:timerunning-glues-icon:14:14|aNormal"
+L.heroic_timerun = "|A:timerunning-glues-icon:14:14|aHeroico"
+L.mythic_timerun = "|A:timerunning-glues-icon:14:14|aMítico"
 L.timewalk = "Cronoviaje"
+L.solotier8 = "Solitario Tier 8"
+L.solotier11 = "Solitario Tier 11"
 L.story = "Historia"
 L.mplus = "Mítica+ %d"
 L.SOD = "Temporada de descubrimiento"
@@ -258,7 +314,160 @@ L.N25 = "Normal 25"
 L.H10 = "Heroico 10"
 L.H25 = "Heroico 25"
 
+-----------------------------------------------------------------------
+-- TOOLS
+-----------------------------------------------------------------------
 
+L.tools = "Herramientas"
+L.toolsDesc = "BigWigs ofrece varias herramientas o características de \"calidad de vida\" para acelerar y simplificar el proceso de enfrentamiento con los jefes."
+
+-----------------------------------------------------------------------
+-- AutoRole.lua
+--
+
+L.autoRoleTitle = "Auto Rol"
+L.autoRoleExplainer = "Cuando te unas a un grupo o cambies tu especialización de talentos mientras estés en un grupo, BigWigs ajustará automáticamente tu rol de grupo (Tanque, Sanador, Daño) como corresponda.\n\n"
+
+-----------------------------------------------------------------------
+-- BattleRes.lua
+--
+
+--L.battleResTitle = "Battle Res"
+--L.battleResDesc = "An icon that shows how many battle resurrection charges are available and the time until another charge is gained."
+--L.battleResDesc2 = "\nYour |cFF33FF99Battle Resurrection History|r can be viewed in the tooltip when you mouse over the icon.\n\n"
+--L.battleResHistory = "Battle Res History:"
+--L.battleResResetAll = "Reset all the Battle Resurrection settings to their default values."
+--L.battleResDurationText = "Duration Text"
+--L.battleResChargesText = "Charges Text"
+--L.battleResNoCharges = "0 charges available"
+--L.battleResHasCharges = "1 or more charges available"
+--L.battleResPlaySound = "Play a sound when a new charge is gained"
+--L.iconTextureSpellID = "|T%d:0:0:0:0:64:64:4:60:4:60|t Icon Texture (Spell ID)"
+--L.iconTextureSpellIDError = "You must type a valid spell ID to use as the icon texture."
+--L.battleResModeIcon = "Mode: Icon"
+--L.battleResModeText = "Mode: Text Only"
+--L.battleResModeTextTooltip = "Showing a temporary background to help you move the Battle Res feature and to see where the mouseover area is."
+--L.battleResNoteTooltip = "Note: This tooltip will only show when you are out of combat."
+
+-----------------------------------------------------------------------
+-- Keystones.lua
+--
+
+L.keystoneTitle = "BigWigs Piedras angulares"
+L.keystoneHeaderParty = "Grupo"
+L.keystoneRefreshParty = "Actualizar Grupo"
+L.keystoneHeaderGuild = "Hermandad"
+L.keystoneRefreshGuild = "Actualizar Hermandad"
+L.keystoneLevelTooltip = "Nivel de Piedra: |cFFFFFFFF%s|r"
+L.keystoneMapTooltip = "Mazmorra: |cFFFFFFFF%s|r"
+L.keystoneRatingTooltip = "Puntuación Mítica+: |cFFFFFFFF%d|r"
+L.keystoneHiddenTooltip = "El jugador ha escogido ocultar esta información."
+L.keystoneTabOnline = "En línea"
+L.keystoneTabAlts = "Alters"
+L.keystoneTabTeleports = "Teletransportes"
+L.keystoneHeaderMyCharacters = "Mis Personajes"
+L.keystoneTeleportNotLearned = "El hechizo de teleportación '|cFFFFFFFF%s|r' no ha sido |cFFFF4411aprendido|r todavía."
+L.keystoneTeleportOnCooldown = "El hechizo de teleportación '|cFFFFFFFF%s|r' actualmente está |cFFFF4411en enfriamiento|r por %d |4hora:horas; y %d |4minuto:minutos;."
+L.keystoneTeleportReady = "El hechizo de teleportación '|cFFFFFFFF%s|r' está |cFF33FF99listo|r, haz click para lanzarlo."
+L.keystoneTeleportInCombat = "No puedes teletransportarte aquí mientras estás en combate."
+L.keystoneTabHistory = "Historial"
+L.keystoneHeaderThisWeek = "Esta semana"
+L.keystoneHeaderOlder = "Más viejo"
+L.keystoneScoreGainedTooltip = "Puntaje obtenido: |cFFFFFFFF+%d|r\nPuntaje de calabozo: |cFFFFFFFF%d|r"
+L.keystoneCompletedTooltip = "Completadas en tiempo: |cFFFFFFFF%d min %d seg|r\nLímite de tiempo: |cFFFFFFFF%d min %d sec|r"
+L.keystoneFailedTooltip = "No completadas en tiempo: |cFFFFFFFF%d min %d seg|r\nLímite de tiempo: |cFFFFFFFF%d min %d sec|r"
+L.keystoneExplainer = "Una recolección de varias herramientas para mejorar la experiencia de Mítica+."
+L.keystoneAutoSlot = "Colocar piedra angular automáticamente"
+L.keystoneAutoSlotDesc = "Coloca tu piedra automáticamente en la ranura cuando abras la fuente de poder."
+L.keystoneAutoSlotMessage = "%s automáticamente colocada en la fuente de poder."
+--L.keystoneAutoSlotFrame = "|TInterface\\AddOns\\BigWigs\\Media\\Icons\\minimap_raid:14:14|t Keystone Auto Inserted"
+L.keystoneModuleName = "Mythic+"
+L.keystoneStartBar = "%s +%d" -- Format is SHORT_DUNGEON_NAME +KEYSTONE_LEVEL e.g. "ROOK +12"
+L.keystoneStartMessage = "%s +%d comienza ahora!" -- Format is LONG_DUNGEON_NAME +KEYSTONE_LEVEL e.g. "The Rookery +12 begins now!"
+L.keystoneCountdownExplainer = "Cuando comiences un calabozo de Mítica+ comenzará una cuenta regresiva. Selecciona que voz quieres escuchar y cuando quieres que la cuenta comience.\n\n"
+L.keystoneCountdownBeginsDesc = "Elige cuánto tiempo debe quedar en el temporizador de inicio de Mitica+ cuando comience la cuenta regresiva."
+L.keystoneCountdownBeginsSound = "Reproduce un sonido cuando la cuenta regresiva de la Mítica+ comience"
+L.keystoneCountdownEndsSound = "Reproduce un sonido cuando la cuenta regresiva de la Mítica+ termine"
+L.keystoneViewerTitle = "Visualizador de Piedras Angulares"
+L.keystoneHideGuildTitle = "Esconder mi piedra angular de los miembros de mi hermandad"
+L.keystoneHideGuildDesc = "|cffff4411No recomendado.|r Esta característica impedirá que los miembros de tu hermandad vean que piedra angular tienes. La gente en tu grupo aún podrá verla."
+L.keystoneHideGuildWarning = "Deshabilitar la habilidad para que los miembros de tu hermandad vean to piedra angular |cffff4411no es recomendado|r.\n\n¿Estás seguro de querer hacer esto?"
+L.keystoneAutoShowEndOfRun = "Mostrar cuando termina la Mítica+"
+L.keystoneAutoShowEndOfRunDesc = "Mostrar automáticamente el visualizador de piedras angulares cuando el calabozo de Mítica+ termine.\n\n|cFF33FF99Esto puede ayudarte a ver qué nuevas piedras ha recibido tu grupo.|r"
+L.keystoneViewerExplainer = "Puedes abrir el visualizador de piedras angulares utilizando el comando |cFF33FF99/key|r o presionando el botón de abajo.\n\n"
+L.keystoneViewerOpen = "Abre el visualizador de piedras angulares"
+L.keystoneViewerKeybindingExplainer = "\n\nTambién puedes asignar una tecla para abrir el visualizador de piedras angulares:\n\n"
+L.keystoneViewerKeybindingDesc = "Escoge una tecla para abrir el visualizador de piedras angulares."
+L.keystoneClickToWhisper = "Presiona para abrir un diálogo de susurro"
+L.keystoneClickToTeleportNow = "\nPresiona aquí para teletransportarte"
+L.keystoneClickToTeleportCooldown = "\nNo es posible teletransportarse, hechizo en enfriamiento"
+L.keystoneClickToTeleportNotLearned = "\nNo es posible teletransportarse, hechizo no aprendido"
+L.keystoneHistoryRuns = "%d Total"
+L.keystoneHistoryRunsThisWeekTooltip = "Cantidad total de calabozos esta semana: |cFFFFFFFF%d|r"
+L.keystoneHistoryRunsOlderTooltip = "Cantidad total de calabozos antes de esta semana: |cFFFFFFFF%d|r"
+L.keystoneHistoryScore = "+%d Puntaje"
+L.keystoneHistoryScoreThisWeekTooltip = "Puntaje total obtenido esta semana: |cFFFFFFFF+%d|r"
+L.keystoneHistoryScoreOlderTooltip = "Puntaje total obtenido antes de esta semana: |cFFFFFFFF+%d|r"
+L.keystoneTimeUnder = "|cFF33FF99-%02d:%02d|r"
+L.keystoneTimeOver = "|cFFFF4411+%02d:%02d|r"
+--L.keystoneTeleportTip = "Click the dungeon name below to |cFF33FF99TELEPORT|r directly to the dungeon entrance."
+
+-- It doesn't really matter what you call it as long as it's recognizable and limited to ~6 characters
+L.keystoneShortName_TheRookery = "CORV"
+L.keystoneShortName_DarkflameCleft = "GRIETA"
+L.keystoneShortName_PrioryOfTheSacredFlame = "PRIO"
+L.keystoneShortName_CinderbrewMeadery = "HIDRO"
+L.keystoneShortName_OperationFloodgate = "COMP"
+L.keystoneShortName_TheaterOfPain = "TEATRO"
+L.keystoneShortName_TheMotherlode = "FILON"
+L.keystoneShortName_OperationMechagonWorkshop = "TALLER"
+L.keystoneShortName_EcoDomeAldani = "ECODOMO"
+L.keystoneShortName_HallsOfAtonement = "SALONES"
+L.keystoneShortName_AraKaraCityOfEchoes = "ARAK"
+L.keystoneShortName_TazaveshSoleahsGambit = "GAMBIT"
+L.keystoneShortName_TazaveshStreetsOfWonder = "CALLES"
+L.keystoneShortName_TheDawnbreaker = "DAWN"
+
+-- These short names are for the bar that shows during the Mythic+ countdown
+-- Use the real dungeon names but make them shorter to fit on the bar better
+L.keystoneShortName_TheRookery_Bar = "Corvento"
+L.keystoneShortName_DarkflameCleft_Bar = "Grieta"
+L.keystoneShortName_PrioryOfTheSacredFlame_Bar = "Priorato"
+L.keystoneShortName_CinderbrewMeadery_Bar = "Hidromieleria"
+L.keystoneShortName_OperationFloodgate_Bar = "Compuerta"
+L.keystoneShortName_TheaterOfPain_Bar = "Teatro"
+L.keystoneShortName_TheMotherlode_Bar = "El FIlón"
+L.keystoneShortName_OperationMechagonWorkshop_Bar = "Taller"
+L.keystoneShortName_EcoDomeAldani_Bar = "Ecodomo"
+L.keystoneShortName_HallsOfAtonement_Bar = "Salones"
+L.keystoneShortName_AraKaraCityOfEchoes_Bar = "Ara-Kara"
+L.keystoneShortName_TazaveshSoleahsGambit_Bar = "Gambito"
+L.keystoneShortName_TazaveshStreetsOfWonder_Bar = "Calles"
+L.keystoneShortName_TheDawnbreaker_Bar = "Rompealbas"
+
+-- Instance Keys "Who has a key?"
+L.instanceKeysTitle = "¿Quién tiene una llave?"
+L.instanceKeysDesc = "Cuando entres a un calabozo mítico, los jugadores que tienen una piedra angular para ese calabozo se mostrarán como una lista.\n\n"
+L.instanceKeysTest8 = "|cFF00FF98Monje:|r +8"
+L.instanceKeysTest10 = "|cFFFF7C0ADruida:|r +10"
+L.instanceKeysDisplay = "|c%s%s:|r +%d" -- "PLAYER_NAME: +DUNGEON_LEVEL"
+L.instanceKeysDisplayWithDungeon = "|c%s%s:|r +%d (%s)" -- "PLAYER_NAME: +DUNGEON_LEVEL (DUNGEON_NAME)"
+L.instanceKeysShowAll = "Siempre mostrar a todos los jugadores"
+L.instanceKeysShowAllDesc = "Activar esta opción mostrará siempre a todos los jugadores en la lista, incluso cuando su piedra angular no pertenezca a el calabozo en el que te encuentras."
+L.instanceKeysOtherDungeonColor = "Otro color de calabozo"
+L.instanceKeysOtherDungeonColorDesc = "Escoge el color de la fuente para los jugadores que tienen piedras angulares que no pertenecen al calabozo en el que te encuentras."
+L.instanceKeysEndOfRunDesc = "Por defecto la lista solo se mostrará cuando entres a un calabozo mítico. Activar esta opción también mostrará la lista cuando la Mítica+ termine."
+--L.instanceKeysHideTitle = "Hide title"
+--L.instanceKeysHideTitleDesc = "Hide the \"Who has a key?\" title."
+
+-----------------------------------------------------------------------
+-- LFGTimer.lua
+--
+
+L.lfgTimerTitle = "LFG Timer"
+L.lfgTimerExplainer = "Whenever the LFG queue popup appears, BigWigs will create a timer bar telling you how long you have to accept the queue.\n\n"
+L.lfgUseMaster = "Play LFG ready sound on 'Master' audio channel"
+L.lfgUseMasterDesc = "When this option is enabled the LFG ready sound will play over the 'Master' audio channel. If you disable this option it will play over the '%s' audio channel instead."
 
 -----------------------------------------------------------------------
 -- PLUGINS
@@ -267,6 +476,13 @@ L.H25 = "Heroico 25"
 L.general = "General"
 L.advanced = "Avanzado"
 L.comma = ", "
+L.reset = "Restablecer"
+L.resetDesc = "Restablecer las configuraciones superiores a sus valores por defecto."
+L.resetAll = "Restablecer todo"
+--L.startTest = "Start Test"
+--L.stopTest = "Stop Test"
+--L.always = "Always"
+--L.never = "Never"
 
 L.positionX = "Posición X"
 L.positionY = "Posición Y"
@@ -274,10 +490,14 @@ L.positionExact = "Posicionamiento exacto"
 L.positionDesc = "Escriba en el recuadro o mueva el deslizador si necesita un posicionamiento exacto desde el ancla."
 L.width = "Anchura"
 L.height = "Altura"
+L.size = "Tamaño"
 L.sizeDesc = "Normalmente se ajusta el tamaño arrastrando el ancla. Si necesitas un tamaño exacto puedes usar este deslizador o escribir el valor en el recuadro."
 L.fontSizeDesc = "Ajuste el tamaño de la fuente utilizando el control deslizante o escriba el valor en la casilla que tiene un máximo de 200."
 L.disabled = "Desactivado"
 L.disableDesc = "Está a punto de desactivar la función '%s' que |cffff4411no se recomienda|r.\n\n¿Estás seguro de que quieres hacer esto?"
+L.keybinding = "Atajo de teclado"
+L.dragToResize = "Arrastra para ajustar el tamaño"
+--L.cannotMoveInCombat = "You cannot move this whilst you're in combat."
 
 -- Anchor Points
 L.UP = "Arriba"
@@ -290,10 +510,13 @@ L.TOPRIGHT = "Superior Derecho"
 L.TOPLEFT = "Superior Izquierdo"
 L.BOTTOMRIGHT = "Inferior Derecho"
 L.BOTTOMLEFT = "Inferior Izquierdo"
-L.CENTER = "Centrp"
+L.CENTER = "Centro"
 L.customAnchorPoint = "Avanzado: Punto de anclaje personalizado"
 L.sourcePoint = "Punto de Origen"
 L.destinationPoint = "Punto de destino"
+L.drawStrata = "Estratos"
+L.medium = "Medio"
+L.low = "Bajo"
 
 -----------------------------------------------------------------------
 -- AltPower.lua
@@ -455,6 +678,7 @@ L.redirectPopupsColor = "Color del mensaje redirigido"
 L.blockDungeonPopups = "Bloquear carteles emergentes de calabozos"
 L.blockDungeonPopupsDesc = "Los carteles emergentes que se muestran al entrar a un calabozo a veces pueden contener texto muy largo. Al activar esta función los bloqueará completamente."
 L.itemLevel = "Nivel de objeto %d"
+L.newRespawnPoint = "Nuevo punto de reaparición"
 
 L.userNotifySfx = "BossBlock desactivó los efectos de sonido, lo que obligó a volver a activarlos."
 L.userNotifyMusic = "BossBlock desactivó la música, lo que obligó a volver a activarla."
@@ -476,10 +700,8 @@ L.textShadow = "Sombra de texto"
 L.expiring_normal = "Normal"
 L.emphasized = "Enfatizado"
 
-L.reset = "Restablecer"
-L.resetDesc = "Restablece los colores anteriores a sus valores predeterminados."
-L.resetAll = "Restablecer todo"
-L.resetAllDesc = "Si has personalizado los colores de cualquier encuentro con el jefe, este botón los restablecerá TODOS para que se usen los colores definidos aquí."
+L.resetColorsDesc = "Restablece los colores anteriores a sus valores predeterminados."
+L.resetAllColorsDesc = "Si has personalizado los colores de cualquier encuentro con el jefe, este botón los restablecerá TODOS para que se usen los colores definidos aquí."
 
 L.red = "Rojo"
 L.redDesc = "Alertas generales del encuentro."
@@ -558,6 +780,11 @@ L.displayTimeDesc = "Cuánto tiempo mostrará un mensaje, en segundos."
 L.fadeTime = "Tiempo de desvanecimiento"
 L.fadeTimeDesc = "Cuánto tiempo tardará en desaparecer un mensaje, en segundos."
 
+L.messagesOptInHeaderOff = "Mensajes de alerta de jefes modo 'opcional': Activar esta opción desactivará los mensajes en TODOS los módulos de jefes.\n\nTendrás que activar cada módulo que desees, de manera manual.\n\n"
+L.messagesOptInHeaderOn = "Mensajes de alerta de jefes modo 'opcional' ha sido |cFF33FF99ACTIVADO|r. Para ver los mensajes de alerta del jefe, ve a la configuración de una habilidad específica del jefe y enciende la '|cFF33FF99Mensajes|r'.\n\n"
+L.messagesOptInTitle = "Mensajes de alerta de jefes modo 'opcional'"
+L.messagesOptInWarning = "|cffff4411ADVERTENCIA!|r\n\nActivar el modo 'opcional' desactivará los mensaje de TODOS los módulos de jefes. Tendrás que activar cada mensaje que desees de manera manual.\n\nTu interfaz será recargada ¿Estás seguro?"
+
 -----------------------------------------------------------------------
 -- Nameplates.lua
 --
@@ -589,9 +816,12 @@ L.showBorder = "Mostrar un borde"
 L.showBorderDesc = "Mostrar un borde alrededor del icono."
 L.borderColor = "Color del borde"
 L.borderSize = "Tamaño del borde"
+L.borderOffset = "Alineación del Borde"
+L.borderName = "Nombre del Borde"
 L.showNumbers = "Mostrar números"
 L.showNumbersDesc = "Mostrar números en el icono."
 L.cooldown = "Enfriamiento"
+L.cooldownEmphasizeHeader = "Por defecto, Enfatizar está desactivado (0 segundos). Configurandolo a 1 segundo o más, activará Enfatizar. Esto permitirá elegir un color y tamaño de fuente diferente para esos números."
 L.showCooldownSwipe = "Mostrar deslizador"
 L.showCooldownSwipeDesc = "Mostrar un deslizador en el icono cuando el enfriamiento está activo."
 L.showCooldownEdge = "Mostrar borde"
@@ -610,8 +840,12 @@ L.fixate_test = "Texto fijado" -- Text that displays to test on the frame
 L.resetNameplateTextDesc = "Reiniciar todas las opciones relacionadas con el texto de las barras de nombre."
 L.glowAt = "Comienza el brillo (segundos)"
 L.glowAt_desc = "Elige cuantos segundos de enfriamiento deberian quedar cuando el brillo empieza."
+L.offsetX = "Alineación del eje X"
+L.offsetY = "Alineación del eje Y"
 L.headerIconSizeTarget = "Tamaño de icono de tu objetivo actual"
 L.headerIconSizeOthers = "El tamaño del icono de los otros objetivos"
+L.headerIconPositionTarget = "Posición del ícono de tu objetivo actual"
+L.headerIconPositionOthers = "Posición del ícono de de los demás objetivos"
 
 -- Glow types as part of LibCustomGlow
 L.pixelGlow = "Brillo del pixel"
@@ -632,6 +866,11 @@ L.scale = "Escala"
 L.scale_glow_desc = "La escala del brillo en la animación."
 L.startAnimation = "Comenzar animación"
 L.startAnimation_glow_desc = "Este brillo tiene una animación de inicio, esto activara/desactivara dicha animación."
+
+L.nameplateOptInHeaderOff = "\n\n\n\nPlacas de nombre de jefes modo 'opcional': Activar esta opción desactivará todas las placas de nombre de TODOS los módulos de jefe.\n\nTendrás que activar manualmente cada placa de nombre que desees.\n\n"
+L.nameplateOptInHeaderOn = "\n\n\n\nPlacas de nombre de jefes modo 'opcional' ha sido |cFF33FF99ACTIVADO|r. Para ver las placas de nombre de jefes, ve a la configuración de una habilidad específica del jefe y enciende la opción de '|cFF33FF99placa de nombre|r'.\n\n"
+L.nameplateOptInTitle = "Placas de nombre de jefes modo 'opcional'"
+L.nameplateOptInWarning = "|cffff4411ADVERTENCIA!|r\n\nActivar el modo 'opcional' desactivará las placas de nombres de TODOS los módulos de jefe. Tendrás que activar cada mensaje que desees de manera manual.\n\nTu interfaz será recargada ¿Estás seguro?"
 
 -----------------------------------------------------------------------
 -- Proximity.lua
@@ -676,6 +915,7 @@ L.combatLogDesc = "Automáticamente comienza a registrar el combate cuando se in
 L.pull = "Llamada de jefe"
 L.engageSoundTitle = "Toca un sonido cuando un encuentro con el jefe haya comenzado"
 L.pullStartedSoundTitle = "Toca un sonido cuando el temporizador de llamada de jefe se comienza"
+--L.pullStartedMessageTitle = "Show a message when the pull timer is started"
 L.pullFinishedSoundTitle = "Toca un sonido cuando el temporizador de llamada de jefe se termina"
 L.pullStartedBy = "%s Lanzó un pull."
 L.pullStopped = "Temporizador de llamada de jefe cancelado por %s."
@@ -685,6 +925,8 @@ L.sendPull = "Mandar un pull para tu grupo."
 L.wrongPullFormat = "Contador inválido para el pull. Usa algo como: /pull 5"
 L.countdownBegins = "Comenzar cuenta regresiva"
 L.countdownBegins_desc = "Elige cuánto tiempo restante debe de quedar en la llamada de jefe (en segundos) cuando la cuenta regresiva comience."
+L.pullExplainer = "\n|cFF33FF99/pull|r empezará una cuenta atrás normal.\n|cFF33FF99/pull 7|r empezará una cuenta atrás de 7 segundos, puedes utilizar cualquier número.\nO bien puedes asignar un atajo debajo.\n\n"
+L.pullKeybindingDesc = "Elige un atajo para empezar una cuenta atrás."
 
 -----------------------------------------------------------------------
 -- RaidIcon.lua
@@ -723,7 +965,7 @@ L.resetAllCustomSound = "Si has personalizado los sonidos para cualquier encuent
 --
 
 L.bossStatistics = "Estadísticas del jefe"
---L.bossStatsDescription = "Recording of various boss-related statistics such as the amount of times you were victorious, the amount of times you were defeated, date of first victory, and the fastest victory. Estas estadísticas pueden verse en la pantalla de configuración de cada jefe, pero se ocultarán para los jefes que no tengan estadísticas registradas."
+L.bossStatsDescription = "Registro de varias estadísticas relacionadas con los jefes como la cantidad de veces que has salido victorioso, la cantidad de veces que has sido derrotado, la fecha de la primera victoria y la victoria más rápida. Estas estadísticas se pueden ver en la ventana de configuración de cada jefe, pero permanecerán ocultas en los jefes que no tengan todavía registro de estadísticas."
 L.createTimeBar = "Mostrar la barra 'Mejor tiempo'"
 L.bestTimeBar = "Mejor tiempo"
 L.healthPrint = "Vida: %s."

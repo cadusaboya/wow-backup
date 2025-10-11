@@ -1,149 +1,79 @@
 
 Bagnon_Sets = {
 ["latest"] = {
-["cooldown"] = 1746669097,
+["id"] = "11.2.10",
+["cooldown"] = 1758325513,
+["who"] = "Bendurrp-Thrall",
 },
 ["global"] = {
-["inventory"] = {
-["rules"] = {
-"misc",
-"equip/armor",
-"trade/goods",
-"all/normal",
-"all/trade",
-"all/reagent",
-"equip",
-"use/enhance",
-"quest",
-"contain",
-"trade/gem",
-"equip/trinket",
-"trade/glyph",
-"trade/recipe",
-"trade",
-"equip/weapon",
-"all",
-"use/consume",
-"use",
-},
-["point"] = "TOPRIGHT",
-["lockedSlots"] = {
-},
+["vault"] = {
 ["color"] = {
 },
-["y"] = -78.99761962890625,
-["x"] = -240.99951171875,
+["rules"] = {
+["sidebar"] = {
+"all",
+"reagent",
+"consumable",
+"armor",
+"questitem",
+"miscellaneous",
+},
+},
 ["borderColor"] = {
 },
-["serverSort"] = false,
-["hiddenBags"] = {
 },
-["filters"] = {
+["inventory"] = {
+["serverSort"] = false,
+["point"] = "TOPRIGHT",
+["color"] = {
+},
+["y"] = -82.491943359375,
+["x"] = -404.3353271484375,
+["showBags"] = true,
+["rules"] = {
+["sidebar"] = {
 "all",
 "normal",
 "trade",
 },
 },
+["borderColor"] = {
+},
+},
 ["guild"] = {
+["y"] = -340.4995727539063,
 ["rules"] = {
-"misc",
-"equip/armor",
-"trade/goods",
-"all/normal",
-"all/trade",
-"all/reagent",
-"equip",
-"use/enhance",
-"quest",
-"contain",
-"trade/gem",
-"equip/trinket",
-"trade/glyph",
-"trade/recipe",
-"trade",
-"equip/weapon",
+["sidebar"] = {
 "all",
-"use/consume",
-"use",
+"reagent",
+"consumable",
+"armor",
+"questitem",
+"miscellaneous",
+},
 },
 ["point"] = "TOPLEFT",
-["lockedSlots"] = {
+["borderColor"] = {
 },
 ["color"] = {
 },
-["y"] = -340.4995727539063,
 ["x"] = 559.9999389648438,
-["borderColor"] = {
-},
-["hiddenBags"] = {
-},
-["filters"] = {
-"all",
-"reagent",
-"consumable",
-"armor",
-"questitem",
-"miscellaneous",
-},
-},
-["vault"] = {
-["rules"] = {
-},
-["hiddenBags"] = {
-},
-["color"] = {
-},
-["lockedSlots"] = {
-},
-["borderColor"] = {
-},
-["filters"] = {
-"all",
-"reagent",
-"consumable",
-"armor",
-"questitem",
-"miscellaneous",
-},
 },
 ["bank"] = {
+["y"] = 0,
 ["rules"] = {
-"misc",
-"equip/armor",
-"trade/goods",
-"all/normal",
-"all/trade",
-"all/reagent",
-"equip",
-"use/enhance",
-"quest",
-"contain",
-"trade/gem",
-"equip/trinket",
-"trade/glyph",
-"trade/recipe",
-"trade",
-"equip/weapon",
-"all",
-"use/consume",
-"use",
-},
-["point"] = "TOPLEFT",
-["lockedSlots"] = {
-},
-["color"] = {
-},
-["y"] = -184.9498291015625,
-["x"] = 95.00000762939453,
-["borderColor"] = {
-},
-["hiddenBags"] = {
-},
-["filters"] = {
+["sidebar"] = {
 "all",
 "player",
 "account",
 },
+},
+["point"] = "BOTTOMLEFT",
+["borderColor"] = {
+},
+["color"] = {
+},
+["x"] = 119.3055267333984,
 },
 },
 ["customRules"] = {
@@ -153,33 +83,33 @@ Bagnon_Sets = {
 ["color"] = {
 ["quiver"] = {
 },
-["account"] = {
+["herb"] = {
 },
-["enchant"] = {
+["normal"] = {
 },
 ["soul"] = {
 },
-["reagent"] = {
+["leather"] = {
 },
 ["mine"] = {
 },
-["engineer"] = {
+["gem"] = {
 },
 ["inscribe"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
-["gem"] = {
+["engineer"] = {
 },
 ["key"] = {
 },
 ["tackle"] = {
 },
-["leather"] = {
+["fridge"] = {
 },
-["normal"] = {
+["enchant"] = {
 },
-["herb"] = {
+["account"] = {
 },
 },
 ["profiles"] = {

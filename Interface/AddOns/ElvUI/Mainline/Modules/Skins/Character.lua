@@ -22,7 +22,7 @@ local oldAtlas = {
 	Options_ListExpand_Right_Expanded = 1
 }
 
-local function updateCollapse(texture, atlas)
+local function UpdateCollapse(texture, atlas)
 	if not atlas or oldAtlas[atlas] then
 		local parent = texture:GetParent()
 		if parent:IsCollapsed() then
@@ -40,11 +40,11 @@ local function UpdateTokenSkinsChild(child)
 			child:CreateBackdrop('Transparent')
 			child.backdrop:SetInside(child)
 
-			updateCollapse(child.Right)
-			updateCollapse(child.HighlightRight)
+			UpdateCollapse(child.Right)
+			UpdateCollapse(child.HighlightRight)
 
-			hooksecurefunc(child.Right, 'SetAtlas', updateCollapse)
-			hooksecurefunc(child.HighlightRight, 'SetAtlas', updateCollapse)
+			hooksecurefunc(child.Right, 'SetAtlas', UpdateCollapse)
+			hooksecurefunc(child.HighlightRight, 'SetAtlas', UpdateCollapse)
 		end
 
 		local icon = child.Content and child.Content.CurrencyIcon
@@ -201,7 +201,7 @@ local function TabTextureCoords(tex, x1)
 end
 
 local function FixSidebarTabCoords()
-	local hasDejaCharacterStats = E:IsAddOnEnabled('DejaCharacterStats')
+	local hasDejaCharacterStats = E.OtherAddons.DejaCharacterStats
 
 	local index = 1
 	local tab = _G['PaperDollSidebarTab'..index]
@@ -243,11 +243,11 @@ local function UpdateFactionSkinsChild(child)
 			child:CreateBackdrop('Transparent')
 			child.backdrop:SetInside(child)
 
-			updateCollapse(child.Right)
-			updateCollapse(child.HighlightRight)
+			UpdateCollapse(child.Right)
+			UpdateCollapse(child.HighlightRight)
 
-			hooksecurefunc(child.Right, 'SetAtlas', updateCollapse)
-			hooksecurefunc(child.HighlightRight, 'SetAtlas', updateCollapse)
+			hooksecurefunc(child.Right, 'SetAtlas', UpdateCollapse)
+			hooksecurefunc(child.HighlightRight, 'SetAtlas', UpdateCollapse)
 		end
 
 		local ReputationBar = child.Content and child.Content.ReputationBar
@@ -335,7 +335,7 @@ function S:Blizzard_UIPanels_Game()
 	_G.CharacterStatsPane.ItemLevelFrame.Value:FontTemplate(nil, 20)
 	ColorizeStatPane(_G.CharacterStatsPane.ItemLevelFrame)
 
-	if not E:IsAddOnEnabled('DejaCharacterStats') then
+	if not E.OtherAddons.DejaCharacterStats then
 		hooksecurefunc('PaperDollFrame_UpdateStats', PaperDollUpdateStats)
 
 		StatsPane('EnhancementsCategory')
@@ -459,11 +459,11 @@ function S:Blizzard_UIPanels_Game()
 	currencyTransfer:StripTextures()
 	currencyTransfer:SetTemplate('Transparent')
 	S:HandleCloseButton(currencyTransfer.CloseButton)
-	S:HandleDropDownBox(currencyTransfer.SourceSelector.Dropdown)
-	S:HandleEditBox(currencyTransfer.AmountSelector.InputBox)
-	S:HandleButton(currencyTransfer.AmountSelector.MaxQuantityButton)
-	S:HandleButton(currencyTransfer.ConfirmButton)
-	S:HandleButton(currencyTransfer.CancelButton)
+	S:HandleDropDownBox(currencyTransfer.Content.SourceSelector.Dropdown)
+	S:HandleEditBox(currencyTransfer.Content.AmountSelector.InputBox)
+	S:HandleButton(currencyTransfer.Content.AmountSelector.MaxQuantityButton)
+	S:HandleButton(currencyTransfer.Content.ConfirmButton)
+	S:HandleButton(currencyTransfer.Content.CancelButton)
 
 	hooksecurefunc(_G.ReputationFrame.ScrollBox, 'Update', UpdateFactionSkins)
 	hooksecurefunc(_G.TokenFrame.ScrollBox, 'Update', UpdateTokenSkins)

@@ -1,9 +1,10 @@
 ## Author: Potdisc
-## Interface: 110105
-## Notes: Interface for running a Loot Council v3.15.5
+## Interface: 110200
+## Notes: Interface for running a Loot Council v3.17.6
 ## Title: RCLootCouncil
-## Version: 3.15.5
+## Version: 3.17.6
 ## SavedVariables: RCLootCouncilDB, RCLootCouncilLootDB
+## AllowLoadGameType: standard
 ## OptionalDeps: LibStub, CallbackHandler-1.0, Ace3, lib-st, LibWindow-1.1, LibDialog-1.0
 ## X-Curse-Project-ID: 39928
 ## X-Wago-ID: 4N2m8ZGL
@@ -55,7 +56,8 @@ Modules\Modules.xml
 
 Utils\BackwardsCompat.lua
 Utils\Utils.lua
-Utils\TrinketData.lua
+Utils\Dump.lua
+Utils\EncounterJournalData.lua
 Utils\tokenData.lua
 Utils\ItemStorage.lua
 Utils\transmog.lua

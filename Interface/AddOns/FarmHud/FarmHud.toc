@@ -1,6 +1,6 @@
-## Interface: 110100
+## Interface: 110200, 50500, 11507
 ## Title: FarmHud
-## Version: 9.5.0-release
+## Version: 10.1.6-release
 
 ## Category-enUS: Map
 ## Category-deDE: Karte

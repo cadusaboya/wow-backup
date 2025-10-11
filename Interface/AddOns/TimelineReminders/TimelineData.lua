@@ -127,11 +127,73 @@ if LRP.isRetail then
 						[2] = {}, -- Mythic
 					},
 				},
+			},
+			{
+				name = "Manaforge Omega",
+				icon = 6997112,
+				encounters = {
+					{
+						name = "Plexus Sentinel",
+						icon = 6922080,
+						id = 3129,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Loom'ithar",
+						icon = 6922087,
+						id = 3131,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Soulbinder Naazindhri",
+						icon = 6922081,
+						id = 3130,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Forgeweaver Araz",
+						icon = 6922084,
+						id = 3132,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "The Soul Hunters",
+						icon = 6922082,
+						id = 3122,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Fractillus",
+						icon = 6922085,
+						id = 3133,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Nexus-King Salhadaar",
+						icon = 6922086,
+						id = 3134,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Dimensius, the All-Devouring",
+						icon = 6922083,
+						id = 3135,
+						[1] = {}, -- Heroic/normal
+						[2] = {}, -- Mythic
+					},
+				},
 			}
 		},
 	}
 
-	-- Season 13 dungeons
+	-- Dungeons
 	if LRP.gs.season == 13 then
 		LRP.timelineData[2] = {
 		{
@@ -633,8 +695,255 @@ if LRP.isRetail then
 				}
 			},
 		}
+	elseif LRP.gs.season == 15 then
+		LRP.timelineData[2] = {
+			{
+				name = "Ara-Kara, City of Echoes",
+				icon = 5899326,
+				encounters = {
+					{
+						name = "Avanoxx",
+						icon = 237274,
+						id = 2926,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Anub'zekt",
+						icon = 237274,
+						id = 2906,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Ki'katal the Harvester",
+						icon = 237274,
+						id = 2901,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "The Dawnbreaker",
+				icon = 5899330,
+				encounters = {
+					{
+						name = "Speaker Shadowcrown",
+						icon = 237274,
+						id = 2837,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Anub'ikkaj",
+						icon = 237274,
+						id = 2838,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Rasha'nan",
+						icon = 237274,
+						id = 2839,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "Priory of the Sacred Flame",
+				icon = 5899331,
+				encounters = {
+					{
+						name = "Captain Dailcry",
+						icon = 237274,
+						id = 2847,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Baron Braunpyke",
+						icon = 237274,
+						id = 2835,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Prioress Murrpray",
+						icon = 237274,
+						id = 2848,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					}
+				}
+			},
+			{
+				name = "Operation: Floodgate",
+				icon = 6392629,
+				encounters = {
+					{
+						name = "Big M.O.M.M.A.",
+						icon = 237274,
+						id = 3020,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Demolition Duo",
+						icon = 237274,
+						id = 3019,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Swampface",
+						icon = 237274,
+						id = 3053,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Geezle Gigazap",
+						icon = 237274,
+						id = 3054,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "Eco-Dome Al'dani",
+				icon = 6921877,
+				encounters = {
+					{
+						name = "Azhiccar",
+						icon = 237274,
+						id = 3107,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Taah'bat and A'wazj",
+						icon = 237274,
+						id = 3108,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Soul-Scribe",
+						icon = 237274,
+						id = 3109,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "Halls of Atonement",
+				icon = 3601526,
+				encounters = {
+					{
+						name = "Halkias, the Sin-Stained Goliath",
+						icon = 237274,
+						id = 2401,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Echelon",
+						icon = 237274,
+						id = 2380,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "High Adjudicator Aleez",
+						icon = 237274,
+						id = 2403,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Lord Chamberlain",
+						icon = 237274,
+						id = 2381,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "Tazavesh: Streets of Wonder",
+				icon = 4058847,
+				encounters = {
+					{
+						name = "Zo'phex the Sentinel",
+						icon = 237274,
+						id = 2425,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "The Grand Menagerie",
+						icon = 237274,
+						id = 2441,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Mailroom Mayhem",
+						icon = 237274,
+						id = 2424,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Myza's Oasis",
+						icon = 237274,
+						id = 	2440,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "So'azmi",
+						icon = 237274,
+						id = 2437,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+			{
+				name = "Tazavesh: So'leah's Gambit",
+				icon = 4062727,
+				encounters = {
+					{
+						name = "Hylbrande",
+						icon = 237274,
+						id = 2426,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "Timecap'n Hooktail",
+						icon = 237274,
+						id = 2419,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+					{
+						name = "So'leah",
+						icon = 237274,
+						id = 2442,
+						[1] = {phases = {}, events = {}}, -- Heroic/normal (not supported for dungeons)
+						[2] = {}, -- Mythic
+					},
+				}
+			},
+		}
 	end
-else -- Classic
+elseif LRP.isCata then
 	LRP.timelineData = {
 		{
 			{
@@ -756,6 +1065,141 @@ else -- Classic
 			}
 		}
 	}
+elseif LRP.isMists then
+	LRP.timelineData = {
+		{
+			{
+				name = "Mogu'shan Vaults",
+				icon = 651996,
+				encounters = {
+					{
+						name = "The Stone Guard",
+						icon = 625905,
+						id = 1395,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Feng the Accursed",
+						icon = 625906,
+						id = 1390,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Gara'jal the Spiritbinder",
+						icon = 625907,
+						id = 1434,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					-- {
+					-- 	name = "The Spirit Kings",
+					-- 	icon = 625908,
+					-- 	id = 1436,
+					-- 	[1] = {}, -- Normal
+					-- 	[2] = {}, -- Heroic
+					-- },
+					{
+						name = "Elegon",
+						icon = 625909,
+						id = 1500,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Will of the Emperor",
+						icon = 625910,
+						id = 1407,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+				}
+			},
+			{
+				name = "Heart of Fear",
+				icon = 624006,
+				encounters = {
+					{
+						name = "Imperial Vizier Zor'lok",
+						icon = 624007,
+						id = 1507,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Blade Lord Ta'yak",
+						icon = 624008,
+						id = 1504,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Garalon",
+						icon = 624010,
+						id = 1463,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Wind Lord Mel'jarak",
+						icon = 624009,
+						id = 1498,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Amber-Shaper Un'sok",
+						icon = 624011,
+						id = 1499,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Grand Empress Shek'zeer",
+						icon = 624012,
+						id = 1501,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+				}
+			},
+			{
+				name = "Terrace of Endless Spring",
+				icon = 627682,
+				encounters = {
+					{
+						name = "Protectors of the Endless",
+						icon = 627682,
+						id = 1409,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Tsulong",
+						icon = 627683,
+						id = 1505,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Lei Shi",
+						icon = 627684,
+						id = 1506,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+					{
+						name = "Sha of Fear",
+						icon = 627685,
+						id = 1431,
+						[1] = {}, -- Normal
+						[2] = {}, -- Heroic
+					},
+				}
+			}
+		}
+	}
 end
 
 if LRP.gs.debug then
@@ -794,7 +1238,57 @@ if LRP.gs.debug then
     )
 end
 
+-- Takes in the difficulty data (i.e. the table that holds the phases/events tables) for an encounter/difficulty
+-- Adds some fields to prepare it for use by the addon
+-- This should be run any time timeline data changes for a fight
+function LRP:PrepareDifficultyData(difficultyData)
+	for _, phaseInfo in ipairs(difficultyData.phases) do
+		for _, eventInfo in ipairs(difficultyData.events) do
+			-- Add a time field to the phase entries for encounters
+			-- This time field is based on when the specified event happens according to the event table
+			-- This is only done to know (estimate) where the phase labels/reminder lines should appear on the timeline
+			-- Actual reminders during encounters show based on the events themselves, not based on this estimated time
+			if phaseInfo.event == eventInfo.event and phaseInfo.value == eventInfo.value then
+				phaseInfo.time = eventInfo.entries[phaseInfo.count][1]
+			end
+		end
+	end
+
+	-- Sort phase changes based on when they occur in the fight
+	table.sort(
+		difficultyData.phases,
+		function(phaseA, phaseB)
+			return phaseA.time < phaseB.time
+		end
+	)
+
+	-- Add a span (fight length) field to timeline data
+	-- If one is already present (i.e. manually set), don't decrease it
+	-- Also add a type field to data, indicating if it's a raid or dungeon
+	if difficultyData.staticSpan then
+		difficultyData.span = difficultyData.staticSpan
+	else
+		local span = math.max(60, difficultyData.staticSpan or 0) -- 60 is the minimum
+
+		for _, spellData in ipairs(difficultyData.events) do
+			for _, entry in ipairs(spellData.entries) do
+				local startTime = entry[1] -- Number of seconds into the fight that this event occurs
+				local duration = entry[2] or 0 -- Number of seconds this event lasts for
+
+				span = math.max(span, math.ceil(startTime + duration))
+			end
+		end
+
+		difficultyData.span = span
+	end
+end
+
 function LRP:InitializeTimelineData()
+	-- Remove Manaforge Omega on live
+	if WOW_PROJECT_ID == 1 and select(4, GetBuildInfo()) < 110200 then
+		LRP.timelineData[1][3] = nil
+	end
+
     local mythicIcon = LRP:IconString(LRP.isRetail and "UI-HUD-Minimap-GuildBanner-Mythic-Large" or "DungeonSkull")
 
     -- Transforms the above table into an infotable that can be interpreted by dropdown widgets
@@ -817,6 +1311,7 @@ function LRP:InitializeTimelineData()
         )
     end
 
+	-- Construct info table for encounter dropdown
     for instanceType, instances in ipairs(LRP.timelineData) do
         for i, instanceInfo in ipairs(instances) do
             LRP.timelineDataInfoTable[instanceType].children[i] = {
@@ -831,17 +1326,21 @@ function LRP:InitializeTimelineData()
                     local encounterIcon = LRP:IconString(encounterInfo.icon)
                     
                     if LRP.isRetail then
+						-- Color the difficulties with no timelines gray (typically the case during PTR/pre-patch/RWF)
+						local heroicHasTimeline = #encounterInfo[1].events > 1
+						local mythicHasTimeline = #encounterInfo[2].events > 1
+
                         LRP.timelineDataInfoTable[instanceType].children[i].children[j] = {
                             text = encounterInfo.name,
                             icon = encounterInfo.icon,
                             value = j,
                             children = {
                                 {
-                                    text = "Heroic/Normal",
+                                    text = heroicHasTimeline and "Heroic/Normal" or "|cff7a7a7aHeroic/Normal|r",
                                     value = string.format("%s %s", encounterIcon, encounterInfo.name)
                                 },
                                 {
-                                    text = "Mythic",
+                                    text = mythicHasTimeline and "Mythic" or "|cff7a7a7aMythic|r",
                                     icon = "UI-HUD-Minimap-GuildBanner-Mythic-Large",
                                     value = string.format("%s%s %s", mythicIcon, encounterIcon, encounterInfo.name)
                                 },
@@ -866,8 +1365,11 @@ function LRP:InitializeTimelineData()
                         }
                     end
                 else -- Dungeon
+					-- Color the difficulties with no timelines gray (typically the case during PTR/pre-patch/RWF)
+					local hasTimeline = #encounterInfo[2].events > 1
+
                     LRP.timelineDataInfoTable[instanceType].children[i].children[j] = {
-                        text = encounterInfo.name,
+                        text = hasTimeline and encounterInfo.name or string.format("|cff7a7a7a%s|r", encounterInfo.name),
                         icon = encounterInfo.icon,
                         value = j
                     }
@@ -876,56 +1378,28 @@ function LRP:InitializeTimelineData()
         end
     end
 
-	-- Ensure every timeline has an accompanying reminder table, and at least one profile
-	local reminderTable = LiquidRemindersSaved.reminders
-
 	for _, instances in pairs(LRP.timelineData) do
         for _, instanceInfo in ipairs(instances) do
             for _, encounterInfo in ipairs(instanceInfo.encounters) do
-				local encounterID = encounterInfo.id
-
-				if not reminderTable[encounterID] then
-					reminderTable[encounterID] = {}
-				end
-
-				if not reminderTable[encounterID][1] then
-					reminderTable[encounterID][1] = {}
-				end
-
-				if not reminderTable[encounterID][2] then
-					reminderTable[encounterID][2] = {}
-				end
-
-				if not next(reminderTable[encounterID][1]) then
-					reminderTable[encounterID][1]["Default profile"] = {}
-				end
-
-				if not next(reminderTable[encounterID][2]) then
-					reminderTable[encounterID][2]["Default profile"] = {}
+                for _, difficultyInfo in ipairs(encounterInfo) do
+					LRP:PrepareDifficultyData(difficultyInfo)
 				end
 			end
 		end
 	end
 
-    -- Add a time field to the phase entries for encounters
-    -- This time field is based on when the specified event happens according to the event table
-    -- This is only done to know (estimate) where the phase labels/reminder lines should appear on the timeline
-    -- Actual reminders during encounters show based on the events themselves, not based on this estimated time
-    for _, instances in pairs(LRP.timelineData) do
+	-- Add the encounter ID and instance type to difficulty info
+	-- This is just convenient for use in other places
+    for instanceType, instances in pairs(LRP.timelineData) do
         for _, instanceInfo in ipairs(instances) do
             for _, encounterInfo in ipairs(instanceInfo.encounters) do
                 for _, difficultyInfo in ipairs(encounterInfo) do
-                    for _, phaseInfo in ipairs(difficultyInfo.phases) do
-                        for _, eventInfo in ipairs(difficultyInfo.events) do
-                            if phaseInfo.event == eventInfo.event and phaseInfo.value == eventInfo.value then
-                                phaseInfo.time = eventInfo.entries[phaseInfo.count][1]
-                            end
-                        end
-                    end
-                end
-            end 
-        end
-    end
+					difficultyInfo.id = encounterInfo.id
+					difficultyInfo.instanceType = instanceType == 1 and "RAID" or "DUNGEON"
+				end
+			end
+		end
+	end
 
     -- Populate the "track visibility" table in options
     -- This table determines which tracks show on the timeline
@@ -972,12 +1446,10 @@ function LRP:InitializeTimelineData()
 		end
 
 		for difficultyID, difficultyReminders in pairs(encounterReminders) do
-			if not selectedProfiles[encounterID][difficultyID] then
-				selectedProfiles[encounterID][difficultyID] = ""
-			end
+			-- If no profile (or one that does not exist) is selected, select "default profile" if available, otherwise select a random profile
+			local selectedProfileName = selectedProfiles[encounterID][difficultyID]
 
-			-- If no profile is selected, select "default profile" if available, otherwise select a random profile
-			if selectedProfiles[encounterID][difficultyID] == "" then
+			if not selectedProfileName or not difficultyReminders[selectedProfileName] then
 				if difficultyReminders["Default profile"] then
 					selectedProfiles[encounterID][difficultyID] = "Default profile"
 				else

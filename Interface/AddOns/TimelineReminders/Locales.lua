@@ -5,78 +5,118 @@ local locales = {
         ragnaros_intermission_end1 = "Sulfuras wird Euer Ende sein.",
         ragnaros_intermission_end2 = "Auf die Knie, Sterbliche! Das ist das Ende.",
         ragnaros_intermission_end3 = "Genug! Ich werde dem ein Ende machen.",
-        ragnaros_phase_4 = "Zu früh"
+        ragnaros_phase_4 = "Zu früh",
+        zorlok_next_platform = "Plattformen",
+        zorlok_final_platform = "inhalieren",
+        garalon_phase_2 = "Garalon's Plattenrüstung reißt und platzt auf!",
     },
-        enGB = {
+    enGB = {
         ragnaros_intermission_end1 = "Sulfuras will be your end",
         ragnaros_intermission_end2 = "Fall to your knees",
         ragnaros_intermission_end3 = "I will finish this",
-        ragnaros_phase_4 = "Too soon..."
+        ragnaros_phase_4 = "Too soon...",
+        zorlok_next_platform = "platforms",
+        zorlok_final_platform = "inhales",
+        garalon_phase_2 = "Garalon's massive armor plating begins to crack and split!",
     },
 	enUS = {
         ragnaros_intermission_end1 = "Sulfuras will be your end",
         ragnaros_intermission_end2 = "Fall to your knees",
         ragnaros_intermission_end3 = "I will finish this",
-        ragnaros_phase_4 = "Too soon..."
+        ragnaros_phase_4 = "Too soon...",
+        zorlok_next_platform = "platforms",
+        zorlok_final_platform = "inhales",
+        garalon_phase_2 = "Garalon's massive armor plating begins to crack and split!",
     },
 	esES = {
         ragnaros_intermission_end1 = "Sulfuras será vuestro fin.",
         ragnaros_intermission_end2 = "¡De rodillas, mortales! Esto termina ahora.",
         ragnaros_intermission_end3 = "¡Basta! Yo terminaré esto.",
-        ragnaros_phase_4 = "¡Pronto!..."
+        ragnaros_phase_4 = "¡Pronto!...",
+        zorlok_next_platform = "plataformas",
+        zorlok_final_platform = "inhala",
+        garalon_phase_2 = "¡La enorme coraza de Garalon empieza a agrietarse y romperse!",
 	},
     esMX = {
         ragnaros_intermission_end1 = "Sulfuras será vuestro fin.",
         ragnaros_intermission_end2 = "¡De rodillas, mortales! Esto termina ahora.",
         ragnaros_intermission_end3 = "¡Basta! Yo terminaré esto.",
-        ragnaros_phase_4 = "¡Pronto!..."
+        ragnaros_phase_4 = "¡Pronto!...",
+        zorlok_next_platform = "plataformas",
+        zorlok_final_platform = "inhala",
+        garalon_phase_2 = "¡La enorme coraza de Garalon empieza a agrietarse y romperse!",
 	},
     frFR = {
         ragnaros_intermission_end1 = "Sulfuras sera votre fin",
         ragnaros_intermission_end2 = "À genoux, mortels",
         ragnaros_intermission_end3 = "Je vais en finir",
-        ragnaros_phase_4 = "Trop tôt..."
+        ragnaros_phase_4 = "Trop tôt...",
+        zorlok_next_platform = "plateformes",
+        zorlok_final_platform = "inhale",
+        garalon_phase_2 = "Garalon commence",
 	},
     itIT = {
         ragnaros_intermission_end1 = "Sulfuras sarà la vostra fine",
         ragnaros_intermission_end2 = "In ginocchio mortali",
         ragnaros_intermission_end3 = "Basta così! Ora ci penso io",
-        ragnaros_phase_4 = "Troppo presto..."
+        ragnaros_phase_4 = "Troppo presto...",
+        zorlok_next_platform = "piattaforme",
+        zorlok_final_platform = "inala",
+        garalon_phase_2 = "Garalon's massive armor plating begins to crack and split!",
 	},
     koKR = {
         ragnaros_intermission_end1 = "설퍼라스로 숨통을 끊어 주마.",
         ragnaros_intermission_end2 = "무릎 꿇어라, 필멸자여! 끝낼 시간이다.",
         ragnaros_intermission_end3 = "여기까지! 이제 끝내주마.",
-        ragnaros_phase_4 = "너무 일러..."
+        ragnaros_phase_4 = "너무 일러...",
+        zorlok_next_platform = "단상으로",
+        zorlok_final_platform = "들이마십니다",
+        garalon_phase_2 = "가랄론의 육중한 장갑이 갈라지면서 쪼개지기 시작합니다!",
     },
 	ptBR = {
         ragnaros_intermission_end1 = "Sulfuras trará sua ruína.",
         ragnaros_intermission_end2 = "Ajoelhem-se, mortais! Isso acaba agora.",
-        ragnaros_intermission_end3 = "Chega! Vou acabar com isso."
+        ragnaros_intermission_end3 = "Chega! Vou acabar com isso.",
+        ragnaros_phase_4 = "Cedo demais!...",
+        zorlok_next_platform = "plataformas",
+        zorlok_final_platform = "inala",
+        garalon_phase_2 = "armadura",
 	},
 	ptPT = {
         ragnaros_intermission_end1 = "Sulfuras trará sua ruína.",
         ragnaros_intermission_end2 = "Ajoelhem-se, mortais! Isso acaba agora.",
         ragnaros_intermission_end3 = "Chega! Vou acabar com isso.",
-        ragnaros_phase_4 = "Cedo demais!..."
+        ragnaros_phase_4 = "Cedo demais!...",
+        zorlok_next_platform = "plataformas",
+        zorlok_final_platform = "inala",
+        garalon_phase_2 = "armadura",
 	},
 	ruRU = {
         ragnaros_intermission_end1 = "Сульфурас уничтожит вас!",
         ragnaros_intermission_end2 = "На колени, смертные!",
         ragnaros_intermission_end3 = "Пора покончить с этим.",
-        ragnaros_phase_4 = "Слишком рано…"
+        ragnaros_phase_4 = "Слишком рано…",
+        zorlok_next_platform = "платформ",
+        zorlok_final_platform = "вдыхает",
+        garalon_phase_2 = "Тяжелый доспех Гаралона начинает трескаться и расползаться!",
 	},
 	zhCN = {
         ragnaros_intermission_end1 = "萨弗拉斯将会是你的末日。",
         ragnaros_intermission_end2 = "跪下吧，凡人们！一切都结束了。",
         ragnaros_intermission_end3 = "够了！我会亲自解决。",
-        ragnaros_phase_4 = "太早了……"
+        ragnaros_phase_4 = "太早了……",
+        zorlok_next_platform = "皇家宰相佐尔洛克朝他其中一个平台飞去了！",
+        zorlok_final_platform = "皇家宰相佐尔洛克吸入狂热信息素！",
+        garalon_phase_2 = "巨型盔甲开始碎裂了",
     },
 	zhTW = {
         ragnaros_intermission_end1 = "薩弗拉斯將終結你。",
         ragnaros_intermission_end2 = "跪下吧，凡人們!一切都將結束。",
         ragnaros_intermission_end3 = "夠了!我將結束這一切。",
-        ragnaros_phase_4 = "太早了!..."
+        ragnaros_phase_4 = "太早了!...",
+        zorlok_next_platform = "女皇大臣索拉格飛向他的其中一個露臺!",
+        zorlok_final_platform = "吸氣",
+        garalon_phase_2 = "甲",
     },
 }
 

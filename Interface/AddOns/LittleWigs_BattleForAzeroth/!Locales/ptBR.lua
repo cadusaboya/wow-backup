@@ -1,7 +1,6 @@
 -- Atal'Dazar
 
 local L = BigWigs:NewBossLocale("Atal'Dazar Trash", "ptBR")
-if not L then return end
 if L then
 	L.skyscreamer = "Gritacéu Devorante"
 	L.tlonja = "T'lonja"
@@ -72,6 +71,15 @@ end
 
 L = BigWigs:NewBossLocale("Horrific Vision of Orgrimmar Trash", "ptBR")
 if L then
+	--L.sanity_change = "%d Sanity"
+	--L.madnesses = "Madnesses"
+	--L.potions = "Potions"
+	--L.buffs = "Buffs"
+	--L.slowed = "Slowed"
+	--L.sluggish_potion_effect = "Heal 2% every 5 sec"
+	--L.sickening_potion_effect = "5% damage reduction"
+	--L.spicy_potion_effect = "Breathe fire"
+
 	L.voidbound_shaman = "Xamã Distorcido pelo Caos"
 	L.endless_hunger_totem = "Totem da Fome sem Fim"
 	L.crawling_corruption = "Corrupção Rastejante"
@@ -132,6 +140,17 @@ end
 
 L = BigWigs:NewBossLocale("Horrific Vision of Stormwind Trash", "ptBR")
 if L then
+	--L.sanity_change = "%d Sanity"
+	--L.portal_closed = "Portal Closed"
+	--L.portal_closed_desc = "Show a message when a portal is closed in the Mage Quarter."
+	--L.madnesses = "Madnesses"
+	--L.potions = "Potions"
+	--L.buffs = "Buffs"
+	--L.slowed = "Slowed"
+	--L.sluggish_potion_effect = "Heal 2% every 5 sec"
+	--L.sickening_potion_effect = "5% damage reduction"
+	--L.spicy_potion_effect = "Breathe fire"
+
 	L.crawling_corruption = "Corrupção Rastejante"
 	L.enthralled_footman = "Soldado Raso Enfeitiçado"
 	L.fallen_voidspeaker = "Voz do Caos Decaída"
@@ -156,6 +175,7 @@ if L then
 	L.zardeth_of_the_black_claw = "Malvino da Garra Preta"
 	L.unstable_servant = "Serviçal Instável"
 	L.hogger = "Hogger"
+	L.void_scarred_gryphon = "Grifo Marcado pelo Caos"
 
 	--L.therum_deepforge_warmup_trigger = "So ye like tae play with explosives, do ye? Then let's play."
 	--L.alleria_windrunner_warmup_trigger = "Mother... do not listen to the whispers!"

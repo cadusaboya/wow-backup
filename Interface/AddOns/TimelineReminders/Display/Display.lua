@@ -11,11 +11,15 @@ local difficultyIDs
 -- [difficultyID = {internalDifficultyID, instanceType}]
 if LRP.isRetail then
 	difficultyIDs = {
-		[8] = {2, 2},  -- Mythic Keystone (party)
-		[14] = {1, 1}, -- Normal (raid)
- 		[15] = {1, 1}, -- Heroic (raid)
-		[16] = {2, 1}, -- Mythic (raid)
-		[23] = {2, 2}, -- Mythic (party)
+		[205] = {2, 2}, -- Follower (party)
+		[1] = {2, 2},   -- Normal (party)
+		[2] = {2, 2},   -- Heroic (party)
+		[23] = {2, 2},  -- Mythic (party)
+		[8] = {2, 2},   -- Mythic Keystone (party)
+
+		[14] = {1, 1},  -- Normal (raid)
+ 		[15] = {1, 1},  -- Heroic (raid)
+		[16] = {2, 1},  -- Mythic (raid)
 	}
 else
 	difficultyIDs = {
@@ -41,6 +45,7 @@ local phaseEvents = {
 	UNIT_SPELLCAST_SUCCEEDED = {},
 	UNIT_DIED = {},
 	CHAT_MSG_MONSTER_YELL = {},
+	CHAT_MSG_RAID_BOSS_EMOTE = {}
 }
 
 local simulationTimers = {}
@@ -54,6 +59,7 @@ local reminderEvents = {
 	UNIT_SPELLCAST_SUCCEEDED = {},
 	UNIT_DIED = {},
 	CHAT_MSG_MONSTER_YELL = {},
+	CHAT_MSG_RAID_BOSS_EMOTE = {}
 }
 
 function LRP:InitializeDisplay()
@@ -71,7 +77,7 @@ local function GetEncounterInfo(encounterID, difficulty)
 	for _, instanceTypeInfo in pairs(LRP.timelineData) do
 		for _, instanceInfo in ipairs(instanceTypeInfo) do
 			for _, encounterInfo in ipairs(instanceInfo.encounters) do
-				if encounterInfo.id == encounterID and encounterInfo[difficulty] and encounterInfo[difficulty].events and next(encounterInfo[difficulty].events) then
+				if encounterInfo.id == encounterID and encounterInfo[difficulty] and encounterInfo[difficulty].events then
 					return encounterInfo
 				end
 			end
@@ -93,6 +99,7 @@ local function CleanUp()
 	eventFrame:UnregisterEvent("UNIT_SPELLCAST_START")
 	eventFrame:UnregisterEvent("UNIT_SPELLCAST_SUCCEEDED")
 	eventFrame:UnregisterEvent("CHAT_MSG_MONSTER_YELL")
+	eventFrame:UnregisterEvent("CHAT_MSG_RAID_BOSS_EMOTE")
 
 	LRP.anchors.TEXT:HideAllReminders()
 	LRP.anchors.SPELL:HideAllReminders()
@@ -131,7 +138,7 @@ end
 local function OnEncounterStart(encounterID, difficulty, instanceType, simulationOffset)
 	if not encounterID then return end
 	if not difficulty then return end
-	
+
 	local encounterInfo = GetEncounterInfo(encounterID, difficulty)
 
 	if not encounterInfo then return end
@@ -142,6 +149,7 @@ local function OnEncounterStart(encounterID, difficulty, instanceType, simulatio
 	eventFrame:RegisterEvent("UNIT_SPELLCAST_START")
 	eventFrame:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
 	eventFrame:RegisterEvent("CHAT_MSG_MONSTER_YELL")
+	eventFrame:RegisterEvent("CHAT_MSG_RAID_BOSS_EMOTE")
 
 	-- These variables are used to save death data
 	encounterStart = GetTime()
@@ -156,7 +164,8 @@ local function OnEncounterStart(encounterID, difficulty, instanceType, simulatio
 		UNIT_SPELLCAST_START = {},
 		UNIT_SPELLCAST_SUCCEEDED = {},
 		UNIT_DIED = {},
-		CHAT_MSG_MONSTER_YELL = {}
+		CHAT_MSG_MONSTER_YELL = {},
+		CHAT_MSG_RAID_BOSS_EMOTE = {}
 	}
 
 	reminderEvents = {
@@ -167,11 +176,12 @@ local function OnEncounterStart(encounterID, difficulty, instanceType, simulatio
 		UNIT_SPELLCAST_START = {},
 		UNIT_SPELLCAST_SUCCEEDED = {},
 		UNIT_DIED = {},
-		CHAT_MSG_MONSTER_YELL = {}
+		CHAT_MSG_MONSTER_YELL = {},
+		CHAT_MSG_RAID_BOSS_EMOTE = {}
 	}
 
 	local profile = LiquidRemindersSaved.settings.timeline.selectedProfiles[encounterID][difficulty]
-	local addOnReminders = LiquidRemindersSaved.reminders[encounterID] and LiquidRemindersSaved.reminders[encounterID][difficulty] and LiquidRemindersSaved.reminders[encounterID][difficulty][profile] or {}
+	local addOnReminders = LiquidRemindersSaved.reminders[encounterID] and LiquidRemindersSaved.reminders[encounterID][difficulty] and LiquidRemindersSaved.reminders[encounterID][difficulty][profile] and LiquidRemindersSaved.reminders[encounterID][difficulty][profile].reminders or {}
 	local combinedReminders = {addOnReminders} -- Addon reminders are always displayed
 
 	-- MRT note reminders
@@ -258,7 +268,7 @@ local function OnDeath(destGUID)
 		time = GetTime() - phaseStart
 	}
 
-	LRP:BuildDeathLine()
+	LRP.handlers.OnPlayerDeath()
 end
 
 local function OnEvent(event, value, simulationOffset, simulationEventTime)
@@ -268,8 +278,8 @@ local function OnEvent(event, value, simulationOffset, simulationEventTime)
 	if not eventTable then return end
 	if not value then return end
 
-	-- For CHAT_MSG_MONSTER_YELL, we match() the values rather than use them as indices directly
-	if event == "CHAT_MSG_MONSTER_YELL" then
+	-- For CHAT_MSG_MONSTER_YELL/CHAT_MSG_RAID_BOSS_EMOTE, we match() the values rather than use them as indices directly
+	if event == "CHAT_MSG_MONSTER_YELL" or event == "CHAT_MSG_RAID_BOSS_EMOTE" then
 		-- Ragnaros
 		if value:match(L.ragnaros_intermission_end2) or value:match(L.ragnaros_intermission_end3) then
 			value = L.ragnaros_intermission_end1
@@ -365,7 +375,7 @@ function LRP:StartSimulation(totalDuration, simulationOffset)
 		)
 	)
 
-	LRP:StartSimulateLine(simulationOffset)
+	LRP.handlers.OnSimulateStart(simulationOffset)
 end
 
 function LRP:StopSimulation()
@@ -379,7 +389,8 @@ function LRP:StopSimulation()
 	simulationTimers = {}
 
 	OnEncounterEnd()
-	LRP:StopSimulateLine()
+
+	LRP.handlers.OnSimulateStop()
 end
 
 eventFrame:RegisterEvent("ENCOUNTER_START")
@@ -427,7 +438,7 @@ eventFrame:SetScript(
 			if not castGUID then return end
 
 			OnEvent(event, spellID)
-		elseif event == "CHAT_MSG_MONSTER_YELL" then
+		elseif event == "CHAT_MSG_MONSTER_YELL" or event == "CHAT_MSG_RAID_BOSS_EMOTE" then
 			local text = ...
 
 			OnEvent(event, text)

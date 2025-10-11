@@ -2,6 +2,19 @@
 local E = unpack(ElvUI)
 local L = E.Libs.ACL:NewLocale('ElvUI', 'zhCN')
 
+L["Date"] = true
+L["Plugins:"] = true
+L["Version:"] = true
+L["Equipment Sets"] = true
+L["No Set Equipped"] = true
+L["Set:"] = true
+L["New Mail"] = true
+L["No Mail"] = true
+L["Completed XP:"] = true
+L["Total Gold:"] = true
+L["Total XP:"] = true
+L["Quests:"] = true
+L["Time"] = true
 L["Restrict Pings"] = "限制延迟"
 L["Player"] = "玩家"
 L["Small"] = "小"
@@ -108,12 +121,11 @@ L["Dead"] = "死亡"
 L["Debuffs"] = "减益光环"
 L["Deficit:"] = "亏损："
 L["Delete gray items?"] = "删除灰色物品？"
-L["Deposit Reagents"] = "存放所有材料"
 L["Reagents"] = "材料银行"
 L["Warband"] = "战团银行"
 L["Deposit"] = "存入"
 L["Withdraw"] = "提取"
-L["Deposit Warbound Items"] = "存入战团绑定物品"
+L["Auto Deposit"] = true
 L["Disable Warning"] = "禁用警告"
 L["Disable"] = "禁用"
 L["Disabled"] = "已禁用"
@@ -181,7 +193,7 @@ L["Importance: |cFF33FF33Low|r"] = "重要性：|cFF33FF33低|r"
 L["Importance: |cffD3CF00Medium|r"] = "重要性：|cffD3CF00中|r"
 L["Importance: |cffFF3333High|r"] = "重要度：|cffFF3333高|r"
 L["In Progress"] = "正在进行中"
-L["Include Reagents"] = "包含材料银行"
+L["Deposit Reagents"] = "存放所有材料"
 L["Include Warband"] = "包含战团银行"
 L["INCOMPATIBLE_ADDON"] = "%s 与 %s 不兼容。\n请选择需要使用的插件/模块。"
 L["Installation Complete"] = "安装完成"
@@ -452,6 +464,7 @@ L["EHELP_COMMANDS"] = ([=[这里列出了重要的 *ElvUI|r 命令：
  */estatus|r  -  需要支持方面问题的重要信息。
  */egrid|r ^64|r or ^128|r or ^256|r  -  切换像素网格。
  */edebug|r ^on|r or ^off|r  -  禁用除 ElvUI 之外的所有插件。
-  注意：*/edebug|r ^off|r 将重新启用从使用
-  */edebug|r ^on|r 之前的会话中禁用的插件。
+  注意：*/edebug|r ^off|r 将重新启用从使用 */edebug|r ^on|r 之前的会话中禁用的插件。
+ */guildlist|r ^minPlayers|r  -  Dumps the sorted list of guilds from the finder.
+ */guildapply|r ^"message"|r  -  Applies to the top 5 new guilds with an optional message.
 ]=]):gsub('*', E.InfoColor):gsub('%^', E.InfoColor2)

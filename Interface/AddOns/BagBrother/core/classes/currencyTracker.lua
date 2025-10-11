@@ -7,40 +7,30 @@ local ADDON, Addon = ...
 local C = LibStub('C_Everywhere').CurrencyInfo
 local CurrencyTracker = Addon.Parented:NewClass('CurrencyTracker', 'Frame')
 
-if BackpackTokenFrame then
-	function BackpackTokenFrame:GetMaxTokensWatched() return Addon.CurrencyLimit end
-end
-
 
 --[[ Construct ]]--
 
-function CurrencyTracker:New(parent)
+function CurrencyTracker:New(parent, font)
 	local f = self:Super(CurrencyTracker):New(parent)
-	f:SetScript('OnShow', f.RegisterEvents)
 	f:SetScript('OnHide', f.UnregisterAll)
-	f.buttons = {}
+	f.font, f.buttons = font, {}
 
 	C.hooksecurefunc('SetCurrencyBackpack', function()
 		if f:IsVisible() then
-			f:Update()
+			f:Layout()
 		end
 	end)
 	return f
 end
 
-function CurrencyTracker:RegisterEvents()
-	self:RegisterEvent('CURRENCY_DISPLAY_UPDATE', 'Update')
+function CurrencyTracker:OnShow()
+	self:RegisterEvent('CURRENCY_DISPLAY_UPDATE', 'Layout')
 	self:RegisterFrameSignal('OWNER_CHANGED', 'Layout')
 	self:Layout()
 end
 
 
 --[[ Update ]]--
-
-function CurrencyTracker:Update()
-	self:Layout()
-	self:SendFrameSignal('ELEMENT_RESIZED')
-end
 
 function CurrencyTracker:Layout()
 	for _,button in ipairs(self.buttons) do
@@ -52,13 +42,14 @@ function CurrencyTracker:Layout()
 		local b = self:GetButton(i)
 		b:Set(data, i)
 
-		if (x + b:GetWidth() + 20) > self.frame.ItemGroup:GetWidth() then
+		local width = b:GetWidth()
+		if (x + width) > self:MaxWidth() then
 			w = max(w, x)
 			x,y = 0, y + 20
 		end
 
 		b:SetPoint('TOPRIGHT', self, -x,-y)
-		x = x + b:GetWidth()
+		x = x + width
 	end
 
 	if self:IsCached() then
@@ -78,9 +69,9 @@ function CurrencyTracker:Layout()
 	end
 
 	self:SetSize(max(w, x), y+22)
+	self:SendFrameSignal('ELEMENT_RESIZED')
 end
 
 function CurrencyTracker:GetButton(i)
-	self.buttons[i] = self.buttons[i] or Addon.Currency(self)
-	return self.buttons[i]
+	return GetOrCreateTableEntryByCallback(self.buttons, i, GenerateClosure(Addon.Currency, self, self.font))
 end

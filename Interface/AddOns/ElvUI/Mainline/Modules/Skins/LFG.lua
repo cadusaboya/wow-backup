@@ -3,8 +3,7 @@ local S = E:GetModule('Skins')
 local LCG = E.Libs.CustomGlow
 
 local _G = _G
-local next = next
-local min, select = min, select
+local min, next, select = min, next, select
 local unpack, ipairs, pairs = unpack, ipairs, pairs
 local hooksecurefunc = hooksecurefunc
 
@@ -14,7 +13,6 @@ local GetItemInfo = C_Item.GetItemInfo
 local C_ChallengeMode_GetAffixInfo = C_ChallengeMode.GetAffixInfo
 local C_ChallengeMode_GetMapUIInfo = C_ChallengeMode.GetMapUIInfo
 local C_ChallengeMode_GetSlottedKeystoneInfo = C_ChallengeMode.GetSlottedKeystoneInfo
-local C_DelvesUI_GetDelvesMinRequiredLevel = C_DelvesUI.GetDelvesMinRequiredLevel
 local C_LFGList_GetAvailableActivities = C_LFGList.GetAvailableActivities
 local C_LFGList_GetAvailableRoles = C_LFGList.GetAvailableRoles
 local C_MythicPlus_GetCurrentAffixes = C_MythicPlus.GetCurrentAffixes
@@ -122,6 +120,40 @@ local function HandleAffixIcons(self)
 	end
 end
 
+local function LFDCheckboxMini_SetTexture(region, texture)
+	if texture ~= E.Media.Textures.Melli then
+		region:SetTexture(E.Media.Textures.Melli)
+	end
+end
+
+local hookedMiniCheckbox = {}
+local function LFDCheckboxMini_HookTexture(_, region)
+	if region:GetTexture() == 130751 then
+		if E.private.skins.checkBoxSkin then
+			region:SetTexture(E.Media.Textures.Melli) -- set the initial texture
+			if hookedMiniCheckbox[region] then return end -- dont rehook
+			hooksecurefunc(region, 'SetTexture', LFDCheckboxMini_SetTexture)
+			hookedMiniCheckbox[region] = true
+		end
+	else
+		region:SetTexture(E.ClearTexture)
+	end
+end
+
+local function LFDQueueFrameSpecificUpdateChild(child)
+	S:ForEachCheckboxTextureRegion(child.enableButton, LFDCheckboxMini_HookTexture)
+
+	if not child.IsSkinned then
+		S:HandleCheckBox(child.enableButton)
+
+		child.IsSkinned = true
+	end
+end
+
+local function LFDQueueFrameSpecificUpdate(frame)
+	frame:ForEachFrame(LFDQueueFrameSpecificUpdateChild)
+end
+
 function S:LookingForGroupFrames()
 	if not (E.private.skins.blizzard.enable and E.private.skins.blizzard.lfg) then return end
 
@@ -202,7 +234,7 @@ function S:LookingForGroupFrames()
 		end
 	end)
 
-	for _, checkButton in pairs({ --Fix issue with role buttons overlapping each other (Blizzard bug)
+	for _, checkButton in pairs({ -- Fix issue with role buttons overlapping each other (Blizzard bug)
 		_G.LFGListApplicationDialog.TankButton.CheckButton,
 		_G.LFGListApplicationDialog.HealerButton.CheckButton,
 		_G.LFGListApplicationDialog.DamagerButton.CheckButton,
@@ -211,7 +243,7 @@ function S:LookingForGroupFrames()
 		checkButton:Point('BOTTOMLEFT', 0, 0)
 	end
 
-	hooksecurefunc('LFGListApplicationDialog_UpdateRoles', function(dialog) --Copy from Blizzard, we just fix position
+	hooksecurefunc('LFGListApplicationDialog_UpdateRoles', function(dialog) -- Copy from Blizzard, we just fix position
 		local availTank, availHealer, availDPS = C_LFGList_GetAvailableRoles()
 
 		local avail1, avail2
@@ -294,14 +326,18 @@ function S:LookingForGroupFrames()
 	_G.PVEFrameTab1:ClearAllPoints()
 	_G.PVEFrameTab2:ClearAllPoints()
 	_G.PVEFrameTab3:ClearAllPoints()
-	_G.PVEFrameTab1:Point('BOTTOMLEFT', _G.PVEFrame, 'BOTTOMLEFT', -3, -32)
+	_G.PVEFrameTab1:Point('BOTTOMLEFT', PVEFrame, 'BOTTOMLEFT', -3, -32)
 	_G.PVEFrameTab2:Point('TOPLEFT', _G.PVEFrameTab1, 'TOPRIGHT', -5, 0)
 	_G.PVEFrameTab3:Point('TOPLEFT', _G.PVEFrameTab2, 'TOPRIGHT', -5, 0)
 
 	hooksecurefunc('PVEFrame_ShowFrame', function()
-		if _G.PVEFrameTab4 and (E.mylevel >= C_DelvesUI_GetDelvesMinRequiredLevel()) then
-			_G.PVEFrameTab4:Point('TOPLEFT', _G.PVEFrameTab3, 'TOPRIGHT', -5, 0)
-		end
+		if not _G.PVEFrameTab4:IsShown() then return end
+
+		local twoShown = _G.PVEFrameTab2:IsShown()
+		local threeShown = _G.PVEFrameTab3:IsShown()
+
+		_G.PVEFrameTab4:ClearAllPoints()
+		_G.PVEFrameTab4:SetPoint('TOPLEFT', (twoShown and threeShown and _G.PVEFrameTab3) or (twoShown and not threeShown and _G.PVEFrameTab2) or _G.PVEFrameTab1, 'TOPRIGHT', -5, 0)
 	end)
 
 	-- Scenario Tab [[New in 10.2.7]]
@@ -312,7 +348,9 @@ function S:LookingForGroupFrames()
 		_G.ScenarioQueueFrameBackground:SetAlpha(0)
 		S:HandleTrimScrollBar(_G.ScenarioQueueFrameRandomScrollFrame.ScrollBar)
 		S:HandleButton(_G.ScenarioQueueFrameFindGroupButton)
+
 		_G.ScenarioQueueFrameSpecificScrollFrame:StripTextures()
+
 		if _G.ScenarioQueueFrameRandomScrollFrameScrollBar then
 			_G.ScenarioQueueFrameRandomScrollFrameScrollBar:SetAlpha(0)
 		end
@@ -355,11 +393,6 @@ function S:LookingForGroupFrames()
 	-- Skin Reward Items (This works for all frames, LFD, Raid, Scenario)
 	hooksecurefunc('LFGRewardsFrame_SetItemButton', SkinItemButton)
 
-	--[[
-		LFGInvitePopup_Update('Elvz', true, true, true)
-		StaticPopupSpecial_Show(LFGInvitePopup)
-	]]
-
 	_G.LFGInvitePopup:StripTextures()
 	_G.LFGInvitePopup:SetTemplate('Transparent')
 	S:HandleButton(_G.LFGInvitePopupAcceptButton)
@@ -370,6 +403,8 @@ function S:LookingForGroupFrames()
 	S:HandleButton(_G[_G.RaidFinderQueueFrame.PartyBackfill:GetName()..'BackfillButton'])
 	S:HandleButton(_G[_G.RaidFinderQueueFrame.PartyBackfill:GetName()..'NoBackfillButton'])
 	S:HandleTrimScrollBar(_G.LFDQueueFrameSpecific.ScrollBar)
+
+	hooksecurefunc(_G.LFDQueueFrameSpecific.ScrollBox, 'Update', LFDQueueFrameSpecificUpdate)
 
 	local LFGListFrame = _G.LFGListFrame
 	LFGListFrame.CategorySelection.Inset:StripTextures()
@@ -444,7 +479,6 @@ function S:LookingForGroupFrames()
 	S:HandleTrimScrollBar(LFGListFrame.SearchPanel.ScrollBar)
 
 	S:HandleButton(LFGListFrame.SearchPanel.FilterButton)
-	LFGListFrame.SearchPanel.FilterButton:Point('LEFT', LFGListFrame.SearchPanel.SearchBox, 'RIGHT', 5, 0)
 	S:HandleButton(LFGListFrame.SearchPanel.RefreshButton)
 	S:HandleButton(LFGListFrame.SearchPanel.BackToGroupButton)
 	LFGListFrame.SearchPanel.RefreshButton:Size(24)
@@ -501,7 +535,7 @@ function S:LookingForGroupFrames()
 	LFGListFrame.SearchPanel.AutoCompleteFrame:Point('TOPLEFT', LFGListFrame.SearchPanel.SearchBox, 'BOTTOMLEFT', -2, -8)
 	LFGListFrame.SearchPanel.AutoCompleteFrame:Point('TOPRIGHT', LFGListFrame.SearchPanel.SearchBox, 'BOTTOMRIGHT', -4, -8)
 
-	--ApplicationViewer (Custom Groups)
+	-- ApplicationViewer (Custom Groups)
 	LFGListFrame.ApplicationViewer.InfoBackground:Hide() -- even the ugly borders are now an atlas on the texutre? wtf????
 	LFGListFrame.ApplicationViewer.InfoBackground:CreateBackdrop('Transparent')
 	LFGListFrame.ApplicationViewer.EntryName:FontTemplate()
@@ -566,7 +600,7 @@ function S:LookingForGroupFrames()
 				button.HighlightTexture:SetColorTexture(1, 1, 1, 0.1)
 				button.HighlightTexture:SetInside()
 
-				--Fix issue with labels not following changes to GameFontNormal as they should
+				-- Fix issue with labels not following changes to GameFontNormal as they should
 				button.Label:SetFontObject('GameFontNormal')
 				button.IsSkinned = true
 			end
@@ -580,6 +614,9 @@ function S:LookingForGroupFrames()
 			end
 		end
 	end)
+
+	-- Follower Dungeons
+	hooksecurefunc(_G.LFDQueueFrameFollower.ScrollBox, 'Update', LFDQueueFrameSpecificUpdate)
 end
 
 function S:Blizzard_ChallengesUI()

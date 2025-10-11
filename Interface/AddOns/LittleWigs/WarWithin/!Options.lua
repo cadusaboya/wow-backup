@@ -17,6 +17,7 @@ BigWigs:AddSounds("Avanoxx", {
 BigWigs:AddColors("Anub'zekt", {
 	[433740] = {"blue","yellow"},
 	[433766] = {"cyan","green"},
+	[433781] = "blue",
 	[435012] = "purple",
 	[439506] = {"blue","orange"},
 	[442210] = "red",
@@ -26,6 +27,7 @@ BigWigs:AddColors("Anub'zekt", {
 BigWigs:AddSounds("Anub'zekt", {
 	[433740] = "alert",
 	[433766] = {"info","long"},
+	[433781] = "underyou",
 	[435012] = "alarm",
 	[439506] = "alarm",
 	[442210] = "alert",
@@ -37,7 +39,7 @@ BigWigs:AddColors("Ki'katal the Harvester", {
 	[432117] = "cyan",
 	[432130] = "orange",
 	[432227] = "red",
-	[461487] = "red",
+	[461487] = {"blue","red","yellow"},
 })
 
 BigWigs:AddSounds("Ki'katal the Harvester", {
@@ -45,49 +47,47 @@ BigWigs:AddSounds("Ki'katal the Harvester", {
 	[432117] = "long",
 	[432130] = "alarm",
 	[432227] = "alert",
-	[461487] = "alarm",
+	[461487] = {"alarm","info"},
 })
 
 BigWigs:AddColors("Ara-Kara, City of Echoes Trash", {
 	[432967] = "cyan",
 	[433002] = "purple",
-	[433785] = "purple",
 	[433841] = "red",
 	[433845] = "orange",
-	[434252] = "yellow",
 	[434793] = "red",
 	[434802] = "red",
 	[434824] = "orange",
 	[434830] = "blue",
 	[436614] = {"blue","orange"},
-	[438622] = "yellow",
+	[438618] = {"blue","yellow"},
 	[438826] = {"blue","yellow"},
 	[438877] = "cyan",
 	[439208] = "green",
 	[448248] = "red",
 	[453161] = "orange",
-	[465012] = "yellow",
+	[1241693] = "yellow",
+	[1241785] = {"blue","purple"},
 })
 
 BigWigs:AddSounds("Ara-Kara, City of Echoes Trash", {
 	[432967] = {"info","warning"},
 	[433002] = "alert",
-	[433785] = "alert",
 	[433841] = "alert",
 	[433845] = "alarm",
-	[434252] = "info",
 	[434793] = "alert",
 	[434802] = "warning",
 	[434824] = "alarm",
 	[434830] = "underyou",
 	[436614] = "warning",
-	[438622] = "alarm",
+	[438618] = "alert",
 	[438826] = {"alert","underyou"},
 	[438877] = "info",
 	[439208] = "info",
 	[448248] = "alert",
 	[453161] = "alarm",
-	[465012] = "alert",
+	[1241693] = "info",
+	[1241785] = "alert",
 })
 
 BigWigs:AddColors("Brew Master Aldryr", {
@@ -112,16 +112,16 @@ BigWigs:AddColors("I'pa", {
 	[439031] = "purple",
 	[439202] = {"blue","orange"},
 	[439365] = "yellow",
+	[440087] = "blue",
 	[440147] = "cyan",
-	[441179] = "blue",
 })
 
 BigWigs:AddSounds("I'pa", {
 	[439031] = "alert",
 	[439202] = "alert",
 	[439365] = "long",
+	[440087] = "underyou",
 	[440147] = "warning",
-	[441179] = "underyou",
 })
 
 BigWigs:AddColors("Benk Buzzbee", {
@@ -430,6 +430,110 @@ BigWigs:AddSounds("Darkflame Cleft Trash", {
 	["minecart"] = {"info","long"},
 })
 
+BigWigs:AddColors("Azhiccar", {
+	[1217232] = "cyan",
+	[1217247] = {"blue","red"},
+	[1217327] = "yellow",
+	[1217446] = "blue",
+	[1217664] = "purple",
+	[1227745] = {"blue","orange"},
+	[1231811] = "green",
+})
+
+BigWigs:AddSounds("Azhiccar", {
+	[1217232] = "long",
+	[1217247] = {"alarm","info"},
+	[1217327] = "alert",
+	[1217446] = "underyou",
+	[1217664] = "warning",
+	[1227745] = "alarm",
+	[1231811] = "info",
+})
+
+BigWigs:AddColors("Taah'bat and A'wazj", {
+	[1219457] = "yellow",
+	[1219482] = "purple",
+	[1219700] = {"cyan","green"},
+	[1227918] = {"blue","orange"},
+	[1236130] = {"blue","red"},
+})
+
+BigWigs:AddSounds("Taah'bat and A'wazj", {
+	[1219457] = "info",
+	[1219482] = "alert",
+	[1219700] = "long",
+	[1227918] = {"alarm","warning"},
+	[1236130] = "info",
+})
+
+BigWigs:AddColors("Soul-Scribe", {
+	[1224793] = "cyan",
+	[1224865] = "green",
+	[1225174] = "red",
+	[1225218] = "orange",
+	[1226444] = "blue",
+	[1236703] = "yellow",
+})
+
+BigWigs:AddSounds("Soul-Scribe", {
+	[1224793] = "alert",
+	[1224865] = "info",
+	[1225174] = "alarm",
+	[1225218] = "alarm",
+	[1226444] = "warning",
+	[1236703] = "long",
+})
+
+BigWigs:AddColors("Eco-Dome Al'dani Trash", {
+	[1215850] = "orange",
+	[1221152] = "orange",
+	[1221190] = {"blue","yellow"},
+	[1221483] = {"blue","yellow"},
+	[1221532] = "yellow",
+	[1221679] = "cyan",
+	[1222202] = "blue",
+	[1222341] = "purple",
+	[1222356] = "orange",
+	[1223000] = "orange",
+	[1223007] = "orange",
+	[1226111] = {"blue","orange"},
+	[1226492] = "green",
+	[1229474] = "red",
+	[1229510] = "red",
+	[1231244] = "yellow",
+	[1235368] = "purple",
+	[1236981] = {"blue","green"},
+	[1237195] = {"blue","yellow"},
+	[1237220] = "red",
+	[1239229] = "green",
+	[1248699] = "red",
+})
+
+BigWigs:AddSounds("Eco-Dome Al'dani Trash", {
+	[1215850] = "alarm",
+	[1221152] = "alarm",
+	[1221190] = "info",
+	[1221483] = "alert",
+	[1221532] = "alert",
+	[1221679] = "info",
+	[1222202] = "underyou",
+	[1222341] = "alert",
+	[1222356] = "alarm",
+	[1223000] = "info",
+	[1223007] = "alarm",
+	[1226111] = "alarm",
+	[1226492] = "info",
+	[1229474] = "alert",
+	[1229510] = "alert",
+	[1231244] = "long",
+	[1235368] = {"alarm","alert"},
+	[1236981] = "info",
+	[1237195] = "alarm",
+	[1237220] = "info",
+	[1239229] = "info",
+	[1248699] = "long",
+})
+
 BigWigs:AddColors("Big M.O.M.M.A.", {
 	[460156] = "green",
 	[469981] = "cyan",
@@ -455,7 +559,8 @@ BigWigs:AddSounds("Big M.O.M.M.A.", {
 BigWigs:AddColors("Demolition Duo", {
 	[459779] = {"blue","green","red"},
 	[459799] = "purple",
-	[460867] = "yellow",
+	[460602] = {"blue","yellow"},
+	[460867] = {"green","yellow"},
 	[470090] = "cyan",
 	[473690] = {"blue","orange"},
 	[1217653] = "orange",
@@ -464,7 +569,8 @@ BigWigs:AddColors("Demolition Duo", {
 BigWigs:AddSounds("Demolition Duo", {
 	[459779] = {"alarm","info"},
 	[459799] = "alert",
-	[460867] = "long",
+	[460602] = "alert",
+	[460867] = {"info","long"},
 	[470090] = "long",
 	[473690] = {"alarm","info"},
 	[1217653] = "alarm",
@@ -503,6 +609,7 @@ BigWigs:AddSounds("Geezle Gigazap", {
 BigWigs:AddColors("Operation: Floodgate Trash", {
 	[462771] = {"blue","red"},
 	[463058] = "red",
+	[463169] = {"blue","yellow"},
 	[465120] = "yellow",
 	[465408] = "cyan",
 	[465666] = "purple",
@@ -512,22 +619,20 @@ BigWigs:AddColors("Operation: Floodgate Trash", {
 	[465827] = "yellow",
 	[468631] = "red",
 	[468726] = "cyan",
-	[469721] = "yellow",
 	[469799] = {"blue","orange"},
-	[469818] = "red",
 	[471733] = "red",
 	[471736] = "orange",
 	[474337] = {"blue","orange"},
 	[1214337] = "green",
 	[1214468] = "red",
 	[1216039] = "orange",
-	[1217496] = "orange",
 	["weapons_stockpiles_pilfered"] = "green",
 })
 
 BigWigs:AddSounds("Operation: Floodgate Trash", {
 	[462771] = {"alert","underyou"},
 	[463058] = "alert",
+	[463169] = "info",
 	[465120] = "alarm",
 	[465408] = "info",
 	[465666] = "alert",
@@ -537,31 +642,28 @@ BigWigs:AddSounds("Operation: Floodgate Trash", {
 	[465827] = "info",
 	[468631] = "alert",
 	[468726] = "info",
-	[469721] = "alert",
 	[469799] = "info",
-	[469818] = "alarm",
 	[471733] = "alert",
 	[471736] = "alarm",
 	[474337] = {"alarm","underyou"},
 	[1214337] = "info",
 	[1214468] = "alert",
 	[1216039] = "alarm",
-	[1217496] = "alarm",
 	["weapons_stockpiles_pilfered"] = "info",
 })
 
 BigWigs:AddColors("Captain Dailcry", {
 	[424414] = "purple",
 	[424419] = "red",
-	[447270] = "orange",
 	[447439] = {"blue","green","yellow"},
+	[1238780] = {"blue","orange"},
 })
 
 BigWigs:AddSounds("Captain Dailcry", {
 	[424414] = "alert",
 	[424419] = "warning",
-	[447270] = "alarm",
 	[447439] = {"alert","info"},
+	[1238780] = {"alarm","underyou"},
 })
 
 BigWigs:AddColors("Baron Braunpyke", {
@@ -603,7 +705,6 @@ BigWigs:AddSounds("Prioress Murrpray", {
 })
 
 BigWigs:AddColors("Priory of the Sacred Flame Trash", {
-	[424420] = {"blue","orange","red"},
 	[424423] = "red",
 	[424429] = {"blue","orange"},
 	[424431] = "yellow",
@@ -615,13 +716,13 @@ BigWigs:AddColors("Priory of the Sacred Flame Trash", {
 	[427596] = "purple",
 	[427601] = "yellow",
 	[427609] = "red",
+	[427621] = "orange",
 	[427897] = "orange",
 	[427900] = "blue",
 	[427950] = "red",
 	[428150] = {"green","red"},
 	[435088] = "green",
 	[435165] = "purple",
-	[444296] = "orange",
 	[444728] = "yellow",
 	[444743] = "red",
 	[446776] = "red",
@@ -635,7 +736,6 @@ BigWigs:AddColors("Priory of the Sacred Flame Trash", {
 })
 
 BigWigs:AddSounds("Priory of the Sacred Flame Trash", {
-	[424420] = {"info","warning"},
 	[424423] = "alert",
 	[424429] = {"alarm","underyou"},
 	[424431] = "alert",
@@ -647,13 +747,13 @@ BigWigs:AddSounds("Priory of the Sacred Flame Trash", {
 	[427596] = "alert",
 	[427601] = "long",
 	[427609] = "alarm",
+	[427621] = "alert",
 	[427897] = "alarm",
 	[427900] = "underyou",
 	[427950] = "alert",
 	[428150] = {"alert","info"},
 	[435088] = "info",
 	[435165] = "alert",
-	[444296] = "alert",
 	[444728] = "alert",
 	[444743] = "alert",
 	[446776] = "alert",
@@ -714,6 +814,7 @@ BigWigs:AddColors("Anub'ikkaj", {
 	[426787] = "yellow",
 	[426860] = {"blue","orange"},
 	[427001] = "purple",
+	[427378] = "blue",
 	[452127] = {"blue","cyan"},
 })
 
@@ -721,6 +822,7 @@ BigWigs:AddSounds("Anub'ikkaj", {
 	[426787] = "alert",
 	[426860] = "alarm",
 	[427001] = "alarm",
+	[427378] = "underyou",
 	[452127] = "info",
 })
 
@@ -749,13 +851,11 @@ BigWigs:AddSounds("Rasha'nan Dawnbreaker", {
 })
 
 BigWigs:AddColors("The Dawnbreaker Trash", {
-	[431304] = "red",
-	[431309] = {"blue","orange","red"},
+	[431309] = {"blue","orange"},
 	[431349] = {"blue","red"},
 	[431364] = {"blue","yellow"},
 	[431491] = "purple",
 	[431494] = "purple",
-	[431637] = "purple",
 	[432448] = {"blue","orange"},
 	[432520] = "orange",
 	[432565] = "yellow",
@@ -771,22 +871,22 @@ BigWigs:AddColors("The Dawnbreaker Trash", {
 	[451112] = "yellow",
 	[451117] = "purple",
 	[451119] = {"blue","red"},
+	[460135] = "blue",
+	[1242074] = "purple",
 })
 
 BigWigs:AddSounds("The Dawnbreaker Trash", {
-	[431304] = "alert",
-	[431309] = {"alert","info"},
+	[431309] = "info",
 	[431349] = "alarm",
 	[431364] = "alert",
 	[431491] = "alert",
 	[431494] = "alarm",
-	[431637] = "alert",
 	[432448] = "alarm",
 	[432520] = "alert",
 	[432565] = "alarm",
 	[446615] = "info",
 	[449042] = "info",
-	[450756] = "warning",
+	[450756] = "info",
 	[450854] = "alarm",
 	[451091] = "info",
 	[451097] = "alert",
@@ -796,6 +896,8 @@ BigWigs:AddSounds("The Dawnbreaker Trash", {
 	[451112] = "info",
 	[451117] = "alarm",
 	[451119] = {"alarm","alert"},
+	[460135] = "underyou",
+	[1242074] = "info",
 })
 
 BigWigs:AddColors("Kyrioss", {

@@ -1,11 +1,9 @@
-## Interface: 110100
-## Interface-Cata: 40401
-## Interface-Classic: 11506
+## Interface: 110200, 50500, 11507
 ## Title: HizurosSharedTools
 ## Notes: My little shared tools library for my addons
 ## Author: Hizuro
 ## IconTexture: 986485
-## Version: r40
+## Version: r46
 
 ## Category-enUS: Libraries
 ## Category-deDE: Bibliotheken

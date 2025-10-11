@@ -1,24 +1,55 @@
 
 RaiderIO_Config = {
+["profilePoint"] = {
+["y"] = 0,
+["x"] = -16,
+["point"] = "TOPLEFT",
+},
 ["minimapIcon"] = {
 ["minimapPos"] = 24.78343799290078,
 ["showInCompartment"] = true,
-["hide"] = false,
 ["lock"] = false,
-},
-["profilePoint"] = {
-["y"] = 0,
-["x"] = -16.00000190734863,
-["point"] = "TOPLEFT",
+["hide"] = false,
 },
 }
-RaiderIO_LastCharacter = "us-Caduzinho-area-52"
+RaiderIO_LastCharacter = "us-Caduzinhoo-area-52"
 RaiderIO_MissingCharacters = {
-["us-Alarickx-illidan"] = true,
-["us-Yummyman-illidan"] = true,
-["us-Aralgi-cenarius"] = true,
-["us-Raqq-Kil"] = true,
-["us-Forgedlat-Zul"] = true,
+["us-Kissmysword-area-52"] = true,
+["us-Rorymcilree-area-52"] = true,
+["us-Kerxul-area-52"] = true,
+["us-Pometéio-area-52"] = true,
+["us-Bäronvonflüf-area-52"] = true,
+["us-Proffloki-area-52"] = true,
+["us-Femmefatalè-area-52"] = true,
+["us-Hoppyzistyx-azralon"] = true,
+["us-Kashic-area-52"] = true,
+["us-Kiqr-area-52"] = true,
+["us-Xil-bleeding-hollow"] = true,
+["us-Guibeira-area-52"] = true,
+["us-Bigusdigus-area-52"] = true,
+["us-Fusionsoul-area-52"] = true,
+["us-Maiyze-area-52"] = true,
+["us-Darthtard-area-52"] = true,
+["us-Vellinea-area-52"] = true,
+["us-Alfaskol-area-52"] = true,
+["us-Skinleya-area-52"] = true,
+["us-Fenrigore-area-52"] = true,
+["us-Kronco-area-52"] = true,
+["us-Airyanna-area-52"] = true,
+["us-Creamhealing-area-52"] = true,
+["us-Hylam-area-52"] = true,
+["us-Jyana-area-52"] = true,
+["us-Hàhâ-area-52"] = true,
+["us-Tóuchmytótem-area-52"] = true,
+["us-Sóle-area-52"] = true,
+["us-Yellowpup-area-52"] = true,
+["us-Siousxie-mugthol"] = true,
+["us-Grimmylock-area-52"] = true,
+["us-Surionmonk-area-52"] = true,
+["us-Kraila-area-52"] = true,
+["us-Zlenkawar-area-52"] = true,
+["us-Lustactual-area-52"] = true,
+["us-Xeethamebaba-area-52"] = true,
 }
 RaiderIO_MissingServers = {
 }

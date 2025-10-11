@@ -19,8 +19,8 @@ L["active_desc"] = "Desmarque para desativar o RCLootCouncil. Útil se você est
 L["Add Item"] = "Adicionar Item"
 L["Add Note"] = "Adicionar Nota"
 L["Add ranks"] = "Adicionar \"ranks\""
-L["Add Rolls"] = "Adicionar \"Rolls\""
 L["Add rolls"] = "Adicionar \"rolls\""
+L["Add Rolls"] = "Adicionar \"Rolls\""
 --[[Translation missing --]]
 L["add_candidate"] = "Add Candidate"
 L["add_ranks_desc"] = "Escolha um \"rank\" mínimo para participar do \"lootcouncil\":"
@@ -346,10 +346,6 @@ L["Data Received"] = "Data Received"
 --[[Translation missing --]]
 L["Date"] = "Date"
 --[[Translation missing --]]
-L["days and x months"] = "%s and %d months"
---[[Translation missing --]]
-L["days, x months, y years"] = "%s, %d months and %d years"
---[[Translation missing --]]
 L["Delete Skin"] = "Delete Skin"
 --[[Translation missing --]]
 L["delete_skin_desc"] = "Delete the currently selected non-default skin from the list."
@@ -383,6 +379,10 @@ L["enable_timeout_desc"] = "Check to enable timeout on the Loot Frame"
 L["Enter your note:"] = "Enter your note:"
 --[[Translation missing --]]
 L["EQdkp-Plus XML output, tailored for Enjin import."] = "EQdkp-Plus XML output, tailored for Enjin import."
+--[[Translation missing --]]
+L["error_no_autoAward_candidates"] = "You've enabled auto awarding of items, but haven't set any candidate(s) to auto award to."
+--[[Translation missing --]]
+L["error_no_autoAwardBoE_candidates"] = "You've enabled auto awarding of BoE items, but haven't set any candidate(s) to auto award to."
 --[[Translation missing --]]
 L["error_test_as_non_leader"] = "You cannot initiate a test while in a group without being the group leader."
 --[[Translation missing --]]
@@ -543,6 +543,8 @@ L["ML_ADD_INVALID_ITEM"] = "Invalid itemLink or itemID: %s"
 --[[Translation missing --]]
 L["ML_ADD_ITEM_MAX_ATTEMPTS"] = "Couldn't fetch item info for %s - probably not a real item."
 --[[Translation missing --]]
+L["ML_REQUEST_VOTES"] = "%s has requested you to vote for item #%d: %s"
+--[[Translation missing --]]
 L["ml_sees_voting_desc"] = "Allows the Master Looter to see who's voting for whom."
 --[[Translation missing --]]
 L["module_tVersion_outdated_msg"] = "Newest module %s test version is: %s"
@@ -634,6 +636,8 @@ L["Opens the synchronizer"] = "Opens the synchronizer"
 --[[Translation missing --]]
 L["opt_addButton_desc"] = "Add a new button group for the selected slot."
 --[[Translation missing --]]
+L["opt_announceAward_WHISPER_WINNER"] = "/w winner"
+--[[Translation missing --]]
 L["opt_autoAddBoEs_desc"] = "Automatically add all BoE (Bind on Equip) items to a session."
 --[[Translation missing --]]
 L["opt_autoAddBoEs_name"] = "Auto Add BoEs"
@@ -656,7 +660,7 @@ L["opt_autoGroupLootGuildGroupOnly_desc"] = "When enabled, RCLootCouncil will on
 --[[Translation missing --]]
 L["opt_autoGroupLootGuildGroupOnly_name"] = "Guild Groups Only"
 --[[Translation missing --]]
-L["opt_autoPassWeapons_desc"] = "Check to enable auto passing of weapons your class can't equip."
+L["opt_autoPassWeapons_desc"] = "Check to enable auto passing of weapons that doesn't have your classes primary stat."
 --[[Translation missing --]]
 L["opt_autoPassWeapons_name"] = "Auto Pass Weapons"
 --[[Translation missing --]]
@@ -696,6 +700,11 @@ This cannot be undone.]=]
 L["opt_deleteRaid_desc"] = "Delete all entries from a specific instance."
 --[[Translation missing --]]
 L["opt_moreButtons_desc"] = "Add a new set of buttons for a specific gear slot. The most specific type is used, i.e. adding buttons for 'Head' and 'Catalyst Items' will make head type armor use the head buttons instead of catalyst."
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_desc"] = [=[If any raids are selected, the 'More Info' window will only show awards from those raids. If nothing's selected, all raids will be shown.
+Note: This does not apply to the 'Winners of [item]' section.]=]
+--[[Translation missing --]]
+L["opt_moreInfo_onlyShowRaids_name"] = "Only specific raids"
 --[[Translation missing --]]
 L["opt_printCompletedTrade_Desc"] = "Check to enable a message every time a candidate trades an awarded item to the winner."
 --[[Translation missing --]]
@@ -784,6 +793,8 @@ L["Print Responses"] = "Print Responses"
 L["print_response_desc"] = "Print your response in the chat window"
 --[[Translation missing --]]
 L["Protector Token"] = "Protector Token"
+--[[Translation missing --]]
+L["Rare_Items"] = "Rare items"
 --[[Translation missing --]]
 L["Raw lua output. Doesn't work well with date selection."] = "Raw lua output. Doesn't work well with date selection."
 --[[Translation missing --]]
@@ -919,6 +930,8 @@ L["Something went wrong during syncing, please try again."] = "Something went wr
 L["Sort Items"] = "Sort Items"
 --[[Translation missing --]]
 L["sort_items_desc"] = "Sort sessions by item type and item level."
+--[[Translation missing --]]
+L["Special_Effects_Items"] = "Items /w special effects"
 --[[Translation missing --]]
 L["Standard .csv output."] = "Standard CSV export that can be edited and reimported."
 --[[Translation missing --]]
@@ -1077,6 +1090,10 @@ L["Version Check"] = "Version Check"
 L["version_check_desc"] = "Opens the version checker module."
 --[[Translation missing --]]
 L["version_outdated_msg"] = "Your version %s is outdated. Newer version is %s, please update RCLootCouncil."
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES"] = "Request Votes"
+--[[Translation missing --]]
+L["VF_REQUEST_VOTES_SENT"] = "Vote request sent"
 --[[Translation missing --]]
 L["Vote"] = "Vote"
 --[[Translation missing --]]

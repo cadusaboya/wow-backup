@@ -836,7 +836,7 @@ if LRP.timelineData[1][2] then
                 value = 1222408,
                 show = false,
                 entries = {
-                    {p3StartTime, heroic.fightTime - p3StartTime}
+                    {p3StartTime}
                 }
             }
         )
@@ -855,6 +855,11 @@ if LRP.timelineData[1][2] then
     end
 
     local mythic = {
+        phases = {},
+        events = {}
+    }
+
+    local mythicBase = {
         -- Any P1 Mug rotation (first or second doesn't matter)
         -- The Mug Taking Charge start time is subtracted from all events
         mug = {
@@ -1514,10 +1519,15 @@ if LRP.timelineData[1][2] then
         }
     }
 
-    do
+    function mythic:Rebuild(options)
+        local mugFirst = options.sideStart[1] == 1
+        local repeatCount = options.repeatCount
+
+        local toMerge = CopyTable(mythicBase)
+
+        MergeTable(mythic, toMerge)
+
         -- Configuration variables
-        local mugFirst = false
-        local repeatCount = 5 -- Number of P1 phases we do (should be at least 2)
         local interval = 60 -- Duration of each phase 1 Mug/Zee phase
 
         -- Calculate number of Mug and Zee phases
@@ -1625,14 +1635,32 @@ if LRP.timelineData[1][2] then
         -- Add intermission phase change
         local intermissionStart = repeatCount * interval + 2.5
 
-        table.insert(
+        tAppendAll(
             mythic.events,
             {
-                event = "SPELL_CAST_SUCCESS",
-                value = 1216491, -- Electrocution Matrix
-                show = false,
-                entries = {
-                    {intermissionStart},
+                {
+                    event = "SPELL_CAST_SUCCESS",
+                    value = 1216491, -- Electrocution Matrix
+                    show = false,
+                    entries = {
+                        {intermissionStart},
+                    }
+                },
+                {
+                    event = "SPELL_CAST_START",
+                    value = 1217791, -- Electrocution Matrix
+                    show = false,
+                    entries = {
+                        {intermissionStart, 3},
+                    }
+                },
+                {
+                    event = "SPELL_CAST_SUCCESS",
+                    value = 1217791, -- Electrocution Matrix
+                    show = false,
+                    entries = {
+                        {intermissionStart + 3},
+                    }
                 }
             }
         )
@@ -1697,7 +1725,7 @@ if LRP.timelineData[1][2] then
                 value = 1222408,
                 show = false,
                 entries = {
-                    {p3StartTime, mythic.fightTime - p3StartTime}
+                    {p3StartTime}
                 }
             }
         )
@@ -1738,6 +1766,65 @@ if LRP.timelineData[1][2] then
                 }
             }
         )
+    end
+
+    -- Options frame
+    do
+        -- The keys in this table should match the names of the optionsFrame widgets
+        -- Their values should be valid arguments to SetValue() for each widget
+        mythic.defaultOptions = {
+            sideStart = {2},
+            repeatCount = 4
+        }
+
+        local optionsFrame = CreateFrame("Frame")
+
+        optionsFrame:SetSize(204, 52)
+        optionsFrame:Hide()
+
+        -- Mug/Zee start
+        local sideStartDropdown = LRP:CreateDropdown(
+            optionsFrame,
+            "Start side",
+            {
+                {
+                    text = "Mug"
+                },
+                {
+                    text = "Zee"
+                },
+            },
+            function(value)
+                if not LRP.UpdateProfileOption then return end
+
+                LRP:UpdateProfileOption("sideStart", {value})
+            end,
+            {2}
+        )
+
+        sideStartDropdown:SetWidth(98)
+        sideStartDropdown:SetPoint("TOPRIGHT", optionsFrame, "TOP", -4, -16)
+
+        -- Side count
+        local repeatCountSlider = LRP:CreateSlider(
+            optionsFrame,
+            "Phase 1 sides",
+            2,
+            5,
+            function(value)
+                if not LRP.UpdateProfileOption then return end
+
+                LRP:UpdateProfileOption("repeatCount", value)
+            end,
+            4
+        )
+
+        repeatCountSlider:SetWidth(98)
+        repeatCountSlider:SetPoint("LEFT", sideStartDropdown, "RIGHT", 8, 0)
+
+        mythic.optionsFrame = optionsFrame
+        mythic.optionsFrame.sideStart = sideStartDropdown
+        mythic.optionsFrame.repeatCount = repeatCountSlider
     end
 
     LRP.timelineData[instanceType][instance].encounters[encounter][1] = heroic

@@ -37,6 +37,7 @@ local UpdateOnBarHighlightMarksByFlyout = UpdateOnBarHighlightMarksByFlyout
 local UpdateOnBarHighlightMarksByPetAction = UpdateOnBarHighlightMarksByPetAction
 local UpdateOnBarHighlightMarksBySpell = UpdateOnBarHighlightMarksBySpell
 local UpdatePetActionHighlightMarks = UpdatePetActionHighlightMarks
+local SaveBindings = SaveBindings
 local VehicleExit = VehicleExit
 
 local SPELLS_PER_PAGE = SPELLS_PER_PAGE
@@ -44,7 +45,9 @@ local TOOLTIP_UPDATE_TIME = TOOLTIP_UPDATE_TIME
 local NUM_ACTIONBAR_BUTTONS = NUM_ACTIONBAR_BUTTONS
 local COOLDOWN_TYPE_LOSS_OF_CONTROL = COOLDOWN_TYPE_LOSS_OF_CONTROL
 local CLICK_BINDING_NOT_AVAILABLE = CLICK_BINDING_NOT_AVAILABLE
+local BINDING_SET = Enum.BindingSet
 
+local GetNextCastSpell = C_AssistedCombat and C_AssistedCombat.GetNextCastSpell
 local GetSpellBookItemInfo = C_SpellBook.GetSpellBookItemInfo or GetSpellBookItemInfo
 local ClearPetActionHighlightMarks = ClearPetActionHighlightMarks or PetActionBar.ClearPetActionHighlightMarks
 
@@ -58,6 +61,7 @@ local GetCVarBool = C_CVar.GetCVarBool
 
 local LAB = E.Libs.LAB
 local LSM = E.Libs.LSM
+local LCG = E.Libs.CustomGlow
 local Masque = E.Masque
 local FlyoutMasqueGroup = Masque and Masque:Group('ElvUI', 'ActionBar Flyouts')
 local VehicleMasqueGroup = Masque and Masque:Group('ElvUI', 'ActionBar Leave Vehicle')
@@ -93,7 +97,7 @@ AB.barDefaults = {
 
 do
 	-- https://github.com/Gethe/wow-ui-source/blob/6eca162dbca161e850b735bd5b08039f96caf2df/Interface/FrameXML/OverrideActionBar.lua#L136
-	local fullConditions = (E.Retail or E.Cata) and format('[overridebar] %d; [vehicleui][possessbar] %d;', GetOverrideBarIndex(), GetVehicleBarIndex()) or ''
+	local fullConditions = (E.Retail or E.Mists) and format('[overridebar] %d; [vehicleui][possessbar] %d;', GetOverrideBarIndex(), GetVehicleBarIndex()) or ''
 	AB.barDefaults.bar1.conditions = fullConditions..format('[shapeshift] %d; [bar:2] 2; [bar:3] 3; [bar:4] 4; [bar:5] 5; [bar:6] 6; [bonusbar:5] 11;', GetTempShapeshiftBarIndex())
 end
 
@@ -181,10 +185,11 @@ function AB:HandleButton(bar, button, index, lastButton, lastColumnButton)
 	end
 
 	button:SetParent(bar)
-	button:ClearAllPoints()
 	button:SetAttribute('showgrid', 1)
 	button:EnableMouse(not db.clickThrough)
 	button:Size(buttonWidth, buttonHeight)
+
+	button:ClearAllPoints()
 	button:Point(point, relativeFrame, relativePoint, x, y)
 
 	if index == 1 then
@@ -204,7 +209,9 @@ function AB:TrimIcon(button, masque)
 	if not icon then return end
 
 	if button.db and not button.db.keepSizeRatio then
-		icon:SetTexCoord(E:CropRatio(button, button.db.customCoords))
+		local width, height = button:GetSize()
+		local left, right, top, bottom = E:CropRatio(width, height)
+		icon:SetTexCoord(left, right, top, bottom)
 	elseif not masque then
 		icon:SetTexCoord(unpack(E.TexCoords))
 	end
@@ -292,7 +299,7 @@ function AB:PositionAndSizeBar(barName)
 
 	local _, horizontal, anchorUp, anchorLeft = AB:GetGrowth(point)
 	local button, lastButton, lastColumnButton, anchorRowButton, lastShownButton
-	local vehicleIndex = (E.Retail or E.Cata) and GetVehicleBarIndex()
+	local vehicleIndex = (E.Retail or E.Mists) and GetVehicleBarIndex()
 
 	-- paging needs to be updated even if the bar is disabled
 	local defaults = AB.barDefaults[barName]
@@ -448,28 +455,25 @@ function AB:PLAYER_REGEN_ENABLED()
 		AB:UpdateButtonSettings()
 		AB.NeedsUpdateButtonSettings = nil
 	end
+
 	if AB.NeedsUpdateMicroBarVisibility then
 		AB:UpdateMicroBarVisibility()
 		AB.NeedsUpdateMicroBarVisibility = nil
 	end
+
 	if AB.NeedsAdjustMaxStanceButtons then
 		AB:AdjustMaxStanceButtons(AB.NeedsAdjustMaxStanceButtons) --sometimes it holds the event, otherwise true. pass it before we nil it.
 		AB.NeedsAdjustMaxStanceButtons = nil
 	end
-	if AB.NeedsReparentExtraButtons then
+
+	if AB.NeedsExtraButtonsReparent then
 		AB:ExtraButtons_Reparent()
-		AB.NeedsReparentExtraButtons = nil
+		AB.NeedsExtraButtonsReparent = nil
 	end
 
-	if E.Cata then
-		if AB.NeedsPositionAndSizeTotemBar then
-			AB:PositionAndSizeTotemBar()
-			AB.NeedsPositionAndSizeTotemBar = nil
-		end
-		if AB.NeedsRecallButtonUpdate then
-			AB:MultiCastRecallSpellButton_Update()
-			AB.NeedsRecallButtonUpdate = nil
-		end
+	if AB.NeedsExtraButtonsRescale then
+		AB:ExtraButtons_UpdateScale()
+		AB.NeedsExtraButtonsRescale = nil
 	end
 
 	AB:UnregisterEvent('PLAYER_REGEN_ENABLED')
@@ -541,10 +545,6 @@ function AB:ReassignBindings(event)
 		if E.Retail then
 			AB:UpdateExtraBindings()
 		end
-
-		if E.Cata and E.myclass == 'SHAMAN' then
-			AB:UpdateTotemBindings()
-		end
 	end
 
 	AB:UnregisterEvent('PLAYER_REGEN_DISABLED')
@@ -584,7 +584,7 @@ do
 	local texts = { 'hotkey', 'macro', 'count' }
 	local bars = { 'barPet', 'stanceBar', 'vehicleExitButton', 'extraActionButton' }
 
-	local function saveSetting(option, value)
+	local function SaveSetting(option, value)
 		for i = 1, 10 do
 			E.db.actionbar['bar'..i][option] = value
 		end
@@ -602,10 +602,10 @@ do
 		if fonts then
 			local upperOption = gsub(option, '^%w', strupper) -- font>Font, fontSize>FontSize, fontOutline>FontOutline
 			for _, object in pairs(texts) do
-				saveSetting(object..upperOption, value)
+				SaveSetting(object..upperOption, value)
 			end
 		else
-			saveSetting(option, value)
+			SaveSetting(option, value)
 		end
 
 		AB:UpdateButtonSettings()
@@ -661,8 +661,6 @@ function AB:UpdateButtonSettings(specific)
 			if LAB.FlyoutButtons then
 				AB:LAB_FlyoutSpells()
 			end
-		elseif (E.Cata and E.myclass == 'SHAMAN') and AB.db.totemBar.enable then
-			AB:PositionAndSizeTotemBar()
 		end
 	end
 end
@@ -1131,13 +1129,9 @@ do
 	}
 
 	local untaintButtons = {
-		MultiCastActionButton = (E.Cata and E.myclass ~= 'SHAMAN') or nil,
-		OverrideActionBarButton = E.Cata or nil
+		MultiCastActionButton = (E.Mists and E.myclass ~= 'SHAMAN') or nil,
+		OverrideActionBarButton = E.Mists or nil
 	}
-
-	if E.Cata then -- Wrath TotemBar needs to be handled by us
-		_G.UIPARENT_MANAGED_FRAME_POSITIONS.MultiCastActionBarFrame = nil
-	end
 
 	local settingsHider = CreateFrame('Frame')
 	settingsHider:SetScript('OnEvent', function(frame, event)
@@ -1161,6 +1155,32 @@ do
 
 	local function SettingsListScrollUpdate(frame)
 		frame:ForEachFrame(SettingsListScrollUpdateChild)
+	end
+
+	function AB:SettingsPanel_OnHide()
+		self:Flush()
+		self:ClearActiveCategoryTutorial()
+
+		_G.UpdateMicroButtons() -- keep this to maintain the hook
+
+		if not InCombatLockdown() then
+			local checked = _G.Settings.GetValue('PROXY_CHARACTER_SPECIFIC_BINDINGS')
+			local bindingSet = checked and BINDING_SET.Character or BINDING_SET.Account
+			SaveBindings(bindingSet)
+		end
+
+		if not E.Classic then
+			_G.EventRegistry:TriggerEvent('SettingsPanel.OnHide')
+		end
+	end
+
+	function AB:SettingsPanel_TransitionBackOpeningPanel()
+		if InCombatLockdown() then
+			settingsHider:RegisterEvent('PLAYER_REGEN_ENABLED')
+			self:SetScale(0.00001)
+		else
+			HideUIPanel(self)
+		end
 	end
 
 	function AB:DisableBlizzard()
@@ -1188,16 +1208,20 @@ do
 
 		-- shut down some events for things we dont use
 		_G.ActionBarController:UnregisterAllEvents()
+		_G.ActionBarController:RegisterEvent('SETTINGS_LOADED') -- this is needed for page controller to spawn properly
+
 		_G.ActionBarActionEventsFrame:UnregisterAllEvents()
 		_G.ActionBarButtonEventsFrame:UnregisterAllEvents()
 
-		-- used for ExtraActionButton and TotemBar (on wrath)
-		_G.ActionBarButtonEventsFrame:RegisterEvent('ACTIONBAR_SLOT_CHANGED') -- needed to let the ExtraActionButton show and Totems to swap
+		-- used for ExtraActionButton
+		_G.ActionBarButtonEventsFrame:RegisterEvent('ACTIONBAR_SLOT_CHANGED') -- needed to let the ExtraActionButton show
 		_G.ActionBarButtonEventsFrame:RegisterEvent('ACTIONBAR_UPDATE_COOLDOWN') -- needed for cooldowns of them both
+
+		-- modified to fix a taint when closing the options while in combat
+		_G.SettingsPanel:SetScript('OnHide', AB.SettingsPanel_OnHide)
 
 		if E.Retail then
 			_G.StatusTrackingBarManager:Kill()
-			_G.ActionBarController:RegisterEvent('SETTINGS_LOADED') -- this is needed for page controller to spawn properly
 			_G.ActionBarController:RegisterEvent('UPDATE_EXTRA_ACTIONBAR') -- this is needed to let the ExtraActionBar show
 
 			-- take encounter bar out of edit mode
@@ -1211,14 +1235,7 @@ do
 			_G.IconIntroTracker:HookScript('OnEvent', AB.IconIntroTracker_Skin)
 
 			-- dont reopen game menu and fix settings panel not being able to close during combat
-			_G.SettingsPanel.TransitionBackOpeningPanel = function(frame)
-				if InCombatLockdown() then
-					settingsHider:RegisterEvent('PLAYER_REGEN_ENABLED')
-					frame:SetScale(0.00001)
-				else
-					HideUIPanel(frame)
-				end
-			end
+			_G.SettingsPanel.TransitionBackOpeningPanel = AB.SettingsPanel_TransitionBackOpeningPanel
 
 			-- change the text of the remove paging
 			hooksecurefunc(_G.SettingsPanel.Container.SettingsList.ScrollBox, 'Update', SettingsListScrollUpdate)
@@ -1245,7 +1262,7 @@ do
 			end
 		end
 
-		if E.Retail or E.Cata then
+		if E.Retail or E.Mists then
 			if _G.PlayerTalentFrame then
 				_G.PlayerTalentFrame:UnregisterEvent('ACTIVE_TALENT_GROUP_CHANGED')
 			else
@@ -1304,6 +1321,19 @@ function AB:GetHotkeyConfig(db)
 	return font, size, flags, anchor, offsetX, offsetY, AB:GetTextJustify(anchor), { color.r or 1, color.g or 1, color.b or 1 }, show
 end
 
+do
+	local fixBars = {}
+	if E.Mists then
+		fixBars.MULTIACTIONBAR5BUTTON = 'ELVUIBAR13BUTTON'
+		fixBars.MULTIACTIONBAR6BUTTON = 'ELVUIBAR14BUTTON'
+		fixBars.MULTIACTIONBAR7BUTTON = 'ELVUIBAR15BUTTON'
+	end
+
+	function AB:GetKeyTarget(buttonName, id)
+		return format('%s%d', fixBars[buttonName] or buttonName, id)
+	end
+end
+
 function AB:UpdateButtonConfig(barName, buttonName)
 	if InCombatLockdown() then
 		AB.NeedsUpdateButtonSettings = true
@@ -1311,11 +1341,14 @@ function AB:UpdateButtonConfig(barName, buttonName)
 		return
 	end
 
-	local db = AB.db[barName]
 	local bar = AB.handledBars[barName]
+	if not bar.buttonConfig then
+		bar.buttonConfig = E:CopyTable({}, buttonDefaults)
+	end
 
-	if not bar.buttonConfig then bar.buttonConfig = E:CopyTable({}, buttonDefaults) end
-	local text = bar.buttonConfig.text
+	local config = bar.buttonConfig
+	local text = config.text
+	local db = AB.db[barName]
 
 	do -- hotkey text
 		local font, size, flags, anchor, offsetX, offsetY, justify, color = AB:GetHotkeyConfig(db)
@@ -1358,22 +1391,22 @@ function AB:UpdateButtonConfig(barName, buttonName)
 		text.macro.color = { c.r, c.g, c.b }
 	end
 
-	bar.buttonConfig.hideElements.count = not db.counttext
-	bar.buttonConfig.hideElements.macro = not db.macrotext
-	bar.buttonConfig.hideElements.hotkey = not db.hotkeytext
+	config.hideElements.count = not db.counttext
+	config.hideElements.macro = not db.macrotext
+	config.hideElements.hotkey = not db.hotkeytext
 
-	bar.buttonConfig.enabled = db.enabled -- only used to keep events off for targetReticle
-	bar.buttonConfig.showGrid = db.showGrid
-	bar.buttonConfig.targetReticle = db.targetReticle
-	bar.buttonConfig.clickOnDown = GetCVarBool('ActionButtonUseKeyDown')
-	bar.buttonConfig.outOfRangeColoring = (AB.db.useRangeColorText and 'hotkey') or 'button'
-	bar.buttonConfig.colors.range = E:SetColorTable(bar.buttonConfig.colors.range, AB.db.noRangeColor)
-	bar.buttonConfig.colors.mana = E:SetColorTable(bar.buttonConfig.colors.mana, AB.db.noPowerColor)
-	bar.buttonConfig.colors.usable = E:SetColorTable(bar.buttonConfig.colors.usable, AB.db.usableColor)
-	bar.buttonConfig.colors.notUsable = E:SetColorTable(bar.buttonConfig.colors.notUsable, AB.db.notUsableColor)
-	bar.buttonConfig.useDrawBling = not AB.db.hideCooldownBling
-	bar.buttonConfig.useDrawSwipeOnCharges = AB.db.useDrawSwipeOnCharges
-	bar.buttonConfig.handleOverlay = AB.db.handleOverlay
+	config.enabled = db.enabled -- only used to keep events off for targetReticle
+	config.showGrid = db.showGrid
+	config.targetReticle = db.targetReticle
+	config.clickOnDown = GetCVarBool('ActionButtonUseKeyDown')
+	config.outOfRangeColoring = (AB.db.useRangeColorText and 'hotkey') or 'button'
+	config.colors.range = E:SetColorTable(config.colors.range, AB.db.noRangeColor)
+	config.colors.mana = E:SetColorTable(config.colors.mana, AB.db.noPowerColor)
+	config.colors.usable = E:SetColorTable(config.colors.usable, AB.db.usableColor)
+	config.colors.notUsable = E:SetColorTable(config.colors.notUsable, AB.db.notUsableColor)
+	config.useDrawBling = not AB.db.hideCooldownBling
+	config.useDrawSwipeOnCharges = AB.db.useDrawSwipeOnCharges
+	config.handleOverlay = AB.db.handleOverlay
 	SetModifiedClick('PICKUPACTION', AB.db.movementModifier)
 
 	if not buttonName then
@@ -1383,8 +1416,9 @@ function AB:UpdateButtonConfig(barName, buttonName)
 	for i, button in ipairs(bar.buttons) do
 		AB:ToggleCountDownNumbers(bar, button)
 
-		bar.buttonConfig.keyBoundTarget = format(buttonName..'%d', i)
-		button.keyBoundTarget = bar.buttonConfig.keyBoundTarget
+		local keyTarget = AB:GetKeyTarget(buttonName, i)
+		config.keyBoundTarget = keyTarget -- for LAB
+		button.keyBoundTarget = keyTarget -- for bind mode
 		button.postKeybind = AB.FixKeybindText
 
 		button:SetAttribute('buttonlock', AB.db.lockActionBars or nil)
@@ -1393,7 +1427,7 @@ function AB:UpdateButtonConfig(barName, buttonName)
 		button:SetAttribute('checkmouseovercast', GetCVarBool('enableMouseoverCast') or nil)
 		button:SetAttribute('unit2', AB.db.rightClickSelfCast and 'player' or nil)
 
-		button:UpdateConfig(bar.buttonConfig)
+		button:UpdateConfig(config)
 	end
 end
 
@@ -1462,14 +1496,14 @@ function AB:FixKeybindText(button)
 	end
 end
 
-local function skinFlyout()
+local function SkinFlyout()
 	if _G.SpellFlyout.Background then _G.SpellFlyout.Background:Hide() end
 	if _G.SpellFlyoutBackgroundEnd then _G.SpellFlyoutBackgroundEnd:Hide() end
 	if _G.SpellFlyoutHorizontalBackground then _G.SpellFlyoutHorizontalBackground:Hide() end
 	if _G.SpellFlyoutVerticalBackground then _G.SpellFlyoutVerticalBackground:Hide() end
 end
 
-local function flyoutButtonAnchor(frame)
+local function FlyoutButtonAnchor(frame)
 	local parent = frame:GetParent()
 	local _, parentAnchorButton = parent:GetPoint()
 	if not AB.handledbuttons[parentAnchorButton] then return end
@@ -1478,18 +1512,18 @@ local function flyoutButtonAnchor(frame)
 end
 
 function AB:FlyoutButton_OnEnter()
-	local anchor = flyoutButtonAnchor(self)
+	local anchor = FlyoutButtonAnchor(self)
 	if anchor then AB:Bar_OnEnter(anchor) end
 
 	AB:BindUpdate(self, 'FLYOUT')
 end
 
 function AB:FlyoutButton_OnLeave()
-	local anchor = flyoutButtonAnchor(self)
+	local anchor = FlyoutButtonAnchor(self)
 	if anchor then AB:Bar_OnLeave(anchor) end
 end
 
-local function spellFlyoutAnchor(frame)
+local function SpellFlyoutAnchor(frame)
 	local _, anchorButton = frame:GetPoint()
 	if not AB.handledbuttons[anchorButton] then return end
 
@@ -1497,12 +1531,12 @@ local function spellFlyoutAnchor(frame)
 end
 
 function AB:SpellFlyout_OnEnter()
-	local anchor = spellFlyoutAnchor(self)
+	local anchor = SpellFlyoutAnchor(self)
 	if anchor then AB:Bar_OnEnter(anchor) end
 end
 
 function AB:SpellFlyout_OnLeave()
-	local anchor = spellFlyoutAnchor(self)
+	local anchor = SpellFlyoutAnchor(self)
 	if anchor then AB:Bar_OnLeave(anchor) end
 end
 
@@ -1629,13 +1663,13 @@ function AB:UpdateChargeCooldown(button, duration)
 	end
 end
 
-function AB:SetAuraCooldownDuration(value)
-	LAB:SetAuraCooldownDuration(value)
+function AB:SetTargetAuraDuration(value)
+	LAB:SetTargetAuraDuration(value)
 end
 
-function AB:SetAuraCooldowns(enabled)
+function AB:SetTargetAuraCooldowns(enabled)
 	local enable, reverse = E.db.cooldown.enable, E.db.actionbar.cooldown.reverse
-	LAB:SetAuraCooldowns(enabled and (enable and not reverse) or (not enable and reverse))
+	LAB:SetTargetAuraCooldowns(enabled and (enable and not reverse) or (not enable and reverse))
 end
 
 function AB:ToggleCooldownOptions()
@@ -1738,10 +1772,52 @@ end
 
 function AB:PLAYER_ENTERING_WORLD(event, initLogin, isReload)
 	AB:AdjustMaxStanceButtons(event)
+end
 
-	if (initLogin or isReload) and (E.Cata and E.myclass == 'SHAMAN') and AB.db.totemBar.enable then
-		AB:SecureHook('ShowMultiCastActionBar', 'PositionAndSizeTotemBar')
-		AB:PositionAndSizeTotemBar()
+do
+	-- some functions to show the rotation assisted highlighting
+	function AB:AssistedUpdate(nextSpell)
+		for button in pairs(LAB.activeButtons) do
+			local spellID = button:GetSpellId()
+			local nextcast, alertActive = spellID and spellID == nextSpell, LAB.activeAlerts[spellID]
+			if (nextcast or alertActive) and _G.AssistedCombatManager:IsRotationSpell(spellID) then
+				AB.AssistGlowOptions.color = (nextcast and AB.AssistGlowNextCast) or AB.AssistGlowAlternative
+				AB.AssistGlowOptions.useColor = true
+
+				LCG.ShowOverlayGlow(button, AB.AssistGlowOptions)
+				LAB.activeAssist[spellID] = true
+			elseif spellID and not alertActive then
+				LCG.HideOverlayGlow(button)
+
+				if LAB.activeAssist[spellID] then
+					LAB.activeAssist[spellID] = nil
+				end
+			end
+		end
+	end
+
+	function AB:AssistedGlowUpdate()
+		AB.AssistGlowOptions = E:CopyTable({}, E.db.general.customGlow)
+		AB.AssistGlowNextCast = E:SetColorTable(AB.AssistGlowNextCast, E:UpdateClassColor(E.db.general.rotationAssist.nextcast))
+		AB.AssistGlowAlternative = E:SetColorTable(AB.AssistGlowAlternative, E:UpdateClassColor(E.db.general.rotationAssist.alternative))
+	end
+
+	local checkForVisibleButton = false -- we need this changed to function
+	function AB:AssistedOnUpdate(elapsed)
+		self.updateTimeLeft = self.updateTimeLeft - elapsed
+
+		if self.updateTimeLeft <= 0 then
+			self.updateTimeLeft = self:GetUpdateRate()
+
+			local spellID = GetNextCastSpell(checkForVisibleButton)
+			if spellID ~= self.lastNextCastSpellID then
+				self.lastNextCastSpellID = spellID
+				self:UpdateAllAssistedHighlightFramesForSpell(spellID)
+
+				-- we dont need this tho
+				-- EventRegistry:TriggerEvent('AssistedCombatManager.OnAssistedHighlightSpellChange')
+			end
+		end
 	end
 end
 
@@ -1789,15 +1865,15 @@ function AB:Initialize()
 		AB.fadeParent:RegisterEvent('UPDATE_OVERRIDE_ACTIONBAR')
 		AB.fadeParent:RegisterEvent('UPDATE_POSSESS_BAR')
 		AB.fadeParent:RegisterEvent('PLAYER_CAN_GLIDE_CHANGED')
-
-		AB:RegisterEvent('PET_BATTLE_CLOSE', 'ReassignBindings')
-		AB:RegisterEvent('PET_BATTLE_OPENING_DONE', 'RemoveBindings')
 	end
 
-	if E.Retail or E.Cata then
+	if E.Retail or E.Mists then
 		AB.fadeParent:RegisterEvent('VEHICLE_UPDATE')
 		AB.fadeParent:RegisterUnitEvent('UNIT_ENTERED_VEHICLE', 'player')
 		AB.fadeParent:RegisterUnitEvent('UNIT_EXITED_VEHICLE', 'player')
+
+		AB:RegisterEvent('PET_BATTLE_CLOSE', 'ReassignBindings')
+		AB:RegisterEvent('PET_BATTLE_OPENING_DONE', 'RemoveBindings')
 	end
 
 	AB.fadeParent:SetScript('OnEvent', AB.FadeParent_OnEvent)
@@ -1826,21 +1902,17 @@ function AB:Initialize()
 	AB:RegisterEvent('UPDATE_BINDINGS', 'ReassignBindings')
 	AB:RegisterEvent('SPELL_UPDATE_COOLDOWN', 'UpdateSpellBookTooltip')
 
-	AB:SetAuraCooldownDuration(E.db.cooldown.targetAuraDuration)
-
-	if E.Retail or E.Cata then
-		AB:SetupExtraButtons()
-	end
-
-	if (E.Cata and E.myclass == 'SHAMAN') and AB.db.totemBar.enable then
-		AB:CreateTotemBar()
-	end
+	AB:SetTargetAuraDuration(E.db.cooldown.targetAuraDuration)
 
 	if _G.MacroFrame then
 		AB:ADDON_LOADED(nil, 'Blizzard_MacroUI')
 	end
 
-	if E.Retail and IsInBattle() then
+	if E.Retail or E.Mists then
+		AB:SetupExtraButtons()
+	end
+
+	if (E.Retail or E.Mists) and IsInBattle() then
 		AB:RemoveBindings()
 	else
 		AB:ReassignBindings()
@@ -1856,10 +1928,14 @@ function AB:Initialize()
 
 		_G.SpellFlyout:HookScript('OnEnter', AB.SpellFlyout_OnEnter)
 		_G.SpellFlyout:HookScript('OnLeave', AB.SpellFlyout_OnLeave)
+
+		AB:AssistedGlowUpdate()
+		hooksecurefunc(_G.AssistedCombatManager, 'UpdateAllAssistedHighlightFramesForSpell', AB.AssistedUpdate)
+		_G.AssistedCombatManager.OnUpdate = AB.AssistedOnUpdate -- use our update function instead
 	end
 
 	if not E.Classic then
-		hooksecurefunc(_G.SpellFlyout, 'Toggle', skinFlyout)
+		hooksecurefunc(_G.SpellFlyout, 'Toggle', SkinFlyout)
 	end
 end
 

@@ -6,7 +6,7 @@
 
 local ADDON, Addon = ...
 local Item = Addon.Item:NewClass('ContainerItem')
-local C = LibStub('C_Everywhere').Container
+local C = LibStub('C_Everywhere')
 
 Item.BagFamilies = {
 	[-1] = 'account',
@@ -38,41 +38,12 @@ function Item:Construct()
 	return b
 end
 
-function Item:PreClick(button)
-	if self.hasItem and button == 'RightButton' and REAGENTBANK_CONTAINER then
-		if (IsShiftKeyDown() or not C_Bank.CanUseBank(0)) and C_Bank.CanUseBank(2) then
-			C.UseContainerItem(self:GetBag(), self:GetID(), nil, 2)
-
-		elseif tContains(Addon.InventoryBags, self:GetBag()) and not IsModifiedClick() and C_Bank.CanUseBank(0) then
-			local stackSize, _,_,_,_,_,_,_,_, isReagent = select(8, GetItemInfo(self.info.itemID))
-			if isReagent and self.frame:NumSlots(REAGENTBANK_CONTAINER) > 0 then
-				for _, bag in ipairs(Addon.BankBags) do
-					for slot = 1, C.GetContainerNumSlots(bag) do
-						if C.GetContainerItemID(bag, slot) == self.info.itemID then
-							local free = stackSize - C.GetContainerItemInfo(bag, slot).stackCount
-							if free > 0 then
-								C.SplitContainerItem(self:GetBag(), self:GetID(), min(self.info.stackCount, free))
-								C.PickupContainerItem(bag, slot)
-							end
-						end
-					end
-				end
-
-				C.UseContainerItem(self:GetBag(), self:GetID(), nil, nil, true)
-			end
-		end
-	end
-
-	self.wasLocked = self.info.isLocked
-end
-
-function Item:PostClick(button)
-	self:Super(Item):PostClick(button)
-
-	if Addon.Events.AtVault and self.wasLocked and not IsModifiedClick() and button == 'RightButton' then
-		for i = 10, 1, -1 do
-			if GetVoidTransferDepositInfo(i) == self.info.itemID then
-				ClickVoidTransferDepositSlot(i, true)
+if C.Bank.AreAnyBankTypesViewable then
+	function Item:PreClick(button)
+		if C.Bank.AreAnyBankTypesViewable() and self.hasItem then
+			if button == 'RightButton' and Addon.Frames:IsEnabled('bank') then
+				local bankType = C.Bank.CanUseBank(2) and (IsShiftKeyDown() or not C.Bank.CanUseBank(0)) and 2 or 0
+				C.Container.UseContainerItem(self:GetBag(), self:GetID(), nil, bankType)
 			end
 		end
 	end
@@ -104,7 +75,7 @@ end
 
 function Item:UpdateCooldown()
 	if self.hasItem and not self:IsCached() then
-		CooldownFrame_Set(self.Cooldown, C.GetContainerItemCooldown(self:GetBag(), self:GetID()))
+		CooldownFrame_Set(self.Cooldown, C.Container.GetContainerItemCooldown(self:GetBag(), self:GetID()))
 		local fade = self.Cooldown:IsShown() and 0.4 or 1
 		SetItemButtonTextureVertexColor(self, fade,fade,fade)
 	else
@@ -137,7 +108,7 @@ end
 
 function Item:MarkSeen()
 	if self.NewItemTexture:IsShown() then
-		C_NewItems.RemoveNewItem(self:GetBag(), self:GetID())
+		C.NewItems.RemoveNewItem(self:GetBag(), self:GetID())
 		self.info.isNew = false
 		self:UpdateGlow()
 	end
@@ -145,8 +116,8 @@ end
 
 function Item:GetQuestInfo()
 	if self.hasItem then
-		if not self.info.cached and C.GetContainerItemQuestInfo then
-			local info = C.GetContainerItemQuestInfo(self:GetBag(), self:GetID())
+		if not self.info.cached and C.Container.GetContainerItemQuestInfo then
+			local info = C.Container.GetContainerItemQuestInfo(self:GetBag(), self:GetID())
 			if info then
 				return info.isQuestItem, (info.questID and not info.isActive)
 			end
@@ -154,10 +125,6 @@ function Item:GetQuestInfo()
 			return self:Super(Item):GetQuestInfo()
 		end
 	end
-end
-
-function Item:GetQuery()
-	return self:IsCached() and self.info.hyperlink or {bagID = self:GetBag(), slotIndex = self:GetID()}
 end
 
 function Item:IsCached()

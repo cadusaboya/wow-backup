@@ -1,7 +1,7 @@
 
 local addon,ns=...;
 local L=ns.L;
-ns.debugMode = "9.5.0-release"=="@".."project-version".."@";
+ns.debugMode = "10.1.6-release"=="@".."project-version".."@";
 LibStub("HizurosSharedTools").RegisterPrint(ns,addon,"FH");
 
 local ACD = LibStub("AceConfigDialog-3.0");
@@ -9,18 +9,15 @@ local HBDPins = LibStub("HereBeDragons-Pins-2.0")
 
 FarmHudMixin = {};
 
-local _G,type,wipe,tinsert,unpack,tostring = _G,type,wipe,tinsert,unpack,tostring;
-local GetPlayerFacing,C_Map = GetPlayerFacing,C_Map;
+local _G,type,wipe,tinsert,unpack,tostring,C_Map = _G,type,wipe,table.insert,unpack,tostring,C_Map;
 local Minimap_OnClick = (MinimapMixin and MinimapMixin.Onclick) or Minimap_OnClick; -- TODO: check it - needed for classic 1.15 / wotlk 3.4.3
 local Minimap_UpdateRotationSetting = Minimap_UpdateRotationSetting or function() end -- TODO: check it - need for classic 1.15 / wotlk 3.4.3
 
 ns.QuestArrowToken = {};
-local modEvents,events = {},{"ADDON_LOADED","PLAYER_ENTERING_WORLD","PLAYER_LOGIN","PLAYER_LOGOUT","MODIFIER_STATE_CHANGED","PLAYER_REGEN_DISABLED","PLAYER_REGEN_ENABLED","ZONE_CHANGED"};
-local LibHijackMinimap_Token,LibHijackMinimap,_ = {};
+local LibHijackMinimap_Token,LibHijackMinimap,_ = {},nil,nil;
 local media = "Interface\\AddOns\\"..addon.."\\media\\";
-local mps,Minimap,MinimapMT,mouseOnKeybind,Dummy = {},_G.Minimap,getmetatable(_G.Minimap).__index;
-local minimapScripts,cardinalTicker,coordsTicker = { --[["OnMouseUp",]] OnMouseDown="Dummy", OnDragStart="nil" };
-local playerDot_orig, playerDot_custom = "Interface\\Minimap\\MinimapArrow";
+local mps,Minimap,MinimapMT,mouseOnKeybind = {},_G.Minimap,getmetatable(_G.Minimap).__index,nil;
+local playerDot_orig, playerDot_custom = "Interface\\Minimap\\MinimapArrow",nil;
 if WOW_PROJECT_ID==WOW_PROJECT_MAINLINE then
 	playerDot_orig = "minimaparrow" -- blizzard using atlas entry of ObjectIconsAtlas.blp now
 end
@@ -70,11 +67,15 @@ local anchoredFrames = { -- frames there aren't childs of minimap but anchored i
 	"BtWQuestsMinimapButton",
 	-- GW2_UI
 	"GwQuestTracker",
+	"Minimap.gwTrackingButton", -- added with parent key, without SetParent, but with SetAllPoints to the Minimap. Has prevented mouse interaction with 3d world.
 	"GwAddonToggle",
 	"GwCalendarButton",
 	"GwGarrisonButton",
 	"GwMailButton",
 };
+local ignoreFrames = {
+	FarmHudRangeCircles=true
+}
 local modifiers = {
 	A  = {LALT=1,RALT=1},
 	AL = {LALT=1},
@@ -94,16 +95,55 @@ local minimapScripts = {
 }
 local minimapCreateTextureTable = {};
 local trackEnableMouse,suppressNextMouseEnable = false,false; -- try to get more info for mouse enable bug
+local excludeInstance = { -- exclude instance from hideInInstace option
+
+}
+
+local function moduleEventFunc(self,event,...)
+	if self.module.events[event] then
+		self.module.events[event](self.module.eventFrame,...)
+	end
+end
 
 ns.modules = setmetatable({},{
 	__newindex = function(t,name,module)
 		rawset(t,name,module)
-		for _,event in ipairs(events) do
-			if module[event] and type(module[event])=="function" then
-				if not modEvents[event] then
-					modEvents[event] = {}
+		if module.events then
+			local c=0;
+			for event,func in pairs(module.events) do
+				c=c+1;
+				if type(func)=="function" then
+					if not module.eventFrame then
+						module.eventFrame = CreateFrame("Frame");
+						module.eventFrame.module = module;
+						module.eventFrame.moduleName = name;
+						module.eventFrame:SetScript("OnEvent",moduleEventFunc)
+					end
+					module.eventFrame:RegisterEvent(event);
 				end
-				tinsert(modEvents[event],name);
+			end
+		end
+	end,
+	__call = function(t,arg1,...)
+		ns:debug("<nsModulesCall>",arg1)
+		for modName,mod in pairs(t)do
+			local modObj = mod[arg1];
+			if modObj then
+				local objType = type(modObj);
+				if objType=="function" then
+					modObj(...);
+				elseif objType=="string" and type(mod[modObj])=="function" then
+					mod[modObj](...);
+				elseif objType=="table" then
+					ns:debug("<nsModulesCall>",arg1,objType,modObj.frame)
+					local frame = type(modObj.frame)=="string" and (_G[modObj.frame] or FarmHud[modObj.frame]) or false;
+					if frame and frame.GetObjectType and frame:GetObjectType()=="Frame" and frame[modObj.func] then
+						frame[modObj.func](frame,...)
+					end
+				end
+			elseif arg1=="Event" and mod[arg1] then
+				ns:debug("<nsModulesCall>",arg1)
+				mod[arg1](FarmHud,arg1,...);
 			end
 		end
 	end
@@ -225,28 +265,25 @@ end
 
 
 -- repalce CreateTexture function from Minimap to get access on nameless texture created by foreign addons; i hate such activity but forced to do...
-
 do
-	local Minimap_CreateTexture = Minimap.CreateTexture;
 	function Minimap:CreateTexture(...)
-		local tex = Minimap_CreateTexture(self,...);
+		local tex = MinimapMT.CreateTexture(self,...);
 		tinsert(minimapCreateTextureTable,tex);
 		return tex;
 	end
 end
 
 -- dummyOnly; prevent changes by foreign addons while farmhud is visible
-
 local function dummyOnly_SetPoint(self,point,relTo,relPoint,x,y)
 	if relTo==Minimap or relTo=="Minimap" then
-		relTo = Dummy
+		relTo = FarmHudMinimapDummy
 	end
 	return self[SetPointToken](self,point,relTo,relPoint,x,y);
 end
 
 local function dummyOnly_SetParent(self,parent)
 	if parent==Minimap or parent=="Minimap" then
-		parent = Dummy;
+		parent = FarmHudMinimapDummy;
 	end
 	return self[SetParentToken](self,parent);
 end
@@ -255,10 +292,10 @@ end
 -- Should prevent problems with repositioning of minimap buttons from other addons.
 local replacements,addHooks
 do
-	local alreadyHooked,useDummy,lockedBy = {};
+	local alreadyHooked,useDummy,lockedBy = {},nil,nil;
 	local function MinimapOrDummy(func,...)
 		if useDummy then
-			return Dummy[func](Dummy,...);
+			return FarmHudMinimapDummy[func](FarmHudMinimapDummy,...);
 		end
 		return MinimapMT[func](Minimap,...);
 	end
@@ -266,12 +303,12 @@ do
 		GetWidth = function() return MinimapOrDummy("GetWidth") end,
 		GetHeight = function() return MinimapOrDummy("GetHeight") end,
 		GetSize = function() return MinimapOrDummy("GetSize") end,
-		GetCenter = function() return Dummy :GetCenter() end,
-		GetEffectiveScale = function() return Dummy :GetEffectiveScale() end,
-		GetLeft = function() return Dummy :GetLeft() end,
-		GetRight = function() return Dummy :GetRight() end,
-		GetBottom = function() return Dummy :GetBottom() end,
-		GetTop = function() return Dummy :GetTop() end,
+		GetCenter = function() return FarmHudMinimapDummy :GetCenter() end,
+		GetEffectiveScale = function() return FarmHudMinimapDummy :GetEffectiveScale() end,
+		GetLeft = function() return FarmHudMinimapDummy :GetLeft() end,
+		GetRight = function() return FarmHudMinimapDummy :GetRight() end,
+		GetBottom = function() return FarmHudMinimapDummy :GetBottom() end,
+		GetTop = function() return FarmHudMinimapDummy :GetTop() end,
 		SetZoom = function(m,z) end, -- prevent zoom
 	}
 
@@ -320,20 +357,17 @@ do
 end
 
 -- move anchoring of objects from minimap to dummy and back
-
 local objSetPoint = {};
 local objSetParent = {};
 local function objectToDummy(object,enable,debugStr)
+	local objName = object:GetDebugName();
+	local objType = object:GetObjectType();
 
 	-- == ignore == --
 	if (HBDPins and HBDPins.minimapPins[object]) -- ignore herebedragons pins
+	or objType=="Line" -- ignore object type "Line"
+	or (ignoreFrames[objName])
 	then
-		return;
-	end
-
-	local objName = object:GetDebugName();
-	local objType = object:GetObjectType();
-	if objType  == "Line" then -- ignore object type "Line"
 		return;
 	end
 
@@ -359,9 +393,9 @@ local function objectToDummy(object,enable,debugStr)
 
 	local parent = object:GetParent();
 	if enable==true and parent==Minimap then
-		objSetParent[objType](object,Dummy);
+		objSetParent[objType](object,FarmHudMinimapDummy);
 		changedSetParent = true;
-	elseif enable==false and parent==Dummy then
+	elseif enable==false and parent==FarmHudMinimapDummy then
 		objSetParent[objType](object,Minimap);
 		changedSetParent = true;
 	end
@@ -401,9 +435,9 @@ local function objectToDummy(object,enable,debugStr)
 		for p=1, (object:GetNumPoints()) do
 			local point,relTo,relPoint,x,y = object:GetPoint(p);
 			if enable==true and relTo==Minimap then
-				objSetPoint[objType](object,point,Dummy,relPoint,x,y);
+				objSetPoint[objType](object,point,FarmHudMinimapDummy,relPoint,x,y);
 				changedSetPoint=true;
-			elseif enable==false and relTo==Dummy then
+			elseif enable==false and relTo==FarmHudMinimapDummy then
 				objSetPoint[objType](object,point,Minimap,relPoint,x,y);
 				changedSetPoint=true;
 			end
@@ -420,35 +454,6 @@ local function objectToDummy(object,enable,debugStr)
 	end
 
 	return changedSetParent,changedSetPoint;
-end
-
--- cardinal points
-
-local function CardinalPointsUpdate_TickerFunc()
-	local bearing = GetPlayerFacing();
-	local scaledRadius = FarmHud.TextFrame.ScaledHeight * FarmHudDB.cardinalpoints_radius;
-	for i=1, #FarmHud.TextFrame.cardinalPoints do
-		local v = FarmHud.TextFrame.cardinalPoints[i];
-		v:ClearAllPoints();
-		if bearing then
-			v:SetPoint("CENTER", FarmHud, "CENTER", math.sin(v.rot+bearing)*scaledRadius, math.cos(v.rot+bearing)*scaledRadius);
-		end
-	end
-end
-
-function FarmHudMixin:UpdateCardinalPoints(state)
-	if not cardinalTicker and state~=false then
-		cardinalTicker = C_Timer.NewTicker(1/24, CardinalPointsUpdate_TickerFunc);
-	elseif cardinalTicker and state==false then
-		cardinalTicker:Cancel();
-		cardinalTicker = nil;
-	end
-	if not GetPlayerFacing() then
-		state = false;
-	end
-	for i,e in ipairs(self.TextFrame.cardinalPoints) do
-		e:SetShown(state);
-	end
 end
 
 -- coordinates
@@ -523,47 +528,6 @@ function FarmHudMinimapDummyMixin:OnMouseDown()
 	mps.OnMouseDown(self);
 end
 
--- range circles
-
-FarmHudRangeCircleMixin = {}
-
-do
-	local hcScale = 0.2047; -- heal circle
-	local gcScale0 = 0.432; -- gathercircle default size.
-	local gcScale1 = 0.61; -- gathercircle increased 1th time (since dragonflight or with tww? i don't saw it while dragonflight).
-	local gcScale2 = 0.81; -- gathercircle increased 2th time.
-	local diffCircleScaleByMapID = {
-		-- for later single map changes
-		-- [<UiMapID(int)>] = gcScale[0-2],
-	}
-
-	function FarmHudRangeCircleMixin:Update()
-		local scale,FH = 1,self:GetParent();
-		local circle = (FH.healCircle==self and "heal") or (FH.gatherCircle==self and "gather") or false;
-		if not circle then
-			return;
-		end
-
-		if circle=="heal" then
-			scale = hcScale;
-		elseif circle=="gather" then
-			scale = gcScale0;
-			local currentMap = C_Map.GetBestMapForUnit("player");
-			local currentContinent = ns.GetContinentID();
-			if diffCircleScaleByMapID[currentMap] then
-				scale = diffCircleScaleByMapID[currentMap];
-			elseif currentContinent==1978 then
-				scale = gcScale1; -- for df
-			elseif currentContinent>=2274 then
-				scale = gcScale2; -- new continents after tww expansion
-			end
-		end
-
-		local size = FH:GetWidth() * scale;
-		self:SetSize(size, size);
-		self:SetShown(FarmHudDB[circle .. "circle_show"]);
-	end
-end
 
 -- main frame mixin functions
 
@@ -571,13 +535,13 @@ function FarmHudMixin:SetScales(enabled)
 	if self ~= FarmHud then
 		self = FarmHud
 	end
+
+	-- using WorldFrame size for changable view port by users
 	local eScale = UIParent:GetEffectiveScale();
-	local width,height,size = WorldFrame:GetSize();
+	local width,height = WorldFrame:GetSize();
 	width,height = width/eScale,height/eScale;
-	size = height;
-	if width<height then
-		size = width;
-	end
+	local size = min(width,height);
+
 	self:SetSize(size,size);
 
 	local MinimapSize = size * FarmHudDB.hud_size;
@@ -585,15 +549,14 @@ function FarmHudMixin:SetScales(enabled)
 	MinimapMT.SetScale(Minimap,FarmHudDB.hud_scale);
 	MinimapMT.SetSize(Minimap,MinimapScaledSize, MinimapScaledSize);
 
+	self.size = MinimapSize;
+
 	self.cluster:SetScale(FarmHudDB.hud_scale);
 	self.cluster:SetSize(MinimapScaledSize, MinimapScaledSize);
 	self.cluster:SetFrameStrata(Minimap:GetFrameStrata());
 	self.cluster:SetFrameLevel(Minimap:GetFrameLevel());
 
-	self.size = MinimapSize
-
-	self.healCircle:Update();
-	self.gatherCircle:Update();
+	ns.modules("Update",enabled)
 
 	local y = (self:GetHeight()*FarmHudDB.buttons_radius) * 0.5;
 	if (FarmHudDB.buttons_bottom) then y = -y; end
@@ -669,23 +632,6 @@ do
 			SetPlayerDotTexture(true);
 		elseif IsKey(key,"mouseoverinfo_color") then
 			self.TextFrame.mouseWarn:SetTextColor(unpack(FarmHudDB.mouseoverinfo_color));
-		elseif IsKey(key,"gathercircle_show") then
-			self.gatherCircle:SetShown(FarmHudDB.gathercircle_show);
-		elseif IsKey(key,"gathercircle_color") or key=="gathercircle_resetcolor" then
-			self.gatherCircle:SetVertexColor(unpack(FarmHudDB.gathercircle_color));
-		elseif IsKey(key,"healcircle_show") then
-			self.healCircle:SetShown(FarmHudDB.healcircle_show);
-		elseif IsKey(key,"healcircle_color") or key=="healcircle_resetcolor" then
-			self.healCircle:SetVertexColor(unpack(FarmHudDB.healcircle_color));
-		elseif IsKey(key,"cardinalpoints_show") then
-			self:UpdateCardinalPoints(FarmHudDB.cardinalpoints_show);
-		elseif IsKey(key,"cardinalpoints_color1") or IsKey(key,"cardinalpoints_color2") then
-			local col = key=="cardinalpoints_color1";
-			for i,e in ipairs(self.TextFrame.cardinalPoints) do
-				if e.NWSE==col then
-					e:SetTextColor(unpack(FarmHudDB["cardinalpoints_color"..(col and 1 or 2)]));
-				end
-			end
 		elseif IsKey(key,"coords_show") then
 			self.TextFrame.coords:SetShown(FarmHudDB.coords_show);
 		elseif IsKey(key,"coords_color") then
@@ -699,9 +645,9 @@ do
 		elseif IsKey(key,"buttons_alpha") then
 			self.onScreenButtons:SetAlpha(FarmHudDB.buttons_alpha);
 		elseif IsKey(key,"showDummy") then
-			Dummy:SetShown(FarmHudDB.showDummy);
+			FarmHudMinimapDummy:SetShown(FarmHudDB.showDummy);
 		elseif IsKey(key,"showDummyBg") then
-			Dummy.bg:SetShown(FarmHudDB.showDummyBg and (not HybridMinimap or (HybridMinimap and not HybridMinimap:IsShown())) );
+			FarmHudMinimapDummy.bg:SetShown(FarmHudDB.showDummyBg and (not HybridMinimap or (HybridMinimap and not HybridMinimap:IsShown())) );
 		elseif key:find("tracking^%d+") and not ns.IsClassic() then
 			local id = tonumber((key:match("^tracking%^(%d+)$")));
 			if id then
@@ -735,20 +681,41 @@ local function Minimap_OnClick(self)
 	end
 end
 
+local MinimapSetAllPoints;
+function MinimapSetAllPoints(try)
+	-- sometimes SetPoint produce error "because[SetPoint would result in anchor family connection]"
+	ns:debug("<MinimapSetAllPoints>",tostring(try))
+	if try==nil then
+		for i=1, 3 do
+			local retOK,ret1 = pcall(MinimapSetAllPoints,i);
+			if retOK then
+				return true;
+			end
+		end
+		return;
+	end
+	MinimapMT.ClearAllPoints(Minimap);
+	if try<3 then
+		MinimapMT.SetPoint(Minimap,"CENTER",FarmHud,"CENTER",0,0);
+	else
+		MinimapMT.SetAllPoints(Minimap);
+	end
+end
+
 function FarmHudMixin:OnShow()
 	trackEnableMouse = true;
 
-	Dummy:SetParent(Minimap:GetParent());
-	Dummy:SetScale(Minimap:GetScale());
-	Dummy:SetSize(Minimap:GetSize());
-	Dummy:SetFrameStrata(Minimap:GetFrameStrata());
-	Dummy:SetFrameLevel(Minimap:GetFrameLevel());
-	Dummy:ClearAllPoints();
+	FarmHudMinimapDummy:SetParent(Minimap:GetParent());
+	FarmHudMinimapDummy:SetScale(Minimap:GetScale());
+	FarmHudMinimapDummy:SetSize(Minimap:GetSize());
+	FarmHudMinimapDummy:SetFrameStrata(Minimap:GetFrameStrata());
+	FarmHudMinimapDummy:SetFrameLevel(Minimap:GetFrameLevel());
+	FarmHudMinimapDummy:ClearAllPoints();
 	for i=1, Minimap:GetNumPoints() do
-		Dummy:SetPoint(Minimap:GetPoint(i));
+		FarmHudMinimapDummy:SetPoint(Minimap:GetPoint(i));
 	end
-	Dummy.bg:SetShown(FarmHudDB.showDummyBg and (not HybridMinimap or (HybridMinimap and not HybridMinimap:IsShown())) );
-	Dummy:SetShown(FarmHudDB.showDummy);
+	FarmHudMinimapDummy.bg:SetShown(FarmHudDB.showDummyBg and (not HybridMinimap or (HybridMinimap and not HybridMinimap:IsShown())) );
+	FarmHudMinimapDummy:SetShown(FarmHudDB.showDummy);
 	self.cluster:Show();
 
 	-- cache some data from minimap
@@ -800,9 +767,11 @@ function FarmHudMixin:OnShow()
 		-- childs
 		local childs = {object:GetChildren()};
 		for i=1, #childs do
-			parent,point = objectToDummy(childs[i],true,"OnShow.GetChildren");
-			if parent or point then
-				tinsert(movedElements.childs,childs[i]);
+			if not ignoreFrames[childs[i]:GetName()] then
+				parent,point = objectToDummy(childs[i],true,"OnShow.GetChildren");
+				if parent or point then
+					tinsert(movedElements.childs,childs[i]);
+				end
 			end
 		end
 
@@ -835,9 +804,8 @@ function FarmHudMixin:OnShow()
 		if _G[frameName] then
 			frame = _G[frameName];
 		end
-		if frame then
+		if frame and objectToDummy(frame,true,"OnShow.anchoredFrames") then
 			mps.anchoredFrames[frameName]=true;
-			objectToDummy(frame,true,"OnShow.anchoredFrames");
 		end
 	end
 
@@ -849,16 +817,9 @@ function FarmHudMixin:OnShow()
 	end
 
 	-- move and change minimap for FarmHud
-	Minimap:Hide();
+	MinimapMT.Hide(Minimap);
 	MinimapMT.SetParent(Minimap,FarmHud);
-	MinimapMT.ClearAllPoints(Minimap);
-	-- sometimes SetPoint produce error "because[SetPoint would result in anchor family connection]"
-	local f, err = loadstring('FarmHud.SetPoint(Minimap,"CENTER",0,0)');
-	if f then f() else
-		MinimapMT.SetAllPoints(Minimap); -- but SetAllPoints results in an offset for somebody
-		MinimapMT.ClearAllPoints(Minimap);
-		MinimapMT.SetPoint(Minimap,"CENTER",0,0); -- next try...
-	end
+	MinimapSetAllPoints()
 	MinimapMT.SetFrameStrata(Minimap,"BACKGROUND");
 	MinimapMT.SetFrameLevel(Minimap,1);
 	MinimapMT.SetScale(Minimap,1);
@@ -908,7 +869,6 @@ function FarmHudMixin:OnShow()
 	TrackingTypes_Update(true);
 
 	self:SetScales(true);
-	self:UpdateCardinalPoints(FarmHudDB.cardinalpoints_show);
 	self:UpdateCoords(FarmHudDB.coords_show);
 	self:UpdateTime(FarmHudDB.time_show);
 
@@ -917,19 +877,9 @@ function FarmHudMixin:OnShow()
 	MinimapMT.EnableMouse(Minimap,false);
 	MinimapMT.EnableMouseWheel(Minimap,false);
 
-	for modName,mod in pairs(ns.modules)do
-		if type(mod.OnShow)=="function" then
-			mod.OnShow();
-		elseif type(mod.OnShow)=="table" and type(mod.OnShow.fnc)=="string" then
-			if mod.OnShow.elem and FarmHud[mod.OnShow.elem] and FarmHud[mod.OnShow.elem][mod.OnShow.fnc] then
-				FarmHud[mod.OnShow.elem][mod.OnShow.fnc](FarmHud[mod.OnShow.elem],unpack(mod.OnShow.args))
-			elseif FarmHud[mod.OnShow.fnc] then
-				FarmHud[mod.OnShow.fnc](unpack(mod.OnShow.args));
-			end
-		end
-	end
+	ns.modules("OnShow",true)
 
-	Minimap:Show();
+	MinimapMT.Show(Minimap);
 end
 
 function FarmHudMixin:OnHide()
@@ -958,20 +908,20 @@ function FarmHudMixin:OnHide()
 	self:UpdateMapAlpha("OnHide",mps.alpha)
 	Minimap:Show();
 
-	Dummy.bg:Hide();
-	Dummy:Hide();
+	FarmHudMinimapDummy.bg:Hide();
+	FarmHudMinimapDummy:Hide();
 	self.cluster:Hide();
 
 	if mps.OnMouseDown and Minimap:GetScript("OnMouseDown")==nil then
 		MinimapMT.SetScript(Minimap,"OnMouseUp",mps.OnMouseUp);
 		MinimapMT.SetScript(Minimap,"OnMouseDown",mps.OnMouseDown);
-		FarmHudMinimapDummy: SetScript("OnMouseUp",nil);
-		FarmHudMinimapDummy: SetScript("OnMouseDown",nil);
-		FarmHudMinimapDummy: EnableMouse(false);
+		FarmHudMinimapDummy:SetScript("OnMouseUp",nil);
+		FarmHudMinimapDummy:SetScript("OnMouseDown",nil);
+		FarmHudMinimapDummy:EnableMouse(false);
 	elseif mps.OnMouseUp then
 		MinimapMT.SetScript(Minimap,"OnMouseUp",mps.OnMouseUp);
-		FarmHudMinimapDummy: SetScript("OnMouseUp",nil);
-		FarmHudMinimapDummy: EnableMouse(false);
+		FarmHudMinimapDummy:SetScript("OnMouseUp",nil);
+		FarmHudMinimapDummy:EnableMouse(false);
 	end
 
 	for name,todo in pairs(minimapScripts)do
@@ -1029,20 +979,13 @@ function FarmHudMixin:OnHide()
 		FarmHud_ToggleSuperTrackedQuest(ns.QuestArrowToken,false); -- FarmHud_QuestArrow
 	end
 
-	for modName,mod in pairs(ns.modules)do
-		if type(mod.OnHide)=="function" then
-			mod.OnHide();
-		elseif type(mod.OnHide)=="table" and type(mod.OnHide.fnc)=="string" and FarmHud[mod.OnHide.fnc] then
-			FarmHud[mod.OnHide.fnc](unpack(mod.OnHide.args));
-		end
-	end
+	ns.modules("OnHide");
 
 	SetPlayerDotTexture(false);
 	TrackingTypes_Update(false);
 
 	wipe(mps);
 
-	self:UpdateCardinalPoints(false);
 	self:UpdateCoords(false);
 	self:UpdateTime(false);
 	self:UpdateForeignAddOns(false);
@@ -1138,7 +1081,7 @@ function FarmHudMixin:ToggleOptions()
 		ACD:Close(addon);
 	else
 		ACD:Open(addon);
-		ACD.OpenFrames[addon]:SetStatusText(GAME_VERSION_LABEL..CHAT_HEADER_SUFFIX.."9.5.0-release");
+		ACD.OpenFrames[addon]:SetStatusText(GAME_VERSION_LABEL..CHAT_HEADER_SUFFIX.."10.1.6-release");
 	end
 end
 
@@ -1163,9 +1106,6 @@ function FarmHudMixin:OnEvent(event,...)
 		end
 	elseif event=="PLAYER_LOGIN" then
 		self:SetFrameLevel(2);
-
-		self.gatherCircle:SetVertexColor(unpack(FarmHudDB.gathercircle_color));
-		self.healCircle:SetVertexColor(unpack(FarmHudDB.healcircle_color));
 
 		--local radius = Minimap:GetWidth() * 0.214;
 		for i, v in ipairs(self.TextFrame.cardinalPoints) do
@@ -1207,6 +1147,7 @@ function FarmHudMixin:OnEvent(event,...)
 		end
 
 		checkOnKnownProblematicAddOns()
+		self.playerIsLoggedIn = true
 	elseif event=="PLAYER_LOGOUT" and mps.rotation and rotationMode and rotationMode~=mps.rotation then
 		-- reset rotation on logout and reload if FarmHud was open
 		C_CVar.SetCVar("rotateMinimap", mps.rotation);
@@ -1217,19 +1158,13 @@ function FarmHudMixin:OnEvent(event,...)
 		end
 	elseif event=="PLAYER_ENTERING_WORLD" then
 		if FarmHudDB.hideInInstance then
-			if IsInInstance() and FarmHud:IsShown() then
+			if IsInInstance() and FarmHud:IsShown() and not excludeInstance[1] then
 				self.hideInInstanceActive = true;
 				self:Hide() -- hide FarmHud in Instance
 			elseif self.hideInInstanceActive then
 				self.hideInInstanceActive = nil;
 				self:Show(); -- restore visibility on leaving instance
 			end
-		end
-		if self:IsVisible() then
-			C_Timer.After(.3,function()
-				self.healCircle:Update()
-				self.gatherCircle:Update()
-			end);
 		end
 	elseif event=="PLAYER_REGEN_DISABLED" and FarmHudDB.hideInCombat and FarmHud:IsShown() then
 		self.hideInCombatActive = true;
@@ -1239,22 +1174,11 @@ function FarmHudMixin:OnEvent(event,...)
 		self.hideInCombatActive = nil;
 		self:Show(); -- restore visibility after combat
 		return;
-	elseif event=="ZONE_CHANGED" and self:IsVisible() then
-		self.healCircle:Update()
-		self.gatherCircle:Update()
-	end
-	if modEvents[event] then
-		for _,modName in pairs(modEvents[event])do
-			if ns.modules[modName] and ns.modules[modName][event] then
-				ns.modules[modName][event](...);
-			end
-		end
 	end
 end
 
 function FarmHudMixin:OnLoad()
-	Dummy = FarmHudMinimapDummy;
-	Dummy.bg:SetMask("interface/CHARACTERFRAME/TempPortraitAlphaMask");
+	FarmHudMinimapDummy.bg:SetMask("interface/CHARACTERFRAME/TempPortraitAlphaMask");
 
 	self:RegisterForeignAddOnObject(Minimap,addon);
 
@@ -1281,7 +1205,7 @@ function FarmHudMixin:OnLoad()
 	end);
 
 	hooksecurefunc(Minimap,"SetMaskTexture",function(_,texture)
-		Dummy.bg:SetMask(texture);
+		FarmHudMinimapDummy.bg:SetMask(texture);
 	end);
 
 	hooksecurefunc(Minimap,"EnableMouse",function(_,bool)
@@ -1325,15 +1249,16 @@ function FarmHudMixin:OnLoad()
 		-- dummy
 	end
 
-	for _,event in ipairs(events) do
-		self:RegisterEvent(event);
-	end
+	self:RegisterEvent("ADDON_LOADED");
+	self:RegisterEvent("PLAYER_LOGIN");
+	self:RegisterEvent("PLAYER_ENTERING_WORLD");
+	self:RegisterEvent("PLAYER_LOGOUT");
 
-	for name, module in pairs(ns.modules)do
-		if type(module.OnLoad)=="function" then
-			module:OnLoad();
-		end
-	end
+	self:RegisterEvent("MODIFIER_STATE_CHANGED");
 
+	self:RegisterEvent("PLAYER_REGEN_DISABLED");
+	self:RegisterEvent("PLAYER_REGEN_ENABLED");
+
+	ns.modules("OnLoad");
 end
 

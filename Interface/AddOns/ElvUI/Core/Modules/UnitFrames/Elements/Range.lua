@@ -11,9 +11,10 @@ local UnitIsPlayer = UnitIsPlayer
 local UnitCanAttack = UnitCanAttack
 local UnitIsConnected = UnitIsConnected
 local UnitIsDeadOrGhost = UnitIsDeadOrGhost
-local IsSpellKnownOrOverridesKnown = IsSpellKnownOrOverridesKnown
 local CheckInteractDistance = CheckInteractDistance
 local InCombatLockdown = InCombatLockdown
+
+local IsSpellInSpellBook = C_SpellBook.IsSpellInSpellBook or IsSpellKnownOrOverridesKnown
 
 local IsSpellInRange = C_Spell.IsSpellInRange
 local UnitPhaseReason = UnitPhaseReason
@@ -33,7 +34,7 @@ function UF:UpdateRangeList(db)
 				end
 			end
 
-			if id and IsSpellKnownOrOverridesKnown(id) then
+			if id and IsSpellInSpellBook(id, nil, true) then
 				spells[id] = true
 			end
 		end
@@ -83,9 +84,7 @@ function UF:UnitInSpellsRange(unit, which)
 	end
 end
 
-function UF:FriendlyInRange(realUnit)
-	local unit = E:GetGroupUnit(realUnit) or realUnit
-
+function UF:FriendlyInRange(unit)
 	if UnitIsPlayer(unit) then
 		if E.Retail then
 			if UnitPhaseReason(unit) then
