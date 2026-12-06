@@ -1,0 +1,198 @@
+
+My_GC_Settings_Local = {
+["MaxHistoryRec"] = 28,
+["LastLogoutTime"] = "11:54:17",
+["UseShiftToDrag"] = false,
+["MinimapButtonUse_SW"] = true,
+["LastResetDate"] = 261123,
+["HideInCombat_SW"] = true,
+["IconsFlash"] = true,
+["CheckBank_SW"] = true,
+["DailyReset"] = false,
+["ShowGoldOnly_SW"] = true,
+["LastLogoutDate"] = 261123,
+["ShowGoldOnly"] = false,
+["HideInCombat"] = false,
+["UserDateFormat"] = "MM/DD/YY",
+["LastLoginTime"] = "11:49:49",
+["DailyReset_SW"] = true,
+["LastLoginDate"] = 261123,
+["TransView_SW"] = true,
+["SortServerMenu"] = 1,
+["CheckBank"] = true,
+["Scale"] = 1,
+["GC_Version"] = "1.8.32",
+["IconsFlash_SW"] = true,
+["HideHistory"] = false,
+["Font"] = "MailFont_Large",
+["MinimapButtonUse"] = true,
+["UseShiftToDrag_SW"] = true,
+["SortServerMenu_SW"] = true,
+["Thousand_Delimiter"] = ",",
+["TransView"] = false,
+["HideHistory_SW"] = true,
+}
+MySavedMoney = 40000
+MySavedMoneyHistory = {
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+{
+["date"] = "*",
+["sign"] = "*",
+["amount"] = "*",
+},
+}
+GC_MyDailyData = {
+["TaxiCost"] = 0,
+["Instance_MoneyLoot"] = 0,
+["Merchant_Money"] = 0,
+["Bank"] = 0,
+["QuestXP"] = 0,
+["DailyCount"] = 0,
+["Money_Loot"] = 0,
+["Craftsmanship"] = 0,
+["Merchant_Transmo"] = 0,
+["Auctioneer"] = 0,
+["MailBoxIncome"] = 0,
+["OtherIncome"] = 40000,
+}
+GC_Icon_DB = {
+["profile"] = {
+["minimap"] = {
+["hide"] = false,
+},
+},
+}

@@ -1,0 +1,18 @@
+
+CrateExpectationsDB = {
+["minimapAngle"] = -119.2913449799269,
+["settings"] = {
+["listWrits"] = true,
+["bundles"] = true,
+["writTotal"] = true,
+["favor"] = true,
+["countOwned"] = true,
+["maxAge"] = 3,
+["crateTotal"] = true,
+["perFavor"] = true,
+["perRep"] = true,
+["rep"] = true,
+["stack"] = true,
+},
+["v"] = 1,
+}

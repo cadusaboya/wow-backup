@@ -1,0 +1,25 @@
+RXPGuides: enabled
+Blizzard_ObjectiveTracker: enabled
+Blizzard_CompactRaidFrames: enabled
+Disenchantry: enabled
+RareScanner: enabled
+MapUtils: enabled
+UnstuckSkips: disabled
+AutoLayer: enabled
+ArtisanFinder: disabled
+Auctionator: enabled
+CraftmansHelper: disabled
+The Warlock Unions Fast Travel Services: disabled
+ForeverWatch: enabled
+ForeverAd: enabled
+CrateExpectations: disabled
+LayerSwap: enabled
+ShopWatch: disabled
+WhisperDing: disabled
+WhatsTraining: disabled
+GoldGoblinLootArchive: enabled
+ForeverLedger: enabled
+ForeverGold: disabled
+The Warlock Union Fast Travel Services: enabled
+ProEnchanters: disabled
+WowSimsExporter: enabled

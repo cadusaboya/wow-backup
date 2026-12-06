@@ -1,0 +1,27 @@
+
+TWUFTSDB = {
+["resetWeek"] = 1794319200,
+["retryWindow"] = 60,
+["filters"] = {
+["offline"] = false,
+["available"] = true,
+["active"] = true,
+},
+["schema"] = 1,
+["scopes"] = {
+["NA/PvP/Horde"] = {
+["removed"] = {
+},
+["history"] = {
+},
+["catalog"] = {
+},
+["declines"] = {
+},
+["timeouts"] = {
+},
+["blacklist"] = {
+},
+},
+},
+}

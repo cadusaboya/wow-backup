@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Forever Ledger
+## Notes: Enchanting profit tracker: payments, tips and sales from trades, minus your own mats (Auctionator prices).
+## Author: Cadu Zinho
+## SavedVariables: ForeverLedgerDB
+## OptionalDeps: Auctionator
+Core.lua
+UI.lua
+Trade.lua

@@ -1,0 +1,4 @@
+
+WhisperDingDB = {
+["party"] = true,
+}

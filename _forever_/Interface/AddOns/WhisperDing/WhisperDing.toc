@@ -1,0 +1,5 @@
+## Interface: 16001
+## Title: WhisperDing
+## Notes: Master-channel sounds for whispers, party chat, invites, group joins, trades and AH sales, so they work with Effects muted.
+## SavedVariables: WhisperDingDB
+WhisperDing.lua

@@ -1,0 +1,93 @@
+
+TWUFTSDB = {
+["resetWeek"] = 1795528800,
+["retryWindow"] = 60,
+["scopes"] = {
+["NA/PvP/Horde"] = {
+["backup"] = "Warlock Envy",
+["assignment"] = "Warlock Envy",
+["catalog"] = {
+["Doomy Lovato"] = {
+["map"] = 1458,
+["actor"] = "Doomy Lovato",
+["rev"] = 1795812160000,
+["serviceVersion"] = "3.2.0",
+["price"] = 6000,
+["seenAt"] = 1795816030,
+["tips"] = true,
+["y"] = 4058,
+["x"] = 6599,
+["subject"] = "Doomy Lovato",
+["expires"] = 0,
+["mode"] = "active",
+["offlineSince"] = 0,
+["serviceMode"] = "S",
+["tipRev"] = 1795811583001,
+},
+["Warlock Envy"] = {
+["map"] = 1456,
+["actor"] = "Warlock Envy",
+["rev"] = 1795815997001,
+["serviceVersion"] = "3.0.0",
+["price"] = 5000,
+["seenAt"] = 1795816030,
+["tips"] = false,
+["y"] = 5714,
+["x"] = 4145,
+["subject"] = "Warlock Envy",
+["expires"] = 0,
+["mode"] = "active",
+["offlineSince"] = 0,
+["serviceMode"] = "S",
+["tipRev"] = 1795666443000,
+},
+},
+["authorizationRevision"] = "2026-11-25-df4293cc",
+["declines"] = {
+},
+["removed"] = {
+},
+["tipSettings"] = {
+["Doomy Lovato"] = {
+["enabled"] = true,
+["rev"] = 1795811583001,
+["subject"] = "Doomy Lovato",
+["writer"] = "Doomy Lovato",
+},
+["Warlock Envy"] = {
+["enabled"] = false,
+["rev"] = 1795666443000,
+["subject"] = "Warlock Envy",
+["writer"] = "Warlock Envy",
+},
+},
+["directoryProtocol"] = 5,
+["history"] = {
+},
+["timeouts"] = {
+},
+["blacklist"] = {
+},
+["serviceProducts"] = {
+["Ginger Theholy"] = "M",
+["Spruce Tip"] = "M",
+["Warlock Envy"] = "S",
+["Fear Incoming"] = "S",
+["Ginger Theunholy"] = "M",
+["Doomy Lovato"] = "S",
+},
+["directoryRevision"] = "1795815997003",
+["directoryRows"] = {
+["Doomy Lovato^Doomy Lovato"] = "^S3.2.0^Doomy Lovato,1458,6599,4058,6000,1795812160000,A,0,1,1795811583001",
+["Warlock Envy^Warlock Envy"] = "^S3.0.0^Warlock Envy,1456,4145,5714,5000,1795815997001,A,0,0,1795666443000",
+},
+["directoryAt"] = 1795816031,
+},
+},
+["schema"] = 1,
+["filters"] = {
+["offline"] = false,
+["active"] = true,
+["available"] = true,
+},
+}

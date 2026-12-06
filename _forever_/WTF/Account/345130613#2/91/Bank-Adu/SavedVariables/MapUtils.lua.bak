@@ -1,0 +1,8 @@
+
+MAUTTABPC = {
+["DISCOVERED"] = {
+["crossing:1456:358:629"] = true,
+["spirithealer:1412:458:595"] = true,
+["flight:22"] = true,
+},
+}

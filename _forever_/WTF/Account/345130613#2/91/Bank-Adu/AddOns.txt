@@ -1,0 +1,19 @@
+Auctionator: enabled
+AutoLayer: enabled
+CraftmansHelper: enabled
+CrateExpectations: enabled
+Disenchantry: enabled
+ForeverAd: enabled
+ForeverWatch: enabled
+LayerSwap: enabled
+MapUtils: enabled
+RareScanner: enabled
+RXPGuides: enabled
+The Warlock Unions Fast Travel Services: enabled
+TomTom: enabled
+UnstuckSkips: enabled
+WaylaidCost: enabled
+WhatsTraining: enabled
+Blizzard_ObjectiveTracker: enabled
+Blizzard_CompactRaidFrames: enabled
+GoldGoblinLootArchive: enabled

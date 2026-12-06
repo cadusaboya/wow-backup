@@ -1,0 +1,1596 @@
+local _, MapUtils = ...
+if WorldMapFrame == nil or C_Map == nil or MapUtils.QUESTGIVERS == nil or MapUtils.QUESTINFO == nil then return end
+local GIVERS = MapUtils.QUESTGIVERS
+local INFO = MapUtils.QUESTINFO
+local QG = {
+	["cacheReasons"] = {}
+}
+
+function QG.CountCacheReason(reason)
+	local counter = QG.cacheReasons[reason]
+	if counter == nil then
+		counter = MapUtils.Profile("Quest cache rebuild: " .. reason, function() end)
+		QG.cacheReasons[reason] = counter
+	end
+
+	counter()
+end
+
+local ICON_ATLAS = "QuestNormal"
+local ICON_FILE = "Interface\\GossipFrame\\AvailableQuestIcon"
+local REPEATABLE_ATLAS = "UI-QuestPoiRecurring-QuestBang"
+local REPEATABLE_FILE = "Interface\\GossipFrame\\DailyQuestIcon"
+local REPEATABLE_COLOR = "|cff3399ff"
+local TURNIN_ATLAS = "QuestTurnin"
+local TURNIN_FILE = "Interface\\GossipFrame\\ActiveQuestIcon"
+local ICON_SIZE = 18
+local CIRCLE_NORMAL = "UI-QuestPoi-QuestNumber"
+local CIRCLE_PUSHED = "UI-QuestPoi-QuestNumber-Pressed"
+local CIRCLE_TRACKED = "UI-QuestPoi-QuestNumber-SuperTracked"
+local CIRCLE_TRACKED_PUSHED = "UI-QuestPoi-QuestNumber-Pressed-SuperTracked"
+local CIRCLE_HIGHLIGHT = "UI-QuestPoi-InnerGlow"
+local CIRCLE_SCALE = 1.4
+local ICON_SCALE = 0.8
+local WAYPOINT_TOLERANCE = 0.001
+local WAYPOINT_TEMPLATE = "WaypointLocationPinTemplate"
+local PIN_LEVEL = 2500
+local TOOLTIP_GIVERS = 8
+local COLLECT_DELAY = 0.5
+local CATEGORY_KEYS = {"QUESTGIVEREVENT", "QUESTGIVERDAILY", "QUESTGIVERREP"}
+local CATEGORY_TAGS = {"LID_QUESTTAGEVENT", "LID_QUESTTAGDAILY", "LID_QUESTTAGREP"}
+local INSTANCE_TAGS = {"LID_QUESTTAGDUNGEON", "LID_QUESTTAGRAID"}
+local PREQUEST_TAGS = {"LID_QUESTPREQUESTDUNGEON", "LID_QUESTPREQUESTRAID"}
+local PREQUEST_RING_COLORS = {
+	[1] = {0.4, 0.88, 1},
+	[2] = {0.3, 0.85, 0.21}
+}
+local SKILL_SPELLS = {
+	[129] = 3273,
+	[164] = 2018,
+	[165] = 2108,
+	[171] = 2259,
+	[182] = 2366,
+	[185] = 2550,
+	[186] = 2575,
+	[197] = 3908,
+	[202] = 4036,
+	[333] = 7411,
+	[356] = 7620,
+	[393] = 8613,
+	[755] = 25229,
+	[773] = 45357,
+}
+
+local updater = CreateFrame("Frame", nil, WorldMapFrame)
+local pins = {}
+if MapUtils.CanvasPinLists ~= nil then tinsert(MapUtils.CanvasPinLists, pins) end
+if MapUtils.RegisterRenderLayer ~= nil then MapUtils:RegisterRenderLayer("Quest givers", function() return pins end) end
+local spots = {}
+local clusters = {}
+local sources = {}
+local cells = {}
+local inLog = {}
+local complete = {}
+local nativeQuests = {current = {}, pending = {}}
+local skills = {}
+local player = {}
+local enabledCategories = {}
+local dirty = true
+local layoutKey = nil
+local lastMapID = nil
+local lastCollect = 0
+local elapsedTime = 0
+function QG.IsAddOnLoaded(name)
+	if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) == true end
+	if IsAddOnLoaded then return IsAddOnLoaded(name) == true end
+
+	return false
+end
+
+function QG.GetQuestieProfile()
+	if not QG.IsAddOnLoaded("Questie") then return nil end
+	local questie = _G.Questie
+	if type(questie) ~= "table" or type(questie.db) ~= "table" or type(questie.db.profile) ~= "table" then return false end
+
+	return questie.db.profile
+end
+
+function QG.GetQuestieMask(profile)
+	if profile == nil then return -1 end
+	if profile == false then return -2 end
+	local mask = 0
+	if profile.enabled ~= false then mask = mask + 1 end
+	if profile.enableMapIcons ~= false then mask = mask + 2 end
+	if profile.enableTurnins ~= false then mask = mask + 4 end
+	if profile.showAvailableQuests ~= false then mask = mask + 8 end
+	if profile.enableAvailable ~= false then mask = mask + 16 end
+	if profile.showRepeatableQuests ~= false then mask = mask + 32 end
+	if profile.showEventQuests ~= false then mask = mask + 64 end
+	if profile.showDungeonQuests ~= false then mask = mask + 128 end
+	if profile.showRaidQuests ~= false then mask = mask + 256 end
+	if profile.showPvPQuests ~= false then mask = mask + 512 end
+
+	return mask
+end
+
+function QG.QuestieShowsMap(profile)
+	return profile.enabled ~= false and profile.enableMapIcons ~= false
+end
+
+function QG.QuestieShowsTurnIns(profile)
+	if profile == nil then return false end
+	if profile == false then return true end
+
+	return QG.QuestieShowsMap(profile) and profile.enableTurnins ~= false
+end
+
+function QG.QuestieShowsAllStarts(profile)
+	if profile == nil then return false end
+	if profile == false then return true end
+	if not QG.QuestieShowsMap(profile) or profile.showAvailableQuests == false then return false end
+
+	return profile.enableAvailable ~= false and profile.showRepeatableQuests ~= false and profile.showEventQuests ~= false and profile.showDungeonQuests ~= false and profile.showRaidQuests ~= false and profile.showPvPQuests ~= false
+end
+
+function QG.QuestieShowsStart(profile, questID, quest)
+	if profile == nil then return false end
+	if profile == false then return true end
+	if not QG.QuestieShowsMap(profile) or profile.showAvailableQuests == false then return false end
+	local repeatable = QG.IsRepeatable(questID, quest)
+	local event = quest[5] == 1
+	local instanceKind = MapUtils:GetQuestInstanceKind(questID, quest, true)
+	local dungeon = instanceKind == 1
+	local raid = instanceKind == 2
+	local pvp = QG.IsPvP(questID, quest)
+	local normal = not (repeatable or event or dungeon or raid or pvp)
+	if (normal and profile.enableAvailable == false) or (repeatable and profile.showRepeatableQuests == false) or (event and profile.showEventQuests == false) or (dungeon and profile.showDungeonQuests == false) or (raid and profile.showRaidQuests == false) or (pvp and profile.showPvPQuests == false) then return false end
+
+	return true
+end
+
+function QG.IsDone(questID)
+	if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then return C_QuestLog.IsQuestFlaggedCompleted(questID) == true end
+	if IsQuestFlaggedCompleted then return IsQuestFlaggedCompleted(questID) == true end
+
+	return false
+end
+
+function QG.HasBit(mask, bit)
+	return math.floor(mask / 2 ^ (bit - 1)) % 2 == 1
+end
+
+function QG.SpellName(spellID)
+	if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(spellID) end
+	if GetSpellInfo then return (GetSpellInfo(spellID)) end
+
+	return nil
+end
+
+function QG.KnowsSpell(spellID)
+	if IsPlayerSpell and IsPlayerSpell(spellID) then return true end
+	if IsSpellKnown and IsSpellKnown(spellID) then return true end
+
+	return false
+end
+
+function QG.GetStanding(factionID)
+	if C_Reputation and C_Reputation.GetFactionDataByID then
+		local data = C_Reputation.GetFactionDataByID(factionID)
+		if data and data.name then return data.currentStanding end
+
+		return nil
+	end
+
+	if GetFactionInfoByID then
+		local name, _, _, _, _, barValue = GetFactionInfoByID(factionID)
+		if name then return barValue end
+	end
+
+	return nil
+end
+
+function QG.ReadLog(force)
+	local now = GetTime()
+	if not force and QG.logDirty == false and QG.logReadTime ~= nil and now - QG.logReadTime < 5 then return end
+	QG.logDirty = false
+	QG.logReadTime = now
+	wipe(inLog)
+	wipe(complete)
+	if C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo then
+		for index = 1, C_QuestLog.GetNumQuestLogEntries() or 0 do
+			local info = C_QuestLog.GetInfo(index)
+			if info and not info.isHeader and info.questID then
+				inLog[info.questID] = true
+				local done = C_QuestLog.IsComplete and C_QuestLog.IsComplete(info.questID)
+				if done == nil then done = info.isComplete end
+				if done == true or done == 1 then complete[info.questID] = true end
+			end
+		end
+	elseif GetNumQuestLogEntries and GetQuestLogTitle then
+		for index = 1, GetNumQuestLogEntries() or 0 do
+			local _, _, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(index)
+			if not isHeader and questID then
+				inLog[questID] = true
+				if isComplete == 1 or isComplete == true then complete[questID] = true end
+			end
+		end
+	end
+end
+
+function MapUtils:GetQuestTurnInDefault()
+	return MapUtils.RefreshQuestTurnIns == nil
+end
+
+function QG.ReadSkills(force)
+	local now = GetTime()
+	if not force and QG.skillsDirty == false and QG.skillsReadTime ~= nil and now - QG.skillsReadTime < 30 then return end
+	QG.skillsDirty = false
+	QG.skillsReadTime = now
+	wipe(skills)
+	if GetProfessions and GetProfessionInfo then
+		for _, index in pairs({GetProfessions()}) do
+			local _, _, rank, _, _, _, skillLine = GetProfessionInfo(index)
+			if skillLine then skills[skillLine] = rank or 0 end
+		end
+	end
+
+	if GetNumSkillLines and GetSkillLineInfo then
+		local byName = {}
+		for skillID, spellID in pairs(SKILL_SPELLS) do
+			local name = QG.SpellName(spellID)
+			if name then byName[name] = skillID end
+		end
+
+		for index = 1, GetNumSkillLines() or 0 do
+			local name, isHeader, _, rank = GetSkillLineInfo(index)
+			local skillID = name and byName[name]
+			if not isHeader and skillID then skills[skillID] = math.max(skills[skillID] or 0, rank or 0) end
+		end
+	end
+end
+
+function QG.TracksLowLevelQuests()
+	if not C_Minimap then return false end
+	local filterID = Enum and Enum.MinimapTrackingFilter and Enum.MinimapTrackingFilter.TrivialQuests
+	if filterID and C_Minimap.IsFilteredOut then return not C_Minimap.IsFilteredOut(filterID) end
+	if not C_Minimap.GetNumTrackingTypes or not C_Minimap.GetTrackingInfo then return false end
+	for index = 1, C_Minimap.GetNumTrackingTypes() do
+		local info = C_Minimap.GetTrackingInfo(index)
+		if info and info.active then
+			local filter = filterID and C_Minimap.GetTrackingFilter and C_Minimap.GetTrackingFilter(index)
+			if (filter and filter.filterID == filterID) or info.name == MINIMAP_TRACKING_TRIVIAL_QUESTS then return true end
+		end
+	end
+
+	return false
+end
+
+function QG.ReadPlayer()
+	player.showLowLevel = QG.TracksLowLevelQuests()
+	player.level = UnitLevel("player") or 1
+	local faction = UnitFactionGroup("player")
+	player.side = faction == "Alliance" and 1 or faction == "Horde" and 2 or 0
+	player.race = select(3, UnitRace("player"))
+	player.class = select(3, UnitClass("player"))
+	local range = GetQuestGreenRange and GetQuestGreenRange("player")
+	if type(range) ~= "number" then
+		if player.level <= 5 then
+			range = 5
+		elseif player.level <= 39 then
+			range = math.floor(player.level / 10) + 5
+		else
+			range = math.floor(player.level / 5) + 1
+		end
+	end
+
+	player.green = range
+	for index, key in ipairs(CATEGORY_KEYS) do
+		enabledCategories[index] = MapUtils:GetConfig(key, false) == true
+	end
+	QG.showPvP = MapUtils:GetConfig("QUESTGIVERPVP", false) == true
+	QG.showCloth = MapUtils:GetConfig("QUESTGIVERCLOTH", false) == true
+	QG.showNormal = MapUtils:GetConfig("QUESTGIVERNORMAL", true) == true
+	QG.showDungeon = MapUtils:GetConfig("QUESTGIVERDUNGEON", true) == true
+	QG.showRaid = MapUtils:GetConfig("QUESTGIVERRAID", true) == true
+	QG.questieProfile = QG.GetQuestieProfile()
+	QG.questieMask = QG.GetQuestieMask(QG.questieProfile)
+end
+
+function QG.IsClothDonation(quest)
+	local title = quest and quest[3]
+	if type(title) ~= "string" then return false end
+
+	return title:find("^A Donation of ") ~= nil or title == "Additional Runecloth"
+end
+
+function QG.AllDone(list)
+	for _, questID in ipairs(list) do
+		if not QG.IsDone(questID) then return false end
+	end
+
+	return true
+end
+
+function QG.AnyDone(list)
+	for _, questID in ipairs(list) do
+		if QG.IsDone(questID) then return true end
+	end
+
+	return false
+end
+
+function QG.AnyTaken(list)
+	for _, questID in ipairs(list) do
+		if inLog[questID] or QG.IsDone(questID) then return true end
+	end
+
+	return false
+end
+
+function QG.GetLevel(quest)
+	if quest[1] > 0 then return quest[1] end
+
+	return player.level
+end
+
+function QG.IsRepeatable(questID, quest)
+	if quest[5] == 2 or quest[5] == 3 or QG.HasBit(quest[23] or 0, 1) then return true end
+
+	return C_QuestLog and C_QuestLog.IsRepeatableQuest and C_QuestLog.IsRepeatableQuest(questID) == true
+end
+
+function QG.IsPvP(questID, quest)
+	return MapUtils:IsPvPQuest(questID, quest, true)
+end
+
+function QG.IsShownKind(questID, quest)
+	local instanceKind = MapUtils.GetQuestInstanceKind and MapUtils:GetQuestInstanceKind(questID, quest, true)
+	if instanceKind == 2 then return QG.showRaid end
+	if instanceKind == 1 then return QG.showDungeon end
+	if QG.showNormal or quest[5] or QG.IsRepeatable(questID, quest) or QG.IsPvP(questID, quest) or QG.IsClothDonation(quest) then return true end
+
+	return false
+end
+
+function QG.IsAvailable(questID, quest, giverSide)
+	if inLog[questID] or quest[2] > player.level then return false end
+	local level = QG.GetLevel(quest)
+	if quest[2] <= 1 and level - player.level >= 10 then return false end
+	if not player.showLowLevel then
+		if player.level - level > player.green then return false end
+		if GetQuestDifficultyColor and QuestDifficultyColors and QuestDifficultyColors.trivial and GetQuestDifficultyColor(level) == QuestDifficultyColors.trivial then return false end
+	end
+	if quest[6] and player.level > quest[6] then return false end
+	if player.side ~= 0 and ((quest[4] and quest[4] ~= player.side) or (giverSide and giverSide ~= player.side)) then return false end
+	if quest[5] and not enabledCategories[quest[5]] then return false end
+	if quest[5] ~= 2 and not enabledCategories[3] and QG.IsRepeatable(questID, quest) then return false end
+	if not QG.showPvP and QG.IsPvP(questID, quest) then return false end
+	if not QG.showCloth and QG.IsClothDonation(quest) then return false end
+	if not (QG.showNormal and QG.showDungeon and QG.showRaid) and not QG.IsShownKind(questID, quest) then return false end
+	if QG.QuestieShowsStart(QG.questieProfile, questID, quest) then return false end
+	if quest[7] and player.race and not QG.HasBit(quest[7], player.race) then return false end
+	if quest[8] and player.class and not QG.HasBit(quest[8], player.class) then return false end
+	if QG.IsDone(questID) then return false end
+	if quest[9] and not QG.AllDone(quest[9]) then return false end
+	if quest[10] and not QG.AnyDone(quest[10]) then return false end
+	if quest[11] and QG.AnyTaken(quest[11]) then return false end
+	if quest[12] and (inLog[quest[12]] or QG.IsDone(quest[12])) then return false end
+	if quest[13] and (skills[quest[13][1]] or -1) < quest[13][2] then return false end
+	if quest[14] and (QG.GetStanding(quest[14][1]) or -math.huge) < quest[14][2] then return false end
+	if quest[15] and (QG.GetStanding(quest[15][1]) or -math.huge) >= quest[15][2] then return false end
+	if quest[16] and QG.KnowsSpell(math.abs(quest[16])) ~= (quest[16] > 0) then return false end
+	if quest[17] and not inLog[quest[17]] then return false end
+
+	return true
+end
+
+function QG.GetMapRect(sourceID, targetID)
+	local ok, minX, maxX, minY, maxY = pcall(C_Map.GetMapRectOnMap, sourceID, targetID)
+	if ok and minX and maxX and minY and maxY and minX < maxX and minY < maxY then return minX, maxX, minY, maxY end
+
+	return nil
+end
+
+function QG.ProjectRect(sourceID, targetID)
+	local left, right, top, bottom = 0, 1, 0, 1
+	local visited = {}
+	while sourceID ~= targetID do
+		if visited[sourceID] then return nil end
+		visited[sourceID] = true
+		local minX, maxX, minY, maxY = QG.GetMapRect(sourceID, targetID)
+		if minX then return minX + left * (maxX - minX), minX + right * (maxX - minX), minY + top * (maxY - minY), minY + bottom * (maxY - minY) end
+		local info = C_Map.GetMapInfo(sourceID)
+		local parentID = info and info.parentMapID
+		if parentID == nil or parentID == 0 then return nil end
+		minX, maxX, minY, maxY = QG.GetMapRect(sourceID, parentID)
+		if minX == nil then return nil end
+		left, right, top, bottom = minX + left * (maxX - minX), minX + right * (maxX - minX), minY + top * (maxY - minY), minY + bottom * (maxY - minY)
+		sourceID = parentID
+	end
+
+	return left, right, top, bottom
+end
+
+function QG.GetSources(mapID)
+	local foreign = MapUtils:GetOneMapQuestSources(mapID)
+	local cached = sources[mapID]
+	if cached and cached.foreign == foreign then return cached end
+	local list = {
+		["foreign"] = foreign
+	}
+
+	local seen = {}
+	if GIVERS[mapID] then
+		seen[mapID] = true
+		tinsert(list, {mapID, 0, 1, 0, 1})
+	end
+
+	local children = C_Map.GetMapChildrenInfo and C_Map.GetMapChildrenInfo(mapID, nil, true)
+	for _, child in ipairs(children or {}) do
+		local childID = child.mapID
+		if childID and not seen[childID] and GIVERS[childID] then
+			seen[childID] = true
+			local left, right, top, bottom = QG.ProjectRect(childID, mapID)
+			if left then tinsert(list, {childID, left, right, top, bottom}) end
+		end
+	end
+
+	for _, source in ipairs(foreign or {}) do
+		local sourceID = source[1]
+		if not seen[sourceID] and GIVERS[sourceID] then
+			seen[sourceID] = true
+			tinsert(list, {sourceID, source[2], source[3], source[4], source[5], true})
+		end
+	end
+
+	sources[mapID] = list
+
+	return list
+end
+
+function QG.IsShownOnMap(mapID)
+	if mapID == nil or C_Map.GetMapInfo(mapID) == nil then return false end
+	local profile = QG.GetQuestieProfile()
+	QG.showStarts = MapUtils:IsPinShownOnMap("QUESTGIVERWORLDMAPPINS", true, mapID) and not QG.QuestieShowsAllStarts(profile)
+	QG.showEnds = MapUtils:GetQuestTurnInDefault() and MapUtils:GetConfig("QUESTGIVERTURNIN", true) == true and not QG.QuestieShowsTurnIns(profile)
+	if not QG.showStarts and not QG.showEnds then return false end
+
+	return #QG.GetSources(mapID) > 0
+end
+
+function QG.GetTurnIns(giver)
+	if not QG.showEnds or giver[5] == nil then return nil end
+	local quests = nil
+	for _, questID in ipairs(giver[5]) do
+		if complete[questID] and not nativeQuests.current[questID] and (QG.showPvP or not QG.IsPvP(questID, INFO[questID])) then
+			quests = quests or {}
+			tinsert(quests, questID)
+		end
+	end
+
+	return quests
+end
+
+function QG.GetAvailableCache()
+	local logCount, logSum, doneCount, doneSum = 0, 0, 0, 0
+	for questID in pairs(inLog) do
+		logCount, logSum = logCount + 1, logSum + questID
+	end
+
+	for questID in pairs(complete) do
+		doneCount, doneSum = doneCount + 1, doneSum + questID
+	end
+
+	local key = format("%d:%d:%d:%d:%d:%d:%d", player.level or 0, player.green or 0, player.side or 0, logCount, logSum, doneCount, doneSum)
+	for index = 1, #CATEGORY_KEYS do
+		key = key .. (enabledCategories[index] and "1" or "0")
+	end
+
+	key = key .. (QG.showPvP and "1" or "0") .. (QG.showCloth and "1" or "0") .. (QG.showNormal and "1" or "0") .. (QG.showDungeon and "1" or "0") .. (QG.showRaid and "1" or "0") .. (player.showLowLevel and "1" or "0") .. ":" .. (QG.questieMask or -1)
+	local now = GetTime()
+	if QG.available == nil or QG.stale or QG.availableKey ~= key or now - (QG.availableTime or 0) > QG.availableMaxAge then
+		if QG.available == nil then
+			QG.CountCacheReason("first")
+		elseif QG.stale then
+			QG.CountCacheReason("stale " .. (QG.staleBy or "refresh"))
+		elseif QG.availableKey ~= key then
+			QG.CountCacheReason("player or quest log")
+		else
+			QG.CountCacheReason("older than " .. QG.availableMaxAge .. " s")
+		end
+
+		QG.available = {}
+		QG.availableKey = key
+		QG.availableTime = now
+		QG.stale = false
+	end
+
+	return QG.available
+end
+
+QG.spotPool = QG.spotPool or {}
+QG.sourceGivers = QG.sourceGivers or {}
+
+function QG.BuildSourceGivers(sourceID, available, showStarts, showEnds)
+	local active = {}
+	for _, giver in ipairs(GIVERS[sourceID]) do
+		local quests = nil
+		if showStarts then
+			local starts = giver[3]
+			local giverFlags = giver[4] or 0
+			for i = 1, #starts do
+				local questID = starts[i]
+				local key = questID * 4 + giverFlags
+				local ok = available[key]
+				if ok == nil then
+					local quest = INFO[questID]
+					ok = quest ~= nil and QG.IsAvailable(questID, quest, giver[4])
+					available[key] = ok
+				end
+
+				if ok then
+					quests = quests or {}
+					quests[#quests + 1] = questID
+				end
+			end
+		end
+
+		local turnins = showEnds and giver[5] ~= nil and QG.GetTurnIns(giver) or nil
+		if quests or turnins then active[#active + 1] = {giver, quests, turnins} end
+	end
+
+	return active
+end
+
+function QG.Collect(mapID)
+	local pool = QG.spotPool
+	for i = 1, #spots do
+		pool[#pool + 1] = spots[i]
+		spots[i] = nil
+	end
+
+	if not QG.IsShownOnMap(mapID) then return end
+	QG.ReadPlayer()
+	QG.ReadLog()
+	QG.ReadSkills()
+	local available = QG.GetAvailableCache()
+	local nativeCount, nativeSum = 0, 0
+	for questID in pairs(complete) do
+		if nativeQuests.current[questID] then nativeCount, nativeSum = nativeCount + 1, nativeSum + questID end
+	end
+
+	local cacheKey = format("%s|%s|%s|%d|%d", QG.availableKey or "", QG.showStarts and "1" or "0", QG.showEnds and "1" or "0", nativeCount, nativeSum)
+	if QG.sourceGiversKey ~= cacheKey then
+		wipe(QG.sourceGivers)
+		QG.sourceGiversKey = cacheKey
+	end
+
+	local hasComplete = next(complete) ~= nil
+	local showStarts = QG.showStarts
+	local showEnds = QG.showEnds and hasComplete
+	local sourceGivers = QG.sourceGivers
+	for _, source in ipairs(QG.GetSources(mapID)) do
+		local sourceID, left, right, top, bottom, outside = source[1], source[2], source[3], source[4], source[5], source[6]
+		local active = sourceGivers[sourceID]
+		if active == nil then
+			if MapUtils.Profiler ~= nil and MapUtils.Profiler.CountCache ~= nil then MapUtils.Profiler.CountCache("QG.sourceGivers", false) end
+			active = QG.BuildSourceGivers(sourceID, available, showStarts, showEnds)
+			sourceGivers[sourceID] = active
+		elseif MapUtils.Profiler ~= nil and MapUtils.Profiler.CountCache ~= nil then
+			MapUtils.Profiler.CountCache("QG.sourceGivers", true)
+		end
+
+		local dx, dy = right - left, bottom - top
+		for i = 1, #active do
+			local item = active[i]
+			local giver, quests, turnins = item[1], item[2], item[3]
+			local coords = giver[2]
+			for j = 1, #coords do
+				local coord = coords[j]
+				local localX, localY = math.floor(coord / 1000) / 1000, (coord % 1000) / 1000
+				local x, y = left + localX * dx, top + localY * dy
+				if outside or x >= 0 and x <= 1 and y >= 0 and y <= 1 then
+					local pn = #pool
+					local spot
+					if pn > 0 then
+						spot = pool[pn]
+						pool[pn] = nil
+					else
+						spot = {}
+					end
+
+					spot.giver = giver
+					spot.name = giver[1]
+					spot.mapID = sourceID
+					spot.localX = localX
+					spot.localY = localY
+					spot.x = x
+					spot.y = y
+					spot.quests = quests
+					spot.turnins = turnins
+					spots[#spots + 1] = spot
+				end
+			end
+		end
+	end
+end
+
+function QG.GetTitle(questID, fallback)
+	local title = C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(questID)
+	if type(title) == "string" and title ~= "" and not MapUtils:IsSecret(title) then return title end
+
+	return fallback
+end
+
+function QG.GetQuestColor(questID, quest)
+	local kind = MapUtils:GetQuestPinKind(questID, quest, true)
+	if kind == 3 then return MapUtils.QUEST_RAID_COLOR end
+	if kind == 2 then return MapUtils.QUEST_DUNGEON_COLOR end
+	if kind == 1 then return MapUtils.QUEST_PVP_COLOR end
+	if quest and QG.IsRepeatable(questID, quest) then return REPEATABLE_COLOR end
+
+	return nil
+end
+
+function QG.GetColoredTitle(questID, quest)
+	local title = QG.GetTitle(questID, quest and quest[3] or tostring(questID))
+	local titleColor = QG.GetQuestColor(questID, quest)
+	if titleColor then return titleColor .. title .. "|r", titleColor end
+
+	return title, nil
+end
+
+QG.chainKindCache = {}
+function QG.GetChainInstanceKind(questID, quest)
+	if quest == nil then quest = INFO[questID] end
+	if quest == nil then return 0 end
+	if MapUtils:GetQuestInstanceKind(questID, quest, true) ~= nil then return 0 end
+	local cached = QG.chainKindCache[questID]
+	if cached ~= nil then return cached end
+	local best = 0
+	local nextID = quest[18]
+	local seen = {
+		[questID] = true
+	}
+
+	while nextID and INFO[nextID] and not seen[nextID] do
+		seen[nextID] = true
+		local nextQuest = INFO[nextID]
+		local kind = MapUtils:GetQuestInstanceKind(nextID, nextQuest, true)
+		if kind == 2 then
+			best = 2
+			break
+		elseif kind == 1 then
+			best = 1
+		end
+
+		nextID = nextQuest[18]
+	end
+
+	QG.chainKindCache[questID] = best
+
+	return best
+end
+
+function QG.GetXP(quest)
+	local data = quest[19]
+	if type(data) ~= "table" then return 0 end
+	local charLevel = UnitLevel("player") or 1
+	local maxLevel = GetMaxPlayerLevel and GetMaxPlayerLevel()
+	if maxLevel and charLevel >= maxLevel then return 0 end
+	local xp = data[2] * math.min(10, math.max(1, 2 * (data[1] - charLevel) + 20)) / 10
+	if xp <= 100 then
+		xp = 5 * math.floor((xp + 2) / 5)
+	elseif xp <= 500 then
+		xp = 10 * math.floor((xp + 5) / 10)
+	elseif xp <= 1000 then
+		xp = 25 * math.floor((xp + 12) / 25)
+	else
+		xp = 50 * math.floor((xp + 25) / 50)
+	end
+
+	return math.floor(xp)
+end
+
+function QG.GetMoney(questID)
+	if GetQuestLogRewardMoney == nil then return 0 end
+	local ok, money = pcall(GetQuestLogRewardMoney, questID)
+	if ok and type(money) == "number" and not MapUtils:IsSecret(money) and money > 0 then return money end
+
+	return 0
+end
+
+function QG.GetFactionName(factionID)
+	if C_Reputation and C_Reputation.GetFactionDataByID then
+		local data = C_Reputation.GetFactionDataByID(factionID)
+		if data and data.name then return data.name end
+	end
+
+	if GetFactionInfoByID then
+		local name = GetFactionInfoByID(factionID)
+		if name then return name end
+	end
+
+	return nil
+end
+
+function QG.VisibleLength(text)
+	return #text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", "  ")
+end
+
+function QG.AddWrapped(text, indent, r, g, b)
+	local line = ""
+	for word in text:gmatch("%S+") do
+		if line == "" then
+			line = word
+		elseif QG.VisibleLength(line) + 1 + QG.VisibleLength(word) > QG.WRAP then
+			GameTooltip:AddLine(indent .. line, r, g, b)
+			line = word
+		else
+			line = line .. " " .. word
+		end
+	end
+
+	if line ~= "" then GameTooltip:AddLine(indent .. line, r, g, b) end
+end
+
+function QG.GetItemIcon(itemID)
+	local icon = C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)
+	if icon == nil and GetItemIcon then icon = GetItemIcon(itemID) end
+
+	return icon
+end
+
+function QG.FormatRewardIcons(list)
+	if type(list) ~= "table" then return nil end
+	local parts = {}
+	for i = 1, #list - 1, 2 do
+		local itemID, count = list[i], list[i + 1]
+		local icon = QG.GetItemIcon(itemID)
+		if icon then
+			local entry = format("|T%s:18:18:0:0:64:64:4:60:4:60|t", tostring(icon))
+			if count and count > 1 then entry = entry .. format("|cffffffffx%d|r", count) end
+			tinsert(parts, entry)
+		end
+	end
+
+	if #parts == 0 then return nil end
+
+	return table.concat(parts, " ")
+end
+
+QG.WRAP = 44
+QG.INDENT = "  "
+QG.CHAIN_INDENT = "     "
+function QG.AddQuestDetails(questID, quest)
+	if quest[20] then QG.AddWrapped(quest[20], QG.INDENT, 0.85, 0.85, 0.85) end
+	local rewards = {}
+	local xp = QG.GetXP(quest)
+	if xp > 0 then tinsert(rewards, format("%s %s", BreakUpLargeNumbers and BreakUpLargeNumbers(xp) or xp, MapUtils:Trans("LID_QUESTXP"))) end
+	local money = QG.GetMoney(questID)
+	if money > 0 and GetCoinTextureString then tinsert(rewards, GetCoinTextureString(money)) end
+	local fixedIcons = QG.FormatRewardIcons(quest[24])
+	local choiceIcons = QG.FormatRewardIcons(quest[25])
+	local itemRow = fixedIcons and choiceIcons and (fixedIcons .. "  |cff9d9d9d/|r  " .. choiceIcons) or fixedIcons or choiceIcons
+	if #rewards > 0 then
+		QG.AddWrapped(format("|cffffd100%s:|r %s", MapUtils:Trans("LID_QUESTREWARD"), table.concat(rewards, "  ")), QG.INDENT, 1, 1, 1)
+		if itemRow then GameTooltip:AddLine(QG.INDENT .. itemRow, 1, 1, 1) end
+	elseif itemRow then
+		GameTooltip:AddLine(format("%s|cffffd100%s:|r %s", QG.INDENT, MapUtils:Trans("LID_QUESTREWARD"), itemRow), 1, 1, 1)
+	end
+	local reputation = quest[21]
+	if type(reputation) == "table" then
+		local parts = {}
+		for i = 1, #reputation - 1, 2 do
+			local name = QG.GetFactionName(reputation[i])
+			if name then tinsert(parts, format("%+d %s", reputation[i + 1], name)) end
+		end
+
+		if #parts > 0 then QG.AddWrapped(format("|cffffd100%s:|r %s", MapUtils:Trans("LID_QUESTREPUTATION"), table.concat(parts, ", ")), QG.INDENT, 0.55, 0.65, 1) end
+	end
+
+	local nextID = quest[18]
+	local seen = {
+		[questID] = true
+	}
+
+	local first = true
+	while nextID and INFO[nextID] and not seen[nextID] do
+		seen[nextID] = true
+		if first then
+			GameTooltip:AddLine(format("%s%s:", QG.INDENT, MapUtils:Trans("LID_QUESTNEXT")), 1, 0.82, 0)
+			first = false
+		end
+
+		GameTooltip:AddLine(QG.CHAIN_INDENT .. QG.GetColoredTitle(nextID, INFO[nextID]), 0.75, 0.75, 0.75)
+		nextID = INFO[nextID][18]
+	end
+end
+
+function QG.AddQuestLines(quests)
+	local details = IsShiftKeyDown()
+	for index, questID in ipairs(quests) do
+		local quest = INFO[questID]
+		local level = QG.GetLevel(quest)
+		local color = GetQuestDifficultyColor and GetQuestDifficultyColor(level)
+		local title, titleColor = QG.GetColoredTitle(questID, quest)
+		local repeatable = quest and QG.IsRepeatable(questID, quest)
+		local levelLabel = titleColor and format("%s[|r%d%s]|r", titleColor, level, titleColor) or format("[%d]", level)
+		local tag = ""
+		local instanceKind = MapUtils:GetQuestInstanceKind(questID, quest, true)
+		if instanceKind then
+			tag = " |cff9d9d9d(" .. MapUtils:Trans(INSTANCE_TAGS[instanceKind]) .. ")|r"
+		else
+			local chainKind = QG.GetChainInstanceKind(questID, quest)
+			if chainKind > 0 then
+				local preColor = chainKind == 2 and MapUtils.QUEST_RAID_COLOR or MapUtils.QUEST_DUNGEON_COLOR
+				tag = " " .. preColor .. "(" .. MapUtils:Trans(PREQUEST_TAGS[chainKind]) .. ")|r"
+			end
+		end
+		if QG.IsPvP(questID, quest) then tag = tag .. " |cff9d9d9d(" .. MapUtils:Trans("LID_QUESTTAGPVP") .. ")|r" end
+		local category = quest[5] or (repeatable and 3)
+		if category then tag = tag .. " |cff9d9d9d(" .. MapUtils:Trans(CATEGORY_TAGS[category]) .. ")|r" end
+		if details and index > 1 then GameTooltip:AddLine(" ") end
+		if color then
+			GameTooltip:AddLine(format("%s%s %s%s", QG.INDENT, levelLabel, title, tag), color.r, color.g, color.b, true)
+		else
+			GameTooltip:AddLine(format("%s%s %s%s", QG.INDENT, levelLabel, title, tag), 1, 1, 1, true)
+		end
+
+		if details then QG.AddQuestDetails(questID, quest) end
+	end
+
+	return #quests > 0
+end
+
+function QG.MergeUnique(target, seen, list)
+	for _, questID in ipairs(list or {}) do
+		if not seen[questID] then
+			seen[questID] = true
+			tinsert(target, questID)
+		end
+	end
+end
+
+function QG.GroupSpots(list)
+	local entries = {}
+	local byName = {}
+	for _, spot in ipairs(list) do
+		local entry = byName[spot.name]
+		if entry == nil then
+			entry = {
+				["name"] = spot.name,
+				["quests"] = {},
+				["turnins"] = {},
+				["givers"] = {},
+				["seenQuests"] = {},
+				["seenTurnins"] = {},
+				["seenGivers"] = {}
+			}
+
+			byName[spot.name] = entry
+			tinsert(entries, entry)
+		end
+
+		if not entry.seenGivers[spot.giver] then
+			entry.seenGivers[spot.giver] = true
+			tinsert(entry.givers, spot.giver)
+		end
+
+		QG.MergeUnique(entry.quests, entry.seenQuests, spot.quests)
+		QG.MergeUnique(entry.turnins, entry.seenTurnins, spot.turnins)
+	end
+
+	return entries
+end
+
+QG.KIND_OBJECT = 1
+QG.KIND_ITEMDROP = 2
+QG.KIND_ITEMINSTANCE = 3
+QG.KIND_ITEMWORLD = 4
+QG.KIND_ITEMVENDOR = 5
+function QG.AddSourceLines(giver)
+	local kind = giver[6]
+	if kind == nil or kind == QG.KIND_OBJECT then return end
+	if kind == QG.KIND_ITEMWORLD then
+		QG.AddWrapped(MapUtils:Trans("LID_QUESTITEMWORLDDROP"), QG.INDENT, 0.7, 0.7, 0.7)
+
+		return
+	end
+
+	local names = giver[7] and table.concat(giver[7], ", ") or nil
+	if kind == QG.KIND_ITEMVENDOR then
+		if names then QG.AddWrapped(format(MapUtils:Trans("LID_QUESTITEMSOLDBY"), names), QG.INDENT, 0.7, 0.7, 0.7) end
+
+		return
+	end
+
+	if kind == QG.KIND_ITEMINSTANCE and giver[9] then QG.AddWrapped(format(MapUtils:Trans("LID_QUESTITEMDROPSIN"), giver[9]), QG.INDENT, 0.7, 0.7, 0.7) end
+	if giver[8] then
+		QG.AddWrapped(format(MapUtils:Trans("LID_QUESTITEMDROPPEDBYMANY"), giver[8]), QG.INDENT, 0.7, 0.7, 0.7)
+		if names then QG.AddWrapped(names .. ", ...", QG.INDENT .. QG.INDENT, 0.55, 0.55, 0.55) end
+	elseif names then
+		QG.AddWrapped(format(MapUtils:Trans("LID_QUESTITEMDROPPEDBY"), names), QG.INDENT, 0.7, 0.7, 0.7)
+	end
+end
+
+function QG.OnEnter(pin)
+	local cluster = pin.cluster
+	if cluster == nil then return end
+	GameTooltip:SetOwner(pin, "ANCHOR_RIGHT")
+	QG.hovered = pin
+	local hasQuests = false
+	local first = true
+	local shown = 0
+	local hidden = 0
+	for _, entry in ipairs(QG.GroupSpots(cluster.spots)) do
+		if shown >= TOOLTIP_GIVERS then
+			hidden = hidden + 1
+		else
+			shown = shown + 1
+			if first then
+				GameTooltip:SetText(entry.name, 1, 0.82, 0)
+				first = false
+			else
+				GameTooltip:AddLine(" ")
+				GameTooltip:AddLine(entry.name, 1, 0.82, 0)
+			end
+
+			for _, giver in ipairs(entry.givers) do
+				QG.AddSourceLines(giver)
+			end
+
+			for _, questID in ipairs(entry.turnins) do
+				local quest = INFO[questID]
+				GameTooltip:AddLine(format("%s%s: %s", QG.INDENT, MapUtils:Trans("LID_QUESTTURNIN"), QG.GetColoredTitle(questID, quest)), 0.25, 1, 0.25, true)
+			end
+
+			if QG.AddQuestLines(entry.quests) then hasQuests = true end
+		end
+	end
+
+	if hidden > 0 then
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(format("+%d", hidden), 0.6, 0.6, 0.6)
+	end
+
+	local shiftHint = hasQuests and not IsShiftKeyDown()
+	if shiftHint or MapUtils:HasWaypointSupport() then GameTooltip:AddLine(" ") end
+	if shiftHint then GameTooltip:AddLine(format("|cffffd100%s|r %s", MapUtils:Trans("LID_SHIFT"), MapUtils:Trans("LID_QUESTMOREINFO")), 1, 1, 1) end
+	if MapUtils:HasWaypointSupport() then GameTooltip:AddLine(format("|cffffd100%s|r %s", MapUtils:Trans("LID_LEFTCLICK"), MapUtils:Trans("LID_SETWAYPOINT")), 1, 1, 1) end
+	GameTooltip:Show()
+end
+
+function QG.OnClick(pin, button)
+	if button == "RightButton" then
+		local info = C_Map.GetMapInfo(WorldMapFrame:GetMapID())
+		if info and info.parentMapID and info.parentMapID > 0 then MapUtils:SetWorldMapID(info.parentMapID) end
+
+		return
+	end
+
+	local mapID, x, y = QG.GetTarget(pin)
+	if mapID == nil or not MapUtils:HasWaypointSupport() then return end
+	local key = format("%d|%.4f|%.4f", mapID, x, y)
+	if QG.waypoint ~= nil and QG.waypoint.key == key and MapUtils:HasUserWaypoint() then
+		MapUtils:ClearUserWaypoint()
+		MapUtils:SetWaypointTracked(false)
+		if MapUtils.ClearWaypointPinIcon ~= nil then MapUtils:ClearWaypointPinIcon() end
+		QG.waypoint = nil
+		if SOUNDKIT and SOUNDKIT.UI_MAP_WAYPOINT_REMOVE then PlaySound(SOUNDKIT.UI_MAP_WAYPOINT_REMOVE) end
+		QG.UpdateStyles(true)
+
+		return
+	end
+
+	if MapUtils:SetTrackedWaypoint(mapID, x, y) then
+		local point = MapUtils:GetUserWaypoint()
+		QG.waypoint = nil
+		if point ~= nil and point.position ~= nil then
+			QG.waypoint = {
+				key = key,
+				mapID = point.uiMapID,
+				x = point.position.x,
+				y = point.position.y
+			}
+		end
+
+		if MapUtils.SetWaypointPinIcon ~= nil and pin.iconKey ~= nil then MapUtils:SetWaypointPinIcon({icon = pin.iconKey, shift = pin.iconShift}) end
+		if SOUNDKIT and SOUNDKIT.UI_MAP_WAYPOINT_SUPER_TRACK_ON then PlaySound(SOUNDKIT.UI_MAP_WAYPOINT_SUPER_TRACK_ON) end
+	end
+
+	QG.UpdateStyles(true)
+end
+
+function QG.GetTarget(pin)
+	local cluster = pin.cluster
+	if cluster == nil or lastMapID == nil then return nil end
+	local spot = cluster.spots[1]
+	if spot.mapID ~= lastMapID then return spot.mapID, spot.localX, spot.localY end
+
+	return lastMapID, cluster.x, cluster.y
+end
+
+function QG.GetTrackedKey()
+	local waypoint = QG.waypoint
+	if waypoint == nil or not MapUtils:HasUserWaypoint() or not MapUtils:IsWaypointTracked() then return nil end
+	local point = MapUtils:GetUserWaypoint()
+	if point == nil or point.position == nil or point.uiMapID ~= waypoint.mapID then return nil end
+	if math.abs(point.position.x - waypoint.x) > WAYPOINT_TOLERANCE or math.abs(point.position.y - waypoint.y) > WAYPOINT_TOLERANCE then return nil end
+
+	return waypoint.key
+end
+
+function QG.SetAtlas(texture, atlas)
+	if not MapUtils:HasAtlasOrFallback(atlas) then
+		texture:Hide()
+
+		return
+	end
+
+	MapUtils:SetAtlasOrFallback(texture, atlas)
+	texture:Show()
+end
+
+function QG.GetWaypointLevel()
+	if WorldMapFrame.GetPinFrameLevelsManager == nil then return nil end
+	local manager = WorldMapFrame:GetPinFrameLevelsManager()
+	if manager == nil or manager.GetValidFrameLevel == nil then return nil end
+
+	return manager:GetValidFrameLevel("PIN_FRAME_LEVEL_WAYPOINT_LOCATION")
+end
+
+function QG.ApplyRingColor(pin)
+	local kind = not pin.tracked and pin.ringKind or 0
+	local color = PREQUEST_RING_COLORS[kind]
+	for _, texture in ipairs({pin.normal, pin.pushed}) do
+		if color ~= nil then
+			if texture.SetDesaturated then texture:SetDesaturated(true) end
+			texture:SetVertexColor(color[1], color[2], color[3], 1)
+		else
+			if texture.SetDesaturated then texture:SetDesaturated(false) end
+			texture:SetVertexColor(1, 1, 1, 1)
+		end
+	end
+end
+
+function QG.UpdateStyle(pin, trackedKey)
+	local tracked = false
+	if trackedKey ~= nil and pin.cluster ~= nil then
+		local mapID, x, y = QG.GetTarget(pin)
+		tracked = mapID ~= nil and format("%d|%.4f|%.4f", mapID, x, y) == trackedKey
+	end
+
+	local level = pin.baseLevel or pin:GetFrameLevel()
+	if tracked then
+		local waypointLevel = QG.GetWaypointLevel()
+		if waypointLevel ~= nil and waypointLevel + 1 >= level then level = waypointLevel + 2 end
+	end
+
+	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
+	if pin.tracked ~= tracked then
+		pin.tracked = tracked
+		QG.SetAtlas(pin.normal, tracked and CIRCLE_TRACKED or CIRCLE_NORMAL)
+		QG.SetAtlas(pin.pushed, tracked and CIRCLE_TRACKED_PUSHED or CIRCLE_PUSHED)
+	end
+
+	QG.ApplyRingColor(pin)
+
+	return tracked
+end
+
+function QG.SetWaypointPinsHidden(hide)
+	if WorldMapFrame.EnumeratePinsByTemplate == nil then return end
+	for pin in WorldMapFrame:EnumeratePinsByTemplate(WAYPOINT_TEMPLATE) do
+		if hide then
+			pin:SetAlpha(0)
+		elseif QG.waypointHidden then
+			pin:SetAlpha(1)
+		end
+	end
+
+	QG.waypointHidden = hide
+end
+
+QG.stylesDirty = true
+function QG.UpdateStyles(force)
+	if not force and not QG.stylesDirty and QG.styledLayoutKey == layoutKey then return end
+	QG.stylesDirty = false
+	QG.styledLayoutKey = layoutKey
+	local trackedKey = QG.GetTrackedKey()
+	local anyTracked = false
+	for _, pin in ipairs(pins) do
+		if pin:IsShown() and QG.UpdateStyle(pin, trackedKey) then anyTracked = true end
+	end
+
+	if anyTracked or QG.waypointHidden then QG.SetWaypointPinsHidden(anyTracked) end
+end
+
+function QG.CreatePin(canvas)
+	local pin = CreateFrame("Button", nil, canvas)
+	pin:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	pin.normal = pin:CreateTexture(nil, "ARTWORK")
+	pin.pushed = pin:CreateTexture(nil, "ARTWORK")
+	pin.highlight = pin:CreateTexture(nil, "OVERLAY")
+	pin.icon = pin:CreateTexture(nil, "ARTWORK", nil, 1)
+	for _, texture in ipairs({pin.normal, pin.pushed, pin.highlight, pin.icon}) do
+		texture:SetPoint("CENTER")
+	end
+
+	QG.SetAtlas(pin.normal, CIRCLE_NORMAL)
+	QG.SetAtlas(pin.pushed, CIRCLE_PUSHED)
+	QG.SetAtlas(pin.highlight, CIRCLE_HIGHLIGHT)
+	pin:SetNormalTexture(pin.normal)
+	pin:SetPushedTexture(pin.pushed)
+	pin:SetHighlightTexture(pin.highlight, "ADD")
+	pin.tracked = false
+
+	pin:SetScript("OnEnter", QG.OnEnter)
+	pin:SetScript("OnLeave", function(sel) if GameTooltip:IsOwned(sel) then GameTooltip:Hide() end end)
+	pin:SetScript("OnHide", function(sel) if GameTooltip:IsOwned(sel) then GameTooltip:Hide() end end)
+	pin:SetScript("OnClick", QG.OnClick)
+
+	return pin
+end
+
+QG.ICON_SHIFT = {
+	[REPEATABLE_ATLAS] = 0.1
+}
+
+QG.SOURCE_ICON_SCALE = 0.72
+function QG.SetPinIcon(pin, atlas, fallback, scale)
+	local key = atlas or fallback
+	if pin.iconKey == key then return end
+	pin.iconKey = key
+	pin.iconScale = scale or 1
+	if atlas and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas) then
+		pin.icon:SetAtlas(atlas)
+		pin.iconShift = QG.ICON_SHIFT[atlas] or 0
+	else
+		pin.icon:SetTexCoord(0, 1, 0, 1)
+		pin.icon:SetTexture(fallback)
+		pin.iconShift = 0
+	end
+end
+
+function QG.GetClusterTurnInKind(cluster)
+	local best = nil
+	for _, spot in ipairs(cluster.spots) do
+		if spot.turnins ~= nil then
+			for _, questID in ipairs(spot.turnins) do
+				local kind = MapUtils:GetQuestPinKind(questID, INFO[questID], true)
+				if best == nil or kind > best then best = kind end
+				if best == 3 then return 3 end
+			end
+		end
+	end
+
+	return best
+end
+
+function QG.GetClusterStartPriority(cluster)
+	local best = 0
+	for _, spot in ipairs(cluster.spots) do
+		if spot.quests ~= nil then
+			for _, questID in ipairs(spot.quests) do
+				local quest = INFO[questID]
+				local kind = MapUtils:GetQuestPinKind(questID, quest, true)
+				local priority = kind == 3 and 5 or kind == 2 and 4 or kind == 1 and 3 or (quest and QG.IsRepeatable(questID, quest) and 1 or 2)
+				if priority > best then best = priority end
+				if best == 5 then return 5 end
+			end
+		end
+	end
+
+	return best
+end
+
+QG.SOURCE_ICONS = {}
+for _, source in ipairs({"item", "object"}) do
+	local base = "Interface\\AddOns\\MapUtils\\media\\quest_" .. source .. "_"
+	QG.SOURCE_ICONS[source] = {
+		[1] = base .. "repeatable",
+		[2] = base .. "start",
+		[3] = base .. "pvp",
+		[4] = base .. "dungeon",
+		[5] = base .. "raid"
+	}
+end
+
+function QG.GetClusterSource(cluster)
+	local source = nil
+	for _, spot in ipairs(cluster.spots) do
+		if spot.quests ~= nil then
+			local kind = spot.giver[6]
+			if kind == nil then return nil end
+			if kind == QG.KIND_OBJECT then
+				source = source or "object"
+			else
+				source = "item"
+			end
+		end
+	end
+
+	return source
+end
+
+function QG.GetClusterChainInstanceKind(cluster)
+	local best = 0
+	for _, spot in ipairs(cluster.spots) do
+		if spot.quests ~= nil then
+			for _, questID in ipairs(spot.quests) do
+				local kind = QG.GetChainInstanceKind(questID, INFO[questID])
+				if kind > best then best = kind end
+				if best == 2 then return 2 end
+			end
+		end
+	end
+
+	return best
+end
+
+function QG.HidePins()
+	for _, pin in ipairs(pins) do
+		pin:Hide()
+		pin.cluster = nil
+	end
+
+	if QG.waypointHidden then QG.SetWaypointPinsHidden(false) end
+	layoutKey = nil
+	QG.stylesDirty = true
+end
+
+QG.clusterPool = {}
+function QG.BuildClusters(width, height, limit)
+	local pool = QG.clusterPool
+	for i = #clusters, 1, -1 do
+		pool[#pool + 1] = clusters[i]
+		clusters[i] = nil
+	end
+
+	wipe(cells)
+	for _, spot in ipairs(spots) do
+		local key = math.floor(spot.x * width / limit) * 100000 + math.floor(spot.y * height / limit)
+		local cluster = cells[key]
+		if cluster == nil then
+			cluster = pool[#pool]
+			if cluster ~= nil then
+				pool[#pool] = nil
+				cluster.x, cluster.y, cluster.count = 0, 0, 0
+				wipe(cluster.spots)
+			else
+				cluster = {
+					["x"] = 0,
+					["y"] = 0,
+					["count"] = 0,
+					["spots"] = {}
+				}
+			end
+
+			cells[key] = cluster
+			tinsert(clusters, cluster)
+		end
+
+		cluster.x = (cluster.x * cluster.count + spot.x) / (cluster.count + 1)
+		cluster.y = (cluster.y * cluster.count + spot.y) / (cluster.count + 1)
+		cluster.count = cluster.count + 1
+		tinsert(cluster.spots, spot)
+	end
+
+	local limitSquared = limit * limit
+	local merged = true
+	while merged do
+		merged = false
+		local i = 1
+		while i <= #clusters do
+			local a = clusters[i]
+			local j = i + 1
+			while j <= #clusters do
+				local b = clusters[j]
+				local dx, dy = (a.x - b.x) * width, (a.y - b.y) * height
+				if dx * dx + dy * dy < limitSquared then
+					local count = a.count + b.count
+					a.x = (a.x * a.count + b.x * b.count) / count
+					a.y = (a.y * a.count + b.y * b.count) / count
+					a.count = count
+					for _, spot in ipairs(b.spots) do
+						tinsert(a.spots, spot)
+					end
+
+					table.remove(clusters, j)
+					pool[#pool + 1] = b
+					merged = true
+				else
+					j = j + 1
+				end
+			end
+
+			i = i + 1
+		end
+	end
+end
+
+function QG.Layout(canvas)
+	if layoutKey ~= nil and MapUtils.IsSmoothZooming ~= nil and MapUtils:IsSmoothZooming() then return end
+	local scale = canvas:GetScale()
+	local width, height = canvas:GetWidth(), canvas:GetHeight()
+	if scale == nil or scale <= 0 or width <= 0 or height <= 0 then return end
+	local factor = MapUtils:GetPinSizeFactor("QUESTGIVERWORLDMAPPINS")
+	local key = format("%s|%s|%s|%d|%s", scale, width, height, #spots, factor)
+	if key == layoutKey then return end
+	layoutKey = key
+	local size = ICON_SIZE / scale * factor
+	QG.BuildClusters(width, height, size)
+	local level = canvas:GetFrameLevel() + PIN_LEVEL
+	for index, cluster in ipairs(clusters) do
+		local pin = pins[index]
+		if pin == nil then
+			pin = QG.CreatePin(canvas)
+			pins[index] = pin
+		end
+
+		pin.cluster = cluster
+		local turnInKind = QG.GetClusterTurnInKind(cluster)
+		local ringKind = 0
+		if turnInKind ~= nil then
+			if turnInKind == 3 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_RAID_TURNIN_ICON)
+			elseif turnInKind == 2 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_DUNGEON_TURNIN_ICON)
+			elseif turnInKind == 1 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_PVP_TURNIN_ICON)
+			else
+				QG.SetPinIcon(pin, TURNIN_ATLAS, TURNIN_FILE)
+			end
+		else
+			local priority = QG.GetClusterStartPriority(cluster)
+			local source = QG.GetClusterSource(cluster)
+			if source ~= nil then
+				QG.SetPinIcon(pin, nil, QG.SOURCE_ICONS[source][priority] or QG.SOURCE_ICONS[source][2], QG.SOURCE_ICON_SCALE)
+				if priority <= 3 then ringKind = QG.GetClusterChainInstanceKind(cluster) end
+			elseif priority == 5 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_RAID_START_ICON)
+			elseif priority == 4 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_DUNGEON_START_ICON)
+			elseif priority == 3 then
+				QG.SetPinIcon(pin, nil, MapUtils.QUEST_PVP_START_ICON)
+				ringKind = QG.GetClusterChainInstanceKind(cluster)
+			elseif priority == 1 then
+				QG.SetPinIcon(pin, REPEATABLE_ATLAS, REPEATABLE_FILE)
+				ringKind = QG.GetClusterChainInstanceKind(cluster)
+			else
+				QG.SetPinIcon(pin, ICON_ATLAS, ICON_FILE)
+				ringKind = QG.GetClusterChainInstanceKind(cluster)
+			end
+		end
+
+		pin.ringKind = ringKind
+		QG.ApplyRingColor(pin)
+		pin:SetSize(size, size)
+		local circle = size * CIRCLE_SCALE
+		pin.normal:SetSize(circle, circle)
+		pin.pushed:SetSize(circle, circle)
+		pin.highlight:SetSize(circle, circle)
+
+		local iconSize = size * ICON_SCALE * (pin.iconScale or 1)
+		pin.icon:SetSize(iconSize, iconSize)
+		pin.icon:ClearAllPoints()
+		pin.icon:SetPoint("CENTER", size * ICON_SCALE * (pin.iconShift or 0), 0)
+		local extend = (circle - size) / 2
+		pin:SetHitRectInsets(-extend, -extend, -extend, -extend)
+		pin.baseLevel = level
+		pin:SetFrameLevel(level)
+		MapUtils:SetCanvasPinScale(pin, scale)
+		pin:ClearAllPoints()
+		pin:SetPoint("CENTER", canvas, "TOPLEFT", width * cluster.x, -height * cluster.y)
+		pin:Show()
+		if GameTooltip:IsOwned(pin) then QG.OnEnter(pin) end
+	end
+
+	for index = #clusters + 1, #pins do
+		pins[index]:Hide()
+		pins[index].cluster = nil
+	end
+end
+
+QG.collectMaxAge = 600
+QG.availableMaxAge = 600
+function QG.GetLogSignature()
+	QG.ReadLog()
+	local logCount, logSum, doneCount, doneSum, nativeCount, nativeSum = 0, 0, 0, 0, 0, 0
+	for questID in pairs(inLog) do
+		logCount, logSum = logCount + 1, logSum + questID
+	end
+
+	for questID in pairs(complete) do
+		doneCount, doneSum = doneCount + 1, doneSum + questID
+		if nativeQuests.current[questID] then nativeCount, nativeSum = nativeCount + 1, nativeSum + questID end
+	end
+
+	return format("%d:%d:%d:%d:%d:%d", logCount, logSum, doneCount, doneSum, nativeCount, nativeSum)
+end
+
+function QG.Update()
+	if MapUtils:UpdateVisibleQuestPins(nativeQuests) then dirty = true end
+	local mapID = WorldMapFrame:GetMapID()
+	local now = GetTime()
+	local scope = MapUtils:IsPinScopeAzeroth(mapID)
+	if scope ~= QG.scope then
+		QG.scope = scope
+		QG.collectSignature = nil
+		dirty = true
+		lastCollect = 0
+	end
+
+	local questieMask = QG.GetQuestieMask(QG.GetQuestieProfile())
+	if questieMask ~= QG.questieMask then
+		QG.questieMask = questieMask
+		QG.collectSignature = nil
+		dirty = true
+		lastCollect = 0
+	end
+
+	if mapID ~= lastMapID or (dirty and now - lastCollect >= COLLECT_DELAY) then
+		if mapID ~= lastMapID then QG.HidePins() end
+		dirty = false
+		lastCollect = now
+		local signature = QG.GetLogSignature()
+		if mapID ~= lastMapID or QG.stale or signature ~= QG.collectSignature or now - (QG.collectTime or 0) > QG.collectMaxAge then
+			lastMapID = mapID
+			layoutKey = nil
+			QG.collectSignature = signature
+			QG.collectTime = now
+			QG.Collect(mapID)
+		end
+	end
+
+	local canvas = WorldMapFrame:GetCanvas()
+	if canvas then QG.Layout(canvas) end
+	QG.UpdateStyles()
+end
+
+QG.warm = {budget = 2, delay = 1}
+function QG.ScheduleWarm()
+	local warm = QG.warm
+	if warm.pending then return end
+	warm.pending = true
+	C_Timer.After(
+		warm.delay,
+		function()
+			warm.pending = false
+			QG.StartWarm()
+		end
+	)
+end
+
+function QG.StartWarm()
+	if WorldMapFrame:IsShown() or InCombatLockdown() then return end
+	local mapID = C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player") or WorldMapFrame:GetMapID()
+	if mapID == nil or not QG.IsShownOnMap(mapID) or not QG.showStarts then return end
+	local questieMask = QG.GetQuestieMask(QG.GetQuestieProfile())
+	if questieMask ~= QG.questieMask then
+		QG.questieMask = questieMask
+		QG.collectSignature = nil
+	end
+
+	QG.ReadPlayer()
+	QG.ReadLog()
+	QG.ReadSkills()
+	local list = {}
+	for _, source in ipairs(QG.GetSources(mapID)) do
+		for _, giver in ipairs(GIVERS[source[1]] or {}) do
+			tinsert(list, giver)
+		end
+	end
+
+	local warm = QG.warm
+	warm.list, warm.index, warm.available = list, 0, QG.GetAvailableCache()
+	QG.StepWarm()
+end
+
+function QG.StepWarm()
+	local warm = QG.warm
+	if warm.list == nil then return end
+	if WorldMapFrame:IsShown() or warm.available ~= QG.available then
+		warm.list = nil
+
+		return
+	end
+
+	local start = debugprofilestop()
+	repeat
+		warm.index = warm.index + 1
+		local giver = warm.list[warm.index]
+		if giver == nil then
+			warm.list = nil
+
+			return
+		end
+
+		for _, questID in ipairs(giver[3]) do
+			local key = questID * 4 + (giver[4] or 0)
+			if warm.available[key] == nil then
+				local quest = INFO[questID]
+				warm.available[key] = quest ~= nil and QG.IsAvailable(questID, quest, giver[4])
+			end
+		end
+	until debugprofilestop() - start >= warm.budget
+	C_Timer.After(0, QG.StepWarm)
+end
+
+C_Timer.After(10, function() QG.ScheduleWarm() end)
+if MapUtils.CanvasPinUpdaters ~= nil then tinsert(MapUtils.CanvasPinUpdaters, QG.Update) end
+function MapUtils:RefreshQuestGivers()
+	dirty = true
+	QG.logDirty = true
+	QG.skillsDirty = true
+	QG.collectSignature = nil
+	QG.sourceGiversKey = nil
+	lastCollect = 0
+	QG.HidePins()
+end
+
+updater:RegisterEvent("QUEST_LOG_UPDATE")
+updater:RegisterEvent("QUEST_TURNED_IN")
+updater:RegisterEvent("PLAYER_LEVEL_UP")
+updater:RegisterEvent("MINIMAP_UPDATE_TRACKING")
+updater:RegisterEvent("SKILL_LINES_CHANGED")
+updater:RegisterEvent("UPDATE_FACTION")
+updater:RegisterEvent("MODIFIER_STATE_CHANGED")
+pcall(updater.RegisterEvent, updater, "LEARNED_SPELL_IN_TAB")
+pcall(updater.RegisterEvent, updater, "USER_WAYPOINT_UPDATED")
+pcall(updater.RegisterEvent, updater, "SUPER_TRACKING_CHANGED")
+updater:SetScript(
+	"OnEvent",
+	function(_, event)
+		if event == "USER_WAYPOINT_UPDATED" or event == "SUPER_TRACKING_CHANGED" then
+			QG.stylesDirty = true
+			if WorldMapFrame:IsShown() then QG.UpdateStyles(true) end
+
+			return
+		end
+
+		if event == "QUEST_LOG_UPDATE" then
+			dirty = true
+			QG.logDirty = true
+			QG.ScheduleWarm()
+
+			return
+		end
+
+		if event ~= "MODIFIER_STATE_CHANGED" then
+			dirty = true
+			QG.stale = true
+			QG.staleBy = event
+			if event == "QUEST_TURNED_IN" then QG.logDirty = true end
+			if event == "SKILL_LINES_CHANGED" or event == "LEARNED_SPELL_IN_TAB" or event == "PLAYER_LEVEL_UP" then QG.skillsDirty = true end
+			QG.ScheduleWarm()
+
+			return
+		end
+
+		local pin = QG.hovered
+		if pin and pin:IsShown() and GameTooltip:IsOwned(pin) then QG.OnEnter(pin) end
+	end
+)
+updater:SetScript(
+	"OnUpdate",
+	MapUtils.Profile("questgivers OnUpdate", function(_, elapsed)
+		elapsedTime = elapsedTime + elapsed
+		if elapsedTime < 0.25 then return end
+		elapsedTime = 0
+		QG.Update()
+	end)
+)
+
+WorldMapFrame:HookScript(
+	"OnShow",
+	function()
+		dirty = true
+		QG.stylesDirty = true
+		elapsedTime = 0.25
+	end
+)
+
+WorldMapFrame:HookScript("OnHide", QG.HidePins)
+MapUtils.ProfileTable("QG", QG)

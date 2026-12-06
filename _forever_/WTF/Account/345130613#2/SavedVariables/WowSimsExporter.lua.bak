@@ -1,0 +1,18 @@
+
+WSEDB = {
+["profileKeys"] = {
+["Cadu Zinho"] = "Default",
+},
+["profiles"] = {
+["Default"] = {
+["savedCharacters"] = {
+{
+["data"] = "{\"class\":\"priest\",\"flavor\":\"forever\",\"gear\":{\"items\":[{\"id\":22267},{\"id\":12103},{\"id\":226955},{\"enchant\":1888,\"id\":18510},{\"enchant\":8489,\"id\":226960},{\"enchant\":2566,\"id\":226949},{\"enchant\":8489,\"id\":226958},{\"id\":226954},{\"enchant\":8489,\"id\":13170},{\"enchant\":8737,\"id\":226959},{\"id\":22433},{\"id\":12545},{\"id\":22268},{\"id\":13968},{\"enchant\":7662,\"id\":13937},null,{\"id\":13938}]},\"id\":\"Player-6800-000DB2A6\",\"level\":60,\"name\":\"Cadu Zinho\",\"professions\":[{\"level\":300,\"name\":\"Tailoring\"},{\"level\":300,\"name\":\"Enchanting\"}],\"race\":\"Undead\",\"realm\":\"\",\"spec\":\"holy_disc\",\"talents\":\"025005001330011-0350510303002053\",\"unit\":\"player\",\"version\":\"v3.2.21\"}",
+["timestamp"] = 1796529514,
+["name"] = "Cadu-",
+["dateString"] = "2026-12-05 23:58:34",
+},
+},
+},
+},
+}

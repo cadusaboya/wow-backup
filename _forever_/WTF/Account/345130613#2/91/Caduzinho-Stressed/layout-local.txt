@@ -1,0 +1,8 @@
+Version: 1
+Frame: RXPFrame
+FrameLevel: 1
+Anchor: LEFT
+X: 31
+Y: -184
+W: 235
+H: 125

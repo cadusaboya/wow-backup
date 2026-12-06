@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: Forever IRS
+## Notes: Your character's life in numbers: kills, quests, dungeons, professions and more, for you and anyone you inspect.
+## Author: Forever IRS contributors
+## Version: 0.6.15
+## SavedVariables: ForeverIRSDB
+## IconTexture: Interface\AddOns\ForeverIRS\Assets\Icon.tga
+## X-License: MIT
+
+Data.lua
+Statistics.lua
+Storage.lua
+Core.lua
+UI.lua

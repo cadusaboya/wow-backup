@@ -1,0 +1,15 @@
+Version: 1
+Frame: ScriptErrorsFrame
+FrameLevel: 0
+Anchor: BOTTOM
+X: 100
+Y: 0
+W: 784
+H: 260
+Frame: RARESCANNER_BUTTON
+FrameLevel: 200
+Anchor: BOTTOM
+X: 0
+Y: 128
+W: 200
+H: 50

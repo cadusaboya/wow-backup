@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Forever Ad
+## Notes: Round, movable button for your Trade ad. Lights up every 2 minutes; click to post.
+## Author: Cadu Zinho
+## SavedVariables: ForeverAdDB
+## OptionalDeps: ForeverWatch
+ForeverAd.lua

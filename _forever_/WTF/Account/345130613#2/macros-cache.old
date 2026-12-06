@@ -1,0 +1,28 @@
+VER 3 0000000000000007 "mark Me" "135994"
+/target player
+/tm 6
+/targetlasttarget
+END
+VER 3 0000000000000008 "Renew" "135953"
+#showtooltip
+/cast [mod:shift,@mouseover,help,nodead][mod:shift] Renew(Rank 6); [@mouseover,help,nodead][] Renew
+END
+VER 3 0000000000000004 "RS_MACRO" "667492"
+END
+VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
+/targetexact Pusillin
+/tm !7
+/targetlasttarget [dead]
+END
+VER 3 0000000000000003 "Sader" "2055035"
+/p Just an FYI ive been doing 10g tips, but i'm not gonna force you into it <3
+END
+VER 3 0000000000000006 "tar" "136230"
+/tar Firemane Scout
+/tar Shadowforge
+/tm !7
+/targetlasttarget [dead]
+END
+VER 3 0000000000000005 "Yell" "430840"
+/run f=function(p)return C_SpellBook.GetSpellBookItemTradeSkillLink(select(6,GetProfessionInfo(p))+1,0)end a,b=GetProfessions()SendChatMessage("LFW "..f(b).." - BIS Enchants, +4 Stats, Crusader, Fiery, 8/4 Spd, Rev, Reco. My mats or yours w/ tip","YELL")
+END

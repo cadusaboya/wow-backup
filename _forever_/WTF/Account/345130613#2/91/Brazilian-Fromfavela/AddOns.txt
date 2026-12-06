@@ -1,0 +1,20 @@
+Auctionator: enabled
+Disenchantry: enabled
+ForeverAd: enabled
+ForeverIRS: enabled
+ForeverLedger: enabled
+ForeverWatch: enabled
+LayerSwap: enabled
+MapUtils: enabled
+ProEnchanters: enabled
+RareScanner: enabled
+RXPGuides: enabled
+RXPReloaded Vanilla: enabled
+ShopWatch: enabled
+The Warlock Union Fast Travel Services: enabled
+TomTom: enabled
+WaylaidCost: enabled
+WhatsTraining: enabled
+WhisperDing: enabled
+Blizzard_ObjectiveTracker: enabled
+Blizzard_CompactRaidFrames: enabled

@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: The Warlock Union Fast Travel Services
+## Notes: Browse summons with /ft, the minimap launcher or your world map; confirm the provider price.
+## Author: The Warlock Union
+## Version: 2.6.0
+## SavedVariables: TWUFTSAccountDB
+## SavedVariablesPerCharacter: TWUFTSDB
+
+UnionRoster.lua
+ForeverIdentity.lua
+ChannelSlots.lua
+ChannelDiagnostics.lua
+ServiceIdentity.lua
+UnionProtocol.lua
+UnionTransport.lua
+UnionControl.lua
+Customer.lua
+CustomerLedger.lua
+CustomerHandoff.lua
+UnionMap.lua
+UnionWidgets.lua
+CustomerUI.lua
+DiscoveryDiagnostics.lua
+RequestReset.lua
+CustomerTransfer.lua
+ServiceAccess.lua
+RelayChannel.lua
+ListingFeed.lua
+DirectoryClient.lua
+HandoffHash.lua
+AlertVerifier.lua
+SignedAlerts.lua
+Bootstrap.lua

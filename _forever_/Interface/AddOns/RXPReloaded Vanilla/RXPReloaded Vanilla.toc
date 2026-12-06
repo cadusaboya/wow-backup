@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: RXPReloaded Vanilla
+## Notes: In-game quest stacking
+## Author: The Curator
+## Notes: In-game leveling guides
+## Version: 1.0.0
+## Dependencies: RXPGuides
+## Group: RXPGuides
+## DefaultState: enabled
+
+Era/Era.lua
+Forever/Forever.lua
+HC/Hardcore.lua

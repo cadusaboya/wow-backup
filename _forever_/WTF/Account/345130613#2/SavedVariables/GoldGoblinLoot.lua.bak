@@ -1,0 +1,9 @@
+
+GoldGoblinLootDataDB = {
+["Locale"] = "enUS",
+["GameVersion"] = "1.60.1",
+["name_register"] = {
+},
+["realm_names"] = {
+},
+}

@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Forever Watch
+## Notes: Enchanting only. Alerts, auto-whispers and auto-invites on LF/LFC/WTB + your watch words.
+## Author: Cadu Zinho
+## SavedVariables: ForeverWatchDB
+EnchantStats.lua
+ForeverWatch.lua

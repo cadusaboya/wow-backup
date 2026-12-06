@@ -1,0 +1,10 @@
+RXPGuides: disabled
+Blizzard_ObjectiveTracker: enabled
+Blizzard_CompactRaidFrames: enabled
+Disenchantry: disabled
+RareScanner: disabled
+Auctionator: disabled
+AutoLayer: disabled
+MapUtils: disabled
+UnstuckSkips: disabled
+GoldGoblinLootArchive: enabled

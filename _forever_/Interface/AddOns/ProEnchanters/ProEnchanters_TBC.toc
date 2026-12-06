@@ -1,0 +1,19 @@
+## Interface: 20505
+## Title: ProEnchanters
+## Notes: Set of tools used for creating a better work flow while running enchanting services for other players
+## IconTexture: Interface\AddOns\ProEnchanters\custom_icon.tga
+## Author: EffinOwen
+## Version: 12.0
+## SavedVariables: ProEnchantersOptions, ProEnchantersLog, ProEnchantersSessionLog, ProEnchantersTradeHistory, ProEnchantersWorkOrderFrames, ProEnchantersDB, ProEnchantersTables, ProEnchantersMsgLogHistory
+## SavedVariablesPerCharacter: ProEnchantersCharOptions
+
+# External code
+embeds.xml
+
+# Main
+ChatTab.lua
+PELocalization.lua
+Enchants_TBC.lua
+Helper_TBC.lua
+MessageVariables.lua
+ProEnchanters.lua

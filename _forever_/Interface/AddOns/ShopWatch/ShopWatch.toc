@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: ShopWatch
+## Notes: Shopping list for WoW: Forever - tracks what you want to buy and alerts you when someone posts it for sale in chat.
+## Author: Cadu
+## Version: 1.3.0
+## SavedVariables: ShopWatchDB
+## IconTexture: Interface\Icons\INV_Misc_Coin_02
+
+ShopWatch.lua

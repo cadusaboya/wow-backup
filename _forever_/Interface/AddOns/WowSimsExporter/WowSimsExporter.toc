@@ -1,0 +1,55 @@
+## Title: WowSimsExporter
+## Version: v3.2.21
+## Author: generalwrex(Natop), namreeb, coolmodi(FelixPflaum), riotdog, polynomix
+## Interface: 50504, 50503, 40402, 38002, 38001, 20506, 20505, 11509, 11508, 16001
+## Notes: This is an exporter written to quickly export your character to https://www.wowsims.com/ for simulations.
+## SavedVariables: WSEDB
+## OptionalDeps: Ace3
+## X-Curse-Project-ID: 590920
+## X-Wago-ID: aN0Y936j
+## X-WoWI-ID: 26823
+## Category: Development Tools
+## Category-deDE: Entwicklungstools
+## Category-esES: Herramientas de Desarrollo
+## Category-esMX: Herramientas de Desarrollo
+## Category-frFR: Outils de Développement
+## Category-itIT: Strumenti di sviluppo
+## Category-koKR: 개발 도구
+## Category-ptBR: Ferramentas de Desenvolvimento
+## Category-ruRU: Инструменты разработки
+## Category-zhCN: 开发工具
+## Category-zhTW: 開發工具
+
+embeds.xml
+
+Locales/Locale.lua
+Locales/enUS.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
+Core/Flavor.lua
+Core/Util.lua
+Core/Json.lua
+Core/Tooltip.lua
+Core/Professions.lua
+Core/Items.lua
+Core/Spec.lua
+Core/SimLink.lua
+Talents/ClassicTrees.lua [AllowLoadGameType vanilla, tbc, wrath, cata]
+Talents/Glyphs.lua [AllowLoadGameType wrath, cata, mists]
+Flavors/Vanilla/Runes.lua [AllowLoadGameType vanilla]
+Flavors/Vanilla/Flavor.lua [AllowLoadGameType vanilla]
+Flavors/TBC/Flavor.lua [AllowLoadGameType tbc]
+Flavors/Wrath/Flavor.lua [AllowLoadGameType wrath]
+Flavors/Cata/Reforge.lua [AllowLoadGameType cata]
+Flavors/Cata/Flavor.lua [AllowLoadGameType cata]
+Flavors/Mists/Items.lua [AllowLoadGameType mists]
+Flavors/Mists/Talents.lua [AllowLoadGameType mists]
+Flavors/Mists/Flavor.lua [AllowLoadGameType mists]
+Flavors/Forever/Talents.lua [AllowLoadGameType camelot]
+Flavors/Forever/Flavor.lua [AllowLoadGameType camelot]
+SavedDataManager.lua
+ExportStructures/ItemSpec.lua
+ExportStructures/EquipmentSpec.lua
+ExportStructures/Character.lua
+UI.lua
+WowSimsExporter.lua

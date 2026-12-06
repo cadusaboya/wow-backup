@@ -1,0 +1,78 @@
+
+ForeverArtisanContactsDB = {
+["version"] = 1,
+["diag"] = {
+["hasOldTradeSkillAPI"] = false,
+["events"] = {
+["TRADE_SKILL_LIST_UPDATE"] = 6,
+["TRADE_SKILL_SHOW"] = 2,
+},
+["hasCTradeSkillUI"] = true,
+["hasRecipeSchematic"] = true,
+["missingEvents"] = "TRADE_SKILL_UPDATE,CRAFT_SHOW",
+["build"] = 16001,
+},
+["builds"] = {
+"70862",
+},
+["settings"] = {
+["tooltips"] = true,
+},
+["scouted"] = {
+[8673] = {
+["mapID"] = 1454,
+["zone"] = "Orgrimmar",
+["subzone"] = "Valley of Strength",
+["acc"] = 3,
+["y"] = 62.9,
+["x"] = 55.7,
+["reaction"] = 5,
+["firstSeen"] = 1794255186,
+["level"] = 50,
+["lastSeen"] = 1794255339,
+["name"] = "Auctioneer Thathung",
+},
+[9856] = {
+["mapID"] = 1454,
+["zone"] = "Orgrimmar",
+["subzone"] = "Valley of Strength",
+["acc"] = 2,
+["y"] = 62.9,
+["x"] = 55.7,
+["reaction"] = 5,
+["firstSeen"] = 1794255350,
+["level"] = 50,
+["lastSeen"] = 1794255351,
+["name"] = "Auctioneer Grimful",
+},
+[3296] = {
+["mapID"] = 1454,
+["zone"] = "Orgrimmar",
+["subzone"] = "Valley of Strength",
+["acc"] = 2,
+["y"] = 62.9,
+["x"] = 55.7,
+["reaction"] = 5,
+["firstSeen"] = 1794255243,
+["level"] = 55,
+["lastSeen"] = 1794255243,
+["name"] = "Orgrimmar Grunt",
+},
+[14377] = {
+["mapID"] = 1454,
+["zone"] = "Orgrimmar",
+["subzone"] = "Valley of Strength",
+["acc"] = 3,
+["y"] = 63.7,
+["x"] = 54.9,
+["reaction"] = 5,
+["firstSeen"] = 1794255309,
+["level"] = 60,
+["lastSeen"] = 1794255309,
+["name"] = "Scout Tharr",
+},
+},
+["entries"] = {
+},
+}
+ForeverArtisanLoggerDB = nil
